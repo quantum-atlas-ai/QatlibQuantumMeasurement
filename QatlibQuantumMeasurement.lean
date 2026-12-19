@@ -53,8 +53,10 @@ public import QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood
 public import QatlibQuantumMeasurement.Papers.BifurcTomog14.PhysicalImposition
 public import QatlibQuantumMeasurement.Papers.BlindQST20.TensorDemixing
 public import QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner
+public import QatlibQuantumMeasurement.Papers.BlumeKohout10.AddBetaPoints
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds
+public import QatlibQuantumMeasurement.Papers.BlumeKohout10.UniqueHedge
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.ConfidenceRegions
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.IndependentTail
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
@@ -175,7 +177,12 @@ public import QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability
 public import QatlibQuantumMeasurement.Papers.ErrorProb10.RayleighAndSixState
 public import QatlibQuantumMeasurement.Papers.ExcRing16.FockRingGram
 public import QatlibQuantumMeasurement.Papers.FastOptQST18.ProjectedLeastSquares
+public import QatlibQuantumMeasurement.Papers.FastSimple19.CompositionCheck
+public import QatlibQuantumMeasurement.Papers.FastSimple19.Convergence
 public import QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection
+public import QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout
+public import QatlibQuantumMeasurement.Papers.FastSimple19.OneSweep
+public import QatlibQuantumMeasurement.Papers.FastSimple19.Projections
 public import QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.CrossLikelihood
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity
