@@ -81,8 +81,15 @@ public import QatlibQuantumMeasurement.Papers.CVShadow22.CVClassicalShadow
 public import QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries
 public import QatlibQuantumMeasurement.Papers.CavityWeak17.AdjacentRecovery
 public import QatlibQuantumMeasurement.Papers.CavityWeak17.FockPostselection
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.CompleteBases
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.ExampleTraces
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.LowerMoments
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.MeanOptimum
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.QubitFidelity
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.Receiver
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.SixStates
+public import QatlibQuantumMeasurement.Papers.ChannelFree17.SymmetricMoments
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.TwoCopyMoment
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions
@@ -277,7 +284,11 @@ public import QatlibQuantumMeasurement.Papers.HighEffQST10.MainResults.PrintedSt
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.MainResults.PrintedWord
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.QNDTomography
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.TwoQubitQNDProtocol
+public import QatlibQuantumMeasurement.Papers.HolevoQubit15.AsymptoticCovariance
 public import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
+public import QatlibQuantumMeasurement.Papers.HolevoQubit15.OneParameter
+public import QatlibQuantumMeasurement.Papers.HolevoQubit15.QuadraticMinimum
+public import QatlibQuantumMeasurement.Papers.HolevoQubit15.WeightCriteria
 public import QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling
 public import QatlibQuantumMeasurement.Papers.IncompLowRank15.PauliSettingKernel
 public import QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification
