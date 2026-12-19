@@ -16,156 +16,194 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 1–27, Secs. 2–6: complex SLD QFI, Theorem 1 converse & two-step achievability (Lemmas 4–8), semi-classical martingale reduction (Lemmas 11–13), LOCC harmonic bound (Theorem 17), and interior channel no-Heisenberg scaling (Theorems 18–19)",
-      "statement": "Finite-dimensional first-order asymptotic quantum estimation theory: multi-parameter complex SLD QFI positivity, Eq. (14) Cauchy–Schwarz, and n-copy tensor-product additivity; MSE-covariance decomposition, affine renormalization, Lipschitz continuity Lemmas 4 & 7, Theorem 1 converse, ball-truncation equivalence (3)=(4), two-step adaptive estimator achievability Lemmas 5–6, Lemma 8 classical-vs-quantum Fisher inequality J^M ⪯ J^S, multi-round semi-classical adaptive martingale variance contraction & single-copy randomization (Lemmas 11–13), LOCC product-state harmonic-mean bound and attainment (Theorem 17), and interior channel convex extreme-point Fisher matrix & Ω(1/n) no-Heisenberg bound (Theorems 18–19).",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "§4, pp. 12–18, Theorem 9, Lemmas 10–14",
+      "statement": "The optimal semi-classical first-order cost equals the single-copy locally unbiased infimum under either regularity condition. The proof uses adapted conditional expectations, martingale differences and single-copy randomization and treats singular states by an approximation."
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 3–13, Table 1 (M.1)/(M.3), Sec. 3.4 Berry–Esseen normality, and Ozawa continuous-outcome instruments",
-      "statement": "Infinite-dimensional separable Hilbert-space trace-class regularity conditions (M.1) and (M.3) with Bochner/Pettis integrals over continuous POVM outcome spaces, Ozawa continuous-outcome quantum instruments, and Sec. 3.4 Berry–Esseen / local asymptotic normality.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "locator": "§3.3, p. 7, Eq. (10) and §3.4, pp. 9–10, first display and following limit argument",
+      "statement": "The two-stage estimator is asymptotically normal. In the scalar argument with the variance bounded away from zero the displayed CDF of √n times the centered estimator divided by the block standard deviation is claimed to converge to the standard normal CDF."
+    },
+    {
+      "id": "c003",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "§§3.1–3.3, pp. 5–9, Theorem 1, (3)–(4), Lemmas 2–7, (6)–(12)",
+      "statement": "The first-order optimal cost is the lower limit of the n-scaled locally unbiased costs with either (E) or (E′). The authors use affine normalization, bounded truncation and a two-stage construction with n₀ pilot copies and n₂ blocks of n₁ copies."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§3.5, pp. 10–12, Lemma 8, (14) and the product-model calculation",
+      "statement": "The logarithmic derivative argument controls measured Fisher information by SLD information, and the SLD information of n independent copies is n times the single-copy information."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "§5, pp. 19–20, Theorems 15 and 17, Lemma 16, (20)–(22)",
+      "statement": "The locally unbiased reductions extend to LOCC. For product models the authors give and claim attainability of the projected harmonic covariance bound in both the single-copy and collective local settings."
+    },
+    {
+      "id": "c006",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "§6, pp. 20–21, Theorems 18 and 19",
+      "statement": "The asymptotically unbiased channel cost is bounded below by the locally unbiased lower limit. An interior tangent model admits a random extreme-channel simulation, forcing a positive first-order cost under n adaptive uses."
     }
   ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.ComplexSLDModel.hD_herm",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Compiled theorem `ComplexSLDModel.hD_herm` supporting c001."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.ComplexSLDModel.hD_tr",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Compiled theorem `ComplexSLDModel.hD_tr` supporting c001."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.ComplexSLDModel.hL_herm",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Compiled theorem `ComplexSLDModel.hL_herm` supporting c001."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.ComplexSLDModel.hSLD",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Compiled theorem `ComplexSLDModel.hSLD` supporting c001."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.ComplexSLDModel.hrho",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Compiled theorem `ComplexSLDModel.hrho` supporting c001."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.IsProbability.nonneg",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Nonnegativity of the weights of a probability vector (Section 2.1)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.SLDTriple.qfi_eq",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Unfolding lemma for the quantum Fisher information `F = tr (ρ L²)` of Section 2."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.SLDTriple.qfi_eq_trace_deriv_mul",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**SLD inner-product identity, (M.2)**: if `ρ L + L ρ = 2 ∂_θ ρ`, the quantum Fisher information equals `tr ((∂_θ ρ) L)`, namely `tr (ρ L²) = tr ((∂_θ ρ) · L)`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.SLDTriple.trace_mul_eq_trace_deriv",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**Table 1, (M.2) in trace form (Lemma 2)**: if `ρ L + L ρ = 2 ∂_θ ρ`, then the SLD and the derivative of the state have the same trace, `tr (ρ L) = tr (∂_θ ρ)`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.SLDTriple.trace_mul_eq_zero",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**Lemma 2, orthogonality form**: if the model is trace preserving, `tr (∂_θ ρ) = 0`, then the single-copy SLD has zero mean, `tr (ρ L) = 0`; this is the orthogonality that cancels the cross terms in the `n`-copy Fisher information."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.affine_renormalization_locally_unbiased",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Affine Renormalization to Local Unbiasedness (Sec. 3.2 p. 6 & Lemma 7 p. 9)**: Given any estimator `T` with invertible bias Jacobian `B` (`B * Binv = 1`, `Binv * B = 1`) and trace-preserving derivative `∑ ω, dp j ω = 0`, the affinely renormalized estimator `T'(ω) := Binv *ᵥ (T ω - estMean p T) + θ` satisfies: 1. Strict local unbiasedness `IsLocallyUnbiased p dp T' θ` (Eq. 2); 2. Exact covariance identities `estCov p T = B * estCov p T' * Bᵀ`..."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.bornProb_isFiniteProbDist",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Born probabilities of any density matrix and finite POVM form a probability distribution."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.complexQFI_properties_and_eq14",
       "claims": [
-        "c001"
+        "c004"
       ],
-      "note": "**Complex Multi-Parameter QFI, Eq. (14) & `n`-Copy Tensor Additivity (Table 1 (M.2), p. 8 Eq. 14)**: For any finite-dimensional complex SLD model `M` with `m` parameters: 1. `M.qfiMatrix` is symmetric and positive semidefinite; 2. Zero SLD mean: `Tr(ρ L_i) = 0`; 3. Eq. (14) derivative identity: `Re Tr((∂_i ρ) A) = Re Tr(ρ A L_i)` for every Hermitian `A`; 4. Eq. (14) Cauchy–Schwarz bound: `(Re Tr((∂_i ρ) X))² ≤ J^S_{ii} * Re Tr(ρ X²)` for every..."
+      "note": "Checks the exact n-fold tensor identity for a finite-dimensional SLD model."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.crBound_pos",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Positivity of the Cramér–Rao bound: `0 < 1/F` for `F > 0` (Theorem 1)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.cramerRao_copies",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**Theorem 1, `n`-copy scaling**: for `n` i.i.d. copies the Cramér–Rao bound is `1/(n F)`, and the asymptotic weighted cost `n V_n` is bounded below by the one-copy bound `1/F`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.cramerRao_unbiased",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**Cramér–Rao bound for a locally unbiased estimator**: when `b = 1`, the scalar form of `(B_{θ0}[E_{θ0,n}])^i_j = δ^i_j` in condition (2), the bound reads `1/F ≤ V`, i.e. `crBound F ≤ V` with `crBound F = 1/F`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.cramerRao_variance_bound",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**Cramér–Rao bound, condition (2) ⇒ Theorem 1 (scalar case)**: the mean square error of a locally unbiased estimator is bounded below by `b²/F`, where `b` is the local-unbiasedness derivative of (2) and `F` the Fisher information. The hypothesis `hCS` is the Cauchy–Schwarz step `(∑ p x y)² ≤ (∑ p x²)(∑ p y²)` for the weighted covariance form."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.estCov_posSemidef",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "Covariance matrix is always positive semidefinite for any probability distribution."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.fisherInfo_nonneg",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "The Fisher information of a probability vector is nonnegative (Section 2.2)."
     },
@@ -179,7 +217,7 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.iid_average_cov_and_mse",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Sample-Average Variance Reduction & Conditional MSE Bound (Sec. 3.3, Eq. 10, p. 7)**: For `n₂ ≥ 1` i.i.d. repetitions of an estimator `T` under probability distribution `p` with mean `μ = estMean p T` and bias `γ = μ - θ`, the empirical average `T̄(ω) := (1 / n₂) ∑_{κ=1}^{n₂} T(ω_κ)` satisfies: 1. Exact mean preservation: `estMean p^{⊗n₂} T̄ = μ`; 2. Exact variance reduction: `estCov p^{⊗n₂} T̄ = (1 / n₂) • estCov p T`; 3. Exact MSE decompos..."
     },
@@ -188,7 +226,7 @@
       "claims": [
         "c001"
       ],
-      "note": "**Lemma 11 (Sec. 4.3, Eq. 15, p. 14 of arXiv:1005.4759v1 — Discrete Leibniz Rule)**: For any finite product outcome space `A × B` with factored probability distribution `p(a, b) = p₁(a) * p₂(a, b)` (`∑_a p₁(a) = 1`, `∀ a, ∑_b p₂(a, b) = 1`) and first partial derivatives `dp₁(i, a)`, `dp₂(i, a, b)` (so `dp(i, a, b) = dp₁(i, a) * p₂(a, b) + p₁(a) * dp₂(i, a, b)`): for ANY function `T : A × B → ℝ^m`, `∂_i E_θ[T] = ∂_i E_θ[E_{θ₀}[T | A]] + E_{θ₀}[..."
+      "note": "Checks the differentiation identity on finite outcome spaces."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma12_semiclassical_martingale_reduction",
@@ -213,63 +251,63 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma4_lipschitz_continuity_eqs6_to_9",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Lemma 4 (Eqs. 6–9, p. 6 of arXiv:1005.4759v1)**: For any finite-outcome bounded estimator `T` (`∀ ω i, |T ω i - θ₀ i| ≤ a`) and any probability family `p_θ` with partial derivatives `dp_θ` satisfying the `L¹` Lipschitz bounds `∑ ω, |p_θ(ω) - p_{θ'}(ω)| ≤ L₁ * dist θ θ'` and `∑ ω, |dp_θ(j, ω) - dp_{θ'}(j, ω)| ≤ L₂ * dist θ θ'`: 1. Mean Lipschitz bound (Eq. 7): `|estMean p_θ T i - estMean p_{θ'} T i| ≤ a * L₁ * dist θ θ'`; 2. Bias Jacobian Lip..."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "**Lemma 5 (Sec. 3.3, Eqs. 10–12, pp. 7–8 of arXiv:1005.4759v1 — Two-Step Adaptive Achievability)**: Consider the 2-step adaptive estimator `E_n^{n₁}` constructed from: * Stage 1: `n₀ = ⌊n₂^{3/4}⌋` copies yielding preliminary estimate `T̃_{n₀}` obeying the 4th-moment condition `(M.3.2)`: `E_θ[‖T̃_{n₀} - θ‖⁴] ≤ D / n₀²`; * Stage 2: `n₂` blocks of `n₁` copies each (total copies `n = n₀ + n₁ n₂`), executing the locally unbiased `n₁`-copy estimator..."
+      "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma6_two_step_asymptotic_unbiasedness",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "**Lemma 6 (Sec. 3.3, Eqs. 1, 13–14, pp. 8–9 of arXiv:1005.4759v1 — Asymptotic Unbiasedness of `E_n^{n₁}`)**: For the 2-step adaptive estimator with stage-1 distribution `q_{n₀}` (with `n₀`-copy SLD Fisher information `n₀ * J_i`), 4th-moment bound `(M.3.2)` `E[‖T̃_{n₀} - θ₀‖⁴] ≤ D / n₀²`, stage-2 bias remainder `|γ_j(θ₀, θ)| ≤ C_γ ‖θ - θ₀‖²` (Eq. 12), and stage-2 cross-point Jacobian Lipschitz bound `|(B_{θ₀}[E_{θ, n₁}])_{ji} - δ_{ji}| ≤ C_B ‖θ..."
+      "note": "Controls bias and the derivative terms of the two-stage rule."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma7_local_infimum_continuity",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Lemma 7 (Sec. 3.3, p. 9 of arXiv:1005.4759v1 — Local Infimum Continuity via Affine Renormalization)**: Given any locally unbiased estimator `T` at `θ` (`IsLocallyUnbiased (p θ) (dp θ) T θ`) with invertible cross-point Jacobians `B_{θ_k}[T] → I_m` (from Lemma 4 Eq. 9) along any sequence `θ_k → θ`, the affinely renormalized estimators `T'_k(ω) := B_{θ_k}[T]⁻¹ (T(ω) - E_{θ_k}[T]) + θ_k` are strictly locally unbiased at `θ_k` and satisfy `Tr(G *..."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma8_classical_le_quantum_fisher",
       "claims": [
-        "c001"
+        "c004"
       ],
-      "note": "**Lemma 8 & Sec. 3.5 Classical–Quantum Fisher Bound & Multi-Parameter Cramér–Rao Attainment (pp. 10–11 of arXiv:1005.4759v1)**: For any finite-dimensional `ComplexSLDModel` `S` and any finite-outcome POVM `M`: 1. Support regularity (p. 10, lines 709–714): `bornProb S.rho M ω = 0 → (S.D i * M ω).trace.re = 0`, hence `bornProb S.rho M ω * povmScore S M i ω = (S.D i * M ω).trace.re` for ALL `ω`; 2. Braunstein–Caves / Matsumoto matrix inequality (..."
+      "note": "Bounds measured information on a finite POVM."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.markov_iid_cramerRao_bound",
       "claims": [
-        "c001"
+        "c006"
       ],
       "note": "**Classical Data-Processing Cramér–Rao Bound (Used in Theorem 19, p. 21)**: Given ANY `n`-sample i.i.d. discrete model `(p, dp)` on `X` with strictly positive `p x > 0` and invertible single-sample classical Fisher matrix `J` (`J * Jinv = 1`, `Jinv * J = 1`), and ANY `θ`-independent Markov kernel `K : (Fin n → X) → Ω → ℝ` (`∀ z ω, 0 ≤ K z ω`, `∀ z, ∑ ω, K z ω = 1`): The pushed-forward distribution `P(ω) := ∑_z (∏_κ p(z κ)) K z ω` with derivati..."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.mseAround_nonneg",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "The mean square error of a probability vector is nonnegative (Section 2.2)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.mse_eq_cov_add_bias_sq",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Exact Bias–Variance Decomposition (Sec. 2.2 & 3.2, pp. 4, 6)**: `MSE_{p,θ}[T] = V_p[T] + (E_p[T] - θ)(E_p[T] - θ)ᵀ`, hence `V_p[T] ⪯ MSE_{p,θ}[T]` and `Tr(G V_p[T]) ≤ Tr(G MSE_{p,θ}[T])` for every real PSD weight matrix `G`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.posSemidef_mul_eq_zero_of_trace_re_eq_zero",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Support orthogonality for complex PSD matrices (used in Lemma 8, p. 10): if `A ≥ 0`, `B ≥ 0`, and `Re Tr(A B) = 0`, then `A * B = 0`."
     },
@@ -283,7 +321,7 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.qfi_additive_copies",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "**Additivity over i.i.d. copies**: if every diagonal cross-correlation equals the single-copy quantum Fisher information `F` and every off-diagonal cross-correlation vanishes — which holds because `tr (ρ L) = 0` by Lemma 2, the single copy being trace preserving — then the `n`-copy quantum Fisher information is `n F`, as used for the first-order asymptotic bound of Theorem 1."
     },
@@ -353,86 +391,113 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.tensorProdMatrix_conjTranspose",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Conjugate transpose of an `n`-copy tensor product matrix is factorwise."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.tensorProdMatrix_mul",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Multiplication of `n`-copy tensor product matrices is factorwise."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.tensorProdMatrix_trace",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Trace of an `n`-copy tensor product matrix is the product of single-copy traces."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound",
       "claims": [
-        "c001"
+        "c005"
       ],
-      "note": "**Theorem 17 & Eqs. (20)–(22) (Sec. 5, pp. 19–20 of arXiv:1005.4759v1 — LOCC Product-State Harmonic Bound)**: Suppose Alice and Bob perform independent local measurements producing zero-mean estimators `F^a, F^b` with positive definite covariances `V_a, V_b` and bias Jacobians `B^a = W^a Π^a`, `B^b = W^b Π^b` (`W^x` invertible, `Π^x` symmetric idempotent projectors onto `(ker ∂ρ^x)⊥`). Let `Ṽ_x := (W^x)⁻¹ V_x ((W^x)⁻¹)ᵀ` be the covariance of ..."
+      "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling",
       "claims": [
-        "c001"
+        "c006"
       ],
-      "note": "**Theorem 19 & Theorem 18 (Sec. 6, pp. 20–21 of arXiv:1005.4759v1 — Interior Quantum Channels Cannot Achieve `O(1/n²)` Heisenberg Scaling)**: Consider an `m`-parameter (`m ≥ 1`) family of quantum channels `Λ_θ` on finite-dimensional matrices that lies in the interior of the space of CPTP maps at `θ₀`: for some `ε > 0`, the `2m` extreme perturbed channels `Λ_{θ₀} ± ε ∂_i Λ_{θ₀}` are valid CPTP maps. Then: 1. **Exact `2m`-extreme-point convex si..."
+      "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem1_lower_bound_converse",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "**Theorem 1 Lower-Bound Converse (Sec. 3.2, p. 6 of arXiv:1005.4759v1)**: For any sequence of asymptotically unbiased estimators `{E_n}` at `θ` (`B_n → I_m` entrywise, invertible for large `n`) and any positive definite weight matrix `G`: if `L` is a lower bound on the locally unbiased sequence `n Tr(G V_θ[E'_{θ,n}])` (meaning `∀ ε > 0, ∀ᶠ n, L - ε ≤ n * Tr(G V_θ[E'_{θ,n}])`), then `∀ ε > 0, ∀ᶠ n, L - ε ≤ n * Tr(G MSE_θ[E_n])`! In particular, ..."
+      "note": "Derives the converse under explicit local and Jacobian conditions."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.trace_mul_posSemidef_re_nonneg",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Trace of the product of two complex PSD matrices has nonnegative real part and zero imaginary part."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.trace_mul_posSemidef_real_nonneg",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "Trace of the product of two real PSD matrices is nonnegative."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.truncation_equiv_E_and_Eprime",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "**Sec. 3.2 Ball-Truncation Equivalence `(E) ↔ (E')` (`(3) = (4)`, pp. 6–7 of arXiv:1005.4759v1)**: For any finite-outcome locally unbiased estimator `T` at `θ` and any truncation radius `L > 0`, define the ball-truncated estimator `S_L(ω) = T(ω)` if `vecSqNorm (T ω - θ) ≤ L²` else `θ`. 1. `S_L` is bounded by `L` around `θ` (condition `(E')`); 2. For any positive semidefinite weight matrix `G`: `Tr(G V[S_L]) ≤ Tr(G MSE[S_L, θ]) ≤ Tr(G MSE[T, θ]..."
+      "note": "Checks truncation and affine correction on finite outcomes."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.vecSqNorm_nonneg",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "Nonnegativity of `vecSqNorm`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.weight_perturbation_lower_bound",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Matrix Perturbation Lower Bound for Weighted Trace**: If `G` is real symmetric positive definite with smallest eigenvalue `c_G > 0` (`G ⪰ c_G • I`) and `B = I + E` has Frobenius norm `‖E‖_F ≤ δ < 1`, then for every PSD matrix `V`: `Tr((Bᵀ G B) V) ≥ (1 - 2 δ * (‖G‖_F / c_G)) * Tr(G V)` — in particular, as `B → I`, `(Bᵀ G B) ⪰ (1 - ε) G` for every `ε > 0`!"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.weighted_cost_lower_bound",
       "claims": [
-        "c001"
+        "c003"
       ],
       "note": "**Theorem 1, weighted form**: for a weight `G ≥ 0` the weighted asymptotic cost `n Tr (G V_n) = n G V_n` is bounded below by `G / F`; this is the scalar form of the lower bound appearing in (3)–(4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.pilot_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Checks the scalar mixture step for vanishing average conditional error and mean absolute scale and shift perturbations. The printed CDF is obtained for limiting scale one."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.moment_derivative",
+      "claims": [
+        "c003"
+      ],
+      "note": "Derives the continuous-outcome derivative identity under explicit domination of the statistic times the likelihood derivative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.wrong_scale",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -445,6 +510,17 @@
       "basis": {
         "locator": "PDF p. 18, Proof of Lemma 14, lines 1300–1324",
         "note": "Confirmed erratum witness e001 plus repaired single-copy backward map; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The standard normal limit displayed for fixed block size n₁ misses the factor √n₁ when the total copy count is used.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 7, Eq. (10) and pp. 9–10, §3.4 first display",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
       }
     }
   ],
@@ -475,119 +551,186 @@
           "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/LocalUnbiasedBounds.lean"
         }
       ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "The standard normal limit displayed for fixed block size n₁ misses the factor √n₁ when the total copy count is used.",
+      "source": {
+        "locator": "p. 7, Eq. (10) and pp. 9–10, §3.4 first display",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1005.4759v1#page=9"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Use diagonal qubit populations (1±θ)/2 for |θ|<1. In each two-copy block report the ±1 outcome on the first copy. It is unbiased with variance 1−θ², independent of the pilot. The empirical pilot meets the fourth-moment bound. At θ=0 with n₀=k³, n₂=k⁴, the standardized statistic is √(k³+2k⁴) times the mean of k⁴ fair signs. Its characteristic function at one tends to exp(−1), distinct from exp(−1/2) for the standard normal. This rules out the displayed CDF convergence and leaves the MSE bound unchanged."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.wrong_scale",
+          "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/BlockScaling.lean"
+        }
+      ]
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Multi-parameter SLD QFI & additivity, Theorem 1 converse & two-step achievability (Lemmas 4–8), adaptive semi-classical martingale reduction (Lemmas 11–14 & Theorem 9), LOCC product-state harmonic bound (Theorem 17), interior channel no-Heisenberg scaling (Theorems 18–19), and infinite-dimensional Bochner/Pettis & Berry–Esseen extensions.",
-      "boundary": "Proves 56 claim-bound declarations covering the entire finite-dimensional discrete-outcome framework (complex multi-parameter SLD QFI & n-copy additivity, Theorem 1 converse, Lemmas 4–8, two-step achievability, multi-round semi-classical martingale reduction Lemmas 11–13, Theorem 17 LOCC harmonic bound & attainment, Theorems 18–19 no-Heisenberg Ω(1/n) channel bound), plus confirmed erratum witness & single-copy repair e001 (Lemma 14 p. 18); infinite-dimensional Bochner/Pettis regularity (M.1)/(M.3), Ozawa continuous-outcome instruments, and Sec. 3.4 Berry–Esseen normality remain open.",
+      "target": "Conversion from asymptotic to local unbiasedness, the two-stage construction, reduction of adaptive measurements, local product estimation, the normal approximation and interior channels.",
+      "boundary": "Adaptive randomization is proved for finite adapted kernels, and differentiation of a continuous likelihood uses a dominating measure and an integrable envelope. The finite proofs do not establish the general instrument representation, infinite-dimensional operator derivative estimates or the singular-state passage in Lemma 14. The printed normal scaling has a counterexample. The LOCC harmonic formula assumes the reduced covariance data and the channel argument uses a finite simulation kernel.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.complexQFI_properties_and_eq14",
-          "coverage": "full",
-          "note": "Multi-parameter complex SLD QFI, Eq. (14), and n-copy additivity."
+          "coverage": "partial_support",
+          "note": "The complex SLD form gives the stated inequality and the n-fold tensor identity."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma12_semiclassical_martingale_reduction",
-          "coverage": "full",
-          "note": "Lemma 12 multi-round adaptive semi-classical martingale variance contraction."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma13_single_copy_randomization",
-          "coverage": "full",
-          "note": "Lemma 13 single-copy randomization identity."
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma11_discrete_leibniz_rule",
+          "coverage": "partial_support",
+          "note": "Checks the differentiation identity on finite outcome spaces."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound",
-          "coverage": "full",
-          "note": "Lemma 5 two-step adaptive estimator finite-sample and asymptotic MSE upper bound."
+          "coverage": "partial_support",
+          "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma6_two_step_asymptotic_unbiasedness",
+          "coverage": "partial_support",
+          "note": "Controls bias and the derivative terms of the two-stage rule."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma8_classical_le_quantum_fisher",
-          "coverage": "full",
-          "note": "Lemma 8 classical-vs-quantum Fisher Loewner inequality J^M ⪯ J^S and Cramér–Rao attainment."
+          "coverage": "partial_support",
+          "note": "Bounds measured information on a finite POVM."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.moment_derivative",
+          "coverage": "partial_support",
+          "note": "Derives the continuous-outcome derivative identity under explicit domination of the statistic times the likelihood derivative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.pilot_limit",
+          "coverage": "restricted",
+          "note": "Checks the scalar mixture step for vanishing average conditional error and mean absolute scale and shift perturbations. The printed CDF is obtained for limiting scale one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy",
+          "coverage": "partial_support",
+          "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound",
-          "coverage": "full",
-          "note": "Theorem 17 LOCC harmonic-mean matrix lower bound & exact attainment."
+          "coverage": "partial_support",
+          "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling",
-          "coverage": "full",
-          "note": "Theorem 19 interior-channel convex extreme-point Fisher matrix & Ω(1/n) no-Heisenberg bound."
+          "coverage": "partial_support",
+          "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem1_lower_bound_converse",
-          "coverage": "full",
-          "note": "Theorem 1 asymptotic lower-bound converse."
+          "coverage": "partial_support",
+          "note": "Derives the converse under explicit local and Jacobian conditions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.truncation_equiv_E_and_Eprime",
+          "coverage": "partial_support",
+          "note": "Checks truncation and affine correction on finite outcomes."
         }
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "First-order asymptotic n → ∞ MSE converse and two-step achievability (Theorem 1, Lemmas 5–7), Ω(1/n) no-Heisenberg scaling for interior channels (Theorem 19), and Sec. 3.4 Berry–Esseen normality.",
-      "boundary": "Proves Theorem 1 n → ∞ converse, Lemmas 5–7 two-step adaptive estimator asymptotic MSE upper bound & asymptotic unbiasedness, and Theorem 19 Ω(1/n) lower bound ruling out O(1/n²) Heisenberg scaling; Sec. 3.4 Berry–Esseen asymptotic normality and infinite-dimensional LAN remain open.",
+      "rank": "C",
+      "target": "The asymptotic locally unbiased cost equalities, the two-stage scalar normal approximation and exclusion of a zero first-order channel cost.",
+      "boundary": "The finite estimates use explicit moment and tangent bounds. The normal mixture calculation is conditional on the pilot approximation and conditional normal error. The first-order lower bounds are proved at the indicated reductions, without an unconditional derivation of all the infima over unrestricted instruments.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound",
-          "coverage": "full",
-          "note": "Lemma 5 two-step asymptotic limsup upper bound."
+          "coverage": "partial_support",
+          "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma6_two_step_asymptotic_unbiasedness",
-          "coverage": "full",
-          "note": "Lemma 6 two-step asymptotic unbiasedness."
+          "coverage": "partial_support",
+          "note": "Controls bias and the derivative terms of the two-stage rule."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.pilot_limit",
+          "coverage": "restricted",
+          "note": "Checks the scalar mixture step for vanishing average conditional error and mean absolute scale and shift perturbations. The printed CDF is obtained for limiting scale one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy",
+          "coverage": "restricted",
+          "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound",
+          "coverage": "restricted",
+          "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling",
-          "coverage": "full",
-          "note": "Theorem 19 Ω(1/n) no-Heisenberg scaling bound."
+          "coverage": "partial_support",
+          "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem1_lower_bound_converse",
-          "coverage": "full",
-          "note": "Theorem 1 n → ∞ converse bound."
+          "coverage": "partial_support",
+          "note": "Derives the converse under explicit local and Jacobian conditions."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper establishes statistical and information-theoretic estimation bounds without gate-level circuit synthesis."
+      "reason": "Adaptive instruments and channel uses describe the statistical experiment. No gate count or compilation theorem is given."
     },
     "resource": {
-      "rank": "B",
-      "target": "n-copy QFI additivity, two-step stage-1 sample budget n₀ = ⌊n₂^{3/4}⌋, LOCC harmonic-mean optimal variance combining, and n-use adaptive channel Ω(1/n) resource lower bound.",
-      "boundary": "Proves exact n-copy QFI additivity, two-step finite-sample Chebyshev budget in Lemma 5, LOCC optimal linear-combination attainment in Theorem 17, and n-use adaptive channel Ω(1/n) lower bound in Theorem 19; infinite-dimensional continuous-POVM optimal measurement synthesis remains open.",
+      "rank": "C",
+      "target": "Copy counts in the two-stage, adaptive and product-state reductions and the number of uses of an interior channel.",
+      "boundary": "The finite trajectory construction has a single varying copy. Each second-stage block uses n₁ copies. The product covariance optimizer requires the reduced covariance data. For n adaptive channel uses the simulated finite experiment has an inverse-n variance lower bound.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.complexQFI_properties_and_eq14",
           "coverage": "full",
-          "note": "Exact n-copy tensor-product QFI additivity."
+          "note": "Checks the exact n-fold tensor identity for a finite-dimensional SLD model."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound",
-          "coverage": "full",
-          "note": "Explicit finite-sample two-step Chebyshev copy budget."
+          "coverage": "partial_support",
+          "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy",
+          "coverage": "partial_support",
+          "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound",
-          "coverage": "full",
-          "note": "Theorem 17 LOCC harmonic-mean bound and optimal attainment."
+          "coverage": "restricted",
+          "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling",
-          "coverage": "full",
-          "note": "Theorem 19 n-use adaptive channel Ω(1/n) lower bound."
+          "coverage": "partial_support",
+          "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
-    "note": "Proves 56 claim-bound declarations covering the entire finite-dimensional discrete-outcome framework (complex multi-parameter SLD QFI & n-copy additivity, Theorem 1 converse, Lemmas 4–8, two-step achievability, multi-round semi-classical martingale reduction Lemmas 11–13, Theorem 17 LOCC harmonic bound & attainment, Theorems 18–19 no-Heisenberg Ω(1/n) channel bound), plus confirmed erratum witness & single-copy repair e001 (Lemma 14 p. 18); infinite-dimensional Bochner/Pettis regularity (M.1)/(M.3), Ozawa continuous-outcome instruments, and Sec. 3.4 Berry–Esseen normality remain open."
-  }
+    "library_commit": "1dce8fbe848df7a95459d7013fff473a15082f4b"
+  },
+  "summary": "The finite adaptive reduction constructs a locally unbiased single-copy statistic. The two-stage and channel bounds are established under their indicated reductions. A two-copy example contradicts the displayed normal scaling. The singular-state mixture argument remains separate from the valid finite comparisons."
 }

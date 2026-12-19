@@ -1879,14 +1879,17 @@
       "K. Matsumoto"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 6,
     "file": "metadata/papers/FirstOrder10.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.FirstOrder10.BlockScaling",
       "QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic",
-      "QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds"
+      "QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds",
+      "QatlibQuantumMeasurement.Papers.FirstOrder10.PilotLimit",
+      "QatlibQuantumMeasurement.Papers.FirstOrder10.RandomizedReduction"
     ],
-    "supplemental_results": 1,
-    "theorems": 57,
+    "supplemental_results": 2,
+    "theorems": 61,
     "title": "On the First Order Asymptotic Theory of Quantum Estimation",
     "year": "2010"
   },

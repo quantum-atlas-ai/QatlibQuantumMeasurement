@@ -1,0 +1,321 @@
+{
+  "paper_id": "FirstOrder10",
+  "source_sha256": "37288618e3682561da02ea025bd34804316d954fb27a394c9c9c7a10596c9fcb",
+  "dimensions": {
+    "math": {
+      "target": "Conversion from asymptotic to local unbiasedness, the two-stage construction, reduction of adaptive measurements, local product estimation, the normal approximation and interior channels.",
+      "boundary": "Adaptive randomization is proved for finite adapted kernels, and differentiation of a continuous likelihood uses a dominating measure and an integrable envelope. The finite proofs do not establish the general instrument representation, infinite-dimensional operator derivative estimates or the singular-state passage in Lemma 14. The printed normal scaling has a counterexample. The LOCC harmonic formula assumes the reduced covariance data and the channel argument uses a finite simulation kernel.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy": {
+              "coverage": "partial_support",
+              "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma11_discrete_leibniz_rule": {
+              "coverage": "partial_support",
+              "note": "Checks the differentiation identity on finite outcome spaces."
+            }
+          }
+        },
+        "c002": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.pilot_limit": {
+              "coverage": "restricted",
+              "note": "Checks the scalar mixture step for vanishing average conditional error and mean absolute scale and shift perturbations. The printed CDF is obtained for limiting scale one."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.moment_derivative": {
+              "coverage": "partial_support",
+              "note": "Derives the continuous-outcome derivative identity under explicit domination of the statistic times the likelihood derivative."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound": {
+              "coverage": "partial_support",
+              "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem1_lower_bound_converse": {
+              "coverage": "partial_support",
+              "note": "Derives the converse under explicit local and Jacobian conditions."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma6_two_step_asymptotic_unbiasedness": {
+              "coverage": "partial_support",
+              "note": "Controls bias and the derivative terms of the two-stage rule."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.truncation_equiv_E_and_Eprime": {
+              "coverage": "partial_support",
+              "note": "Checks truncation and affine correction on finite outcomes."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.complexQFI_properties_and_eq14": {
+              "coverage": "partial_support",
+              "note": "The complex SLD form gives the stated inequality and the n-fold tensor identity."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma8_classical_le_quantum_fisher": {
+              "coverage": "partial_support",
+              "note": "Bounds measured information on a finite POVM."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound": {
+              "coverage": "partial_support",
+              "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling": {
+              "coverage": "partial_support",
+              "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The asymptotic locally unbiased cost equalities, the two-stage scalar normal approximation and exclusion of a zero first-order channel cost.",
+      "boundary": "The finite estimates use explicit moment and tangent bounds. The normal mixture calculation is conditional on the pilot approximation and conditional normal error. The first-order lower bounds are proved at the indicated reductions, without an unconditional derivation of all the infima over unrestricted instruments.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy": {
+              "coverage": "restricted",
+              "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
+            }
+          }
+        },
+        "c002": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.pilot_limit": {
+              "coverage": "restricted",
+              "note": "Checks the scalar mixture step for vanishing average conditional error and mean absolute scale and shift perturbations. The printed CDF is obtained for limiting scale one."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound": {
+              "coverage": "partial_support",
+              "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem1_lower_bound_converse": {
+              "coverage": "partial_support",
+              "note": "Derives the converse under explicit local and Jacobian conditions."
+            },
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma6_two_step_asymptotic_unbiasedness": {
+              "coverage": "partial_support",
+              "note": "Controls bias and the derivative terms of the two-stage rule."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound": {
+              "coverage": "restricted",
+              "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling": {
+              "coverage": "partial_support",
+              "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Adaptive instruments and channel uses describe the statistical experiment. No gate count or compilation theorem is given."
+    },
+    "resource": {
+      "target": "Copy counts in the two-stage, adaptive and product-state reductions and the number of uses of an interior channel.",
+      "boundary": "The finite trajectory construction has a single varying copy. Each second-stage block uses n₁ copies. The product covariance optimizer requires the reduced covariance data. For n adaptive channel uses the simulated finite experiment has an inverse-n variance lower bound.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy": {
+              "coverage": "partial_support",
+              "note": "Proves the exact one-copy covariance comparison and local unbiasedness directly from the finite adapted kernel and its derivatives."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.lemma5_two_step_mse_upper_bound": {
+              "coverage": "partial_support",
+              "note": "The finite-pilot fourth moment and block bias bounds give the two-stage cost estimate."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.complexQFI_properties_and_eq14": {
+              "coverage": "full",
+              "note": "Checks the exact n-fold tensor identity for a finite-dimensional SLD model."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem17_locc_product_state_harmonic_bound": {
+              "coverage": "restricted",
+              "note": "Proves the matrix lower bound and exact attainment given the projected covariance data."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FirstOrder10.theorem19_interior_channel_no_heisenberg_scaling": {
+              "coverage": "partial_support",
+              "note": "Derives the exact extreme probabilities, their center Fisher information and the finite-kernel inverse-use bound."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For any finite adapted kernel each one-copy derivative has total mass zero. Lemma 12 supplies the zero-mean components and their joint Jacobian. Applying Lemma 13 gives a single-copy statistic whose covariance is at most n times that of the original rule. This proves the comparison on the finite trajectory model. The singular-state extension via Lemma 14 is unresolved.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "At unit limiting threshold scale the conditional Berry–Esseen errors and mean absolute pilot perturbations give the stated limit. With two-copy blocks the displayed total-copy normalization instead has a different characteristic-function limit. The qualitative statement that a normal law can occur survives.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "Differentiation under a dominated outcome density gives the moment identity. The finite experiments admit affine and truncated local normalization. The moment inequalities control the pilot contribution, conditional bias and block variance. The complete minimization over arbitrary outcome spaces is still outside the result.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Apply the SLD identity and Cauchy–Schwarz to finite effects. In the tensor expansion the centered logarithmic derivatives eliminate all distinct-copy cross terms.",
+        "errata": []
+      },
+      "c005": {
+        "test": "The reduced covariance problem is solved by a positive quadratic remainder and explicit optimal matrices for both parties. The construction of all required reduced covariance data from arbitrary LOCC instruments is still needed.",
+        "errata": []
+      },
+      "c006": {
+        "test": "The finite extreme-point randomization gives the stated tangent and a diagonal Fisher matrix. The Markov kernel comparison works for arbitrary finite outputs of an adaptive strategy once the simulation is supplied. A full continuous-outcome quantum-channel reduction is still missing.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§4, pp. 12–18, Theorem 9, Lemmas 10–14": [
+        "c001"
+      ],
+      "§3.3, p. 7, Eq. (10) and §3.4, pp. 9–10, first display and following limit argument": [
+        "c002"
+      ],
+      "§§3.1–3.3, pp. 5–9, Theorem 1, (3)–(4), Lemmas 2–7, (6)–(12)": [
+        "c003"
+      ],
+      "§3.5, pp. 10–12, Lemma 8, (14) and the product-model calculation": [
+        "c004"
+      ],
+      "§5, pp. 19–20, Theorems 15 and 17, Lemma 16, (20)–(22)": [
+        "c005"
+      ],
+      "§6, pp. 20–21, Theorems 18 and 19": [
+        "c006"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§4, pp. 12–18, Theorem 9, Lemmas 10–14 — Theorem 9 uses conditional differences and randomization to prove the single-copy reduction.",
+        "asymptotic": "§4, pp. 12–18, Theorem 9, Lemmas 10–14 — The optimal first-order semi-classical cost is the locally unbiased one-copy infimum.",
+        "resource": "§4, pp. 12–18, Theorem 9, Lemmas 10–14 — The authors replace a multi-copy adaptive estimator by a single varying copy."
+      },
+      "c002": {
+        "math": "§3.3, p. 7, Eq. (10) and §3.4, pp. 9–10, first display and following limit argument — Section 3.4 gives the displayed normal approximation for the scalar estimator (10).",
+        "asymptotic": "§3.3, p. 7, Eq. (10) and §3.4, pp. 9–10, first display and following limit argument — The CDF after standardizing by the square root of the total number of copies and the block standard deviation is claimed to converge to the standard normal CDF."
+      },
+      "c003": {
+        "math": "§§3.1–3.3, pp. 5–9, Theorem 1, (3)–(4), Lemmas 2–7, (6)–(12) — Theorem 1 identifies the optimal cost through locally unbiased estimators under either regularity condition.",
+        "asymptotic": "§§3.1–3.3, pp. 5–9, Theorem 1, (3)–(4), Lemmas 2–7, (6)–(12) — The paper proves the converse and the matching two-stage limiting bound in (3)–(4).",
+        "resource": "§§3.1–3.3, pp. 5–9, Theorem 1, (3)–(4), Lemmas 2–7, (6)–(12) — Equation (10) uses n₀ pilot copies and n₂ blocks of fixed size n₁."
+      },
+      "c004": {
+        "math": "§3.5, pp. 10–12, Lemma 8, (14) and the product-model calculation — Lemma 8 and (14) relate the classical and SLD information under the regularity assumptions.",
+        "resource": "§3.5, pp. 10–12, Lemma 8, (14) and the product-model calculation — The product-model information is additive in the number of copies."
+      },
+      "c005": {
+        "math": "§5, pp. 19–20, Theorems 15 and 17, Lemma 16, (20)–(22) — Theorems 15 and 17 extend local estimation reduction to LOCC and give a projected harmonic bound for product states.",
+        "asymptotic": "§5, pp. 19–20, Theorems 15 and 17, Lemma 16, (20)–(22) — The harmonic bound is used in the limiting product-state optimization.",
+        "resource": "§5, pp. 19–20, Theorems 15 and 17, Lemma 16, (20)–(22) — The paper gives local one-copy and collective-copy classes of admissible estimators."
+      },
+      "c006": {
+        "math": "§6, pp. 20–21, Theorems 18 and 19 — Theorems 18 and 19 use a tangent model simulated by a fixed family of channels.",
+        "asymptotic": "§6, pp. 20–21, Theorems 18 and 19 — For an interior tangent model the optimal first-order cost is nonzero.",
+        "resource": "§6, pp. 20–21, Theorems 18 and 19 — The classical simulation of n uses yields an inverse-n lower bound for the cost."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C01-Batch6-FirstOrder10-score.json",
+    "locator": "pp. 4–21, Theorems 1, 9, 15, 17–19, Lemmas 2–14, 16 and §3.4",
+    "disposition": "Evaluate the actual asymptotic normality statement and the reductions by experiment class. Exclude the imported probabilistic and instrumental representation theorems.",
+    "reason": "The regularity assumptions in Table 1 specify the models. Theorem 4.5 of Ozawa and the Holevo representation in §4.2, as well as the Berry–Esseen bound in §3.4, are references. The manuscript itself states normality of the two-stage point estimate and displays a particular scalar CDF. It does not assert a local asymptotic normality theorem for the entire family of experiments. The old Lemma 14 erratum remains attached to the semi-classical reduction."
+  },
+  "library_commit": "1dce8fbe848df7a95459d7013fff473a15082f4b"
+}

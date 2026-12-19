@@ -40997,6 +40997,21 @@
     "statement": "theorem universal_fidelity : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype A] (N : ℕ) (φ : A → ι → ℂ)\n  (w : A → ℝ) (ψ : ι → ℂ),\n  0 < Fintype.card ι →\n    ∑ i, Complex.normSq (ψ i) = 1 →\n      QatlibQuantumMeasurement.Papers.FinitePureEst05.ExactMoment (N + 1) φ w →\n        QatlibQuantumMeasurement.Papers.FinitePureEst05.estimateFidelity N φ w ψ = (↑N + 1) / (↑N + ↑(Fintype.card ι))",
     "statement_sha256": "7650b5e3188d58e42f3ab5bf454556f4f6a4babb8b9894f1b4310aa76f84e82c"
   },
+  "QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.wrong_scale": {
+    "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/BlockScaling.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FirstOrder10.BlockScaling",
+    "note": "The printed scaling in Section 3.4 fails already at block size two.\nThe limiting characteristic function at one is exp(−1) instead of the\nstandard normal value exp(−1/2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FirstOrder10",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem wrong_scale : (∀ (θ : ℝ),\n    |θ| < 1 →\n      (∀ (b : Bool), 0 < QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.prob θ b) ∧\n        ∑ b, QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.prob θ b = 1 ∧\n          ∑ b,\n                QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.prob θ b *\n                  QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.sign b =\n              θ ∧\n            ∑ b,\n                QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.prob θ b *\n                  (QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.sign b - θ) ^ 2 =\n              1 - θ ^ 2) ∧\n  (∀ (m : ℕ),\n      0 < m →\n        ∀ (θ : ℝ),\n          |θ| < 1 →\n            ∑ i,\n                  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m ((1 + θ) / 2) i *\n                    (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli m i - θ) =\n                0 ∧\n              ∑ i,\n                  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m ((1 + θ) / 2) i *\n                    (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli m i - θ) ^ 4 ≤\n                7 / ↑m ^ 2) ∧\n    Filter.Tendsto QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.test Filter.atTop (nhds ↑(Real.exp (-1))) ∧\n      ¬Filter.Tendsto QatlibQuantumMeasurement.Papers.FirstOrder10.Blocks.test Filter.atTop\n          (nhds (MeasureTheory.charFun (ProbabilityTheory.gaussianReal 0 1) 1))",
+    "statement_sha256": "e92124d205a9b459ffc64e392be549e1ab50f8712639bafa365fba2c3f345320"
+  },
   "QatlibQuantumMeasurement.Papers.FirstOrder10.ComplexSLDModel.hD_herm": {
     "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/LocalUnbiasedBounds.lean",
     "module": "QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds",
@@ -41005,7 +41020,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41021,7 +41036,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41037,7 +41052,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41053,7 +41068,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41069,7 +41084,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41085,7 +41100,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41101,7 +41116,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41117,7 +41132,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41133,7 +41148,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41149,7 +41164,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41165,7 +41180,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41181,7 +41196,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41197,7 +41212,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41213,7 +41228,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41229,7 +41244,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41245,7 +41260,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41261,7 +41276,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41277,7 +41292,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41293,7 +41308,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41325,7 +41340,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41404,7 +41419,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41420,7 +41435,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41436,7 +41451,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41452,7 +41467,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41468,7 +41483,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41484,13 +41499,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c006"
         ],
         "paper_id": "FirstOrder10"
       }
     ],
     "statement": "theorem markov_iid_cramerRao_bound : ∀ {n m : ℕ},\n  0 < n →\n    ∀ {X : Type u_1} {Ω : Type u_2} [inst : Fintype X] [inst_1 : Fintype Ω] (p : X → ℝ) (dp : Fin m → X → ℝ),\n      QatlibQuantumMeasurement.Papers.FirstOrder10.IsFiniteProbDist p →\n        (∀ (x : X), 0 < p x) →\n          (∀ (j : Fin m), ∑ x, dp j x = 0) →\n            ∀ (K : (Fin n → X) → Ω → ℝ),\n              (∀ (z : Fin n → X) (ω : Ω), 0 ≤ K z ω) →\n                (∀ (z : Fin n → X), ∑ ω, K z ω = 1) →\n                  ∀ (Jinv : Matrix (Fin m) (Fin m) ℝ),\n                    (Matrix.of fun i j => ∑ x, dp i x * dp j x / p x) * Jinv = 1 →\n                      (Jinv * Matrix.of fun i j => ∑ x, dp i x * dp j x / p x) = 1 →\n                        ∀ (T : Ω → Fin m → ℝ) (θ₀ : Fin m → ℝ),\n                          have P := fun ω => ∑ z, (∏ κ, p (z κ)) * K z ω;\n                          have dP := fun j ω => ∑ z, (∑ κ, (∏ κ' ∈ Finset.univ.erase κ, p (z κ')) * dp j (z κ)) * K z ω;\n                          QatlibQuantumMeasurement.Papers.FirstOrder10.IsLocallyUnbiased P dP T θ₀ →\n                            (QatlibQuantumMeasurement.Papers.FirstOrder10.estCov P T - (1 / ↑n) • Jinv).PosSemidef",
     "statement_sha256": "23322ee814ea4a88b639805380b661eac7dfa8bf4400636f92f069e9bac690f5"
+  },
+  "QatlibQuantumMeasurement.Papers.FirstOrder10.moment_derivative": {
+    "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/PilotLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FirstOrder10.PilotLimit",
+    "note": "Lemmas 2 and 4, componentwise for a continuous outcome likelihood\non a dominating measure. The envelope controls the derivative of the\noutcome density before multiplication by the statistic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FirstOrder10"
+      }
+    ],
+    "statement": "theorem moment_derivative : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (p dp : ℝ → Ω → ℝ) (T bound : Ω → ℝ) (t : ℝ),\n  ∀ s ∈ nhds t,\n    (∀ᶠ (x : ℝ) in nhds t, MeasureTheory.AEStronglyMeasurable (fun w => T w * p x w) μ) →\n      MeasureTheory.Integrable (fun w => T w * p t w) μ →\n        MeasureTheory.AEStronglyMeasurable (fun w => T w * dp t w) μ →\n          MeasureTheory.Integrable (fun w => |T w| * bound w) μ →\n            (∀ᵐ (w : Ω) ∂μ, ∀ x ∈ s, HasDerivAt (fun y => p y w) (dp x w) x ∧ |dp x w| ≤ bound w) →\n              HasDerivAt (fun x => ∫ (w : Ω), T w * p x w ∂μ) (∫ (w : Ω), T w * dp t w ∂μ) t",
+    "statement_sha256": "64d51d1c866292457a43488f6495f18793241132b8929a0c1b1b13a4052e0776"
   },
   "QatlibQuantumMeasurement.Papers.FirstOrder10.mseAround_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/FirstOrderAsymptotic.lean",
@@ -41500,7 +41531,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41516,13 +41547,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
     ],
     "statement": "theorem mse_eq_cov_add_bias_sq : ∀ {Ω : Type u_1} [inst : Fintype Ω] {m : ℕ} {p : Ω → ℝ},\n  QatlibQuantumMeasurement.Papers.FirstOrder10.IsFiniteProbDist p →\n    ∀ (T : Ω → Fin m → ℝ) (θ : Fin m → ℝ),\n      QatlibQuantumMeasurement.Papers.FirstOrder10.estMSE p T θ =\n          QatlibQuantumMeasurement.Papers.FirstOrder10.estCov p T +\n            QatlibQuantumMeasurement.Papers.FirstOrder10.outerProd\n              (QatlibQuantumMeasurement.Papers.FirstOrder10.estMean p T - θ)\n              (QatlibQuantumMeasurement.Papers.FirstOrder10.estMean p T - θ) ∧\n        (QatlibQuantumMeasurement.Papers.FirstOrder10.estMSE p T θ -\n              QatlibQuantumMeasurement.Papers.FirstOrder10.estCov p T).PosSemidef ∧\n          ∀ (G : Matrix (Fin m) (Fin m) ℝ),\n            G.PosSemidef →\n              (G * QatlibQuantumMeasurement.Papers.FirstOrder10.estCov p T).trace ≤\n                (G * QatlibQuantumMeasurement.Papers.FirstOrder10.estMSE p T θ).trace",
     "statement_sha256": "2252481eead15ecaa9d74b958d8385fa4c6513c99c3d5309e6568ecea053157a"
+  },
+  "QatlibQuantumMeasurement.Papers.FirstOrder10.pilot_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/PilotLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FirstOrder10.PilotLimit",
+    "note": "Mixture convergence for finite pilot data, including the case\nof unit limiting threshold scale. The input errors may depend on the pilot.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FirstOrder10"
+      }
+    ],
+    "statement": "theorem pilot_limit : ∀ {Ω : ℕ → Type u_1} [inst : (n : ℕ) → Fintype (Ω n)] (q : (n : ℕ) → Ω n → ℝ),\n  (∀ (n : ℕ) (i : Ω n), 0 ≤ q n i) →\n    (∀ (n : ℕ), ∑ i, q n i = 1) →\n      ∀ (F : (n : ℕ) → Ω n → ℝ → ℝ) (e scale bias : (n : ℕ) → Ω n → ℝ) (a : ℝ),\n        (∀ (n : ℕ) (i : Ω n) (x : ℝ), |F n i x - QatlibQuantumMeasurement.Papers.FirstOrder10.normal x| ≤ e n i) →\n          Filter.Tendsto (fun n => ∑ i, q n i * e n i) Filter.atTop (nhds 0) →\n            Filter.Tendsto (fun n => ∑ i, q n i * |scale n i - a|) Filter.atTop (nhds 0) →\n              Filter.Tendsto (fun n => ∑ i, q n i * |bias n i|) Filter.atTop (nhds 0) →\n                ∀ (y : ℝ),\n                  Filter.Tendsto (fun n => ∑ i, q n i * F n i (scale n i * y - bias n i)) Filter.atTop\n                    (nhds (QatlibQuantumMeasurement.Papers.FirstOrder10.normal (a * y)))",
+    "statement_sha256": "d7d767650a5e277594eb6d01790ddac20dd5cecf489e23185ddc714118b87b82"
   },
   "QatlibQuantumMeasurement.Papers.FirstOrder10.posSemidef_mul_eq_zero_of_trace_re_eq_zero": {
     "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/LocalUnbiasedBounds.lean",
@@ -41532,7 +41579,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41564,13 +41611,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
     ],
     "statement": "theorem qfi_additive_copies : ∀ {n : ℕ} (c : Fin n → Fin n → ℝ) (F : ℝ),\n  (∀ (k : Fin n), c k k = F) →\n    (∀ (k l : Fin n), k ≠ l → c k l = 0) → QatlibQuantumMeasurement.Papers.FirstOrder10.totalQFI c = ↑n * F",
     "statement_sha256": "9c44d681442ad05702c25b59359b962f2769114115edd7843a42c46d1d74f5ed"
+  },
+  "QatlibQuantumMeasurement.Papers.FirstOrder10.randomized_single_copy": {
+    "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/RandomizedReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FirstOrder10.RandomizedReduction",
+    "note": "The complete single-copy randomization on a finite adapted kernel.\nNo rank assumption enters this probabilistic reduction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FirstOrder10"
+      }
+    ],
+    "statement": "theorem randomized_single_copy : ∀ {R n m : ℕ},\n  0 < n →\n    ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (K : Fin R → (Fin R → Fin n → Ω) → Fin n → Ω → ℝ)\n      (dK : Fin m → Fin R → (Fin R → Fin n → Ω) → Fin n → Ω → ℝ),\n      QatlibQuantumMeasurement.Papers.FirstOrder10.IsSemiClassicalKernel K →\n        (∀ (i : Fin m), QatlibQuantumMeasurement.Papers.FirstOrder10.IsAdaptedKernel (dK i)) →\n          (∀ (i : Fin m) (r : Fin R) (z : Fin R → Fin n → Ω) (κ : Fin n), ∑ ω, dK i r z κ ω = 0) →\n            ∀ (T : (Fin R → Fin n → Ω) → Fin m → ℝ) (θ : Fin m → ℝ),\n              QatlibQuantumMeasurement.Papers.FirstOrder10.IsLocallyUnbiased\n                  (QatlibQuantumMeasurement.Papers.FirstOrder10.fullTrajProb K)\n                  (QatlibQuantumMeasurement.Papers.FirstOrder10.fullTrajDeriv K dK) T θ →\n                have P := QatlibQuantumMeasurement.Papers.FirstOrder10.fullTrajProb K;\n                have q := fun x => 1 / ↑n * P x.2;\n                have dq := fun i x =>\n                  1 / ↑n * QatlibQuantumMeasurement.Papers.FirstOrder10.fakeEnsembleDeriv K dK x.1 i x.2;\n                QatlibQuantumMeasurement.Papers.FirstOrder10.IsFiniteProbDist q ∧\n                  ∃ S,\n                    QatlibQuantumMeasurement.Papers.FirstOrder10.IsLocallyUnbiased q dq S θ ∧\n                      (↑n • QatlibQuantumMeasurement.Papers.FirstOrder10.estCov P T -\n                          QatlibQuantumMeasurement.Papers.FirstOrder10.estCov q S).PosSemidef",
+    "statement_sha256": "361eef6bfcb23d51a7f7ada6fb16946aaed511784d9f6be4d0aefa2e856260b4"
   },
   "QatlibQuantumMeasurement.Papers.FirstOrder10.sum_K_mul_condExpSlot_eq_condExpBefore": {
     "file": "QatlibQuantumMeasurement/Papers/FirstOrder10/LocalUnbiasedBounds.lean",
@@ -41724,7 +41787,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41740,7 +41803,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41756,7 +41819,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41772,7 +41835,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c005"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41788,7 +41851,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c006"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41804,7 +41867,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41820,7 +41883,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41836,7 +41899,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41852,7 +41915,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41868,7 +41931,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41884,7 +41947,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
@@ -41900,7 +41963,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FirstOrder10"
       }
