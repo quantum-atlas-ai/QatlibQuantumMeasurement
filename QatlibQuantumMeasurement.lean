@@ -159,8 +159,13 @@ public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.RadialRisk
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
+public import QatlibQuantumMeasurement.Papers.DispPhoton09.Angular
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
+public import QatlibQuantumMeasurement.Papers.DispPhoton09.Generating
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction
+public import QatlibQuantumMeasurement.Papers.DispPhoton09.Origin
+public import QatlibQuantumMeasurement.Papers.DispPhoton09.PhaseSpace
+public import QatlibQuantumMeasurement.Papers.DispPhoton09.SingleDistribution
 public import QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS
 public import QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
