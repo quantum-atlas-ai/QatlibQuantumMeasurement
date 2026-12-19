@@ -98,7 +98,9 @@ public import QatlibQuantumMeasurement.Papers.CouplingQST20.ProductSettings
 public import QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
+public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalIterates
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
+public import QatlibQuantumMeasurement.Papers.CramerMPS10.OpenChain
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.SequentialAndGap
 public import QatlibQuantumMeasurement.Papers.CriticalMERA14.AscendingOverhead
 public import QatlibQuantumMeasurement.Papers.CriticalMERA14.FrozenEnvironment
@@ -254,7 +256,11 @@ public import QatlibQuantumMeasurement.Papers.HeisenbergLim10.MainResults.Heisen
 public import QatlibQuantumMeasurement.Papers.HeisenbergLim10.MainResults.MargolusLevitin
 public import QatlibQuantumMeasurement.Papers.HeisenbergLim10.MainResults.SourceAudit
 public import QatlibQuantumMeasurement.Papers.HeisenbergLim10.QueryNetworks
+public import QatlibQuantumMeasurement.Papers.HeraldedQST10.CertificateFailure
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS
+public import QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalProjectors
+public import QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalWork
+public import QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.ParentHamiltonianGap
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.MainResults.PrintedState
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.MainResults.PrintedWord
@@ -426,6 +432,7 @@ public import QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity
 public import QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner
 public import QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse
+public import QatlibQuantumMeasurement.Papers.NanoEmitter12.Pathways
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter
 public import QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss
 public import QatlibQuantumMeasurement.Papers.NgEnglert12.InwardMargin
