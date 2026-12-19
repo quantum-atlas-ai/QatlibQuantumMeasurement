@@ -89679,10 +89679,74 @@
     "statement": "theorem trace_embedOp_mul_eq_partialTrace : ∀ {N d : ℕ} (S : Finset (Fin N))\n  (X :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S) ℂ)\n  (O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ),\n  (QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp S X * O).trace =\n    (X * QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace S O).trace",
     "statement_sha256": "55d42eda39ad324f8acfdde4bd8d04c8de872ae8c9a3607ec500a992c561e0b4"
   },
-  "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_bound": {
-    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NonCommAndRates.lean",
-    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates",
-    "note": "**Example 1 of `0711.0721v1`** (p. 5, with the missing constant `C` restored):\nif `‖a₀‖₁ = ‖a‖₁ = 1`, `‖a₀ n‖ ≤ C (n + 1)^{-α}`, `p > 1`, `α > 1`, `C > 0`, and `N ≥ 1`, then\n`‖a₀ - a‖₁ ≤ 3 N^{(p-1)/p} ‖a₀ - a‖_p + 2 C / ((α - 1) N^{α - 1})`.",
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.basis_trace_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/HilbertSections.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.HilbertSections",
+    "note": "It suffices to bound all leading compressions in one Hilbert basis\nto control the trace norm of every finite orthogonal compression.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem basis_trace_bound : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {A : H →L[ℂ] H} (b : HilbertBasis ℕ ℂ H)\n  {c : ℝ},\n  (∀ (m : ℕ),\n      (QatlibQuantumMeasurement.Papers.SchattenConv07.corner (QatlibQuantumMeasurement.Papers.SchattenConv07.block A ⇑b)\n            m).traceNorm ≤\n        c) →\n    QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 A c",
+    "statement_sha256": "3407714c3186f03e403e1efe89a48acad252f368d72323a1c94faef5fdab70f0"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.corner_bounded": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/CountableCorners.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.CountableCorners",
+    "note": "Both distances have bounded finite sections for a trace-one reference\nspectrum and an arbitrary countable matrix of trace norm at most one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem corner_bounded : ∀ {p : ℝ},\n  1 < p →\n    ∀ {μ : ℕ → ℂ},\n      (Summable fun i => ‖μ i‖) →\n        ∑' (i : ℕ), ‖μ i‖ = 1 →\n          ∀ {A : Matrix ℕ ℕ ℂ},\n            (∀ (m : ℕ), (QatlibQuantumMeasurement.Papers.SchattenConv07.corner A m).traceNorm ≤ 1) →\n              ∀ (m : ℕ),\n                schattenNorm (QatlibQuantumMeasurement.Papers.SchattenConv07.corner (Matrix.diagonal μ - A) m) p ≤\n                    (QatlibQuantumMeasurement.Papers.SchattenConv07.corner (Matrix.diagonal μ - A) m).traceNorm ∧\n                  (QatlibQuantumMeasurement.Papers.SchattenConv07.corner (Matrix.diagonal μ - A) m).traceNorm ≤ 2",
+    "statement_sha256": "33c7c13a295bf6c073c82280e02ead10e0d9089932f82474a173ab109c45ceb2"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.corner_mono": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/CountableCorners.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.CountableCorners",
+    "note": "Trace norms of increasing finite sections are monotone, so a uniform\nbound on the corners defines a finite limiting trace norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem corner_mono : ∀ (A : Matrix ℕ ℕ ℂ), Monotone fun m => (QatlibQuantumMeasurement.Papers.SchattenConv07.corner A m).traceNorm",
+    "statement_sha256": "b7ffbadef025f2f756546b8c117095468919b1017635f8ee2b1ec97452b0823e"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary1": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NoncommutingLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NoncommutingLimit",
+    "note": "Corollary 1 with one common spectral basis and arbitrary noncommuting\napproximants. The proof chooses the tail before sending the error to zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem countable_corollary1 : ∀ {p : ℝ},\n  1 < p →\n    ∀ {μ : ℕ → ℂ},\n      (Summable fun i => ‖μ i‖) →\n        ∑' (i : ℕ), ‖μ i‖ = 1 →\n          ∀ {A : ℕ → Matrix ℕ ℕ ℂ},\n            (∀ (n m : ℕ), (QatlibQuantumMeasurement.Papers.SchattenConv07.corner (A n) m).traceNorm ≤ 1) →\n              Filter.Tendsto\n                  (fun n => QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm p (Matrix.diagonal μ - A n))\n                  Filter.atTop (nhds 0) →\n                Filter.Tendsto\n                  (fun n => QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm 1 (Matrix.diagonal μ - A n))\n                  Filter.atTop (nhds 0)",
+    "statement_sha256": "205276f0faabdb5d477785a0d8f83eccfe219f8330740f966e0fd2d98c06db44"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary2": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NoncommutingLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NoncommutingLimit",
+    "note": "Equation (4) with the same cutoff as the spectral examples.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -89690,6 +89754,53 @@
           "c002"
         ],
         "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem countable_corollary2 : ∀ {p : ℝ},\n  1 < p →\n    ∀ {μ : ℕ → ℂ},\n      (Summable fun i => ‖μ i‖) →\n        ∑' (i : ℕ), ‖μ i‖ = 1 →\n          ∀ {A : Matrix ℕ ℕ ℂ},\n            (∀ (m : ℕ), (QatlibQuantumMeasurement.Papers.SchattenConv07.corner A m).traceNorm ≤ 1) →\n              0 < QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm p (Matrix.diagonal μ - A) →\n                have ε := QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm p (Matrix.diagonal μ - A);\n                QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm 1 (Matrix.diagonal μ - A) ≤\n                  (3 * ↑(QatlibQuantumMeasurement.Papers.SchattenConv07.tailCutoff μ ε) ^ ((p - 1) / p) + 2) * ε",
+    "statement_sha256": "c283047ce5eeaea773ab8a118ed80deee706909d04f402ef3081db130a4fe712"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_theorem1": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NoncommutingLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NoncommutingLimit",
+    "note": "Theorem 1, Eq. (1), for noncommuting countable matrices with the\nfinite-section norms. A unit trace norm for A implies the required bound\non every corner. The reference spectrum is absolutely summable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem countable_theorem1 : ∀ {p : ℝ},\n  1 < p →\n    ∀ {μ : ℕ → ℂ},\n      (Summable fun i => ‖μ i‖) →\n        ∑' (i : ℕ), ‖μ i‖ = 1 →\n          ∀ {A : Matrix ℕ ℕ ℂ},\n            (∀ (m : ℕ), (QatlibQuantumMeasurement.Papers.SchattenConv07.corner A m).traceNorm ≤ 1) →\n              ∀ (N : ℕ),\n                QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm 1 (Matrix.diagonal μ - A) ≤\n                  3 * ↑N ^ ((p - 1) / p) *\n                      QatlibQuantumMeasurement.Papers.SchattenConv07.cornerNorm p (Matrix.diagonal μ - A) +\n                    2 * ∑' (i : ℕ), ‖μ (i + N)‖",
+    "statement_sha256": "36d1fd95a753f25cb2766b508651c019de654966b6f4cb2bde28b2711f5a33f9"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.diagonal_trace_norm": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NonCommAndRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates",
+    "note": "Trace norm of a diagonal spectral compression, used in passing to the limit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem diagonal_trace_norm : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (f : d → ℂ), (Matrix.diagonal f).traceNorm = ∑ i, ‖f i‖",
+    "statement_sha256": "40f994286b55bfb3f9ca81680a69ba22495884c6fc328f278d477dce35bfbf4c"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NonCommAndRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates",
+    "note": "**Example 1 of `0711.0721v1`** (p. 5, with the missing constant `C` restored):\nif `‖a₀‖₁ = ‖a‖₁ = 1`, `‖a₀ n‖ ≤ C (n + 1)^{-α}`, `p > 1`, `α > 1`, `C > 0`, and `N ≥ 1`, then\n`‖a₀ - a‖₁ ≤ 3 N^{(p-1)/p} ‖a₀ - a‖_p + 2 C / ((α - 1) N^{α - 1})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SchattenConv07",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem example1_bound : ∀ {p α C : ℝ},\n  1 < p →\n    1 < α →\n      0 < C →\n        ∀ (a₀ a : ℕ → ℂ),\n          (Summable fun n => ‖a₀ n‖) →\n            (Summable fun n => ‖a n‖) →\n              QatlibQuantumMeasurement.Papers.SchattenConv07.seqL1Norm a₀ = 1 →\n                QatlibQuantumMeasurement.Papers.SchattenConv07.seqL1Norm a = 1 →\n                  (∀ (n : ℕ), ‖a₀ n‖ ≤ C * ↑(n + 1) ^ (-α)) →\n                    ∀ {N : ℕ},\n                      1 ≤ N →\n                        (QatlibQuantumMeasurement.Papers.SchattenConv07.seqL1Norm fun n => a₀ n - a n) ≤\n                          (3 * ↑N ^ ((p - 1) / p) *\n                              QatlibQuantumMeasurement.Papers.SchattenConv07.seqLpNorm p fun n => a₀ n - a n) +\n                            2 * C / ((α - 1) * ↑N ^ (α - 1))",
@@ -90014,6 +90125,54 @@
     "statement": "theorem matrix_theorem1_proj : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℝ},\n  1 < p →\n    ∀ (A₀ A P : Matrix d d ℂ),\n      A₀.traceNorm = 1 →\n        A.traceNorm = 1 →\n          P.IsHermitian →\n            P * P = P →\n              P * A₀ = A₀ * P →\n                (A₀ - A).traceNorm ≤\n                  3 * P.trace.re ^ ((p - 1) / p) * schattenNorm (A₀ - A) p + 2 * ((1 - P) * A₀ * (1 - P)).traceNorm",
     "statement_sha256": "e321e1b6474f5266ba4ea77395db14c18b3e7507419df664f840e870a017fae6"
   },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary1": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/OperatorLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.OperatorLimit",
+    "note": "Corollary 1. For every tolerance, every finite compression satisfies\nthe trace bound with that tolerance for all sufficiently large indices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem operator_corollary1 : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {A₀ : H →L[ℂ] H} {μ : ℕ → ℂ} {p : ℝ},\n  1 < p →\n    ∀ (b : HilbertBasis ℕ ℂ H),\n      (∀ (i : ℕ), A₀ (b i) = μ i • b i) →\n        (Summable fun i => ‖μ i‖) →\n          ∑' (i : ℕ), ‖μ i‖ = 1 →\n            ∀ (T : ℕ → H →L[ℂ] H),\n              (∀ (n : ℕ), QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 (T n) 1) →\n                (∀ (ε : ℝ),\n                    0 < ε →\n                      ∀ᶠ (n : ℕ) in Filter.atTop,\n                        QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound p (A₀ - T n) ε) →\n                  ∀ (δ : ℝ),\n                    0 < δ →\n                      ∀ᶠ (n : ℕ) in Filter.atTop,\n                        QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 (A₀ - T n) δ",
+    "statement_sha256": "d9dc9ce80eb13b10222bec4c54f57a6deabd409ce0d31c2c570ff53f3d949425"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary2": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/OperatorLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.OperatorLimit",
+    "note": "Corollary 2 at a positive tolerance, using the spectral cutoff of\nthe paper.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem operator_corollary2 : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {A₀ A : H →L[ℂ] H} {μ : ℕ → ℂ} {p : ℝ},\n  1 < p →\n    ∀ (b : HilbertBasis ℕ ℂ H),\n      (∀ (i : ℕ), A₀ (b i) = μ i • b i) →\n        (Summable fun i => ‖μ i‖) →\n          ∑' (i : ℕ), ‖μ i‖ = 1 →\n            QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 A 1 →\n              ∀ {ε : ℝ},\n                0 < ε →\n                  QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound p (A₀ - A) ε →\n                    QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 (A₀ - A)\n                      ((3 * ↑(QatlibQuantumMeasurement.Papers.SchattenConv07.tailCutoff μ ε) ^ ((p - 1) / p) + 2) * ε)",
+    "statement_sha256": "ec55ed458bf05704f2edef17dd0e43fd6d95596ebd7f6ae1b0f2fb044cbf0516"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_theorem1": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/OperatorLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.OperatorLimit",
+    "note": "Theorem 1 for operators in the finite-compression definition of a\nSchatten bound. Taking any valid p-norm upper bound ε gives the stated\ntrace bound with coefficients 3 and 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem operator_theorem1 : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {A₀ A : H →L[ℂ] H} {μ : ℕ → ℂ} {p : ℝ},\n  1 < p →\n    ∀ (b : HilbertBasis ℕ ℂ H),\n      (∀ (i : ℕ), A₀ (b i) = μ i • b i) →\n        (Summable fun i => ‖μ i‖) →\n          ∑' (i : ℕ), ‖μ i‖ = 1 →\n            QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 A 1 →\n              ∀ {ε : ℝ},\n                QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound p (A₀ - A) ε →\n                  ∀ (N : ℕ),\n                    QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenBound 1 (A₀ - A)\n                      (3 * ↑N ^ ((p - 1) / p) * ε + 2 * ∑' (i : ℕ), ‖μ (i + N)‖)",
+    "statement_sha256": "f8a43735a8c7c758d116d91e90c7a3f1ff2c0327728285d5ddf8dedfb34241f2"
+  },
   "QatlibQuantumMeasurement.Papers.SchattenConv07.orthogonalProj_eigenvalue_zero_or_one": {
     "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NonCommAndRates.lean",
     "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates",
@@ -90221,6 +90380,22 @@
     ],
     "statement": "theorem seq_theorem1_two : ∀ {p : ℝ},\n  1 < p →\n    ∀ (a₀ a : ℕ → ℂ) (N : ℕ),\n      (Summable fun n => ‖a₀ n‖) →\n        (Summable fun n => ‖a n‖) →\n          QatlibQuantumMeasurement.Papers.SchattenConv07.seqL1Norm a₀ = 1 →\n            QatlibQuantumMeasurement.Papers.SchattenConv07.seqL1Norm a = 1 →\n              (QatlibQuantumMeasurement.Papers.SchattenConv07.seqL1Norm fun n => a₀ n - a n) ≤\n                (2 * ↑N ^ ((p - 1) / p) *\n                    QatlibQuantumMeasurement.Papers.SchattenConv07.seqLpNorm p fun n => a₀ n - a n) +\n                  2 * ∑' (n : ℕ), ‖a₀ (n + N)‖",
     "statement_sha256": "2455a0598843612939bc4a9d16a7b32f510a212725308f21fbc617ff75528e57"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.spectral_compression_estimate": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NonCommAndRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates",
+    "note": "The finite estimate before imposing equal trace norms. The correction\nterm is needed because compression loses different amounts of mass from\nthe reference and the approximation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem spectral_compression_estimate : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℝ},\n  1 < p →\n    ∀ (U : ↥𝐔[d]) (μ : d → ℂ) (A : Matrix d d ℂ) (S : Finset d),\n      (↑U * Matrix.diagonal μ * (↑U).conjTranspose - A).traceNorm ≤\n        3 * ↑S.card ^ ((p - 1) / p) * schattenNorm (↑U * Matrix.diagonal μ * (↑U).conjTranspose - A) p +\n              2 * ∑ i ∈ Sᶜ, ‖μ i‖ +\n            A.traceNorm -\n          ∑ i, ‖μ i‖",
+    "statement_sha256": "03a27f9674fce148169951c10bd41ac37f13446cf4844aa99028cc23f0fad394"
   },
   "QatlibQuantumMeasurement.Papers.SchattenConv07.sum_norm_le_card_rpow_mul_lpNorm": {
     "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
@@ -106994,6 +107169,21 @@
     "statement": "theorem three_le_rankTotal_iff_two_le_rankUp : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → ℝ),\n  ∑ i, e i = 0 →\n    (∃ i, e i ≠ 0) →\n      (3 ≤ QatlibQuantumMeasurement.Papers.TasksPrem13.rankTotal e ↔\n        2 ≤ QatlibQuantumMeasurement.Papers.TasksPrem13.rankUp e)",
     "statement_sha256": "3f32a577cf5cc7d7b573d3660bd26f3f5813042df2e2bf3642675d861c592bef"
   },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.antipodal_mle": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/Likelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood",
+    "note": "Two antipodal observations, allowed by (54), have multiple\nlikelihood maximizers in the Bloch ball. This is a fixed-record\ncounterexample, without a claim about the measure of these records.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Tasnadi08",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem antipodal_mle : have L := fun r =>\n  QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity r ![0, 0, 1] *\n    QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity r ![0, 0, -1];\n∃ a b, ∑ i, a i ^ 2 ≤ 1 ∧ ∑ i, b i ^ 2 ≤ 1 ∧ a ≠ b ∧ ∀ (r : Fin 3 → ℝ), L r ≤ L a ∧ L r ≤ L b",
+    "statement_sha256": "f8bd6ed6d0c523798045aa4b49bf11cfb18a93575c4663ab79c199b83580f394"
+  },
   "QatlibQuantumMeasurement.Papers.Tasnadi08.eq60_pair_dot_expectation": {
     "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/SphereMoments.lean",
     "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
@@ -107009,6 +107199,38 @@
     ],
     "statement": "theorem eq60_pair_dot_expectation : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 →\n    ∫ (pq : (ℝ × ℝ) × ℝ × ℝ),\n        ∑ i,\n          QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec pq.1 i *\n            QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec pq.2\n              i ∂(QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r).prod\n          (QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r) =\n      (∑ i, r i ^ 2) / 9",
     "statement_sha256": "4ddc6bdebe30dce2edc7fc0a261471401da9c5608d4575e670444851e68a077d"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.family_distinct": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/CovariantFamily.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily",
+    "note": "Already on the north-pole input, the first moments identify the\nmixing parameter. Equivariance alone does not determine the POVM.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem family_distinct : ∀ {a b : ℝ},\n  a ∈ Set.Icc 0 1 →\n    b ∈ Set.Icc 0 1 →\n      QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure (a • ![0, 0, 1]) =\n          QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure (b • ![0, 0, 1]) →\n        a = b",
+    "statement_sha256": "6e001ac258078816cff07b21f4e80e41958de8a62d163a95adb49ea6d84f0b43"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.hessian_eq56": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/Likelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood",
+    "note": "Directional form of Eq. (56) and the exact strictness condition.\nHere pᵢ is 1+r·nᵢ and vᵢ is the perturbation dotted with nᵢ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem hessian_eq56 : ∀ {N : ℕ} (p v : Fin N → ℝ),\n  (∀ (i : Fin N), 0 < p i) →\n    HasDerivAt (fun t => ∑ i, v i / (p i + t * v i)) (-∑ i, (v i / p i) ^ 2) 0 ∧\n      (-∑ i, (v i / p i) ^ 2 < 0 ↔ ∃ i, v i ≠ 0)",
+    "statement_sha256": "6f5287113f1f0a76d00b98b707386d718163627f9e951b54a03858d88a7faa84"
   },
   "QatlibQuantumMeasurement.Papers.Tasnadi08.integrable_sphereVec": {
     "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/SphereMoments.lean",
@@ -107171,6 +107393,70 @@
     "statement": "theorem outcomeMeasure_coord_mean : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 →\n    ∀ (i : Fin 3),\n      ∫ (p : ℝ × ℝ),\n          QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p\n            i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r =\n        r i / 3",
     "statement_sha256": "69de5fd1899abaf3491c64796c98910251625f58f90ff4cf857442327397e750"
   },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity_born": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/CovariantFamily.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily",
+    "note": "Born rule (51), also for all the scalar mixtures of Eq. (52).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem qDensity_born : ∀ (a : ℝ) (r s : Fin 3 → ℝ),\n  (2⁻¹ • QatlibQuantumMeasurement.Papers.Tasnadi08.twiceState r *\n        QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity a s).trace =\n    ↑(QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity (a • r) s)",
+    "statement_sha256": "343abf12b5ec4f77d1cb6e4757a38308193dc40e20b7b9b3574e8fecdc36acb7"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity_normalized": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/CovariantFamily.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily",
+    "note": "Each law from Eq. (52) is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem qDensity_normalized : ∀ {a : ℝ},\n  a ∈ Set.Icc 0 1 →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ i, r i ^ 2 ≤ 1 →\n        MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure (a • r))",
+    "statement_sha256": "0a3506d2053db735d2bb10a3cce763b5906601345be4c9bef332ab4af973e34b"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity_positive": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/CovariantFamily.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily",
+    "note": "Positivity of the operator densities in (48) and (52).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem qDensity_positive : ∀ {a : ℝ},\n  a ∈ Set.Icc 0 1 →\n    ∀ (p : ℝ × ℝ),\n      (QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity a\n          (QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p)).PosSemidef",
+    "statement_sha256": "1b9a7e6c5ee0ee6e24e2fc14a5eff5e6b545383a5fee3afe7a85f7194456137b"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.rotated_events": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/CovariantFamily.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily",
+    "note": "The outcome-law version of (49) for any simultaneous rotation\npreserving spherical area and pairings, including the noisy family.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem rotated_events : ∀ (a : ℝ) (r r' : Fin 3 → ℝ) (R : ℝ × ℝ → ℝ × ℝ),\n  MeasureTheory.MeasurePreserving R QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure\n      QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure →\n    (∀ᵐ (p : ℝ × ℝ) ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure,\n        ∑ i, r' i * QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec (R p) i =\n          ∑ i, r i * QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p i) →\n      MeasureTheory.Measure.map R (QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure (a • r)) =\n        QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure (a • r')",
+    "statement_sha256": "61a01135bdb3862640bbffa88870beff887b314f20d2d0924e5b2f94ddf4b616"
+  },
   "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_mean": {
     "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/SphereMoments.lean",
     "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
@@ -107234,6 +107520,22 @@
     ],
     "statement": "theorem sampleMeasure_estimator_variance : ∀ (N : ℕ),\n  0 < N →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ j, r j ^ 2 ≤ 1 →\n        (∫ (x : Fin N → ℝ × ℝ),\n                ∑ i,\n                  QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x i ^\n                    2 ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r -\n              ∑ i,\n                (∫ (x : Fin N → ℝ × ℝ),\n                    QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x\n                      i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r) ^\n                  2) /\n            2 =\n          (9 - ∑ i, r i ^ 2) / (2 * ↑N)",
     "statement_sha256": "ae850feb5a435be52158dbd5795e9d4faa5d2a98a48b758b38244231eb4d135c"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.score_eq55": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/Likelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood",
+    "note": "The local score along a line with positive likelihood factors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem score_eq55 : ∀ {N : ℕ} (p v : Fin N → ℝ),\n  (∀ (i : Fin N), 0 < p i) → HasDerivAt (fun t => ∑ i, Real.log (p i + t * v i)) (∑ i, v i / p i) 0",
+    "statement_sha256": "793df0efdeac61c93b397ba0fecbdeee74424ccbff6d862118e49afce61fa668"
   },
   "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_first_moment": {
     "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/SphereMoments.lean",
@@ -107330,6 +107632,38 @@
     ],
     "statement": "theorem sphereVec_normSq : ∀ (p : ℝ × ℝ), ∑ j, QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p j ^ 2 = 1",
     "statement_sha256": "2a35d3799f1b512dd62b7e39d65737c8541cab1aad8bcf636ba48f05d0ef22da"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.variance_comparison": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/Likelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood",
+    "note": "The comparison of Eq. (62) with the two known variance formulas\n(40) and (18) summarized in Table I.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem variance_comparison : ∀ {N : ℕ},\n  0 < N →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ i, r i ^ 2 ≤ 1 →\n        have s := ∑ i, r i ^ 2;\n        have Vmax :=\n          (∫ (x : Fin N → ℝ × ℝ),\n                ∑ i,\n                  QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x i ^\n                    2 ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r -\n              ∑ i,\n                (∫ (x : Fin N → ℝ × ℝ),\n                    QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x\n                      i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r) ^\n                  2) /\n            2;\n        Vmax = (9 - s) / (2 * ↑N) ∧\n          Vmax - (9 - 3 * s) / (2 * ↑N) = s / ↑N ∧ (s = 1 → Vmax = 4 / 3 * ((9 - 3 * s) / (2 * ↑N)))",
+    "statement_sha256": "5488a85fbfd8392d0017014e4b33d55bb62de776cf115f734a2cb9d09375dea5"
+  },
+  "QatlibQuantumMeasurement.Papers.Tasnadi08.variance_scaled_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/Likelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood",
+    "note": "The continuous estimator has the inverse-sample-size variance in\nTable I, including the pure-state boundary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Tasnadi08"
+      }
+    ],
+    "statement": "theorem variance_scaled_limit : ∀ {r : Fin 3 → ℝ},\n  ∑ i, r i ^ 2 ≤ 1 →\n    Filter.Tendsto\n      (fun n =>\n        ↑n *\n          ((∫ (x : Fin n → ℝ × ℝ),\n                ∑ i,\n                  QatlibQuantumMeasurement.Papers.Tasnadi08.estimator n x i ^\n                    2 ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure n r -\n              ∑ i,\n                (∫ (x : Fin n → ℝ × ℝ),\n                    QatlibQuantumMeasurement.Papers.Tasnadi08.estimator n x\n                      i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure n r) ^\n                  2) /\n            2))\n      Filter.atTop (nhds ((9 - ∑ i, r i ^ 2) / 2))",
+    "statement_sha256": "c9d92a1cd6d371fcedc5dc9a283a8a465095e8b230b08077e361f5473e704fd6"
   },
   "QatlibQuantumMeasurement.Papers.TelepBench10.benchmarkFidelity_antitone_dim": {
     "file": "QatlibQuantumMeasurement/Papers/TelepBench10/TeleportationBenchmark.lean",

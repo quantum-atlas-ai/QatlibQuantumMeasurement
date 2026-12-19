@@ -5432,14 +5432,18 @@
       "Veronica Umanità"
     ],
     "cited_by": [],
-    "claims": 3,
+    "claims": 2,
     "file": "metadata/papers/SchattenConv07.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.SchattenConv07.CountableCorners",
+      "QatlibQuantumMeasurement.Papers.SchattenConv07.HilbertSections",
       "QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates",
+      "QatlibQuantumMeasurement.Papers.SchattenConv07.NoncommutingLimit",
+      "QatlibQuantumMeasurement.Papers.SchattenConv07.OperatorLimit",
       "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates"
     ],
-    "supplemental_results": 1,
-    "theorems": 44,
+    "supplemental_results": 2,
+    "theorems": 55,
     "title": "Relations between convergence rates in Schatten p-norms",
     "year": "2007"
   },
@@ -6377,14 +6381,16 @@
       "Tamás Tasnádi"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 6,
     "file": "metadata/papers/Tasnadi08.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily",
+      "QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood",
       "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean",
       "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments"
     ],
-    "supplemental_results": 0,
-    "theorems": 21,
+    "supplemental_results": 1,
+    "theorems": 31,
     "title": "Maximal qubit tomography",
     "year": "2008"
   },

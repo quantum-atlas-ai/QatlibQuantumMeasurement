@@ -15,34 +15,25 @@
     "kind": "paper",
     "version": "v1"
   },
-  "summary": "Relates convergence rates in Schatten p-norms (p > 1) to trace-norm (Schatten 1-norm) convergence for unit-trace-norm normal operators via finite-rank spectral projections (Theorem 1, Lemmas 1–3, Corollaries 1–2), and applies the bound to power-law and exponential/Gibbs eigenvalue decays in Examples 1–4.",
+  "summary": "Uniform finite-section Schatten bounds imply the trace bound and convergence on Hilbert-space operators with the specified spectral expansion. No commutation is needed. The same cutoff gives the polynomial and exponential estimates, with a coefficient correction in Example 1.",
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 4–5 and 7–9, Theorem 1 Eq. (1), Corollary 1, and Lemmas 1–3 (finite-dim non-commuting matrices & countable ℓ¹/ℓᵖ(ℕ))",
-      "statement": "For unit-trace-norm operators A₀, A with A₀ normal (proved for all finite-dimensional non-commuting matrices and countable ℓ¹/ℓᵖ(ℕ) sequences), p > 1, and any rank-N spectral projection P of A₀ (Q = I - P), ‖A₀ - A‖₁ ≤ 3 N^{(p-1)/p} ‖A₀ - A‖_p + 2 ‖A₀ Q‖₁ (via Lemmas 1–3); consequently ‖A₀ - A_n‖_p → 0 implies ‖A₀ - A_n‖₁ → 0.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "locator": "§III, pp. 4–6, Theorem 1, Eq. (1), Corollary 1 and §IV, pp. 7–9",
+      "statement": "On a separable Hilbert space let A₀ and A have unit trace norm with A₀ normal. For p>1 the trace-norm distance is at most three times N^((p−1)/p) times the Schatten p distance plus twice the tail of the absolute eigenvalues of A₀ past the first N. Consequently p-norm convergence implies trace-norm convergence on this normalized class. The proof uses three pinching lemmas."
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 5–6, Examples 1–2 Eqs. (2)–(3), Corollary 2 Eq. (4), and Examples 3–4 (ℓ¹/ℓᵖ(ℕ) spectral tails)",
-      "statement": "For countable spectra in ℓ¹(ℕ), power-law decay λ_n ≤ C (n+1)^{-α} (α > 1) yields the tail bound 2C/((α-1) N^{α-1}) (Example 1, restoring omitted C), exponential/Gibbs decay λ_n = C e^{-β n} yields Eqs. (2)–(3) (Example 2), Corollary 2 Eq. (4) bounds ‖A₀ - A_n‖₁ using the ε-tail cutoff N(ε), Example 3 proves divergence of Corollary 2's RHS for 1 < α < 2 - 1/p, and Example 4 proves convergence to 0 for exponential tails.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
-    },
-    {
-      "id": "c003",
-      "locator": "PDF pp. 3–9, Secs. II–IV (infinite-dimensional non-commuting Schatten ideals B_p(H))",
-      "statement": "Simultaneously infinite-dimensional and non-commuting formulation of Theorem 1, Lemmas 1–3, Corollaries 1–2, and Examples 1–4 inside Schatten ideals B_p(H) over a separable infinite-dimensional Hilbert space H.",
-      "aspects": [
-        "math",
-        "asymptotic"
-      ]
+      ],
+      "locator": "§III, pp. 5–7, Examples 1–4, Eqs. (2)–(4), Corollary 2 and Remarks",
+      "statement": "The authors specialize the bound to power-law and exponential spectral decay and use a tail cutoff N(ε) at ε equal to the p distance. They compare the resulting right hand side for slow polynomial and exponential decay, including divergence in Example 3 and convergence in Example 4."
     }
   ],
   "theorem_bindings": [
@@ -128,14 +119,14 @@
       "claims": [
         "c001"
       ],
-      "note": "Lemma 1 (p. 7): ‖P A P + Q A Q‖₁ = ‖P A P‖₁ + ‖Q A Q‖₁ for orthogonal projections P, Q = I - P."
+      "note": "The trace norm adds on the two orthogonal blocks."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.traceNorm_block_diag_le",
       "claims": [
         "c001"
       ],
-      "note": "Lemma 3 (p. 8): ‖P A P‖₁ + ‖Q A Q‖₁ ≤ ‖A‖₁ for arbitrary matrices A."
+      "note": "Finite two-block pinching is trace-norm contractive."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.traceNorm_block_diag_eq_of_comm",
@@ -149,7 +140,7 @@
       "claims": [
         "c001"
       ],
-      "note": "Lemma 2 (p. 7): ‖∑ P_i A P_i‖₁ ≤ ‖A‖₁ for mutually orthogonal projections."
+      "note": "Finite pinching by an orthogonal family is contractive."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.matrix_theorem1_proj",
@@ -163,7 +154,7 @@
       "claims": [
         "c001"
       ],
-      "note": "Theorem 1 Eq. (1) for arbitrary normal A₀ and arbitrary non-commuting A in finite dimension."
+      "note": "The finite normal-matrix bound uses any chosen subset of eigenvectors."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.matrix_theorem1_hermitian",
@@ -258,10 +249,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_bound",
-      "claims": [
-        "c002"
-      ],
-      "note": "Example 1 (corrected): ‖a₀ - a‖₁ ≤ 3 N^{(p-1)/p} ‖a₀ - a‖_p + 2C/((α-1) N^{α-1})."
+      "claims": [],
+      "note": "A corrected bound for Example 1. It cannot verify the formula without the prefactor.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_printed_bound_fails",
@@ -281,7 +271,7 @@
       "claims": [
         "c002"
       ],
-      "note": "Example 2 Eqs. (2)–(3): exponential-tail Schatten convergence bound."
+      "note": "The geometric tail gives the exponential estimate."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.gibbs_seq_l1Norm_eq_one",
@@ -337,7 +327,7 @@
       "claims": [
         "c002"
       ],
-      "note": "Example 3: Corollary 2 RHS diverges to +∞ for 1 < α < 2 - 1/p."
+      "note": "In the stated interval of polynomial exponents the explicit upper bound diverges."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example4_tailCutoff_upper_bound",
@@ -351,7 +341,84 @@
       "claims": [
         "c002"
       ],
-      "note": "Example 4: Corollary 2 RHS converges to 0 as ε → 0⁺ for exponential spectrum."
+      "note": "For the Gibbs tail the upper bound goes to zero."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.diagonal_trace_norm",
+      "claims": [
+        "c001"
+      ],
+      "note": "The trace norm of a finite diagonal spectral section is the sum of its eigenvalue moduli."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.spectral_compression_estimate",
+      "claims": [
+        "c001"
+      ],
+      "note": "The finite calculation retains the difference of the two trace norms required for compression."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.corner_mono",
+      "claims": [
+        "c001"
+      ],
+      "note": "The trace norm along the fixed leading sections is monotone."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.corner_bounded",
+      "claims": [
+        "c001"
+      ],
+      "note": "The finite sections of the difference have a common trace bound and a common p bound."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_theorem1",
+      "claims": [
+        "c001"
+      ],
+      "note": "Theorem 1 with the same constants for an infinite matrix in the eigenbasis and an arbitrary second matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary1",
+      "claims": [
+        "c001"
+      ],
+      "note": "Arbitrary matrix entries are allowed along the converging sequence. The tails are selected independently of the sequence index."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.basis_trace_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "An estimate on leading sections in a fixed Hilbert basis controls every finite orthogonal compression."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_theorem1",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a normal reference with its spectral basis and a bounded operator, the uniform p bound implies the stated uniform trace bound with coefficients 3 and 2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary1",
+      "claims": [
+        "c001"
+      ],
+      "note": "Given any tolerance, all sufficiently late approximants meet that trace bound on every finite orthogonal section."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary2",
+      "claims": [
+        "c002"
+      ],
+      "note": "The cutoff uses the actual finite-section supremum error when positive."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary2",
+      "claims": [
+        "c002"
+      ],
+      "note": "Every positive p tolerance gives the bound in Eq. (4) on all finite orthogonal sections."
     }
   ],
   "supplemental_results": [
@@ -364,6 +431,17 @@
       "basis": {
         "locator": "PDF p. 5, Example 1",
         "note": "Confirmed erratum witness e001; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The polynomial estimate retains the factor C required by e001.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 5, Example 1",
+        "note": "A corrected bound for Example 1. It cannot verify the formula without the prefactor."
       }
     }
   ],
@@ -404,130 +482,154 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Theorem 1 Eq. (1), Lemmas 1–3, Corollaries 1–2, and Examples 1–4 relating Schatten 1-norm and p-norm distances.",
-      "boundary": "Proves Theorem 1 Eq. (1), Lemmas 1–3, and Corollary 1 for general non-commuting finite-dimensional matrices (via trace/Schatten norms) and for countable infinite-dimensional ℓ¹/ℓᵖ(ℕ) sequences, plus complete infinite-dimensional sequence proofs of Example 1 (with restored constant C and erratum e001 counterexample), Example 2 Eqs. (2)–(3), Corollary 2 Eq. (4), Example 3 (divergence to +∞), and Example 4 (convergence to 0) (44 compiled public theorems). General non-commuting operators in infinite-dimensional Schatten ideals B_p(H) on separable Hilbert spaces remain open.",
+      "target": "Theorem 1, pinching estimates, the cutoff and the polynomial and exponential spectral cases.",
+      "boundary": "The proof covers arbitrary finite matrices and countable spectral coordinates with no commutation assumption on the comparison operator. The Hilbert-space statements use the normal spectral expansion and uniform bounds on all finite orthogonal compressions. The identification of this formulation with the infinite singular-value definition and separate infinite-dimensional proofs of all pinching lemmas remain outside the proof.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_bound",
-          "coverage": "full",
-          "note": "Example 1 (corrected with C): polynomial tail bound."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.basis_trace_bound",
+          "coverage": "partial_support",
+          "note": "An estimate on leading sections in a fixed Hilbert basis controls every finite orthogonal compression."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.corner_bounded",
+          "coverage": "partial_support",
+          "note": "The finite sections of the difference have a common trace bound and a common p bound."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.corner_mono",
+          "coverage": "partial_support",
+          "note": "The trace norm along the fixed leading sections is monotone."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary1",
+          "coverage": "partial_support",
+          "note": "Arbitrary matrix entries are allowed along the converging sequence. The tails are selected independently of the sequence index."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary2",
+          "coverage": "partial_support",
+          "note": "The cutoff uses the actual finite-section supremum error when positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_theorem1",
+          "coverage": "partial_support",
+          "note": "Theorem 1 with the same constants for an infinite matrix in the eigenbasis and an arbitrary second matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.diagonal_trace_norm",
+          "coverage": "partial_support",
+          "note": "The trace norm of a finite diagonal spectral section is the sum of its eigenvalue moduli."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example2_bound",
-          "coverage": "full",
-          "note": "Example 2 Eqs. (2)–(3): exponential/Gibbs tail bound."
+          "coverage": "partial_support",
+          "note": "The geometric tail gives the exponential estimate."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example3_corollary2_rhs_tendsto_atTop",
-          "coverage": "full",
-          "note": "Example 3: divergence of Corollary 2 RHS for 1 < α < 2 - 1/p."
+          "coverage": "partial_support",
+          "note": "In the stated interval of polynomial exponents the explicit upper bound diverges."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example4_corollary2_rhs_tendsto_zero",
-          "coverage": "full",
-          "note": "Example 4: vanishing of Corollary 2 RHS for exponential decay."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.matrix_corollary1",
-          "coverage": "full",
-          "note": "Corollary 1 for general non-commuting finite-dim matrices."
+          "coverage": "partial_support",
+          "note": "For the Gibbs tail the upper bound goes to zero."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.matrix_theorem1_normal",
-          "coverage": "full",
-          "note": "Theorem 1 Eq. (1) for general non-commuting finite-dim normal A₀ and arbitrary A."
+          "coverage": "partial_support",
+          "note": "The finite normal-matrix bound uses any chosen subset of eigenvectors."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.seq_corollary1",
-          "coverage": "full",
-          "note": "Corollary 1 for countable infinite-dimensional ℓ¹/ℓᵖ(ℕ)."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary1",
+          "coverage": "partial_support",
+          "note": "Given any tolerance, all sufficiently late approximants meet that trace bound on every finite orthogonal section."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.seq_corollary2",
-          "coverage": "full",
-          "note": "Corollary 2 Eq. (4): ε-cutoff bound in ℓ¹/ℓᵖ(ℕ)."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary2",
+          "coverage": "partial_support",
+          "note": "Every positive p tolerance gives the bound in Eq. (4) on all finite orthogonal sections."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.seq_theorem1",
-          "coverage": "full",
-          "note": "Theorem 1 Eq. (1) for countable infinite-dimensional ℓ¹/ℓᵖ(ℕ)."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_theorem1",
+          "coverage": "partial_support",
+          "note": "For a normal reference with its spectral basis and a bounded operator, the uniform p bound implies the stated uniform trace bound with coefficients 3 and 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.spectral_compression_estimate",
+          "coverage": "partial_support",
+          "note": "The finite calculation retains the difference of the two trace norms required for compression."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.traceNorm_block_diag_add",
-          "coverage": "full",
-          "note": "Lemma 1: exact block-diagonal trace norm additivity."
+          "coverage": "partial_support",
+          "note": "The trace norm adds on the two orthogonal blocks."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.traceNorm_block_diag_le",
-          "coverage": "full",
-          "note": "Lemma 3: block-diagonal trace-norm contraction."
+          "coverage": "partial_support",
+          "note": "Finite two-block pinching is trace-norm contractive."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.traceNorm_sum_orthogonalProj_le",
-          "coverage": "full",
-          "note": "Lemma 2: pinching inequality for orthogonal projections."
+          "coverage": "partial_support",
+          "note": "Finite pinching by an orthogonal family is contractive."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Schatten p-to-1 convergence implication (Corollary 1), ε-cutoff rate bound (Corollary 2), and power-law vs exponential asymptotics (Examples 1–4).",
-      "boundary": "Proves Theorem 1 Eq. (1), Lemmas 1–3, and Corollary 1 for general non-commuting finite-dimensional matrices (via trace/Schatten norms) and for countable infinite-dimensional ℓ¹/ℓᵖ(ℕ) sequences, plus complete infinite-dimensional sequence proofs of Example 1 (with restored constant C and erratum e001 counterexample), Example 2 Eqs. (2)–(3), Corollary 2 Eq. (4), Example 3 (divergence to +∞), and Example 4 (convergence to 0) (44 compiled public theorems). General non-commuting operators in infinite-dimensional Schatten ideals B_p(H) on separable Hilbert spaces remain open.",
+      "target": "Trace convergence from Schatten p convergence and the behavior of the explicit cutoff bound.",
+      "boundary": "The convergence implication now quantifies over all finite sections of Hilbert-space operators, uniformly in their dimension, as well as over countable matrices and sequences. The spectral examples describe the right-hand side of the cutoff estimate. The operator conversion to infinite singular-value sums is not separately established.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_bound",
-          "coverage": "full",
-          "note": "Example 1: polynomial decay rate tradeoff (with C restored)."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary1",
+          "coverage": "partial_support",
+          "note": "Arbitrary matrix entries are allowed along the converging sequence. The tails are selected independently of the sequence index."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.countable_corollary2",
+          "coverage": "partial_support",
+          "note": "The cutoff uses the actual finite-section supremum error when positive."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example2_bound",
-          "coverage": "full",
-          "note": "Example 2 Eqs. (2)–(3): exponential decay rate tradeoff."
+          "coverage": "partial_support",
+          "note": "The geometric tail gives the exponential estimate."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example3_corollary2_rhs_tendsto_atTop",
-          "coverage": "full",
-          "note": "Example 3: divergence to +∞ for slow power-law tails."
+          "coverage": "partial_support",
+          "note": "In the stated interval of polynomial exponents the explicit upper bound diverges."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.example4_corollary2_rhs_tendsto_zero",
-          "coverage": "full",
-          "note": "Example 4: convergence to 0 for exponential tails."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_tendsto_zero_of_lpNorm_tendsto_zero",
           "coverage": "partial_support",
-          "note": "Corollary 1 for finite diagonal operators."
+          "note": "For the Gibbs tail the upper bound goes to zero."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.matrix_corollary1",
-          "coverage": "full",
-          "note": "Corollary 1 for general non-commuting finite-dim matrices."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary1",
+          "coverage": "partial_support",
+          "note": "Given any tolerance, all sufficiently late approximants meet that trace bound on every finite orthogonal section."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.seq_corollary1",
-          "coverage": "full",
-          "note": "Corollary 1 for infinite-dimensional ℓ¹/ℓᵖ(ℕ) sequences."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.seq_corollary2",
-          "coverage": "full",
-          "note": "Corollary 2 Eq. (4): cutoff convergence criterion."
+          "fqn": "QatlibQuantumMeasurement.Papers.SchattenConv07.operator_corollary2",
+          "coverage": "partial_support",
+          "note": "Every positive p tolerance gives the bound in Eq. (4) on all finite orthogonal sections."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper proves operator-norm inequalities without any circuit construction."
+      "reason": "The paper treats operator norms without a measurement circuit construction."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "No sample-complexity or circuit-resource model is specified in the paper."
+      "reason": "The cutoff N is a rank in a spectral tail estimate. No copy count, number of settings or runtime bound is asserted."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c33c2f637351add770a97cafa717f7fe47dd90bd",
-    "note": "Proves Theorem 1 Eq. (1), Lemmas 1–3, and Corollary 1 for general non-commuting finite-dimensional matrices (via trace/Schatten norms) and for countable infinite-dimensional ℓ¹/ℓᵖ(ℕ) sequences, plus complete infinite-dimensional sequence proofs of Example 1 (with restored constant C and erratum e001 counterexample), Example 2 Eqs. (2)–(3), Corollary 2 Eq. (4), Example 3 (divergence to +∞), and Example 4 (convergence to 0) (44 compiled public theorems). General non-commuting operators in infinite-dimensional Schatten ideals B_p(H) on separable Hilbert spaces remain open."
+    "library_commit": "d0c92cdb9e24d81a4ab9a99ed1f270ebf3bf5260"
   }
 }

@@ -1,0 +1,258 @@
+{
+  "paper_id": "Tasnadi08",
+  "source_sha256": "cce4749a6d558a0a67cc37aa1de1ae233b7d4537fe36c8e472d3c89a55a61e8f",
+  "library_commit": "d0c92cdb9e24d81a4ab9a99ed1f270ebf3bf5260",
+  "dimensions": {
+    "math": {
+      "target": "Continuous sphere measurement, equivariance of the scalar mixtures, exact moments of the sample estimator, and the likelihood equations.",
+      "boundary": "The bounded sphere densities are positive and normalized and their outcome laws transform under area-preserving rotations of the Bloch pairing. The angular moments, mean and variance are exact. The full unitary action on Borel operator measures and the hemisphere integration are not constructed. Fixed records can admit multiple likelihood maximizers.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure_coord_mean": {
+              "coverage": "full",
+              "note": "Each measured coordinate has mean rᵢ/3."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_mean": {
+              "coverage": "full",
+              "note": "Under the actual N-fold law the rescaled sample mean has expectation rᵢ."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.isProbabilityMeasure_sphereAreaMeasure": {
+              "coverage": "full",
+              "note": "Both angular factors are normalized."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_first_moment": {
+              "coverage": "full",
+              "note": "Each coordinate integrates to zero."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_second_moment": {
+              "coverage": "full",
+              "note": "The angular second-moment matrix equals the identity divided by three."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_variance": {
+              "coverage": "full",
+              "note": "Exact variance in (62) computed by integrating the estimator on the product law."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.eq60_pair_dot_expectation": {
+              "coverage": "partial_support",
+              "note": "Off-diagonal pairs in (61) contribute ‖r‖²/9."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity_positive": {
+              "coverage": "partial_support",
+              "note": "For every α in [0,1] the two-by-two effect density is positive."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity_born": {
+              "coverage": "partial_support",
+              "note": "The Pauli trace calculation gives the scalar density in (51) and (52)."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.qDensity_normalized": {
+              "coverage": "partial_support",
+              "note": "Each such law is normalized on every physical Bloch input."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.rotated_events": {
+              "coverage": "partial_support",
+              "note": "Covariance of the entire outcome measure under preservation of area and the Bloch pairing."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.family_distinct": {
+              "coverage": "partial_support",
+              "note": "The first moment for a polar input distinguishes every two different mixing parameters."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.score_eq55": {
+              "coverage": "restricted",
+              "note": "The directional derivative of the sum of logarithms of positive factors gives the score in (55)."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.hessian_eq56": {
+              "coverage": "restricted",
+              "note": "The score derivative is minus a sum of squares, strictly negative precisely when one directional pairing is nonzero."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.variance_comparison": {
+              "coverage": "full",
+              "note": "The integrated continuous variance equals (40), exceeds (18) by ‖r‖²/N and has ratio 4/3 to (18) at purity."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Inverse-N variance of the continuous estimator and the large-sample comparison in Table I.",
+      "boundary": "The continuous variance formula holds for every positive N and gives the stated limit. The discrete protocols of §II supply the comparison values. The finite six-direction correction in (29) needs a factor 1/2, which leaves the displayed leading term unchanged.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.variance_scaled_limit": {
+              "coverage": "full",
+              "note": "N times the exact product-law variance tends to the constant in (62)."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_variance": {
+              "coverage": "full",
+              "note": "Exact variance in (62) computed by integrating the estimator on the product law."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.variance_comparison": {
+              "coverage": "partial_support",
+              "note": "The integrated continuous variance equals (40), exceeds (18) by ‖r‖²/N and has ratio 4/3 to (18) at purity."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The final paragraph mentions physical realization via a composite system without supplying an original circuit theorem."
+    },
+    "resource": {
+      "target": "Exact mean squared Hilbert–Schmidt error after N independent copies in the proposed protocol.",
+      "boundary": "N is the number of independent sphere observations in the product law. The formula is for the unrestricted rescaled sample mean and covers the full Bloch ball.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_variance": {
+              "coverage": "full",
+              "note": "Exact variance in (62) computed by integrating the estimator on the product law."
+            },
+            "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_mse": {
+              "coverage": "full",
+              "note": "Exact mean squared distance from the state under N independent observations."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The zero Bloch vector gives zero mean. At a pole the unscaled mean in that direction is 1/3.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The sum of diagonal second moments must be one. The angular integral gives 1/3 on each and zero off the diagonal.",
+        "errata": []
+      },
+      "c003": {
+        "test": "With N=1 the estimator has squared norm nine. For a pure input its Hilbert–Schmidt mean squared error is four. At the center it is 9/2.",
+        "errata": []
+      },
+      "c004": {
+        "test": "At α=0 every outcome is uniform. At α=1 the north-pole input has third-coordinate expectation 1/3. A simultaneous area-preserving rotation preserving the scalar product carries all Borel outcome probabilities to the rotated ones.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c005": {
+        "test": "For observations at the opposite poles the likelihood is 1−z² and all equatorial vectors maximize it. Strict negativity along a direction holds only when some observed vector has a nonzero component in that direction.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c006": {
+        "test": "At the center all displayed leading variances coincide. At the pure boundary the ratio of (62) to (18) is 4/3. The six-outcome correction is exponentially small, despite the finite-N discrepancy.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 8–9, Sec. III B–C, Eqs. (51), (57)–(59)": [
+        "c001"
+      ],
+      "PDF p. 9, Sec. III C, Eq. (58)": [
+        "c002"
+      ],
+      "PDF p. 9, Sec. III C, Eqs. (60)–(62)": [
+        "c003"
+      ],
+      "§III.B, pp. 7–8, Eqs. (45)–(53)": [
+        "c004"
+      ],
+      "Abstract and §III.C, p. 8, Eqs. (54)–(56)": [
+        "c005"
+      ],
+      "§III.C after (62), §IV, pp. 9–10, Table I": [
+        "c006"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 8–9, Sec. III B–C, Eqs. (51), (57)–(59) — The rescaling 3/N gives an unbiased vector estimate from the outcome density (51)."
+      },
+      "c002": {
+        "math": "PDF p. 9, Sec. III C, Eq. (58) — The spherical first and second moments in (58) are the stated inputs to the continuous protocol calculation."
+      },
+      "c003": {
+        "math": "PDF p. 9, Sec. III C, Eqs. (60)–(62) — The author evaluates the pair integral, second moment and Hilbert–Schmidt variance in (60)–(62).",
+        "asymptotic": "PDF p. 9, Sec. III C, Eqs. (60)–(62) — Eq. (62) has the inverse-N dependence compared in the conclusion.",
+        "resource": "PDF p. 9, Sec. III C, Eqs. (60)–(62) — The exact error after N independently measured replicas is (9−‖r‖²)/(2N)."
+      },
+      "c004": {
+        "math": "§III.B, pp. 7–8, Eqs. (45)–(53) — The authors construct the equivariant density, calculate its probabilities and give a family of other equivariant choices."
+      },
+      "c005": {
+        "math": "Abstract and §III.C, p. 8, Eqs. (54)–(56) — The author differentiates the likelihood and uses strict negativity of the Hessian to infer unique maximization."
+      },
+      "c006": {
+        "math": "§III.C after (62), §IV, pp. 9–10, Table I — The continuous variance in (62) coincides with (40) for all states and exceeds the balanced (18) for nonzero Bloch length.",
+        "asymptotic": "§III.C after (62), §IV, pp. 9–10, Table I — Table I compares the exact continuous formula with the leading terms of the earlier protocols."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch2-Tasnadi08-score.json",
+    "previous_ids": [
+      "c004"
+    ],
+    "new_proof": true,
+    "locator": "Introduction pp. 1–2, §§III.B–C pp. 7–9, Table I p. 10",
+    "disposition": "corrected the old uniqueness target to its opposite, proved the distinct covariant outcome laws, and separated the maximum-likelihood uniqueness problem",
+    "reason": "Page 1 identifies §II as a review of known methods. Page 2 sets aside constrained and rescaled estimators. Page 8 explicitly denies uniqueness of the equivariant POVM and gives (52). The abstract and §III.C instead claim uniqueness of the likelihood maximum. The comparison in §IV concerns unrestricted variances, without a theorem about truncated estimation."
+  }
+}
