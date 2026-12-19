@@ -1,0 +1,121 @@
+{
+  "paper_id": "Ling08",
+  "source_sha256": "7471faa6a8d445fda85902e4e11de954b784e40ae646502c4a03b4aedb639602",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "dimensions": {
+    "math": {
+      "target": "Tetrahedral inversion and the multinomial expectation in (3).",
+      "boundary": "Linear Stokes reconstruction for independent outcomes. The count fibers give the multiplicities for arbitrary loss functions, including the trace distance. Empirical fits and projected estimates are outside the claim.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Ling08.linear_reconstruction_exact": {
+              "coverage": "full",
+              "note": "Eq. (1): exact tetrahedral Stokes inversion B⁻¹ B S = S."
+            },
+            "QatlibQuantumMeasurement.Papers.Ling08.qubit_traceDist_eq_half_blochDist": {
+              "coverage": "full",
+              "note": "Sec. III: exact qubit trace distance equals half Bloch Euclidean distance."
+            },
+            "QatlibQuantumMeasurement.Papers.Ling08.sequence_likelihood_eq_counts": {
+              "coverage": "full",
+              "note": "Eq. (2): sequence likelihood factorizes by detector counts."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Ling08.card_fiber_seqCounts_eq_multinomial": {
+              "coverage": "full",
+              "note": "Sec. III: exact multinomial pattern multiplicity c_k = N!/(∏ n_j!)."
+            },
+            "QatlibQuantumMeasurement.Papers.Ling08.expected_loss_eq_multinomial_sum": {
+              "coverage": "full",
+              "note": "Eq. (3): exact expected loss equals multinomial pattern sum."
+            },
+            "QatlibQuantumMeasurement.Papers.Ling08.expectedSqTraceDist_eq": {
+              "coverage": "partial_support",
+              "note": "Secs. IV–V: exact closed-form E[D²] = (9 - ‖s‖²)/(4N)."
+            },
+            "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_le_sqrt_mse": {
+              "coverage": "partial_support",
+              "note": "Eq. (4): D̃ ≤ √((9 - ‖s‖²)/(4N))."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Convergence of the linear estimator to the asymptotic value in §III.",
+      "boundary": "The limit follows from a 3/(2√N) upper bound. Neither the fitted exponent nor the fitted coefficient in Table I is identified with a limit.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_le_three_div_two_sqrt": {
+              "coverage": "full",
+              "note": "Eq. (4): explicit O(N^{-1/2}) bound D̃ ≤ 3/(2√N)."
+            },
+            "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_tendsto_zero": {
+              "coverage": "full",
+              "note": "Sec. IV: consistency D̃ → 0 as N → ∞."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The paper studies a four-detector optical polarization POVM and does not specify gate-level circuits.",
+      "claims": {}
+    },
+    "resource": {
+      "claims": {},
+      "reason": "In §III the count N indexes the statistical model. Eq. (4) and Table I fit accuracy curves. The sufficient ε-dependent copy count is a supplementary consequence of the proof."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For the maximally mixed state all tetrahedral probabilities are 1/4, and the inverse gives zero spatial Bloch coordinates.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For N=1 the four count vectors each have multiplicity one. The exact multinomial identity applies to any count loss. The 3/(2√N) estimate suffices for convergence but does not identify the fitted constants.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF pp. 2–3, Secs. II–III, Eqs. (1)–(2)": [
+        "c001"
+      ],
+      "§III, pp. 2–3, Eqs. (2)–(3) and text on convergence": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 2–3, Secs. II–III, Eqs. (1)–(2) — The paper gives the tetrahedral instrument and the likelihood factorization underlying the reconstruction."
+      },
+      "c002": {
+        "math": "§III, pp. 2–3, Eqs. (2)–(3) and text on convergence — Eq. (3) counts the sequences producing each reconstructed state and weights their trace distances.",
+        "asymptotic": "§III, pp. 2–3, Eqs. (2)–(3) and text on convergence — The text on p. 2 states convergence of finite-ensemble accuracy to the asymptotic value."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch2-Ling08-score.json",
+    "previous_ids": [
+      "c003"
+    ],
+    "new_proof": false,
+    "disposition": "excluded",
+    "locator": "§III, pp. 2–3, Eqs. (2)–(4), Table I and Figs. 2–5",
+    "reason": "The power law in (4) is a fit to test states. The authors identify its exponent by least squares. The figures compare analytical and experimental accuracy. They give neither a theorem on a projected estimator nor an accuracy-dependent copy guarantee. Retain (3) and the explicit convergence statement in §III."
+  }
+}

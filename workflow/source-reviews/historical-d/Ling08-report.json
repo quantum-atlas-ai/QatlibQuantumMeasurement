@@ -1,0 +1,30 @@
+{
+  "paper_id": "Ling08",
+  "source_sha256": "7471faa6a8d445fda85902e4e11de954b784e40ae646502c4a03b4aedb639602",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

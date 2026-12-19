@@ -1,0 +1,74 @@
+{
+  "paper_id": "FilterConf12",
+  "source_sha256": "9c2428892db657e147d14e72e5275e3221ad0549b04b93bba8ab2258f9dff6bd",
+  "dimensions": {
+    "math": {
+      "target": "Eq. (18), relative-entropy confidence under projective readout and its one-sided discord lower bound.",
+      "boundary": "All finite system and apparatus dimensions, all joint density matrices including singular states, and the full apparatus unitary group. The discussion of general POVMs on p. 6 is outside Eq. (18).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.support": {
+              "coverage": "partial_support",
+              "note": "Kernel inclusion for positive input matrices, including singular states."
+            },
+            "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.confidence_eq": {
+              "coverage": "partial_support",
+              "note": "Orthogonal pinching preserves trace and positivity. Commutation with the logarithm eliminates the off-diagonal contributions."
+            },
+            "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_ge_minimum": {
+              "coverage": "partial_support",
+              "note": "For a compact continuous family of projective measurements the entropy minimum exists, bounds the confidence and characterizes equality."
+            },
+            "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_discord_eq18": {
+              "coverage": "full",
+              "note": "Eq. (18) with Pⱼ = I ⊗ U|j⟩⟨j|U† for every apparatus unitary. The minimum is attained over all bases, and equality holds exactly at a minimizing basis."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "§V, Eq. (18) compares entropies at one readout. The time traces in Figs. 2–3 are numerical."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "§V specifies measurement projectors. No gate implementation theorem is asserted."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "§V gives an entropy inequality. The simulation sizes in §IV are experimental parameters."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For a joint state already diagonal in the measured basis the entropy difference is zero. For a Bell pair measured in the computational basis the two equal output eigenvalues give log 2. The formal kernel lemma covers the singular logarithms in both cases.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "p. 5, Sec. V, Eq. (18), with the definitions Eq. (4) and the POVM setup of Eqs. (17)-(18)": [
+        "c001"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 5, Sec. V, Eq. (18), with the definitions Eq. (4) and the POVM setup of Eqs. (17)-(18) — For a projective measurement the authors reduce S(ρₛₐ ∥ ρₘ) to the increase in entropy and bound it below by the minimum increase over bases on the apparatus."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-1207.3942.json",
+    "previous_id": "c001",
+    "disposition": "proved",
+    "new_proof": true,
+    "locator": "§V, Eq. (18), p. 5",
+    "reason": "The authors explicitly derive the entropy increase and lower bound for an orthonormal apparatus measurement. On p. 6 they only discuss a possible extension to general POVMs. The simulations in §IV provide no additional theorem about convergence, circuits or cost."
+  },
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
+}

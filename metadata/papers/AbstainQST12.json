@@ -28,8 +28,8 @@
     },
     {
       "id": "c002",
-      "locator": "Beyond the explicit finite SU(2) and scaling families",
-      "statement": "General infinite-dimensional, saddle-point and minimax abstention results outside the explicit SU(2), large-deviation and r=a/√N formulas proved in this batch.",
+      "locator": "§3.2, p. 10, local Stern–Gerlach protocol after Fig. 2",
+      "statement": "The authors assert that measuring every qubit along z and abstaining unless all N outcomes agree yields Q = 1 − [(1+r)/2]^N.",
       "aspects": [
         "math"
       ]
@@ -461,7 +461,7 @@
     "math": {
       "rank": "B",
       "target": "Exact SU(2) abstention, large-deviation and scaling-regime formulas.",
-      "boundary": "Proves exact SU(2) block probabilities and thresholds, Stirling/LDP and scaling-integrals, and effective-copy formulas. General infinite-dimensional abstention and the printed local Stern–Gerlach rate remain outside the positive coverage.",
+      "boundary": "The joint-measurement block probabilities and thresholds and the specified scaling families are covered. The local unanimity protocol on p. 10 has a false abstention probability (e001).",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AbstainQST12.Rparam_gt_one",
@@ -785,9 +785,8 @@
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves exact SU(2) block probabilities and thresholds, Stirling/LDP and scaling-integrals, and effective-copy formulas. General infinite-dimensional abstention and the printed local Stern–Gerlach rate remain outside the positive coverage."
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+    "status": "reviewed"
   },
-  "summary": "Proves exact SU(2) block probabilities and thresholds, Stirling/LDP and scaling-integrals, and effective-copy formulas. General infinite-dimensional abstention and the printed local Stern–Gerlach rate remain outside the positive coverage."
+  "summary": "The joint-measurement thresholds and qubit scaling formulas are distinct from the local unanimity rule on p. 10. Its printed abstention probability is refuted by e001."
 }

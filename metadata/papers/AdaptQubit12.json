@@ -18,19 +18,10 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II–III, Eqs. (11)–(21) algebraic core",
-      "statement": "One-qubit Bloch projective Born probability laws, Hilbert-Schmidt and infidelity loss comparison (Delta_HS <= Delta_IF and pure-state coincidence), single-trial Fisher matrix quadratic form and trace bounds, Sherman-Morrison rank-1 inverse/trace A-optimality update identity, and adaptive vs nonadaptive scaling dominance.",
+      "locator": "§§II–III, Eqs. (11)–(21), (38)–(44)",
+      "statement": "The Bloch representation gives the projective outcome probabilities, the relation between the two losses, and the Fisher matrix used in the A-optimal measurement update.",
       "aspects": [
         "math"
-      ]
-    },
-    {
-      "id": "c002",
-      "locator": "Sec. II.D and Appendices B–C, full adaptive expected-risk asymptotics",
-      "statement": "The fully measure-theoretic adaptive Cramér–Rao expected-risk analysis and Bures-averaged expected infidelity O(N^-1) beyond the proved finite-result inequality, Fisher counterexample and rate dominance.",
-      "aspects": [
-        "math",
-        "asymptotic"
       ]
     },
     {
@@ -59,12 +50,10 @@
     },
     {
       "id": "c006",
-      "locator": "Secs. I–II.D, Eqs. (29)–(33) and Bures normalization",
-      "statement": "The Bures radial density normalizes to one, the stated mutual-information identities hold, and O(N^-1) dominates O(N^-3/4) asymptotically.",
+      "locator": "§II.E, Eqs. (29)–(33)",
+      "statement": "The conditional probability expressions for the two information-based update criteria reduce to the stated mutual-information formulas.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ]
     }
   ],
@@ -85,10 +74,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_beats_nonadaptive_scaling",
-      "claims": [
-        "c001"
-      ],
-      "note": "Two-step adaptive copy allocation: total trials `N = N₁ + N₂` (Eq. (21)). -/ public def twoStepTotal (N1 N2 : ℕ) : ℕ := N1 + N2 /-- Asymptotic scaling comparison (Sec. I & II.D): for every `N ≥ 1`, adaptive `N⁻¹` scaling dominates nonadaptive `N⁻³/⁴` scaling, recorded algebraically as `N⁻¹ ≤ N⁻³/⁴` via `(1/N)^4 ≤ (1/N)^3`."
+      "claims": [],
+      "note": "Algebraic comparison of the two ideal powers of N. It proves no estimator risk rate.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_fisher_expectation_eqC1",
@@ -127,10 +115,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D",
-      "claims": [
-        "c006"
-      ],
-      "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
+      "claims": [],
+      "note": "Bures radial normalization and a comparison of the benchmark powers cited in §II.D.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_comm",
@@ -349,6 +336,28 @@
         "locator": "Fixed PDF p. 13, Appendix B, Eqs. (B5)–(B6)",
         "note": "Confirmed erratum e002; excluded from positive coverage grades."
       }
+    },
+    {
+      "id": "s003",
+      "statement": "Algebraic comparison of the two ideal powers of N. It proves no estimator risk rate.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II.D and §III.B.1",
+        "note": "Previously compiled background calculation, outside the analytical guarantee."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Bures radial normalization and a comparison of the benchmark powers cited in §II.D.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II.D and §III.B.1",
+        "note": "Previously compiled background calculation, outside the analytical guarantee."
+      }
     }
   ],
   "errata": [
@@ -412,7 +421,7 @@
     "math": {
       "rank": "B",
       "target": "Exact A-optimal design, finite-result CRB, conditional/unconditional Fisher and information identities.",
-      "boundary": "Proves the spherical minimum-eigenvector solution, finite-result generalized CRB and explicit Fisher counterexample. Fully general adaptive expected-risk asymptotics remain in c002.",
+      "boundary": "The minimum-eigenvector reduction, finite-outcome Cramér–Rao inequality, Fisher distinction and mutual-information formulas have analytic evidence. Fig. 2 compares measured risks numerically.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_min_iff_max_gain",
@@ -423,11 +432,6 @@
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_trace_reduction",
           "coverage": "partial_support",
           "note": "Trace reduction formula for the A-optimality objective `K̃_{n+1} = tr[H F̃_{n+1}⁻¹]` (Eqs. (14)–(15)): updating `F̃_n` by a rank-1 Fisher term `c a aᵀ` decreases the trace objective by exactly `c · tr[H F̃_n⁻¹ (a aᵀ) F̃_n⁻¹] / (1 + c · aᵀ F̃_n⁻¹ a)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_beats_nonadaptive_scaling",
-          "coverage": "partial_support",
-          "note": "Two-step adaptive copy allocation: total trials `N = N₁ + N₂` (Eq. (21)). -/ public def twoStepTotal (N1 N2 : ℕ) : ℕ := N1 + N2 /-- Asymptotic scaling comparison (Sec. I & II.D): for every `N ≥ 1`, adaptive `N⁻¹` scaling dominates nonadaptive `N⁻³/⁴` scaling, recorded algebraically as `N⁻¹ ≤ N⁻³/⁴` via `(1/N)^4 ≤ (1/N)^3`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_fisher_expectation_eqC1",
@@ -453,11 +457,6 @@
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_sum_eq_one",
           "coverage": "partial_support",
           "note": "Born probability of the `+` outcome when measuring `ρ(s)` along axis `a`: `p_+(a|s) = (1 + a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbPlus (a s : BlochVec) : ℝ := (1 + dot3 a s) / 2 /-- Born probability of the `-` outcome when measuring `ρ(s)` along axis `a`: `p_-(a|s) = (1 - a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbMinus (a s : BlochVec) : ℝ := (1 - dot3 a s) / 2 /-- Normalization of the binary projective measurement: `p_+(a|s) + p_-(a|s) = 1` (Eq. (16))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D",
-          "coverage": "full",
-          "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_comm",
@@ -592,48 +591,21 @@
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Adaptive expected-risk and rate comparisons.",
-      "boundary": "Proves Bures normalization and strict O(N^-1) over O(N^-3/4) rate dominance; the full Bures-averaged expected-infidelity derivation remains open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D",
-          "coverage": "full",
-          "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.ff00_hh11_mutual_info_equivalence_eq29_33",
-          "coverage": "full",
-          "note": "Mutual-information equivalences Eqs. (29)–(33)."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "The benchmark powers in §II.D come from Refs. [13,14,20]. For the proposed scheme §III.B.1 interprets finite-data slopes in Fig. 2. It gives no independent theoretical guarantee of that limiting rate."
     },
     "circuit": {
       "rank": "not_applicable",
       "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target."
     },
     "resource": {
-      "rank": "B",
-      "target": "Finite-data copy allocation and measurement efficiency.",
-      "boundary": "The rate comparison is proved, but a complete finite-N optimal copy-allocation theorem is not claimed.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D",
-          "coverage": "partial_support",
-          "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.ff00_hh11_mutual_info_equivalence_eq29_33",
-          "coverage": "partial_support",
-          "note": "Mutual-information equivalences Eqs. (29)–(33)."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "Theorem 1 reduces a measurement update to a three-dimensional eigenproblem. Trial counts in §III describe the numerical experiment. There is no additional copy-allocation or cost bound."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves the spherical minimum-eigenvector solution, finite-result generalized CRB and explicit Fisher counterexample. Fully general adaptive expected-risk asymptotics remain in c002."
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
   },
-  "summary": "Proves the spherical minimum-eigenvector solution, finite-result generalized CRB and explicit Fisher counterexample. Fully general adaptive expected-risk asymptotics remain in c002."
+  "summary": "The projective A-optimal update reduces to an eigenvector problem. The finite-outcome Cramér–Rao and Fisher information calculations are proved. The performance comparison is numerical."
 }

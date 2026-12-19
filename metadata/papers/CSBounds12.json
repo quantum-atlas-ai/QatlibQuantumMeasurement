@@ -27,8 +27,8 @@
     },
     {
       "id": "c002",
-      "locator": "Sec. III–IV probabilistic Pauli-RIP sample complexity O(r d log^6 d) and minimax copy-complexity lower bounds",
-      "statement": "High-probability RIP establishment for random Pauli measurements and information-theoretic lower bounds on rank-r state tomography.",
+      "locator": "§III, Theorem 6, p. 9, with Lemmas 4–5 on pp. 7–8",
+      "statement": "For 0 < ε < 1 − r/d and 0 ≤ δ < 1, the bound on minimax risk for single-copy Pauli measurements requires t = Ω(r²d²/log d) to allow risk at most δ. The stated constant depends on ε and δ.",
       "aspects": [
         "math",
         "asymptotic",
@@ -37,8 +37,8 @@
     },
     {
       "id": "c003",
-      "locator": "Sec. III, Theorem 2, Eqs. (6)–(16)",
-      "statement": "The matrix Bernstein assembly yields the stated second-moment, variance and failure/sample-size exponent bounds used for random Pauli/RIP concentration.",
+      "locator": "§II, Theorem 2, Eqs. (6)–(16), pp. 5–6",
+      "statement": "Given the stated Pauli sampling and noise assumptions, the matrix Bernstein bound controls the adjoint noise and gives the copy budget for the trace-norm error guarantee.",
       "aspects": [
         "math",
         "asymptotic",
@@ -349,6 +349,13 @@
         "c001"
       ],
       "note": "Theorem 1 (Section II C), trace-norm form: the rank-`r` Schatten inequality `‖X‖_1 ≤ √r ‖X‖_F` and the Frobenius bound give `(1 - δ)‖X‖_1 ≤ 2 √r λ`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem6_copy_lower_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves an explicit Ω(r²d²/log d) lower bound from the finite Fano estimate when 1 − r/d − ε ≥ gap > 0. The constants depend on δ and gap. The packing and Fano hypotheses are inputs."
     }
   ],
   "supplemental_results": [
@@ -472,9 +479,9 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Matrix Bernstein/RIP, minimax lower bounds, DFE certification and process reconstruction.",
-      "boundary": "Proves the matrix Bernstein assembly, repaired Fano/pinching package, DFE certification and process identity. General minimax optimality beyond these statements remains in c002.",
+      "rank": "C",
+      "target": "Trace-norm recovery, sample upper and lower bounds, certification and Pauli process identities.",
+      "boundary": "Theorem 6 is conditional on the finite Fano estimate and a uniform separation margin. Lemma 4 and Lemma 5 repairs are recorded separately. The high-probability RIP statement is cited from Ref. [30].",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.ancilla_free_process_tomography_eq37",
@@ -652,6 +659,11 @@
           "note": "Matrix Bernstein assembly: error algebra, empirical adjoint, second moment, variance and failure/sample-size exponent Eqs. (6)–(16)."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem6_copy_lower_bound",
+          "coverage": "restricted",
+          "note": "Proves an explicit Ω(r²d²/log d) lower bound from the finite Fano estimate when 1 − r/d − ε ≥ gap > 0. The constants depend on δ and gap. The packing and Fano hypotheses are inputs."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem7_low_rank_dfe_certification_eq21_33",
           "coverage": "full",
           "note": "Low-rank DFE certification and robustness Eqs. (21)–(33)."
@@ -664,14 +676,19 @@
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Random-measurement concentration and sample-size scaling.",
-      "boundary": "Proves the Bernstein failure exponent and sample bound used for random Pauli/RIP concentration; full RIP establishment and an optimal asymptotic sample-complexity classification remain open.",
+      "rank": "C",
+      "target": "Theorem 2 failure scaling and Theorem 6 asymptotic copy lower bound.",
+      "boundary": "The Ω bound is uniform given a fixed positive gap below the endpoint. Lemma 5’s coefficient contains (1 − r/d − ε)². The proof does not obtain the printed dependence on ε and δ alone as the gap tends to zero.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem1_2_matrix_bernstein_eq6_16",
           "coverage": "full",
           "note": "Matrix Bernstein assembly: error algebra, empirical adjoint, second moment, variance and failure/sample-size exponent Eqs. (6)–(16)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem6_copy_lower_bound",
+          "coverage": "restricted",
+          "note": "Proves an explicit Ω(r²d²/log d) lower bound from the finite Fano estimate when 1 − r/d − ε ≥ gap > 0. The constants depend on δ and gap. The packing and Fano hypotheses are inputs."
         }
       ]
     },
@@ -680,9 +697,9 @@
       "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target."
     },
     "resource": {
-      "rank": "B",
-      "target": "Copy complexity, rank/dimension dependence and estimator certification costs.",
-      "boundary": "Proves explicit sample and certification bounds; the printed Lemma 4/5 intermediate claims are refuted and repaired.",
+      "rank": "C",
+      "target": "Copies required by Theorems 2, 6 and 7.",
+      "boundary": "The lower bound needs the finite packing and information estimates and a positive gap. The upper bounds retain the stated sampling and estimator assumptions.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.binEntropy_ge_one_sub_four_sq",
@@ -705,6 +722,11 @@
           "note": "Matrix Bernstein assembly: error algebra, empirical adjoint, second moment, variance and failure/sample-size exponent Eqs. (6)–(16)."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem6_copy_lower_bound",
+          "coverage": "restricted",
+          "note": "Proves an explicit Ω(r²d²/log d) lower bound from the finite Fano estimate when 1 − r/d − ε ≥ gap > 0. The constants depend on δ and gap. The packing and Fano hypotheses are inputs."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.CSBounds12.theorem7_low_rank_dfe_certification_eq21_33",
           "coverage": "full",
           "note": "Low-rank DFE certification and robustness Eqs. (21)–(33)."
@@ -714,8 +736,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves the matrix Bernstein assembly, repaired Fano/pinching package, DFE certification and process identity. General minimax optimality beyond these statements remains in c002."
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
   },
-  "summary": "Proves the matrix Bernstein assembly, repaired Fano/pinching package, DFE certification and process identity. General minimax optimality beyond these statements remains in c002."
+  "summary": "Theorem 6 now has an explicit conditional Ω(r²d²/log d) proof. It uses the finite Fano estimate and a uniform positive separation margin. The independent random-Pauli RIP result is an input from Ref. [30]."
 }

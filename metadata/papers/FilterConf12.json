@@ -203,6 +203,62 @@
       "claims": [],
       "supplemental": "s029",
       "note": "Supporting result in the formal model: backactionCost_tradeoff."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.complete",
+      "claims": [
+        "c001"
+      ],
+      "note": "Projection of a readout hypothesis used in Eq. (18). No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.hermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Projection of a readout hypothesis used in Eq. (18). No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.idem",
+      "claims": [
+        "c001"
+      ],
+      "note": "Projection of a readout hypothesis used in Eq. (18). No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.orthogonal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Projection of a readout hypothesis used in Eq. (18). No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.support",
+      "claims": [
+        "c001"
+      ],
+      "note": "Kernel inclusion for positive input matrices, including singular states."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.confidence_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Orthogonal pinching preserves trace and positivity. Commutation with the logarithm eliminates the off-diagonal contributions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_ge_minimum",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a compact continuous family of projective measurements the entropy minimum exists, bounds the confidence and characterizes equality."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_discord_eq18",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (18) with Pⱼ = I ⊗ U|j⟩⟨j|U† for every apparatus unitary. The minimum is attained over all bases, and equality holds exactly at a minimizing basis."
     }
   ],
   "supplemental_results": [
@@ -414,26 +470,48 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "D",
-      "target": "p. 5, Sec. V, Eq. (18), with the definitions Eq. (4) and the POVM setup of Eqs. (17)-(18)",
-      "boundary": "The finite coordinate L1 and Bernoulli relative-entropy lemmas use different models. The matrix pinching identity C = S(ρm)−S(ρsA) and the discord lower bound in Eq. (18) remain open."
+      "rank": "A",
+      "target": "Eq. (18), relative-entropy confidence under projective readout and its one-sided discord lower bound.",
+      "boundary": "All finite system and apparatus dimensions, all joint density matrices including singular states, and the full apparatus unitary group. The discussion of general POVMs on p. 6 is outside Eq. (18).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.confidence_eq",
+          "coverage": "partial_support",
+          "note": "Orthogonal pinching preserves trace and positivity. Commutation with the logarithm eliminates the off-diagonal contributions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.support",
+          "coverage": "partial_support",
+          "note": "Kernel inclusion for positive input matrices, including singular states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_discord_eq18",
+          "coverage": "full",
+          "note": "Eq. (18) with Pⱼ = I ⊗ U|j⟩⟨j|U† for every apparatus unitary. The minimum is attained over all bases, and equality holds exactly at a minimizing basis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_ge_minimum",
+          "coverage": "partial_support",
+          "note": "For a compact continuous family of projective measurements the entropy minimum exists, bounds the confidence and characterizes equality."
+        }
+      ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The audited target is an exact model identity or reconstruction formula. Analytic continuity assumptions are included in its mathematical scope."
+      "reason": "§V, Eq. (18) compares entropies at one readout. The time traces in Figs. 2–3 are numerical."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The audited target concerns measurement or estimation without a compiled gate circuit."
+      "reason": "§V specifies measurement projectors. No gate implementation theorem is asserted."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The work gives measurement or estimation formulas without a separate gate, copy, query, or communication bound for this target."
+      "reason": "§V gives an entropy inequality. The simulation sizes in §IV are experimental parameters."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "8108a738c083daaec85b5e35c8c63d1f7e0e09d1",
-    "note": "0 declarations support a bounded paper claim. 29 supporting declarations are supplemental. The finite coordinate L1 and Bernoulli relative-entropy lemmas use different models. The matrix pinching identity C = S(ρm)−S(ρsA) and the discord lower bound in Eq. (18) remain open."
-  }
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
+  },
+  "summary": "For a finite joint state an apparatus basis measurement increases entropy by exactly the relative-entropy confidence. This is at least the minimum over all apparatus bases, with equality precisely at a minimizing basis."
 }

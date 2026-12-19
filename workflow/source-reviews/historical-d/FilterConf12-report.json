@@ -1,0 +1,21 @@
+{
+  "paper_id": "FilterConf12",
+  "source_sha256": "9c2428892db657e147d14e72e5275e3221ad0549b04b93bba8ab2258f9dff6bd",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}

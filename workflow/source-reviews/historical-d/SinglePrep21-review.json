@@ -1,0 +1,154 @@
+{
+  "paper_id": "SinglePrep21",
+  "source_sha256": "578aa69dcac14f2e9b07df818644bc2bf2d626c62786dab2b885aa2ccc68aaa5",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "dimensions": {
+    "math": {
+      "target": "Means and variances of pooled indicators and ambiguity of the two phase grids.",
+      "boundary": "Independent indicators in both scenarios and the ideal grid equations are covered. The bounded-grid proof controls separation, without modeling the simulated noise.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp_pooledEst": {
+              "coverage": "full",
+              "note": "Eq. (B3): exact Scenario 1 finite-L pooled expectation."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_eq": {
+              "coverage": "full",
+              "note": "Eq. (B8): exact Scenario 1 variance."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_bounds": {
+              "coverage": "full",
+              "note": "Eq. (B9): uniform 1/(4L) variance bound."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (B4)–(B5): exact Scenario 2 unbiasedness."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_eq": {
+              "coverage": "full",
+              "note": "Eq. (B10): exact Scenario 2 variance (μ - μ²)/L."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_bounds": {
+              "coverage": "full",
+              "note": "Eq. (B11): uniform 1/(4L) variance bound."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.jxy_irrational_grid_unique": {
+              "coverage": "full",
+              "note": "Eqs. (24)–(28): irrational ratio yields unique grid intersection."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.jxy_rational_grid_nonunique": {
+              "coverage": "full",
+              "note": "Eqs. (24)–(28): rational ratio yields infinite aliases."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.jxy_bounded_desync_gap": {
+              "coverage": "full",
+              "note": "Eqs. (D2)–(D3): bounded-interval J_xy desynchronization gap."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.jz_bounded_desync_gap": {
+              "coverage": "full",
+              "note": "Eqs. (D4)–(D7): bounded-interval J_z desynchronization gap."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Asymptotic unbiasedness and vanishing variance in Appendix B.",
+      "boundary": "Scenario 1 uses the paper’s assumption that the average outcome probability has a limit. Both variance limits use the bound 1/(4L).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_asymptotic_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (B6): Scenario 1 asymptotic unbiasedness."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (B12): Scenario 1 variance converges to 0."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (B13): Scenario 2 variance converges to 0."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The paper analyzes continuous-time Heisenberg spin evolution and single-copy measurement statistics without gate-level circuit complexity bounds.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Single-copy variance as a function of the total L preparations.",
+      "boundary": "Eqs. (B9) and (B11) give the uniform variance bounds. No end-to-end phase precision or tail probability is inferred from the numerical tests.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_bounds": {
+              "coverage": "full",
+              "note": "Eq. (B9): var₁{X} ≤ 1/(4L) using K = 1 copy per state."
+            },
+            "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_bounds": {
+              "coverage": "full",
+              "note": "Eq. (B11): var₂{X} ≤ 1/(4L) using K = 1 copy per random state."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At pℓ=1/2 both variance bounds are equalities. For deterministic outcomes they vanish. The first mean convergence uses its explicit Cesàro-limit hypothesis.",
+        "errata": []
+      },
+      "c002": {
+        "test": "With an irrational time ratio a common nonzero offset would express the ratio as a quotient of integers. For M=1 the bounded-grid ratio is 3/2 and the minimum nonzero normalized gap is 1/3.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "Appendix B, pp. 21–22, Eqs. (B1)–(B13)": [
+        "c001"
+      ],
+      "PDF pp. 10–11, Sec. IV B 1, Eqs. (24)–(28), and pp. 24–25, Appendix D, Eqs. (D2)–(D7)": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Appendix B, pp. 21–22, Eqs. (B1)–(B13) — The authors compute the expectation and variance in each of two preparation scenarios.",
+        "asymptotic": "Appendix B, pp. 21–22, Eqs. (B1)–(B13) — The limiting mean and variance are given in Appendix B.",
+        "resource": "Appendix B, pp. 21–22, Eqs. (B1)–(B13) — Eqs. (B9) and (B11) bound variance by 1/(4L) in terms of L indicators."
+      },
+      "c002": {
+        "math": "PDF pp. 10–11, Sec. IV B 1, Eqs. (24)–(28), and pp. 24–25, Appendix D, Eqs. (D2)–(D7) — The ideal grids resolve the phase ambiguity for irrational time ratios. The authors prescribe the bounded-interval grid spacing for both couplings."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch3-SinglePrep21-score.json",
+    "previous_ids": [
+      "c003"
+    ],
+    "new_proof": false,
+    "disposition": "excluded",
+    "locator": "§IV.B.1–2, pp. 10–12, Appendices B–E, pp. 21–26",
+    "reason": "Appendix C attributes the two-spin evolution to Ref. [38]. Section IV.B.2 and Appendix E specify simulations. No uniform finite-shot bound on noisy phase inversion is stated. The analytical probability estimates and the two-grid ambiguity argument are retained in c001 and c002."
+  }
+}

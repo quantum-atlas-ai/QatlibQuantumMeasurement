@@ -26,8 +26,8 @@
     },
     {
       "id": "c002",
-      "locator": "Secs. 5–7 and Appendix A, general asymptotic model-selection distributions",
-      "statement": "The general boundary Wilks/likelihood-ratio distribution and bootstrap calibration beyond the proved explicit AIC/BIC consistency and Pearson expectation.",
+      "locator": "§5, Study 1, pp. 15–16, Eq. (22) and the next two displays",
+      "statement": "For the rank-two four-ion state with positive outcome probabilities, comparison to the extended rank-three model gives an asymptotic χ²(27) upper bound on the constrained likelihood ratio and the probability of preferring rank three by BIC tends to zero.",
       "aspects": [
         "math",
         "asymptotic"
@@ -44,8 +44,8 @@
     },
     {
       "id": "c004",
-      "locator": "Sec. 3, Eqs. (7)–(13)",
-      "statement": "Pure-state HS/trace norms obey the exact √2 relation and coarse-grained Fisher information obeys the directional data-processing inequality.",
+      "locator": "§3, Eqs. (7)–(13), pp. 7–9",
+      "statement": "For pure states the Hilbert–Schmidt and trace norms of state differences have the stated √2 ratio. The paper gives the asymptotic squared-error formula (10) and shows that coarse-graining cannot increase directional Fisher information.",
       "aspects": [
         "math"
       ]
@@ -295,6 +295,13 @@
         "c001"
       ],
       "note": "Raising the rank from `rank` to `rank + 1` adds `2 (dim - rank) - 1` parameters (arXiv:1206.4032v1 §4.2)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.bic_overfit_probability_eq22",
+      "claims": [
+        "c002"
+      ],
+      "note": "Transfers the limiting tails of the extended likelihood ratio to the constrained one and proves that the four-ion BIC overfit probability tends to zero. The extended-model Wilks limit is an input."
     }
   ],
   "supplemental_results": [
@@ -401,7 +408,7 @@
     {
       "id": "e003",
       "claims": [
-        "c002"
+        "c004"
       ],
       "classification": "typo",
       "summary": "Eq. (10) omits the factor n on the left-hand asymptotic expected squared error. If n e_n→C>0, then e_n→0 rather than C.",
@@ -458,7 +465,7 @@
     "math": {
       "rank": "B",
       "target": "Pauli completeness, Fisher data processing, Cholesky rank models and model-selection formulas.",
-      "boundary": "Proves Pauli completeness, QMSE scaling, Fisher data processing, Cholesky parametrization and explicit AIC/BIC/Pearson results. General boundary Wilks and bootstrap distribution claims remain in c002.",
+      "boundary": "The nested maximum comparison, rank counts and BIC tail implication are proved. The limit law in the extended rank-three model is assumed. Eq. (10) has the normalization defect e003.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.aicPreferred_iff_gain",
@@ -524,6 +531,11 @@
           "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.bic_lt_iff_lt",
           "coverage": "partial_support",
           "note": "At equal maximised log-likelihood and `log n > 0` (i.e. `n > 1`), BIC prefers the model with fewer parameters: `BIC(L, k₁, n) < BIC(L, k₂, n) ↔ k₁ < k₂` (arXiv:1206.4032v1 §4.1.2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.bic_overfit_probability_eq22",
+          "coverage": "partial_support",
+          "note": "Transfers the limiting tails of the extended likelihood ratio to the constrained one and proves that the four-ion BIC overfit probability tends to zero. The extended-model Wilks limit is an input."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.bic_penalty_rank_succ",
@@ -609,13 +621,18 @@
     },
     "asymptotic": {
       "rank": "B",
-      "target": "AIC/BIC consistency and general likelihood-ratio asymptotics.",
-      "boundary": "Proves explicit KL-gap AIC/BIC consistency and exact finite-n Pearson expectation; the general asymptotic distribution remains open.",
+      "target": "Study 1 likelihood ratio upper bound and rank-three BIC overfit probability.",
+      "boundary": "Given convergence of extended tails to a vanishing tail function, the constrained upper bound and BIC conclusion follow without a moment bound. Applicability of the extended-model χ²(27) limit and the AIC nonvanishing probability are not established here.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.bic_aic_consistency_and_pearson_eq19_23",
           "coverage": "full",
           "note": "AIC/BIC under/overfitting consistency and exact Pearson expectation p-1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.bic_overfit_probability_eq22",
+          "coverage": "partial_support",
+          "note": "Transfers the limiting tails of the extended likelihood ratio to the constrained one and proves that the four-ion BIC overfit probability tends to zero. The extended-model Wilks limit is an input."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.RankModel12.discreteKL_nonneg_and_decomp",
@@ -653,8 +670,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves Pauli completeness, QMSE scaling, Fisher data processing, Cholesky parametrization and explicit AIC/BIC/Pearson results. General boundary Wilks and bootstrap distribution claims remain in c002."
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
   },
-  "summary": "Proves Pauli completeness, QMSE scaling, Fisher data processing, Cholesky parametrization and explicit AIC/BIC/Pearson results. General boundary Wilks and bootstrap distribution claims remain in c002."
+  "summary": "The rank-three overfit probability tends to zero given the extended-model Wilks limit. The formal argument uses likelihood-ratio domination and the growing BIC penalty. A general boundary law is deferred in the paper."
 }

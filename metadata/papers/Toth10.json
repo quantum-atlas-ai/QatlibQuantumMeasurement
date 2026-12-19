@@ -33,6 +33,7 @@
       "statement": "With the same local basis measured at every site in each setting, (N+2 choose 2) = (N²+3N+2)/2 settings are both necessary (fewer settings fail to distinguish PI states, and minimal settings must use identical per-site directions) and constructively sufficient to reconstruct the permutationally invariant part ρ_PI of any N-qubit state.",
       "aspects": [
         "math",
+        "asymptotic",
         "resource"
       ]
     },
@@ -42,16 +43,7 @@
       "statement": "Uhlmann fidelity obeys Observation 2's lower bound F(ρ, ρ_PI) ≥ ⟨P_s⟩² and Fuchs–van de Graaf trace-distance bounds Eqs. (S24)–(S26); weighted least squares is variance-optimal Eqs. (S5)–(S9) with exact white-noise variance scaling Eqs. (S4)/(5)–(6), and the 4-qubit Dicke witness Eqs. (S15)–(S18) bounds symmetric-subspace overlap.",
       "aspects": [
         "math",
-        "asymptotic",
         "resource"
-      ]
-    },
-    {
-      "id": "c004",
-      "locator": "Sec. II–III & Supplementary Material Figs. 1–2 (Thomson-optimal directions & finite-shot MLE convergence)",
-      "statement": "Asymptotic M → ∞ statistical convergence of finite-shot MLE/WLS reconstruction under Thomson-optimized spherical measurement directions.",
-      "aspects": [
-        "asymptotic"
       ]
     }
   ],
@@ -409,7 +401,7 @@
     "math": {
       "rank": "A",
       "target": "Permutationally invariant Pauli operator basis, Observation 1 necessity and constructive sufficiency of (N+2 choose 2) common-basis settings, Observation 2 fidelity lower bound F(ρ, ρ_PI) ≥ ⟨P_s⟩², WLS optimality Eqs. (S5)–(S9), Fuchs–van de Graaf Eqs. (S24)–(S26), and 4-qubit Dicke witness Eqs. (S15)–(S18).",
-      "boundary": "Proves all 49 claim-bound theorems covering the entire mathematical theory of the main paper and Supplementary Material (Observations 1–2, Eqs. 2–6, Eqs. S4–S26).",
+      "boundary": "Covers permutation invariance, the setting-count proof, the fidelity bound, the variance formulas and the weighted least-squares criterion. The numerical choice of settings is separate.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Toth10.card_pauli_multiplicities",
@@ -464,19 +456,14 @@
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Exact variance scaling Eqs. (5)–(6)/(S4)–(S9) and asymptotic M → ∞ statistical precision under Thomson-optimal measurement directions.",
-      "boundary": "Proves exact white-noise variance scaling Eqs. (5)–(6)/(S4) and WLS optimality Eqs. (S5)–(S9); Thomson-problem optimal directions for large N, Monte Carlo simulations, and full M → ∞ MLE convergence remain open.",
+      "rank": "A",
+      "target": "Quadratic growth of the number of local settings with qubit count.",
+      "boundary": "The exact count (N+1)(N+2)/2 gives the stated quadratic growth. The numerical optimization of measurement directions and finite-shot likelihood fits have no separate limit claim.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Toth10.weighted_least_squares_optimal_eqS5_S9",
-          "coverage": "partial_support",
-          "note": "WLS variance-optimal estimator Eqs. (S5)–(S9)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Toth10.white_noise_variance_eqS4_and_eq5_6",
-          "coverage": "restricted",
-          "note": "Exact white-noise variance scaling Eqs. (S4) and (5)–(6)."
+          "fqn": "QatlibQuantumMeasurement.Papers.Toth10.setting_count_formula_eq2",
+          "coverage": "full",
+          "note": "Observation 1 and Eq. (2) give the exact quadratic polynomial in the number of qubits."
         }
       ]
     },
@@ -487,7 +474,7 @@
     "resource": {
       "rank": "A",
       "target": "Minimum quadratic number (N+2 choose 2) of local common-basis measurement settings, constructive realization, WLS variance minimization, and 4-qubit witness resource bounds.",
-      "boundary": "Proves both the necessity lower bound and explicit constructive realization of (N+2 choose 2) = (N²+3N+2)/2 local settings (vs exponential 3^N), exact WLS optimal weighting, and 4-qubit witness bounds.",
+      "boundary": "The exact number of local settings is necessary and sufficient in the protocol of Observation 1. The finite-count variance comparison retains its noise model.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Toth10.observation1_constructive_sufficiency",
@@ -514,7 +501,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
-    "note": "Proves all 49 claim-bound theorems covering the entire mathematical theory of the main paper and Supplementary Material (Observations 1–2, Eqs. 2–6, Eqs. S4–S26)."
-  }
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
+  },
+  "summary": "Permutation-invariant tomography uses (N+1)(N+2)/2 local settings. The fidelity and finite-count variance results are assessed separately from numerical optimization and likelihood fits."
 }

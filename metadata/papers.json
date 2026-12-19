@@ -149,13 +149,13 @@
       "Mio Murao"
     ],
     "cited_by": [],
-    "claims": 6,
+    "claims": 5,
     "file": "metadata/papers/AdaptQubit12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveOptimality",
       "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign"
     ],
-    "supplemental_results": 2,
+    "supplemental_results": 4,
     "theorems": 37,
     "title": "Adaptive experimental design for one-qubit state estimation with finite data based on a statistical update criterion",
     "year": "2012"
@@ -586,10 +586,11 @@
     "file": "metadata/papers/BlumeKohout12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.BlumeKohout12.ConfidenceRegions",
+      "QatlibQuantumMeasurement.Papers.BlumeKohout12.IndependentTail",
       "QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage"
     ],
-    "supplemental_results": 3,
-    "theorems": 7,
+    "supplemental_results": 4,
+    "theorems": 8,
     "title": "Robust error bars for quantum tomography",
     "year": "2012"
   },
@@ -676,10 +677,11 @@
     "file": "metadata/papers/CSBounds12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds",
+      "QatlibQuantumMeasurement.Papers.CSBounds12.CopyLowerBound",
       "QatlibQuantumMeasurement.Papers.CSBounds12.MatrixBernsteinAndDFE"
     ],
     "supplemental_results": 3,
-    "theorems": 40,
+    "theorems": 41,
     "title": "Quantum Tomography via Compressed Sensing: Error Bounds, Sample Complexity, and Efficient Estimators",
     "year": "2012"
   },
@@ -1752,10 +1754,11 @@
     "claims": 1,
     "file": "metadata/papers/FilterConf12.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence"
+      "QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence",
+      "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence"
     ],
     "supplemental_results": 29,
-    "theorems": 29,
+    "theorems": 37,
     "title": "Confidence and Backaction in the Quantum Filter Equation",
     "year": "2012"
   },
@@ -2857,13 +2860,13 @@
       "Christian Kurtsiefer"
     ],
     "cited_by": [],
-    "claims": 3,
+    "claims": 2,
     "file": "metadata/papers/Ling08.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.Ling08.CountLikelihood",
       "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy"
     ],
-    "supplemental_results": 0,
+    "supplemental_results": 1,
     "theorems": 28,
     "title": "Accuracy of minimal and optimal qubit tomography for finite-length experiments",
     "year": "2008"
@@ -5005,10 +5008,11 @@
     "file": "metadata/papers/RankModel12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.RankModel12.ModelSelectionAndCholesky",
+      "QatlibQuantumMeasurement.Papers.RankModel12.OverfitProbability",
       "QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection"
     ],
     "supplemental_results": 4,
-    "theorems": 33,
+    "theorems": 34,
     "title": "Rank-based model selection for multiple ions quantum tomography",
     "year": "2012"
   },
@@ -5739,12 +5743,12 @@
       "Alain Deville"
     ],
     "cited_by": [],
-    "claims": 3,
+    "claims": 2,
     "file": "metadata/papers/SinglePrep21.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation"
     ],
-    "supplemental_results": 0,
+    "supplemental_results": 1,
     "theorems": 18,
     "title": "Single-preparation unsupervised quantum machine learning: concepts and applications",
     "year": "2021"
@@ -6475,7 +6479,7 @@
       "Harald Weinfurter"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 3,
     "doi": "10.1103/PhysRevLett.105.250403",
     "file": "metadata/papers/Toth10.json",
     "modules": [

@@ -15,7 +15,7 @@
     "kind": "paper",
     "version": "v1"
   },
-  "summary": "Evaluates finite-copy accuracy of minimal tetrahedral single-qubit tomography by combining the linear Stokes-vector instrument matrix B (Eq. 1) with an exact multinomial expectation over all four-detector count patterns (Eqs. 2–3), deriving the N^{-1/2} trace-distance scaling Eq. (4) and comparing with optical polarization experiments.",
+  "summary": "The analytic model groups independent tetrahedral outcomes by counts and computes expected trace distance. Its convergence is proved for linear inversion. Table I gives numerical fits.",
   "claims": [
     {
       "id": "c001",
@@ -27,22 +27,11 @@
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 3–5, Secs. III–V, Eqs. (3)–(4) (analytical multinomial model and sample complexity)",
-      "statement": "Grouping sequences by detector counts yields multinomial multiplicities c_k = N!/(∏ n_j!) and exact expected trace distance Eq. (3); the linear tetrahedral estimator is unbiased with E[D²] = (9 - ‖s‖²)/(4N), giving D̃ ≤ √((9 - ‖s‖²)/(4N)) ≤ 3/(2√N) → 0 and finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε.",
+      "locator": "§III, pp. 2–3, Eqs. (2)–(3) and text on convergence",
+      "statement": "For independent detections the expected trace distance of the linear reconstruction is the sum over detector counts in (3), weighted by the multinomial multiplicities and likelihoods. The finite-ensemble accuracy converges to the asymptotic accuracy as the copy count grows.",
       "aspects": [
         "math",
-        "asymptotic",
-        "resource"
-      ]
-    },
-    {
-      "id": "c003",
-      "locator": "PDF pp. 3–5, Secs. IV–V, Figs. 2–5 (experimental measurements and MLE truncation comparison)",
-      "statement": "Comparison of the analytical multinomial model with physical-state projection / maximum-likelihood numerical reconstructions and experimental one- and two-qubit photon-counting tomography data.",
-      "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "asymptotic"
       ]
     }
   ],
@@ -231,10 +220,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sample_complexity_tetrahedral",
-      "claims": [
-        "c002"
-      ],
-      "note": "Secs. IV–V: finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε."
+      "claims": [],
+      "note": "An additional consequence of a bound in this library. Equation (4) is a fitted power law.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Ling08.normalizedMultiQubitTraceDist_one_two",
@@ -244,14 +232,26 @@
       "note": "Sec. V: one- and two-qubit normalized trace distances D/3 and D/15."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The proved second-moment estimate implies a sufficient copy count for a prescribed expected trace distance.",
+      "aspects": [
+        "resource"
+      ],
+      "basis": {
+        "locator": "§III, Eqs. (3)–(4)",
+        "note": "An additional consequence of a bound in this library. Equation (4) is a fitted power law."
+      }
+    }
+  ],
   "errata": [],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Tetrahedral linear reconstruction Eq. (1), sequence likelihood Eq. (2), exact multinomial expected trace distance Eq. (3), and E[D²] = (9 - ‖s‖²)/(4N).",
-      "boundary": "Proves the entire analytical tetrahedral-tomography model of Secs. II–V (28 compiled public theorems): the regular tetrahedral POVM, instrument matrix B and exact inverse B⁻¹ (Eq. 1), exact qubit trace-distance identity D(ρ₁, ρ₂) = (1/2)‖s₁ - s₂‖₂, sequence count factorization (Eq. 2), exact multinomial pattern multiplicities c_k = N!/(∏ n_j!) and expected trace-distance sum Eq. (3), unbiasedness, exact closed-form E[D²] = (9 - ‖s‖²)/(4N), O(N^{-1/2}) upper bounds (≤ 3/(2√N) and pure-state ≤ √2/√N), consistency D̃ → 0, finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε, and multi-qubit normalization factors D/3, D/15. Experimental optical measurements and numerical physical-projection/MLE comparisons in Secs. IV–V remain open.",
+      "rank": "A",
+      "target": "Tetrahedral inversion and the multinomial expectation in (3).",
+      "boundary": "Linear Stokes reconstruction for independent outcomes. The count fibers give the multiplicities for arbitrary loss functions, including the trace distance. Empirical fits and projected estimates are outside the claim.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Ling08.card_fiber_seqCounts_eq_multinomial",
@@ -260,12 +260,12 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedSqTraceDist_eq",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Secs. IV–V: exact closed-form E[D²] = (9 - ‖s‖²)/(4N)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_le_sqrt_mse",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (4): D̃ ≤ √((9 - ‖s‖²)/(4N))."
         },
         {
@@ -291,9 +291,9 @@
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "O(N^{-1/2}) convergence of expected trace-distance error as the number of detected copies N grows (Eq. 4).",
-      "boundary": "Proves the entire analytical tetrahedral-tomography model of Secs. II–V (28 compiled public theorems): the regular tetrahedral POVM, instrument matrix B and exact inverse B⁻¹ (Eq. 1), exact qubit trace-distance identity D(ρ₁, ρ₂) = (1/2)‖s₁ - s₂‖₂, sequence count factorization (Eq. 2), exact multinomial pattern multiplicities c_k = N!/(∏ n_j!) and expected trace-distance sum Eq. (3), unbiasedness, exact closed-form E[D²] = (9 - ‖s‖²)/(4N), O(N^{-1/2}) upper bounds (≤ 3/(2√N) and pure-state ≤ √2/√N), consistency D̃ → 0, finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε, and multi-qubit normalization factors D/3, D/15. Experimental optical measurements and numerical physical-projection/MLE comparisons in Secs. IV–V remain open.",
+      "rank": "A",
+      "target": "Convergence of the linear estimator to the asymptotic value in §III.",
+      "boundary": "The limit follows from a 3/(2√N) upper bound. Neither the fitted exponent nor the fitted coefficient in Table I is identified with a limit.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_le_three_div_two_sqrt",
@@ -312,26 +312,12 @@
       "reason": "The paper studies a four-detector optical polarization POVM and does not specify gate-level circuits."
     },
     "resource": {
-      "rank": "B",
-      "target": "Finite-copy photon detection count N needed to achieve expected trace distance ≤ ε in tetrahedral qubit tomography.",
-      "boundary": "Proves the entire analytical tetrahedral-tomography model of Secs. II–V (28 compiled public theorems): the regular tetrahedral POVM, instrument matrix B and exact inverse B⁻¹ (Eq. 1), exact qubit trace-distance identity D(ρ₁, ρ₂) = (1/2)‖s₁ - s₂‖₂, sequence count factorization (Eq. 2), exact multinomial pattern multiplicities c_k = N!/(∏ n_j!) and expected trace-distance sum Eq. (3), unbiasedness, exact closed-form E[D²] = (9 - ‖s‖²)/(4N), O(N^{-1/2}) upper bounds (≤ 3/(2√N) and pure-state ≤ √2/√N), consistency D̃ → 0, finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε, and multi-qubit normalization factors D/3, D/15. Experimental optical measurements and numerical physical-projection/MLE comparisons in Secs. IV–V remain open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_pure_le",
-          "coverage": "partial_support",
-          "note": "Pure-state copy bound D̃ ≤ √2/√N."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sample_complexity_tetrahedral",
-          "coverage": "full",
-          "note": "Secs. IV–V: exact finite-copy guarantee N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "In §III the count N indexes the statistical model. Eq. (4) and Table I fit accuracy curves. The sufficient ε-dependent copy count is a supplementary consequence of the proof."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c33c2f637351add770a97cafa717f7fe47dd90bd",
-    "note": "Proves the entire analytical tetrahedral-tomography model of Secs. II–V (28 compiled public theorems): the regular tetrahedral POVM, instrument matrix B and exact inverse B⁻¹ (Eq. 1), exact qubit trace-distance identity D(ρ₁, ρ₂) = (1/2)‖s₁ - s₂‖₂, sequence count factorization (Eq. 2), exact multinomial pattern multiplicities c_k = N!/(∏ n_j!) and expected trace-distance sum Eq. (3), unbiasedness, exact closed-form E[D²] = (9 - ‖s‖²)/(4N), O(N^{-1/2}) upper bounds (≤ 3/(2√N) and pure-state ≤ √2/√N), consistency D̃ → 0, finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε, and multi-qubit normalization factors D/3, D/15. Experimental optical measurements and numerical physical-projection/MLE comparisons in Secs. IV–V remain open."
+    "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6"
   }
 }

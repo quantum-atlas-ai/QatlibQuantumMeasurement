@@ -11830,10 +11830,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "AdaptQubit12"
+        "claims": [],
+        "paper_id": "AdaptQubit12",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem adaptive_beats_nonadaptive_scaling : ∀ {N : ℝ}, 1 ≤ N → (1 / N) ^ 4 ≤ (1 / N) ^ 3",
@@ -11926,10 +11925,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c006"
-        ],
-        "paper_id": "AdaptQubit12"
+        "claims": [],
+        "paper_id": "AdaptQubit12",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem bures_normalization_and_asymptotic_rate_sec2D : ∫ (θ : ℝ) in 0..Real.pi / 2, 4 / Real.pi * Real.sin θ ^ 2 = 1 ∧\n  (∀ θ ∈ Set.Ioo 0 (Real.pi / 2),\n      4 / Real.pi * Real.sin θ ^ 2 / √(1 - Real.sin θ ^ 2) * Real.cos θ = 4 / Real.pi * Real.sin θ ^ 2) ∧\n    Filter.Tendsto (fun N => (↑N)⁻¹ / ↑N ^ (-(3 / 4))) Filter.atTop (nhds 0)",
@@ -17758,6 +17756,21 @@
     "statement": "theorem erratum_e003_log_likelihood_concave_not_convex : ¬ConvexOn ℝ (Set.Ioi 0) Real.log ∧ 1 / 2 * Real.log 1 + 1 / 2 * Real.log 3 < Real.log (1 / 2 * 1 + 1 / 2 * 3)",
     "statement_sha256": "801faaf450aadf9b4753f9a9dd9c711f8d95595548e226e071bbde642b667dd1"
   },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout12.erratum_e004_independent_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout12/IndependentTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout12.IndependentTail",
+    "note": "Eq. (14) fails at `k = N = λ = 1`. The χ²₁ term is the probability that the\nsquare of a standard normal exceeds one. Both projective outcomes have\nlikelihood 1/2 in the tested state and attain likelihood one in their own states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BlumeKohout12",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e004_independent_tail : have E := fun i => Matrix.single i i 1;\nhave ρ := (1 / 2) • 1;\nhave p := fun i => (E i * ρ).trace.re;\nhave tail := ∑ i with 1 < -2 * Real.log (p i / 1), p i;\nhave chi := (∫ (x : ℝ) in {x | 1 < x ^ 2}, Real.exp (-(1 / 2) * x ^ 2)) / √(2 * Real.pi);\n(∀ (i : Fin 2), (E i).PosSemidef) ∧\n  ∑ i, E i = 1 ∧\n    ρ.PosSemidef ∧\n      ρ.trace = 1 ∧\n        (∀ (i : Fin 2), (E i).trace = 1 ∧ (E i * E i).trace.re = 1 ∧ p i = 1 / 2) ∧\n          (∀ (i : Fin 2) (σ : Matrix (Fin 2) (Fin 2) ℂ), σ.PosSemidef → σ.trace = 1 → (E i * σ).trace.re ≤ 1) ∧\n            tail = 1 ∧\n              chi + Real.exp (-(1 / 2)) * (1 + √(3 * Real.exp 1) / Real.pi - √(3 * Real.exp 1) / Real.pi) < tail",
+    "statement_sha256": "1832206909f402a74900e9cd1f9acd3b83749186ba3bc0e68f9112ff2cd8e24d"
+  },
   "QatlibQuantumMeasurement.Papers.BlumeKohout12.finite_povm_lr_tail_and_schur_bound_lemma1": {
     "file": "QatlibQuantumMeasurement/Papers/BlumeKohout12/ConfidenceRegions.lean",
     "module": "QatlibQuantumMeasurement.Papers.BlumeKohout12.ConfidenceRegions",
@@ -19550,6 +19563,22 @@
     ],
     "statement": "theorem theorem1_2_matrix_bernstein_eq6_16 : (∀ (hTr h0Tr hcTr rhocTr Ca Cb r lam : ℝ),\n    0 < Ca →\n      0 < r →\n        hTr ≤ h0Tr + hcTr →\n          hcTr ≤ h0Tr + 2 * rhocTr →\n            h0Tr ≤ Ca * r * lam + Cb * rhocTr → hTr ≤ 2 * Ca * r * lam + (2 * Cb + 2) * rhocTr) ∧\n  (∀ {d m k : ℕ} (P : Fin m → QatlibQuantumMeasurement.Papers.CSBounds12.Mat d)\n      (ρ : QatlibQuantumMeasurement.Papers.CSBounds12.Mat d) (B : Fin m → Fin k → ℝ),\n      0 < m →\n        0 < k →\n          have t := ↑m * ↑k;\n          have y := fun i => √(↑d / ↑m) * (↑m / t) * ∑ j, B i j;\n          QatlibQuantumMeasurement.Papers.CSBounds12.pauliSamplingAdjoint P y -\n              QatlibQuantumMeasurement.Papers.CSBounds12.pauliSamplingAdjoint P\n                (QatlibQuantumMeasurement.Papers.CSBounds12.pauliSampling P ρ) =\n            ∑ i, ∑ j, ↑(↑d / t * (B i j - (P i * ρ).trace.re)) • P i) ∧\n    (∀ {d : ℕ} (P : QatlibQuantumMeasurement.Papers.CSBounds12.Mat d) (μ t : ℝ),\n        P * P = 1 →\n          have Xplus := ↑(↑d / t * (1 - μ)) • P;\n          have Xminus := ↑(↑d / t * (-1 - μ)) • P;\n          ↑((1 + μ) / 2) • (Xplus * Xplus) + ↑((1 - μ) / 2) • (Xminus * Xminus) = ↑(↑d ^ 2 / t ^ 2 * (1 - μ ^ 2)) • 1) ∧\n      (∀ {m k : ℕ} (d : ℕ) (μ : Fin m → ℝ),\n          0 < m →\n            0 < k →\n              (∀ (i : Fin m), μ i ^ 2 ≤ 1) →\n                have t := ↑m * ↑k;\n                ∑ i, ∑ _j, ↑d ^ 2 / t ^ 2 * (1 - μ i ^ 2) ≤ ↑d ^ 2 / t) ∧\n        (∀ (d t σ2 lam : ℝ),\n            1 ≤ d →\n              0 < t →\n                0 < σ2 →\n                  σ2 ≤ d ^ 2 / t →\n                    0 < lam →\n                      lam ≤ 1 →\n                        have R := 2 * d / t;\n                        σ2 + R * lam / 3 ≤ d * (d + 1) / t ∧\n                          d * Real.exp (-(lam ^ 2 / (2 * (σ2 + R * lam / 3)))) ≤\n                            d * Real.exp (-(t * lam ^ 2 / (2 * d * (d + 1))))) ∧\n          (∀ (d t C4 C0 r ε : ℝ),\n              2 ≤ d →\n                1 < C4 →\n                  0 < C0 →\n                    0 < r →\n                      0 < ε →\n                        2 * C4 * (C0 * r / ε) ^ 2 * d * (d + 1) * Real.log d ≤ t →\n                          have lam := ε / (C0 * r);\n                          d * Real.exp (-(t * lam ^ 2 / (2 * d * (d + 1)))) ≤ d ^ (1 - C4)) ∧\n            ∀ (d : ℝ), 2 ≤ d → Filter.Tendsto (fun C4 => d ^ (1 - C4)) Filter.atTop (nhds 0)",
     "statement_sha256": "d3f110440ba13079b0d7bd68e41141d5fec6a07bf0e12a8feccee39ec38886f8"
+  },
+  "QatlibQuantumMeasurement.Papers.CSBounds12.theorem6_copy_lower_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/CSBounds12/CopyLowerBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSBounds12.CopyLowerBound",
+    "note": "Theorem 6, conditional on the finite Fano estimate. For fixed error probability\n`δ < 1` and a uniform positive lower bound `gap` on `1 - r/d - ε`, the required\nnumber of copies is Ω(r²d²/log d), uniformly in rank. The argument does not\nassume that Lemma 5's exponent stays bounded away from zero at the endpoint.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSBounds12"
+      }
+    ],
+    "statement": "theorem theorem6_copy_lower_bound : ∀ (δ gap : ℝ),\n  δ < 1 →\n    0 < gap →\n      ∃ C > 0,\n        ∃ d₀,\n          ∀ (d r ε t M : ℝ),\n            d₀ ≤ d →\n              1 ≤ r →\n                0 < ε →\n                  gap ≤ 1 - r / d - ε →\n                    0 ≤ t →\n                      have c := Real.log (8 / Real.pi) / (2 * r * d) + (1 - r / d - ε) ^ 2 / 32;\n                      have biasSq := 4 * Real.log (d ^ 4 * Real.pi / 8) / (r * d);\n                      1 - (4 * biasSq * t + 1) / (c * r * d / Real.log 2) ≤ M →\n                        M ≤ δ → C * (r ^ 2 * d ^ 2 / Real.log d) ≤ t",
+    "statement_sha256": "fba21fa452ce292ac7eb7db05ee39e5dda7ad712fb4b92e95ebc8c21b3a64303"
   },
   "QatlibQuantumMeasurement.Papers.CSBounds12.theorem7_low_rank_dfe_certification_eq21_33": {
     "file": "QatlibQuantumMeasurement/Papers/CSBounds12/MatrixBernsteinAndDFE.lean",
@@ -37272,6 +37301,102 @@
     "statement": "theorem weighted_diagonal_entry : (CFC.sqrt (QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varyingDensity 0) *\n        QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varyingTangent *\n      CFC.sqrt (QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varyingDensity 0))\n    0 0 =\n  1 / 2",
     "statement_sha256": "61e23fc90aef45d90c23319c3302477df2c628029435bc8ca327f8c4e058ea69"
   },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.complete": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "theorem complete : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∑ i, P i = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem complete : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∑ i, P i = 1",
+    "statement_sha256": "ff0674f8798b5b33677dcb7c0cbbe44fc3bd7f090d2656ee4b6a6424dc6bf434"
+  },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.confidence_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "The readout is a density matrix and its entropy increase equals the\nrelative-entropy confidence of Eq. (18).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem confidence_eq : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ}\n  {ρ : Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P →\n    ρ.PosSemidef →\n      ρ.trace = 1 →\n        (QatlibQuantumMeasurement.Papers.FilterConf12.readoutState P ρ).PosSemidef ∧\n          (QatlibQuantumMeasurement.Papers.FilterConf12.readoutState P ρ).trace = 1 ∧\n            QatlibQuantumMeasurement.Papers.FilterConf12.projectiveConfidence ρ P =\n              QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy\n                  (QatlibQuantumMeasurement.Papers.FilterConf12.readoutState P ρ) -\n                QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy ρ",
+    "statement_sha256": "b5125cfcc38cee21e8bf5d167e1c95f31dbf3c0faea4c3772ac225da2047d527"
+  },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "theorem hermitian : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∀ (i : J), (P i).conjTranspose = P i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem hermitian : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∀ (i : J), (P i).conjTranspose = P i",
+    "statement_sha256": "a647119c221ed88fbc159d0f066ecf638a677450a0839f624c113dcfbc2a530c"
+  },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.idem": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "theorem idem : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∀ (i : J), P i * P i = P i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem idem : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∀ (i : J), P i * P i = P i",
+    "statement_sha256": "44494b255a972ac9edb4df31b5202d04a5671b1802034652c3d11ba93203d9ff"
+  },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.orthogonal": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "theorem orthogonal : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∀ (i j : J), i ≠ j → P i * P j = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem orthogonal : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P → ∀ (i j : J), i ≠ j → P i * P j = 0",
+    "statement_sha256": "3ee3ae2d14b1899042cf727fcbe0ea6f4a3c5fd30cc2e7646eb5b0e16f01a54e"
+  },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout.support": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "For a positive state, a vector killed by the readout state also lies in the\noriginal kernel. This rules out the infinite branch of relative entropy.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem support : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {P : J → Matrix ι ι ℂ}\n  {ρ : Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout P →\n    ρ.PosSemidef →\n      ∀ (v : ι → ℂ), (QatlibQuantumMeasurement.Papers.FilterConf12.readoutState P ρ).mulVec v = 0 → ρ.mulVec v = 0",
+    "statement_sha256": "f865976e650da419ae5232a8147ef0532934b3b07126d5a09e7cce06ca5a15da"
+  },
   "QatlibQuantumMeasurement.Papers.FilterConf12.abs_eps_le_dqdFrequency": {
     "file": "QatlibQuantumMeasurement/Papers/FilterConf12/FilterConfidence.lean",
     "module": "QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence",
@@ -37482,6 +37607,22 @@
     "statement": "theorem confidenceHalfWidth_nonneg : ∀ {z sigma : ℝ},\n  0 ≤ z → 0 ≤ sigma → ∀ (N : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.FilterConf12.confidenceHalfWidth z sigma N",
     "statement_sha256": "2a3f7d3d8285d0256e0a3013833178042fd0cc3aba70fcbf0a127e180fee6972"
   },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_discord_eq18": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "Eq. (18) for every finite joint state and every orthonormal apparatus\nbasis, including singular input and output states. The minimizing basis is\nobtained over the full unitary group of the apparatus.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem confidence_discord_eq18 : ∀ {J : Type u_2} [inst : Fintype J] (S : Type u_3) [inst_1 : Fintype S] [inst_2 : DecidableEq S]\n  [inst_3 : DecidableEq J] [Nonempty J] (ρ : Matrix (S × J) (S × J) ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (U : ↥(unitary (Matrix J J ℂ))),\n        have σ := fun V =>\n          QatlibQuantumMeasurement.Papers.FilterConf12.readoutState\n            (QatlibQuantumMeasurement.Papers.FilterConf12.apparatusProjectors S V) ρ;\n        have C :=\n          QatlibQuantumMeasurement.Papers.FilterConf12.projectiveConfidence ρ\n            (QatlibQuantumMeasurement.Papers.FilterConf12.apparatusProjectors S U);\n        have D :=\n          sInf (Set.range fun V => QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy (σ V)) -\n            QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy ρ;\n        (σ U).PosSemidef ∧\n          (σ U).trace = 1 ∧\n            (∀ (v : S × J → ℂ), (σ U).mulVec v = 0 → ρ.mulVec v = 0) ∧\n              C =\n                  QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy (σ U) -\n                    QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy ρ ∧\n                (∃ V,\n                    D =\n                      QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy (σ V) -\n                        QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy ρ) ∧\n                  D ≤ C ∧\n                    (C = D ↔\n                      ∀ (V : ↥(unitary (Matrix J J ℂ))),\n                        QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy (σ U) ≤\n                          QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy (σ V))",
+    "statement_sha256": "63b193da73dc86eafd7fcb5146f7bf4dcf484fe31e8810d024fa3e11183c7c5c"
+  },
   "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_eq_zero_iff": {
     "file": "QatlibQuantumMeasurement/Papers/FilterConf12/FilterConfidence.lean",
     "module": "QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence",
@@ -37496,6 +37637,22 @@
     ],
     "statement": "theorem confidence_eq_zero_iff : ∀ (sE sR : QatlibQuantumMeasurement.Papers.FilterConf12.QubitState),\n  QatlibQuantumMeasurement.Papers.FilterConf12.confidence sE sR = 0 ↔ sE.pL = sR.pL ∧ sE.coh = sR.coh",
     "statement_sha256": "d5aadda77eac8abbf2a2d1bee6f400b6917102545f6e380596968ff1c9cb4316"
+  },
+  "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_ge_minimum": {
+    "file": "QatlibQuantumMeasurement/Papers/FilterConf12/ProjectiveConfidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence",
+    "note": "The minimum in Eq. (18) over a compact continuous family of projective\nreadouts exists. Confidence is at least the corresponding one-sided discord\nand equality holds exactly at an entropy-minimizing readout.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FilterConf12"
+      }
+    ],
+    "statement": "theorem confidence_ge_minimum : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] {B : Type u_3}\n  [inst_3 : TopologicalSpace B] [CompactSpace B] (P : B → J → Matrix ι ι ℂ),\n  (∀ (b : B), QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveReadout (P b)) →\n    (∀ (j : J), Continuous fun b => P b j) →\n      ∀ (ρ : Matrix ι ι ℂ),\n        ρ.PosSemidef →\n          ρ.trace = 1 →\n            ∀ (b : B),\n              have S := fun u =>\n                QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy\n                  (QatlibQuantumMeasurement.Papers.FilterConf12.readoutState (P u) ρ);\n              have D := sInf (Set.range S) - QatlibQuantumMeasurement.Papers.FilterConf12.stateEntropy ρ;\n              (∃ u, S u = sInf (Set.range S)) ∧\n                D ≤ QatlibQuantumMeasurement.Papers.FilterConf12.projectiveConfidence ρ (P b) ∧\n                  (QatlibQuantumMeasurement.Papers.FilterConf12.projectiveConfidence ρ (P b) = D ↔ ∀ (u : B), S b ≤ S u)",
+    "statement_sha256": "ecd0a6728ab38c658aa9f0e0da7f12a254724730b790ca089dcc8589373f7b3d"
   },
   "QatlibQuantumMeasurement.Papers.FilterConf12.confidence_le_confidence_add_backaction": {
     "file": "QatlibQuantumMeasurement/Papers/FilterConf12/FilterConfidence.lean",
@@ -52331,10 +52488,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "Ling08"
+        "claims": [],
+        "paper_id": "Ling08",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem sample_complexity_tetrahedral : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ},\n      ∑ k, s k ^ 2 ≤ 1 →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∀ {N : ℕ},\n              (9 - ∑ k, s k ^ 2) / (4 * ε ^ 2) ≤ ↑N → QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist v s N ≤ ε",
@@ -83224,6 +83380,22 @@
     "statement": "theorem bic_lt_iff_lt : ∀ {logL k1 k2 n : ℝ},\n  0 < Real.log n →\n    (QatlibQuantumMeasurement.Papers.RankModel12.bic logL k1 n <\n        QatlibQuantumMeasurement.Papers.RankModel12.bic logL k2 n ↔\n      k1 < k2)",
     "statement_sha256": "38292badefcc1e00368a9363a2bd5a6f723a6f0419b479d56543e1971d3a89b9"
   },
+  "QatlibQuantumMeasurement.Papers.RankModel12.bic_overfit_probability_eq22": {
+    "file": "QatlibQuantumMeasurement/Papers/RankModel12/OverfitProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RankModel12.OverfitProbability",
+    "note": "The upper-tail comparison and vanishing rank-three overfit probability in\n§5, pp. 15–16. The premises on `W` are the tail form of the extended-model limit\n(the paper uses χ² with 27 degrees of freedom). No limit law for the constrained\nstatistic, or uniform moment bound on either statistic, is assumed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RankModel12"
+      }
+    ],
+    "statement": "theorem bic_overfit_probability_eq22 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : ℕ → MeasureTheory.Measure Ω)\n  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (μ n)] (L₂ L₃ Lₑ : ℕ → Ω → ℝ) (W : ℝ → ℝ),\n  (∀ (n : ℕ) (ω : Ω), L₃ n ω ≤ Lₑ n ω) →\n    (∀ (x : ℝ), Filter.Tendsto (fun n => (μ n).real {ω | x ≤ 2 * (Lₑ n ω - L₂ n ω)}) Filter.atTop (nhds (W x))) →\n      Filter.Tendsto W Filter.atTop (nhds 0) →\n        (∀ (x b : ℝ), W x < b → ∀ᶠ (n : ℕ) in Filter.atTop, (μ n).real {ω | x ≤ 2 * (L₃ n ω - L₂ n ω)} < b) ∧\n          Filter.Tendsto\n            (fun n =>\n              (μ n).real\n                {ω |\n                  QatlibQuantumMeasurement.Papers.RankModel12.bic (L₃ n ω)\n                      (QatlibQuantumMeasurement.Papers.RankModel12.rankParamCount 16 3) (↑n * 3 ^ 4) ≤\n                    QatlibQuantumMeasurement.Papers.RankModel12.bic (L₂ n ω)\n                      (QatlibQuantumMeasurement.Papers.RankModel12.rankParamCount 16 2) (↑n * 3 ^ 4)})\n            Filter.atTop (nhds 0)",
+    "statement_sha256": "86711d979e3827b9c99da26862190e5847a01e63e710c6dbd5f1631b9a4f35c1"
+  },
   "QatlibQuantumMeasurement.Papers.RankModel12.bic_penalty_rank_succ": {
     "file": "QatlibQuantumMeasurement/Papers/RankModel12/RankModelSelection.lean",
     "module": "QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection",
@@ -95288,10 +95460,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "SinglePrep21"
+        "claims": [],
+        "paper_id": "SinglePrep21",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem scenario1_chebyshev_sample_bound : ∀ {L : ℕ},\n  0 < L →\n    ∀ {p : Fin L → ℝ},\n      (∀ (ℓ : Fin L), 0 ≤ p ℓ ∧ p ℓ ≤ 1) →\n        ∀ {ε : ℝ},\n          0 < ε →\n            (∑ ω,\n                if ε ≤ |QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst ω - (∑ ℓ, p ℓ) / ↑L| then\n                  QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliSeqProb p ω\n                else 0) ≤\n              1 / (4 * ↑L * ε ^ 2)",

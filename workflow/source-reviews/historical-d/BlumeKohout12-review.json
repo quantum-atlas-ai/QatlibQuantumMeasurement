@@ -1,0 +1,173 @@
+{
+  "paper_id": "BlumeKohout12",
+  "source_sha256": "5477fd874d3eb4e607486e249d82d9a4185e20d5bf1275e892f0b280bbd48715",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "dimensions": {
+    "math": {
+      "target": "Strict likelihood-ratio coverage, PR volume comparison and the two tail bounds on p. 5.",
+      "boundary": "The strict cutoff and finite PR results have Lean evidence. The original independent-measurement bound (14) and the joint-measurement Lemma 1 have separate counterexamples e004 and e002. The repaired finite-POVM estimate does not prove either printed bound.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout12.strict_region_coverage": {
+              "coverage": "full",
+              "note": "Coverage of the strict likelihood-ratio region of Definition 1 of arXiv:1202.5270v1. A strictly greater tail bound, as in Lemma 1, requires an additional budget for outcomes lying exactly on the cutoff."
+            }
+          }
+        },
+        "c002": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout12.pr_region_optimality_eq3_eq8_def3": {
+              "coverage": "partial_support",
+              "note": "Exact expected-volume Fubini decomposition and PR/Neyman–Pearson optimality Eqs. (2)–(8), Def. 3."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout12.lrRegion_convex_and_nested_def1": {
+              "coverage": "partial_support",
+              "note": "Likelihood-ratio regions are convex and nested, with the product-statistic reduction Eqs. (9)–(10)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout12.finite_povm_lr_tail_and_schur_bound_lemma1": {
+              "coverage": "partial_support",
+              "note": "Uniform coverage given a valid cutoff and the finite-POVM estimate. The corrected Schur factor is separate from Lemma 1 as printed."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Explicit dependence of the Lemma 1 tail estimate on N.",
+      "boundary": "The finite-POVM proof uses the repaired dimension bound (N+1)^(d²−1). The printed N^(d²−1) factor fails at N=1. There is no quantitative near-optimality theorem in §II.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout12.finite_povm_lr_tail_and_schur_bound_lemma1": {
+              "coverage": "partial_support",
+              "note": "Uniform coverage given a valid cutoff and the finite-POVM estimate. The corrected Schur factor is separate from Lemma 1 as printed."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "The N-copy joint measurement in Lemma 1.",
+      "boundary": "The finite-POVM result and repaired dimension bound count copies and effects. The claimed bound with N^(d²−1) is refuted.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout12.finite_povm_lr_tail_and_schur_bound_lemma1": {
+              "coverage": "partial_support",
+              "note": "Uniform coverage given a valid cutoff and the finite-POVM estimate. The corrected Schur factor is separate from Lemma 1 as printed."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Definition 1 and Lemma 1, strict thresholds": [
+        "c001"
+      ],
+      "§III, p. 5, Eq. (14) and Fig. 4": [
+        "c002"
+      ],
+      "Secs. I–II, Eqs. (2)–(8), Def. 3": [
+        "c003"
+      ],
+      "Sec. IV, Eqs. (9)–(10), Def. 1": [
+        "c004"
+      ],
+      "§III, Lemma 1, pp. 5–6 and Eq. (11)": [
+        "c005"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "A distribution supported at the threshold distinguishes the failure of a strict confidence region from the strict upper tail. The proof keeps the boundary atom.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Each outcome has probability 1/2 and achieves maximum likelihood 1 on its eigenstate. Both statistics equal 2 log 2 > 1. For a standard normal Z, integrating 1 − x²/2 on [−1,1] gives Pr(|Z| ≤ 1) ≥ 5/(3√(2π)) > exp(−1/2). The correction for one degree of freedom is exactly exp(−1/2), so the claimed upper bound fails even for a strict tail. This contradicts the independent-measurement calibration at this cutoff. It does not test the large-cutoff limit or the PR volume argument.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c003": {
+        "test": "Checked the volume constraint and optimizer quantifiers against Def. 3 and Neyman–Pearson; the compiled theorem has the same finite-model content.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Checked the sign and direction of convexity and nesting; the source prose confusingly calls log convex, recorded as e003.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c005": {
+        "test": "Recomputed N=1 and d≥2; the printed Schur bound fails, while the (N+1) repair and uniform-frequency statement compile.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      }
+    },
+    "assertions": {
+      "c001": {
+        "math": "Definition 1 and Lemma 1, strict thresholds — Definition 1 uses a strict likelihood-ratio cutoff, so equality at the cutoff is a failure."
+      },
+      "c002": {
+        "math": "§III, p. 5, Eq. (14) and Fig. 4 — The authors assert the upper bound (14) for data from independent measurements. The k=1 case includes the experiment in Fig. 4."
+      },
+      "c003": {
+        "math": "Secs. I–II, Eqs. (2)–(8), Def. 3 — Minimizing expected volume under a coverage constraint gives the PR rule."
+      },
+      "c004": {
+        "math": "Sec. IV, Eqs. (9)–(10), Def. 1 — The likelihood-ratio level sets are convex and nested."
+      },
+      "c005": {
+        "math": "§III, Lemma 1, pp. 5–6 and Eq. (11) — Lemma 1 states the exponential tail inequality for arbitrary joint measurements.",
+        "asymptotic": "§III, Lemma 1, pp. 5–6 and Eq. (11) — The bound contains a polynomial prefactor N^(d²−1).",
+        "resource": "§III, Lemma 1, pp. 5–6 and Eq. (11) — The claimed inequality is uniform over measurements on N copies."
+      }
+    }
+  },
+  "verify_findings": [
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_report": "C01-Batch10-BlumeKohout12-paper-report.json",
+    "previous_id": "c002",
+    "locator": "§II, pp. 3–4, §III, p. 5, Eq. (14) and Lemma 1",
+    "disposition": "refuted",
+    "new_proof": false,
+    "reason": "Theorem 1 is attributed to Refs. 6–7. The LR near-optimality argument is explicitly heuristic. The PR volume problem is in c003 and the arbitrary-measurement bound is in c005. Equation (14) is an explicit independent-measurement upper bound, even though the derivation is deferred. It is tested here as the remaining calibration assertion."
+  }
+}

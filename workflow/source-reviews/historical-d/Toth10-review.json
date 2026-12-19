@@ -1,0 +1,177 @@
+{
+  "paper_id": "Toth10",
+  "source_sha256": "92557e6a311d038551541119175dfc5870ef3a8916c515378a2fb73fdc3bcc57",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "dimensions": {
+    "math": {
+      "target": "Permutationally invariant Pauli operator basis, Observation 1 necessity and constructive sufficiency of (N+2 choose 2) common-basis settings, Observation 2 fidelity lower bound F(ρ, ρ_PI) ≥ ⟨P_s⟩², WLS optimality Eqs. (S5)–(S9), Fuchs–van de Graaf Eqs. (S24)–(S26), and 4-qubit Dicke witness Eqs. (S15)–(S18).",
+      "boundary": "Covers permutation invariance, the setting-count proof, the fidelity bound, the variance formulas and the weighted least-squares criterion. The numerical choice of settings is separate.",
+      "claims": {
+        "c001": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Toth10.card_pauli_multiplicities": {
+              "coverage": "full",
+              "note": "Pauli multiplicity counting."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.symmetrizePI_properties": {
+              "coverage": "full",
+              "note": "Idempotence, positivity, trace, separability, and PI expectation preservation."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.symPauliOp_basis_and_eqS19_S20": {
+              "coverage": "full",
+              "note": "Orthonormal PI Pauli basis and Eqs. (S19)–(S20) expansion."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Toth10.setting_count_formula_eq2": {
+              "coverage": "full",
+              "note": "Eq. (2): 2(N+2 choose 2) = N² + 3N + 2."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.observation1_necessity_and_same_basis_sm": {
+              "coverage": "full",
+              "note": "Observation 1 necessity and identical-site-direction requirement."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.observation1_constructive_sufficiency": {
+              "coverage": "full",
+              "note": "Observation 1 constructive sufficiency via explicit (N+2 choose 2) unit-Bloch grid."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Toth10.observation2_fidelity_lower_bound": {
+              "coverage": "full",
+              "note": "Observation 2: F(ρ, ρ_PI) ≥ ⟨P_s⟩²."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.fuchs_van_de_graaf_and_eqS24_S26": {
+              "coverage": "full",
+              "note": "Eqs. (S24)–(S26) trace-distance & fidelity inequalities."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.weighted_least_squares_optimal_eqS5_S9": {
+              "coverage": "full",
+              "note": "Eqs. (S5)–(S9) WLS optimality."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.dicke_witness_eqS15_S18": {
+              "coverage": "full",
+              "note": "Eqs. (S15)–(S18) 4-qubit Dicke witness."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Quadratic growth of the number of local settings with qubit count.",
+      "boundary": "The exact count (N+1)(N+2)/2 gives the stated quadratic growth. The numerical optimization of measurement directions and finite-shot likelihood fits have no separate limit claim.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Toth10.setting_count_formula_eq2": {
+              "coverage": "full",
+              "note": "Observation 1 and Eq. (2) give the exact quadratic polynomial in the number of qubits."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The protocol uses unentangled local single-qubit projective measurement settings without multi-qubit entangling circuits.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Minimum quadratic number (N+2 choose 2) of local common-basis measurement settings, constructive realization, WLS variance minimization, and 4-qubit witness resource bounds.",
+      "boundary": "The exact number of local settings is necessary and sufficient in the protocol of Observation 1. The finite-count variance comparison retains its noise model.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Toth10.observation1_necessity_and_same_basis_sm": {
+              "coverage": "full",
+              "note": "Exact lower bound on local settings."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.observation1_constructive_sufficiency": {
+              "coverage": "full",
+              "note": "Explicit constructive (N+2 choose 2) setting family."
+            }
+          }
+        },
+        "c003": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Toth10.weighted_least_squares_optimal_eqS5_S9": {
+              "coverage": "full",
+              "note": "Optimal WLS estimator weighting."
+            },
+            "QatlibQuantumMeasurement.Papers.Toth10.white_noise_variance_eqS4_and_eq5_6": {
+              "coverage": "full",
+              "note": "Exact white-noise variance formula Eqs. (5)–(6)."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At N=4 the symmetric Pauli basis has 35 elements, hence 34 nonidentity coordinates.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For N=1 and N=4 the formula gives 3 and 15 settings. The construction and lower bound concern the same local measurement model.",
+        "errata": []
+      },
+      "c003": {
+        "test": "A permutation-symmetric state has symmetric-sector probability one and unit fidelity with its symmetrization. The white-noise variance calculation uses the specified count law.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "Observation 1, proof following Eq. (3), pp. 1–2, and Supplementary Eqs. (S19)–(S20)": [
+        "c001"
+      ],
+      "Observation 1, Eqs. (2)–(4), pp. 1–2": [
+        "c002"
+      ],
+      "Observation 2, Eqs. (5)–(7), and Supplementary Material Eqs. (S4)–(S9), (S15)–(S18), (S24)–(S26)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Observation 1, proof following Eq. (3), pp. 1–2, and Supplementary Eqs. (S19)–(S20) — The symmetrization argument and the symmetric Pauli decomposition determine which expectations are preserved."
+      },
+      "c002": {
+        "math": "Observation 1, Eqs. (2)–(4), pp. 1–2 — The lower bound and a construction establish the minimum setting count.",
+        "asymptotic": "Observation 1, Eqs. (2)–(4), pp. 1–2 — The abstract states quadratic growth and Eq. (2) gives the polynomial.",
+        "resource": "Observation 1, Eqs. (2)–(4), pp. 1–2 — The authors count distinct local settings for N qubits."
+      },
+      "c003": {
+        "math": "Observation 2, Eqs. (5)–(7), and Supplementary Material Eqs. (S4)–(S9), (S15)–(S18), (S24)–(S26) — Observation 2 bounds fidelity. The supplement derives the variance-minimizing weights and witness inequalities.",
+        "resource": "Observation 2, Eqs. (5)–(7), and Supplementary Material Eqs. (S4)–(S9), (S15)–(S18), (S24)–(S26) — Eqs. (5)–(7) and (S4) quantify the count dependence of the estimation variance."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch6-Toth10-score.json",
+    "previous_ids": [
+      "c004"
+    ],
+    "new_proof": false,
+    "disposition": "excluded",
+    "locator": "Abstract, Observation 1, Eqs. (2)–(7), Supplement pp. 5–7 and Fig. S1",
+    "reason": "The supplement describes numerical direction optimization and a likelihood fit used for physical data. There is no consistency theorem for these reconstructions under Thomson-optimal designs. The paper explicitly asserts quadratic setting growth and gives the exact count in Observation 1. This is the asymptotic assertion under c002."
+  }
+}

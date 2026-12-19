@@ -1,0 +1,31 @@
+{
+  "paper_id": "SinglePrep21",
+  "source_sha256": "578aa69dcac14f2e9b07df818644bc2bf2d626c62786dab2b885aa2ccc68aaa5",
+  "library_commit": "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}
