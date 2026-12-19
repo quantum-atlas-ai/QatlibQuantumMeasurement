@@ -22,19 +22,46 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 1–2, Eqs. (4)–(6)",
-      "statement": "Four interleaved bases expose real and imaginary parts of adjacent products, enabling recursion on a regular support.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "p. 2, Eqs. (2)–(5), Table I and the description of the four bases",
+      "statement": "The alternating real and imaginary two-coordinate bases measure the two quadratures of each consecutive coherence. The paper gives a conversion from the normalized measurement probabilities to the adjacent products 2cₖcₖ₊₁* in Eq. (5)."
     },
     {
       "id": "c002",
-      "locator": "p. 2, Eqs. (5)–(6)",
-      "statement": "For complex successive amplitudes c and d with 2c times the conjugate of d equal to Λ and c nonzero, the next amplitude d is the conjugate of Λ divided by twice the conjugate of c.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 2, Eqs. (5)–(6)",
+      "statement": "Given the initial nonzero positive real amplitude and the correct adjacent products, the recurrence gives the remaining amplitudes up to the first zero by alternating conjugation and division. Equation (6) gives the corresponding product formulas."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "p. 2, paragraph after Eq. (6) through the description of Ω",
+      "statement": "The paper says that normalization determines the initial coefficient and that four bases suffice except on the exceptional set described by separated zero coefficients. It discusses one or two consecutive zeros and exhibits an ambiguity for separated zeros in dimension four."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "p. 2, paragraph introducing the fifth basis and the purity test",
+      "statement": "The canonical basis measured first reveals the support and amplitudes in modulus. Applying four alternating bases within the occupied subspace permits recovery of every pure state in a total of at most five bases."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 2, last full paragraph on purity in the right column",
+      "statement": "For a density matrix the all-pairs equality |ρₖₗ|²=ρₖₖρₗₗ characterizes purity. The paragraph claims that the adjacent equalities suffice."
     }
   ],
   "theorem_bindings": [
@@ -43,7 +70,7 @@
       "claims": [
         "c002"
       ],
-      "note": "For complex successive amplitudes c and d with 2c times the conjugate of d equal to Λ and c nonzero, the next amplitude d is the conjugate of Λ divided by twice the conjugate of c."
+      "note": "The one-step conjugate quotient follows from a nonzero predecessor."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.bloch_expansion_tr",
@@ -212,6 +239,72 @@
       "claims": [],
       "supplemental": "s028",
       "note": "The visibility relation solved for the mixing parameter:\n`lam = (4 - 4 V) / (4 - 3 V)`, as used to obtain `lam = 0.037 +- 0.033` from\n`V = 0.99 +- 0.009`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.setting_orthonormal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Orthonormality of all n vectors for each matching and each unit phase. The uncovered coordinate remains a canonical vector."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.four_readouts",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equality of the probabilities in the two parities and two quadratures forces equality of every consecutive matrix entry."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.quadratures",
+      "claims": [],
+      "supplemental": "s029",
+      "note": "Corrected conversion. The paper uses the opposite sign and an extra dimension-dependent factor. This identity is used in the proof of the readout property."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.product_eq6",
+      "claims": [
+        "c002"
+      ],
+      "note": "Both even and odd formulas follow from the true complex products, with a nonvanishing requirement on the preceding amplitudes only."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.occupied_subspace",
+      "claims": [
+        "c004"
+      ],
+      "note": "The canonical probabilities of a trace-one state give a nonempty, duplicate-free enumeration of the support."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.five_bases_unique",
+      "claims": [
+        "c004"
+      ],
+      "note": "Equality of the canonical data and of the four settings on the selected support forces any positive competitor to equal the pure target."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.support_purity",
+      "claims": [
+        "c005"
+      ],
+      "note": "Saturation along the consecutive pairs of the occupied subspace is necessary and sufficient. The equivalence needs occupied intermediate coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.eq5_scale_fails",
+      "claims": [],
+      "supplemental": "s030",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.full_support_ambiguity",
+      "claims": [],
+      "supplemental": "s031",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.zero_gap_mixture",
+      "claims": [],
+      "supplemental": "s032",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -438,40 +531,260 @@
         "math"
       ],
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
+    },
+    {
+      "id": "s029",
+      "statement": "The real difference minus i times the imaginary-setting difference equals twice the ordered entry ρᵢⱼ for normalized projectors.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Eqs. (3)–(5)",
+        "note": "Corrected conversion. The paper uses the opposite sign and an extra dimension-dependent factor. This identity is used in the proof of the readout property."
+      }
+    },
+    {
+      "id": "s030",
+      "statement": "The factor √((d−1)/(2d)) in Eq. (5) is incompatible with normalized measurement probabilities.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Eq. (5) and the definition of Λ immediately below it",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s031",
+      "statement": "The four bases can fail to distinguish normalized states with no zero coefficients.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, immediately following Eq. (6), normalization and description of Ω",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s032",
+      "statement": "Zero populations can disconnect the adjacent purity tests.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, right column, sufficiency of adjacent saturation for purity",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "The factor √((d−1)/(2d)) in Eq. (5) is incompatible with normalized measurement probabilities.",
+      "source": {
+        "locator": "p. 2, Eq. (5) and the definition of Λ immediately below it",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1411.2789v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At d=4 take the normalized vector (1,1,1,1)/2. For labels 0,1 the real difference is 1/2 and the imaginary difference is zero. Eq. (5) gives √(3/8)/2 instead of 1/2. This discrepancy is independent of the orientation in Eq. (3)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.eq5_scale_fails",
+          "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/ReadoutTests.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The four bases can fail to distinguish normalized states with no zero coefficients.",
+      "source": {
+        "locator": "p. 2, immediately following Eq. (6), normalization and description of Ω",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1411.2789v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For c=(1,7,1,7)/10 and d=(7,1,7,1)/10 every measured pair has the same population sum and real coherence, including the wrap. Their first populations are 1/100 and 49/100. The example rules out a description of all exceptions by vanishing coefficients alone. It does not rule out a larger null exceptional set. The fifth basis distinguishes them."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.full_support_ambiguity",
+          "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/ReadoutTests.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Zero populations can disconnect the adjacent purity tests.",
+      "source": {
+        "locator": "p. 2, right column, sufficiency of adjacent saturation for purity",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1411.2789v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The positive trace-one diagonal matrix with diagonal (1/2,0,1/2,0) passes every neighboring equality, including the wrap. The missing pair (0,2) violates saturation. Select the occupied subspace before testing."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.zero_gap_mixture",
+          "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/ReadoutTests.lean"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The two generator traces combined with +i give twice cₘcₖ*, the conjugate of the ordered product printed in Eq. (3).",
+      "source": {
+        "locator": "p. 2, Eqs. (2)–(3) and Table I",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1411.2789v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With positive cₖ=1/√2 and cₘ=i/√2 the symmetric and antisymmetric expectations are 0 and 1. The right side is i and the printed left side is −i. Reverse the order or subtract i times the second expectation. This correction is independent of the scale in e001."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "In odd dimension the missing vector is different for the two starting parities. The label d does not belong to the displayed zero-based index set.",
+      "source": {
+        "locator": "p. 2, text following Eq. (4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1411.2789v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For d=3 the unshifted pair (0,1) leaves 2 while the shifted pair (1,2) leaves 0. In general the respective complementary labels are d−1 and 0. Orthonormality and readout use those labels."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Four interleaved bases expose real and imaginary parts of adjacent products, enabling recursion on a regular support.",
-      "boundary": "The regular nonzero-amplitude ladder is verified given the adjacent products and the initial amplitude. Derivation of those data from all four finite interleaved bases and treatment of zero-supported states remain open.",
+      "target": "Quadrature extraction, the two product formulas, the claimed exceptional set, canonical support selection and the purity test.",
+      "boundary": "All four families are orthonormal and read out the consecutive coherences. The printed conversion in Eq. (5) has a scale and orientation issue. The closed products are correct for the actual coherences with a known initial amplitude. Normalization alone leaves an ambiguity. A canonical measurement removes it, and restricting the chain to the occupied subspace makes the purity test sufficient.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.eq5_amplitude",
-          "note": "For complex successive amplitudes c and d with 2c times the conjugate of d equal to Λ and c nonzero, the next amplitude d is the conjugate of Λ divided by twice the conjugate of c.",
-          "coverage": "restricted"
+          "coverage": "partial_support",
+          "note": "The one-step conjugate quotient follows from a nonzero predecessor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.five_bases_unique",
+          "coverage": "full",
+          "note": "Equality of the canonical data and of the four settings on the selected support forces any positive competitor to equal the pure target."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.four_readouts",
+          "coverage": "partial_support",
+          "note": "Equality of the probabilities in the two parities and two quadratures forces equality of every consecutive matrix entry."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.occupied_subspace",
+          "coverage": "partial_support",
+          "note": "The canonical probabilities of a trace-one state give a nonempty, duplicate-free enumeration of the support."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.product_eq6",
+          "coverage": "full",
+          "note": "Both even and odd formulas follow from the true complex products, with a nonvanishing requirement on the preceding amplitudes only."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.setting_orthonormal",
+          "coverage": "partial_support",
+          "note": "Orthonormality of all n vectors for each matching and each unit phase. The uncovered coordinate remains a canonical vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.support_purity",
+          "coverage": "restricted",
+          "note": "Saturation along the consecutive pairs of the occupied subspace is necessary and sufficient. The equivalence needs occupied intermediate coordinates."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns a fixed finite or operator-algebraic statement without an asymptotic rate."
+      "reason": "The comparison on p. 1 counts settings in each dimension. No separate statistical convergence rate is derived in the experimental section."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The five choices are measurement bases. The optical apparatus implements them without claiming a gate count or a circuit decomposition theorem."
     },
     "resource": {
-      "rank": "D",
-      "target": "The four rank-one basis measurement groups and the fifth basis used in the reconstruction protocol.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "C",
+      "target": "Four alternating bases for adjacent coherence data, their proposed generic uniqueness and the adaptive five-basis protocol.",
+      "boundary": "All consecutive pairs are measured in the four settings. An explicit full-support example defeats the printed exceptional-set description. Measuring the canonical basis first and the four bases in the occupied subspace always suffices. A statement about the measure of all exceptions is not established here.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.five_bases_unique",
+          "coverage": "full",
+          "note": "Equality of the canonical data and of the four settings on the selected support forces any positive competitor to equal the pure target."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.four_readouts",
+          "coverage": "partial_support",
+          "note": "Equality of the probabilities in the two parities and two quadratures forces equality of every consecutive matrix entry."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.occupied_subspace",
+          "coverage": "partial_support",
+          "note": "The canonical probabilities of a trace-one state give a nonempty, duplicate-free enumeration of the support."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.setting_orthonormal",
+          "coverage": "partial_support",
+          "note": "Orthonormality of all n vectors for each matching and each unit phase. The uncovered coordinate remains a canonical vector."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The regular nonzero-amplitude ladder is verified given the adjacent products and the initial amplitude. Derivation of those data from all four finite interleaved bases and treatment of zero-supported states remain open."
-  }
+    "library_commit": "8625c85e538a09e2f26daafdada668ff3f8d9661",
+    "status": "reviewed"
+  },
+  "summary": "Measuring the canonical basis first and then four alternating bases in the occupied subspace recovers every pure state. The unassisted four bases can agree even for different full-support states. The printed probability conversion and the unreduced purity test have independent counterexamples."
 }

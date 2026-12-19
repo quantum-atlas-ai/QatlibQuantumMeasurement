@@ -1,0 +1,163 @@
+{
+  "paper_id": "FourDMin3P19",
+  "source_sha256": "cd7ddc653647c3e34ae2ae7853c12ff4c9c0304271e71b41e2d7ed92f28b6175",
+  "dimensions": {
+    "math": {
+      "target": "Three normalized interference projectors recover a complex coherence. The chosen reference gives reconstruction and purity certification.",
+      "boundary": "The proofs allow all dimensions and arbitrary patterns of zeros. The fixed-reference version requires a nonzero reference population. Division in Eq. (3) recovers the complex coefficient after conjugation. The later one-argument arctangent shortcut needs the phase convention and quadrant correction in e002.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.fixed_reference": {
+              "coverage": "full",
+              "note": "Given the chosen nonzero population, equality of the 3(d−1) interference probabilities implies equality of pure density matrices. The theorem includes the first count."
+            },
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.choose_reference": {
+              "coverage": "partial_support",
+              "note": "A trace-one matrix has an occupied coordinate attaining the largest real diagonal entry. The canonical measurement supplies these populations."
+            },
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.adaptive_reconstruction": {
+              "coverage": "full",
+              "note": "For every pure input the selected reference and the 4d−3 data identify it, even among positive competitors with the same data."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.three_projectors": {
+              "coverage": "full",
+              "note": "The Born expectations in the normalized pair vectors at phases π/4, 3π/4 and 5π/4 combine to √2 times Aᵣⱼ."
+            },
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal_eq": {
+              "coverage": "full",
+              "note": "The scalar combination equals √2 a times the conjugate of x+iy."
+            },
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal_div": {
+              "coverage": "full",
+              "note": "For a nonzero real reference, division by √2 a yields x−iy."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.purity_from_settings": {
+              "coverage": "full",
+              "note": "The norm square of the unscaled three-outcome signal equals twice the population product for every nonreference label if and only if the positive density is pure. No other pairs enter the test."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The exact finite counts are the claimed resource results. The curves in Figs. 3–4 describe finite simulations with a detector model."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The two optical modules in Figs. 1–2 implement the experiment. The paper gives no gate synthesis or circuit complexity guarantee."
+    },
+    "resource": {
+      "target": "The distinct 3d−2 and adaptive 4d−3 outcome counts and reuse of the data for purity.",
+      "boundary": "With the reference fixed and occupied, one reference population suffices. In the universal version the d canonical probabilities determine the reference before taking the other 3(d−1) outcomes. No additional setting for the d−1 purity comparisons is required.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.fixed_reference": {
+              "coverage": "full",
+              "note": "Given the chosen nonzero population, equality of the 3(d−1) interference probabilities implies equality of pure density matrices. The theorem includes the first count."
+            },
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.choose_reference": {
+              "coverage": "partial_support",
+              "note": "A trace-one matrix has an occupied coordinate attaining the largest real diagonal entry. The canonical measurement supplies these populations."
+            },
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.adaptive_reconstruction": {
+              "coverage": "full",
+              "note": "For every pure input the selected reference and the 4d−3 data identify it, even among positive competitors with the same data."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourDMin3P19.purity_from_settings": {
+              "coverage": "full",
+              "note": "The norm square of the unscaled three-outcome signal equals twice the population product for every nonreference label if and only if the positive density is pure. No other pairs enter the test."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "On a basis state with no population at the original reference, every initial-reference interference probability is phase blind. The trace and maximum argument chooses an occupied label even in that case. For dimension one both counts reduce to one.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The imaginary coefficient appears with a minus sign. For a positive reference and x=y>0, the signal has phase −π/4. This checks conjugation independently of the one-argument phase formula.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "A diagonal mixture with two occupied coordinates fails the comparison between the chosen reference and the other occupied label. Empty rows cause no division. A single outer product saturates every pair.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "p. 2, Eqs. (1)–(3), paragraph continuing at the top of the right column": [
+        "c001"
+      ],
+      "p. 2, Eqs. (2)–(3)": [
+        "c002"
+      ],
+      "p. 2, Eqs. (4)–(5) and the visibility formula": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 2, Eqs. (1)–(3), paragraph continuing at the top of the right column — The authors first recover relative amplitudes with a nonzero reference and then select a maximal population to avoid the exceptional case.",
+        "resource": "p. 2, Eqs. (1)–(3), paragraph continuing at the top of the right column — One plus 3(d−1) outcomes suffice when the reference is occupied, d plus 3(d−1) suffice when the reference must be selected."
+      },
+      "c002": {
+        "math": "p. 2, Eqs. (2)–(3) — The paper combines the three differences into √2 times one density entry and divides by the positive real reference amplitude."
+      },
+      "c003": {
+        "math": "p. 2, Eqs. (4)–(5) and the visibility formula — Purity is equivalent to saturation on the d−1 reference pairs and hence also on every pair.",
+        "resource": "p. 2, Eqs. (4)–(5) and the visibility formula — The authors explicitly reuse the 4d−3 data to check d−1 equalities without measuring other coherences."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "p. 2, both columns, especially the paragraph spanning Eq. (3) and the choice of reference",
+    "disposition": "removed the fictitious fixed-projector requirement and proved the two stated readout budgets and the purity test",
+    "reason": "The text measures the canonical basis first and redefines the reference to maximize its population. The old review had treated a fixed measurement as a universal remedy for zero amplitude. The threshold in Fig. 4 concerns averages over white-noise simulations. It does not supply a universal fidelity bound or finite-shot confidence level."
+  },
+  "library_commit": "8625c85e538a09e2f26daafdada668ff3f8d9661"
+}

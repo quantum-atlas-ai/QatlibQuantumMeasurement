@@ -1,0 +1,208 @@
+{
+  "paper_id": "FiveBasesPure14",
+  "source_sha256": "2f21dd5e81e49c9b22172a356917329558c44b06471e55e7386a3cdcc2b77638",
+  "dimensions": {
+    "math": {
+      "target": "Quadrature extraction, the two product formulas, the claimed exceptional set, canonical support selection and the purity test.",
+      "boundary": "All four families are orthonormal and read out the consecutive coherences. The printed conversion in Eq. (5) has a scale and orientation issue. The closed products are correct for the actual coherences with a known initial amplitude. Normalization alone leaves an ambiguity. A canonical measurement removes it, and restricting the chain to the occupied subspace makes the purity test sufficient.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.setting_orthonormal": {
+              "coverage": "partial_support",
+              "note": "Orthonormality of all n vectors for each matching and each unit phase. The uncovered coordinate remains a canonical vector."
+            },
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.four_readouts": {
+              "coverage": "partial_support",
+              "note": "Equality of the probabilities in the two parities and two quadratures forces equality of every consecutive matrix entry."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.product_eq6": {
+              "coverage": "full",
+              "note": "Both even and odd formulas follow from the true complex products, with a nonvanishing requirement on the preceding amplitudes only."
+            },
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.eq5_amplitude": {
+              "coverage": "partial_support",
+              "note": "The one-step conjugate quotient follows from a nonzero predecessor."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.occupied_subspace": {
+              "coverage": "partial_support",
+              "note": "The canonical probabilities of a trace-one state give a nonempty, duplicate-free enumeration of the support."
+            },
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.five_bases_unique": {
+              "coverage": "full",
+              "note": "Equality of the canonical data and of the four settings on the selected support forces any positive competitor to equal the pure target."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.support_purity": {
+              "coverage": "restricted",
+              "note": "Saturation along the consecutive pairs of the occupied subspace is necessary and sufficient. The equivalence needs occupied intermediate coordinates."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The comparison on p. 1 counts settings in each dimension. No separate statistical convergence rate is derived in the experimental section."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The five choices are measurement bases. The optical apparatus implements them without claiming a gate count or a circuit decomposition theorem."
+    },
+    "resource": {
+      "target": "Four alternating bases for adjacent coherence data, their proposed generic uniqueness and the adaptive five-basis protocol.",
+      "boundary": "All consecutive pairs are measured in the four settings. An explicit full-support example defeats the printed exceptional-set description. Measuring the canonical basis first and the four bases in the occupied subspace always suffices. A statement about the measure of all exceptions is not established here.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.setting_orthonormal": {
+              "coverage": "partial_support",
+              "note": "Orthonormality of all n vectors for each matching and each unit phase. The uncovered coordinate remains a canonical vector."
+            },
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.four_readouts": {
+              "coverage": "partial_support",
+              "note": "Equality of the probabilities in the two parities and two quadratures forces equality of every consecutive matrix entry."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.occupied_subspace": {
+              "coverage": "partial_support",
+              "note": "The canonical probabilities of a trace-one state give a nonempty, duplicate-free enumeration of the support."
+            },
+            "QatlibQuantumMeasurement.Papers.FiveBasesPure14.five_bases_unique": {
+              "coverage": "full",
+              "note": "Equality of the canonical data and of the four settings on the selected support forces any positive competitor to equal the pure target."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Check both parities of n, the closing pair in even dimension and the uncovered coordinate in odd dimension. For the equal four-component state the prefactor in Eq. (5) gives the wrong answer. With a relative phase i, Eq. (3) also reverses the ordered product.",
+        "errata": [
+          "e001",
+          "e004",
+          "e005"
+        ]
+      },
+      "c002": {
+        "test": "At m=0 the products are empty. At m=1 the even output cancels c₀ and its neighbor using Λ₁*/Λ₀. A preceding zero makes the corresponding step singular.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Two full-support amplitude vectors with entries 1/10 and 7/10 alternating give identical probabilities in the four bases but different first populations. This refutes the stated scope of the exceptions. It leaves the weaker almost-everywhere question distinct.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "If the support has one element there are no edges. If two occupied coordinates are separated by zeros, placing them next to each other in the reduced ordering restores the missing edge. The proof also covers strictly positive populations.",
+        "errata": []
+      },
+      "c005": {
+        "test": "The diagonal state with half of the mass at each of 0 and 2 passes every cyclic neighboring equality. Restricting to the measured support instead makes the argument valid.",
+        "errata": [
+          "e003"
+        ]
+      }
+    },
+    "contributions": {
+      "p. 2, Eqs. (2)–(5), Table I and the description of the four bases": [
+        "c001"
+      ],
+      "p. 2, Eqs. (5)–(6)": [
+        "c002"
+      ],
+      "p. 2, paragraph after Eq. (6) through the description of Ω": [
+        "c003"
+      ],
+      "p. 2, paragraph introducing the fifth basis and the purity test": [
+        "c004"
+      ],
+      "p. 2, last full paragraph on purity in the right column": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 2, Eqs. (2)–(5), Table I and the description of the four bases — The two eigenprojector differences in each block are used to compute Λ and the consecutive amplitude product.",
+        "resource": "p. 2, Eqs. (2)–(5), Table I and the description of the four bases — Four projective settings grouped by parity and generator measure the required pairs."
+      },
+      "c002": {
+        "math": "p. 2, Eqs. (5)–(6) — The even and odd products in Eq. (6) solve the recursion when the adjacent products and a real initial amplitude are given."
+      },
+      "c003": {
+        "math": "p. 2, paragraph after Eq. (6) through the description of Ω — Normalization is said to determine c₀ outside the stated zero cases.",
+        "resource": "p. 2, paragraph after Eq. (6) through the description of Ω — The authors credit four bases with informational completeness outside Ω, which they describe in terms of vanishing coefficients."
+      },
+      "c004": {
+        "math": "p. 2, paragraph introducing the fifth basis and the purity test — The canonical measurement determines the occupied subspace and a starting modulus for the reconstruction there.",
+        "resource": "p. 2, paragraph introducing the fifth basis and the purity test — The authors assert that one canonical and four subsequent bases suffice for all pure states."
+      },
+      "c005": {
+        "math": "p. 2, last full paragraph on purity in the right column — The all-pairs equality characterizes purity, and the paper proposes the nearest-neighbor equalities as a sufficient test."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004",
+    "e005"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "p. 2, Eqs. (2)–(6), Table I, paragraphs on Ω, the fifth basis and purity",
+    "disposition": "proved the alternating settings, the conditional product solution and the adaptive five-basis reconstruction. Kept the four-basis uniqueness assertion separate",
+    "reason": "The previous resource assessment did not distinguish the strong four-setting assertion from the adaptive five-setting one. The authors explicitly state both and give a purity test. The experimental visibility calibration and efficiency plots are not additional original guarantees. No circuit or statistical rate is inferred."
+  },
+  "library_commit": "8625c85e538a09e2f26daafdada668ff3f8d9661"
+}

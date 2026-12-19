@@ -19,19 +19,29 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2, Eqs. (1)–(4) and fixed-projector construction",
-      "statement": "Recover reference-to-coordinate coherences from the three shifted interference probabilities and formalize how the additional fixed projector resolves the exceptional branch.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "p. 2, Eqs. (1)–(3), paragraph continuing at the top of the right column",
+      "statement": "With a nonzero reference the reference population and three shifted interference probabilities per other coordinate determine a pure state from 3d−2 outcomes. Measuring the canonical basis first and choosing a coordinate of maximal population as reference extends the procedure to every pure state with 4d−3 outcomes."
     },
     {
       "id": "c002",
-      "locator": "PDF p. 2, Eqs. (2)–(3)",
-      "statement": "For the three phase-shifted probabilities and a real nonzero reference coefficient, dividing the complex difference (p₁ − p₂) + i(p₃ − p₂) by the product of √2 and the reference coefficient recovers the conjugate of the target coefficient.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 2, Eqs. (2)–(3)",
+      "statement": "The normalized superpositions at the three phases give the complex difference (p₁−p₂)+i(p₃−p₂)=√2 c₀ cₖ* for real reference c₀. Division by √2 c₀ recovers the conjugate coefficient for c₀≠0."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "p. 2, Eqs. (4)–(5) and the visibility formula",
+      "statement": "The very same 4d−3 outcomes certify purity. For a positive density matrix and a nonzero reference, equality of squared coherence and population product on its d−1 incident pairs suffices and is necessary, just as for the all-pairs test."
     }
   ],
   "theorem_bindings": [
@@ -40,14 +50,14 @@
       "claims": [
         "c002"
       ],
-      "note": "theorem eq3Signal_eq : ∀ (a x y : ℝ),\n  QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal a x y =\n    ↑QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo * ↑a * (↑x - ↑y * Complex.I)"
+      "note": "The scalar combination equals √2 a times the conjugate of x+iy."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal_div",
       "claims": [
         "c002"
       ],
-      "note": "theorem eq3Signal_div : ∀ (a x y : ℝ),\n  a ≠ 0 →\n    QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal a x y /\n        (↑QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo * ↑a) =\n      ↑x - ↑y * Complex.I"
+      "note": "For a nonzero real reference, division by √2 a yields x−iy."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.bandRho_band",
@@ -210,6 +220,41 @@
       "claims": [],
       "supplemental": "s027",
       "note": "theorem wernerPurity_eq : ∀ (d lam : ℝ),\n  d ≠ 0 → QatlibQuantumMeasurement.Papers.FourDMin3P19.wernerPurity d lam = (d - 1) / d * (lam - 1) ^ 2 + 1 / d"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.fixed_reference",
+      "claims": [
+        "c001"
+      ],
+      "note": "Given the chosen nonzero population, equality of the 3(d−1) interference probabilities implies equality of pure density matrices. The theorem includes the first count."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.choose_reference",
+      "claims": [
+        "c001"
+      ],
+      "note": "A trace-one matrix has an occupied coordinate attaining the largest real diagonal entry. The canonical measurement supplies these populations."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.adaptive_reconstruction",
+      "claims": [
+        "c001"
+      ],
+      "note": "For every pure input the selected reference and the 4d−3 data identify it, even among positive competitors with the same data."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.three_projectors",
+      "claims": [
+        "c002"
+      ],
+      "note": "The Born expectations in the normalized pair vectors at phases π/4, 3π/4 and 5π/4 combine to √2 times Aᵣⱼ."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.purity_from_settings",
+      "claims": [
+        "c003"
+      ],
+      "note": "The norm square of the unscaled three-outcome signal equals twice the population product for every nonreference label if and only if the positive density is pure. No other pairs enter the test."
     }
   ],
   "supplemental_results": [
@@ -403,43 +448,133 @@
       ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "The index list starting with 0,2 omits 1 and repeats the reference. The later phase list repeats π/2.",
+      "source": {
+        "locator": "p. 2, preceding Eq. (2) and the phase list below Eq. (5)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1903.05709v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Eq. (2) requires k distinct from the reference and its phase formula gives π/4, 3π/4, 5π/4. There are d−1 such indices. These choices give Eq. (3) and agree with the stated count."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "The quoted arctangent does not in general recover the coefficient phase. The complex formula in Eq. (3) is valid.",
+      "source": {
+        "locator": "p. 2, right column, one-argument arctangent after Eq. (5)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1903.05709v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With c₀=1/√2 and c₁=(1+i)/2, the state is normalized. Eq. (3) gives signal (1−i)/2, so the quoted ratio gives −π/4 instead of π/4. The ratio also loses quadrant information. Use minus the argument of the signal for positive reference and nonzero coefficient. Empty coordinates require no phase."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Recover reference-to-coordinate coherences from the three shifted interference probabilities and formalize how the additional fixed projector resolves the exceptional branch.",
-      "boundary": "The three-phase inversion assumes a nonzero reference coefficient. A proof for the fixed measurement set at the exceptional zero-reference branch remains open.",
+      "rank": "A",
+      "target": "Three normalized interference projectors recover a complex coherence. The chosen reference gives reconstruction and purity certification.",
+      "boundary": "The proofs allow all dimensions and arbitrary patterns of zeros. The fixed-reference version requires a nonzero reference population. Division in Eq. (3) recovers the complex coefficient after conjugation. The later one-argument arctangent shortcut needs the phase convention and quadrant correction in e002.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal_eq",
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.adaptive_reconstruction",
+          "coverage": "full",
+          "note": "For every pure input the selected reference and the 4d−3 data identify it, even among positive competitors with the same data."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.choose_reference",
           "coverage": "partial_support",
-          "note": "theorem eq3Signal_eq : ∀ (a x y : ℝ),\n  QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal a x y =\n    ↑QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo * ↑a * (↑x - ↑y * Complex.I)"
+          "note": "A trace-one matrix has an occupied coordinate attaining the largest real diagonal entry. The canonical measurement supplies these populations."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal_div",
-          "coverage": "partial_support",
-          "note": "theorem eq3Signal_div : ∀ (a x y : ℝ),\n  a ≠ 0 →\n    QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal a x y /\n        (↑QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo * ↑a) =\n      ↑x - ↑y * Complex.I"
+          "coverage": "full",
+          "note": "For a nonzero real reference, division by √2 a yields x−iy."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.eq3Signal_eq",
+          "coverage": "full",
+          "note": "The scalar combination equals √2 a times the conjugate of x+iy."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.fixed_reference",
+          "coverage": "full",
+          "note": "Given the chosen nonzero population, equality of the 3(d−1) interference probabilities implies equality of pure density matrices. The theorem includes the first count."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.purity_from_settings",
+          "coverage": "full",
+          "note": "The norm square of the unscaled three-outcome signal equals twice the population product for every nonreference label if and only if the positive density is pure. No other pairs enter the test."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.three_projectors",
+          "coverage": "full",
+          "note": "The Born expectations in the normalized pair vectors at phases π/4, 3π/4 and 5π/4 combine to √2 times Aᵣⱼ."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected obligation concerns a finite algebraic, probabilistic, or measure-theoretic relation at fixed inputs."
+      "reason": "The exact finite counts are the claimed resource results. The curves in Figs. 3–4 describe finite simulations with a detector model."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected obligation concerns a mathematical measurement model without a gate-level circuit assertion."
+      "reason": "The two optical modules in Figs. 1–2 implement the experiment. The paper gives no gate synthesis or circuit complexity guarantee."
     },
     "resource": {
-      "rank": "D",
-      "target": "Informational sufficiency of the proposed fixed 4d − 3 measurement outcomes for every pure state.",
-      "boundary": "The registered statements establish the finite model properties described in the mathematical assessment. The corresponding guarantee in this dimension remains open."
+      "rank": "A",
+      "target": "The distinct 3d−2 and adaptive 4d−3 outcome counts and reuse of the data for purity.",
+      "boundary": "With the reference fixed and occupied, one reference population suffices. In the universal version the d canonical probabilities determine the reference before taking the other 3(d−1) outcomes. No additional setting for the d−1 purity comparisons is required.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.adaptive_reconstruction",
+          "coverage": "full",
+          "note": "For every pure input the selected reference and the 4d−3 data identify it, even among positive competitors with the same data."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.choose_reference",
+          "coverage": "partial_support",
+          "note": "A trace-one matrix has an occupied coordinate attaining the largest real diagonal entry. The canonical measurement supplies these populations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.fixed_reference",
+          "coverage": "full",
+          "note": "Given the chosen nonzero population, equality of the 3(d−1) interference probabilities implies equality of pure density matrices. The theorem includes the first count."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourDMin3P19.purity_from_settings",
+          "coverage": "full",
+          "note": "The norm square of the unscaled three-outcome signal equals twice the population product for every nonreference label if and only if the positive density is pure. No other pairs enter the test."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
-    "note": "The three-phase inversion assumes a nonzero reference coefficient. A proof for the fixed measurement set at the exceptional zero-reference branch remains open."
-  }
+    "library_commit": "8625c85e538a09e2f26daafdada668ff3f8d9661"
+  },
+  "summary": "A canonical population measurement chooses an occupied reference. Three interference probabilities per remaining label recover its coherences. The same 4d−3 outcomes identify every pure state and test purity of positive inputs."
 }

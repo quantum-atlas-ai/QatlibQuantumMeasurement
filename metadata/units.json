@@ -1,4 +1,13 @@
 {
+  "Coherence": {
+    "domains": [
+      "information-metrology",
+      "linear-algebra"
+    ],
+    "file": "metadata/units/Concepts/Coherence.json",
+    "level": "Concepts",
+    "title": "Two-coordinate coherence measurements"
+  },
   "DualFrame": {
     "domains": [
       "information-metrology",

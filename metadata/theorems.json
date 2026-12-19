@@ -8501,6 +8501,42 @@
     "statement": "theorem tv_triangle : ∀ {ι : Type u_1} [inst : Fintype ι] (p q r : ι → ℝ),\n  QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv p r ≤\n    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv p q +\n      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv q r",
     "statement_sha256": "4e84c08f96778a85cd6112338a385ad7f9fbd99e65b5b15e490da98d013fc3be"
   },
+  "QatlibQuantumMeasurement.Concepts.Coherence.Pure.saturates": {
+    "file": "QatlibQuantumMeasurement/Concepts/CoherenceReadout.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.CoherenceReadout",
+    "note": "Every pair saturates the coherence bound for a pure state.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem saturates : ∀ {ι : Type u_1} {A : Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Concepts.Coherence.Pure A → ∀ (i j : ι), A j i * A i j = A i i * A j j",
+    "statement_sha256": "0e7a2f7217517553aa54acf1434957b650e55cc36d98f23377f0384003fab408"
+  },
+  "QatlibQuantumMeasurement.Concepts.Coherence.columns": {
+    "file": "QatlibQuantumMeasurement/Concepts/CoherenceReadout.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.CoherenceReadout",
+    "note": "Vanishing of the two-by-two principal minor makes the corresponding\ncolumns dependent. Positivity rules out couplings to other coordinates.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem columns : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℂ},\n  A.PosSemidef → ∀ {i j : ι}, A j i * A i j = A i i * A j j → ∀ (l : ι), A l j * A i i = A l i * A i j",
+    "statement_sha256": "3ae1815f5739ff92a4b54f8a967c976adb831e5de0918aa5eb80ad21fd76fa24"
+  },
+  "QatlibQuantumMeasurement.Concepts.Coherence.readout_eq": {
+    "file": "QatlibQuantumMeasurement/Concepts/CoherenceReadout.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.CoherenceReadout",
+    "note": "The phase-dependent part of the expectation is a real quadrature.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem readout_eq : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ) (i j : ι) {z : ℂ},\n  star z * z = 1 →\n    QatlibQuantumMeasurement.Concepts.Coherence.readout A i j z = (A i i + A j j + z * A i j + star z * A j i) / 2",
+    "statement_sha256": "00506b9d4e17f1b50233a46bdfa556010aadbfad22e45f520515cc02aabf3bb4"
+  },
+  "QatlibQuantumMeasurement.Concepts.Coherence.reference_iff": {
+    "file": "QatlibQuantumMeasurement/Concepts/CoherenceReadout.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.CoherenceReadout",
+    "note": "The all-column reconstruction from a nonzero reference row gives an\nouter product without assuming that the tested state is pure.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem reference_iff : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℂ},\n  A.PosSemidef →\n    ∀ {i : ι},\n      A i i ≠ 0 →\n        (QatlibQuantumMeasurement.Concepts.Coherence.Pure A ↔ ∀ (j : ι), j ≠ i → A j i * A i j = A i i * A j j)",
+    "statement_sha256": "c0897f9f6aa8e6348605f2cc6ea1b275959e2d752beff775b8a344f9e90bc1c2"
+  },
   "QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb_add": {
     "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
     "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
@@ -40165,6 +40201,68 @@
     "statement": "theorem eq5_modulus : ∀ {c d lam : ℂ}, 2 * c * star d = lam → lam * star lam = 4 * (c * star c) * (d * star d)",
     "statement_sha256": "2136ff23e48c14fc83bb4a46cdf12b9e5a8f5cf1da77d7a07e919c159f3e2c8b"
   },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.eq5_scale_fails": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/ReadoutTests.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.ReadoutTests",
+    "note": "Even with real amplitudes, the factor in Eq. (5) is incompatible\nwith normalized Born probabilities. All four coordinates are occupied.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FiveBasesPure14",
+        "supplemental": "s030"
+      }
+    ],
+    "statement": "theorem eq5_scale_fails : ∃ c,\n  QatlibQuantumMeasurement.Papers.FiveBasesPure14.tr\n        (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c) =\n      1 ∧\n    QatlibQuantumMeasurement.Papers.FiveBasesPure14.Lambda 4\n        (QatlibQuantumMeasurement.Concepts.Coherence.readout\n            (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c) 0 1 1).re\n        (QatlibQuantumMeasurement.Concepts.Coherence.readout\n            (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c) 0 1 (-1)).re\n        (QatlibQuantumMeasurement.Concepts.Coherence.readout\n            (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c) 0 1 Complex.I).re\n        (QatlibQuantumMeasurement.Concepts.Coherence.readout\n            (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c) 0 1 (-Complex.I)).re ≠\n      2 * c 0 * star (c 1)",
+    "statement_sha256": "f5a68b0ef00ac418095296ad7250717108224839f756d736fe51eff8e0db2645"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.five_bases_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/SupportChain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.SupportChain",
+    "note": "The four bases after support selection identify a pure state among\nall positive estimates agreeing with the first basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FiveBasesPure14"
+      }
+    ],
+    "statement": "theorem five_bases_unique : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℂ} {n : ℕ},\n  A.PosSemidef →\n    QatlibQuantumMeasurement.Concepts.Coherence.Pure A →\n      B.PosSemidef →\n        (∀ (j : ι), A j j = B j j) →\n          ∀ {e : Fin (n + 1) → ι},\n            (∀ (j : ι), A j j ≠ 0 ↔ ∃ k, e k = j) →\n              QatlibQuantumMeasurement.Papers.FiveBasesPure14.SameFour (A.submatrix e e) (B.submatrix e e) → A = B",
+    "statement_sha256": "0bb16c6a62155f652ebbc348ea53547767afc31f871341dfcbd7e695ada2304d"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.four_readouts": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/Interleaved.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.Interleaved",
+    "note": "Every consecutive pair is present in the four settings. No numerical\nfactor depending on the dimension occurs in this inversion.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FiveBasesPure14"
+      }
+    ],
+    "statement": "theorem four_readouts : ∀ {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.FiveBasesPure14.SameFour A B → ∀ {i j : Fin n}, ↑i + 1 = ↑j → A i j = B i j",
+    "statement_sha256": "3ffed0277e549392621acad5b3e88de430dea9ae2f0f11cf916c1835d2675cb5"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.full_support_ambiguity": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/ReadoutTests.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.ReadoutTests",
+    "note": "Two normalized, everywhere nonzero states with distinct populations\nagree on *all outcomes* of the four bases, including the closing edge.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FiveBasesPure14",
+        "supplemental": "s031"
+      }
+    ],
+    "statement": "theorem full_support_ambiguity : ∃ c d,\n  QatlibQuantumMeasurement.Papers.FiveBasesPure14.tr\n        (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c) =\n      1 ∧\n    QatlibQuantumMeasurement.Papers.FiveBasesPure14.tr\n          (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix d) =\n        1 ∧\n      (∀ (i : Fin 4), c i ≠ 0 ∧ d i ≠ 0) ∧\n        QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c 0 0 ≠\n            QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix d 0 0 ∧\n          QatlibQuantumMeasurement.Papers.FiveBasesPure14.SameFour\n            (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c)\n            (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix d)",
+    "statement_sha256": "efef5d147bb0b3a8d1e6b246c8e629e3caea1326c36a6ff8ca98f083aa6d108c"
+  },
   "QatlibQuantumMeasurement.Papers.FiveBasesPure14.gellMann_coherence_combination": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/PureStateBases.lean",
     "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases",
@@ -40239,6 +40337,38 @@
     ],
     "statement": "theorem normalization_determines_c0 : ∀ (c0 c1 lam0 : ℂ),\n  c0 * star c0 + c1 * star c1 = 1 →\n    2 * c0 * star c1 = lam0 → 4 * (c0 * star c0) * (c0 * star c0) - 4 * (c0 * star c0) + lam0 * star lam0 = 0",
     "statement_sha256": "91ff0ce0ac495d5b58979bac4a29f16c1112a242deb096f1f951141a6899d107"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.occupied_subspace": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/SupportChain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.SupportChain",
+    "note": "The support used in the protocol can always be indexed as a nonempty\nlist without repetitions, determined by the canonical probabilities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FiveBasesPure14"
+      }
+    ],
+    "statement": "theorem occupied_subspace : ∀ {ι : Type u_1} [inst : Fintype ι] {A : Matrix ι ι ℂ},\n  A.trace = 1 → ∃ m e, Function.Injective e ∧ ∀ (j : ι), A j j ≠ 0 ↔ ∃ k, e k = j",
+    "statement_sha256": "0dfd48f797fb6c2690ec704e58d00d816823336a79f1f6344cc8c34ecaef58ea"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.product_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/Products.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.Products",
+    "note": "Both parities of the closed product formula, under nonvanishing of\nonly the preceding amplitudes. The case m=0 includes the starting step.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBasesPure14"
+      }
+    ],
+    "statement": "theorem product_eq6 : ∀ {c lam : ℕ → ℂ} (m : ℕ),\n  star (c 0) = c 0 →\n    (∀ k ≤ 2 * m, 2 * c k * star (c (k + 1)) = lam k) →\n      (∀ k ≤ 2 * m, c k ≠ 0) →\n        c (2 * m) = c 0 * ∏ i ∈ Finset.range m, star (lam (2 * i + 1)) / lam (2 * i) ∧\n          c (2 * m + 1) = star (lam 0) / (2 * c 0) * ∏ i ∈ Finset.range m, star (lam (2 * i + 2)) / lam (2 * i + 1)",
+    "statement_sha256": "7087076150e8f1692778bc4c8634728e7d6dda5be281f6f0978b3985b53c6e1c"
   },
   "QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix_mul_ketBra_tr": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/PureStateBases.lean",
@@ -40315,6 +40445,21 @@
     "statement": "theorem purity_criterion : ∀ {d : ℕ} (c : Fin d → ℂ) (k l : Fin d),\n  QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c k l *\n      star (QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c k l) =\n    QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c k k *\n      QatlibQuantumMeasurement.Papers.FiveBasesPure14.pureStateMatrix c l l",
     "statement_sha256": "a9d6d8436f2a7e2dbadafc882db9fb161512c70efb49d4317051b97f9d2607eb"
   },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.quadratures": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/Interleaved.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.Interleaved",
+    "note": "The **two** probability differences directly expose the complex\ncoherence. The sign corresponds to the ordered matrix entry Aᵢⱼ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FiveBasesPure14",
+        "supplemental": "s029"
+      }
+    ],
+    "statement": "theorem quadratures : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (i j : Fin n),\n  QatlibQuantumMeasurement.Concepts.Coherence.readout A i j 1 -\n        QatlibQuantumMeasurement.Concepts.Coherence.readout A i j (-1) -\n      Complex.I *\n        (QatlibQuantumMeasurement.Concepts.Coherence.readout A i j Complex.I -\n          QatlibQuantumMeasurement.Concepts.Coherence.readout A i j (-Complex.I)) =\n    2 * A i j",
+    "statement_sha256": "11927a8435815243fc33ac0f2da858a7651e70519172ed295061809613e956b6"
+  },
   "QatlibQuantumMeasurement.Papers.FiveBasesPure14.reconstructedAmplitude_spec": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/PureStateBases.lean",
     "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases",
@@ -40360,6 +40505,22 @@
     "statement": "theorem reconstructedAmplitude_zero : ∀ (lam : ℕ → ℂ) (c0 : ℂ), QatlibQuantumMeasurement.Papers.FiveBasesPure14.reconstructedAmplitude lam c0 0 = c0",
     "statement_sha256": "35b390db3ec0a290c466f520eae181b337e090771deb501d783c899dd2141b71"
   },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.setting_orthonormal": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/Interleaved.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.Interleaved",
+    "note": "Each setting is orthonormal. The list has exactly n members in\ndimension n, equivalently the square change of coordinates is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FiveBasesPure14"
+      }
+    ],
+    "statement": "theorem setting_orthonormal : ∀ {n : ℕ} (s : Fin 2) {z : ℂ},\n  star z * z = 1 →\n    ∀ (i j : Fin n),\n      star (QatlibQuantumMeasurement.Papers.FiveBasesPure14.basisVector s z i) ⬝ᵥ\n          QatlibQuantumMeasurement.Papers.FiveBasesPure14.basisVector s z j =\n        if i = j then 1 else 0",
+    "statement_sha256": "afefd2dc989c108804bfd31aefe5a87cb14e09ecb8db884588ae25f13daa793a"
+  },
   "QatlibQuantumMeasurement.Papers.FiveBasesPure14.single_zero_normalization": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/PureStateBases.lean",
     "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases",
@@ -40389,6 +40550,22 @@
     ],
     "statement": "theorem step_spec : ∀ (lam z : ℂ), z ≠ 0 → 2 * z * star (star lam / (2 * star z)) = lam",
     "statement_sha256": "d6fa9a0e46ba8154e7aba8ef17c2fadf879efa2ec2a3ef4761a65a7463ce77d7"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.support_purity": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/SupportChain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.SupportChain",
+    "note": "Adjacent saturation suffices *on the occupied chain*, including\nsingleton support. This is where the canonical measurement matters.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "FiveBasesPure14"
+      }
+    ],
+    "statement": "theorem support_purity : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℂ} {n : ℕ},\n  A.PosSemidef →\n    ∀ {e : Fin (n + 1) → ι},\n      (∀ (j : ι), A j j ≠ 0 ↔ ∃ k, e k = j) →\n        (QatlibQuantumMeasurement.Concepts.Coherence.Pure A ↔\n          ∀ (k : Fin n),\n            A (e k.succ) (e k.castSucc) * A (e k.castSucc) (e k.succ) =\n              A (e k.castSucc) (e k.castSucc) * A (e k.succ) (e k.succ))",
+    "statement_sha256": "8b9a31a411d2d39d7adca0c9907b9f62003997aecc6dfeb92194eb7de59702e9"
   },
   "QatlibQuantumMeasurement.Papers.FiveBasesPure14.tr_add": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/PureStateBases.lean",
@@ -40510,6 +40687,37 @@
     "statement": "theorem visibility_solve : ∀ (lam V : ℝ), V = (4 - 4 * lam) / (4 - 3 * lam) → 4 - 3 * lam ≠ 0 → 4 - 3 * V ≠ 0 → lam = (4 - 4 * V) / (4 - 3 * V)",
     "statement_sha256": "bb6a8da849dce73ae16eb0e3787637176ecbf904712dbe854bdf140a690e9a42"
   },
+  "QatlibQuantumMeasurement.Papers.FiveBasesPure14.zero_gap_mixture": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/ReadoutTests.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBasesPure14.ReadoutTests",
+    "note": "The diagonal mixture of labels 0 and 2 passes all nearest-neighbour\ntests, even if the closing edge is included.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FiveBasesPure14",
+        "supplemental": "s032"
+      }
+    ],
+    "statement": "theorem zero_gap_mixture : ∃ A,\n  A.PosSemidef ∧\n    A.trace = 1 ∧\n      (∀ (i : Fin 4), A (i + 1) i * A i (i + 1) = A i i * A (i + 1) (i + 1)) ∧\n        ¬QatlibQuantumMeasurement.Concepts.Coherence.Pure A",
+    "statement_sha256": "1a5682d5945bfb006f3058ebe756d29191bf549917734d576c5331324f45bda1"
+  },
+  "QatlibQuantumMeasurement.Papers.FourDMin3P19.adaptive_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/Polarization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization",
+    "note": "The universal adaptive protocol and its outcome count. For the selected\nreference the data identify a pure target even among positive inputs.\nPurity of the competing state follows from the measured equalities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourDMin3P19"
+      }
+    ],
+    "statement": "theorem adaptive_reconstruction : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ} [Nonempty ι],\n  A.PosSemidef →\n    A.trace = 1 →\n      QatlibQuantumMeasurement.Concepts.Coherence.Pure A →\n        ∃ r,\n          (∀ (i : ι), (A i i).re ≤ (A r r).re) ∧\n            Fintype.card ι + 3 * (Fintype.card ι - 1) = 4 * Fintype.card ι - 3 ∧\n              ∀ (B : Matrix ι ι ℂ),\n                B.PosSemidef →\n                  (∀ (i : ι), A i i = B i i) →\n                    (∀ (j : ι),\n                        j ≠ r →\n                          ∀\n                            z ∈\n                              {QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseOne,\n                                QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseTwo,\n                                QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseThree},\n                            QatlibQuantumMeasurement.Concepts.Coherence.readout A r j z =\n                              QatlibQuantumMeasurement.Concepts.Coherence.readout B r j z) →\n                      A = B",
+    "statement_sha256": "f082e92938d8372919ef901272b60359ecae1df2446eaee20cbdb116ef70fea3"
+  },
   "QatlibQuantumMeasurement.Papers.FourDMin3P19.bandRho_band": {
     "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/BandedTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography",
@@ -40539,6 +40747,22 @@
     ],
     "statement": "theorem bandRho_purity : ∀ {d : ℕ} (m : Fin d → ℝ) (u : Fin d → ℂ),\n  (∀ (j : Fin d), Complex.normSq (u j) = 1) →\n    ∀ (k l : Fin d), Complex.normSq (QatlibQuantumMeasurement.Papers.FourDMin3P19.bandRho m u k l) = m k ^ 2 * m l ^ 2",
     "statement_sha256": "f2157adef6c4f040a3fdc603f0135761e5d45273938846fae079a2091608cd52"
+  },
+  "QatlibQuantumMeasurement.Papers.FourDMin3P19.choose_reference": {
+    "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/Polarization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization",
+    "note": "The canonical measurement has a strictly positive largest population\non every trace-one input, including ones with zero first coordinate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourDMin3P19"
+      }
+    ],
+    "statement": "theorem choose_reference : ∀ {ι : Type u_1} [inst : Fintype ι] {A : Matrix ι ι ℂ} [Nonempty ι],\n  A.trace = 1 → ∃ r, A r r ≠ 0 ∧ ∀ (i : ι), (A i i).re ≤ (A r r).re",
+    "statement_sha256": "77e87d34346b76271af4ae0cf82d073d82dcd227bfe11816e5407453f7444220"
   },
   "QatlibQuantumMeasurement.Papers.FourDMin3P19.coefficient_uniqueness": {
     "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/BandedTomography.lean",
@@ -40646,6 +40870,22 @@
     ],
     "statement": "theorem expectedCounts_nonneg : ∀ {N mu p lam : ℝ},\n  0 ≤ N → 0 ≤ mu → 0 ≤ p → 0 ≤ lam → 0 ≤ QatlibQuantumMeasurement.Papers.FourDMin3P19.expectedCounts N mu p lam",
     "statement_sha256": "6f7a76c23321f09d22474ad16e0ee7d475614fa5371a910a6a4ea0576bdbcc6e"
+  },
+  "QatlibQuantumMeasurement.Papers.FourDMin3P19.fixed_reference": {
+    "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/Polarization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization",
+    "note": "A fixed nonzero reference, its population and the three outcomes at\neach of the other coordinates uniquely determine the pure density.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourDMin3P19"
+      }
+    ],
+    "statement": "theorem fixed_reference : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A B : Matrix ι ι ℂ},\n  A.PosSemidef →\n    B.PosSemidef →\n      QatlibQuantumMeasurement.Concepts.Coherence.Pure A →\n        QatlibQuantumMeasurement.Concepts.Coherence.Pure B →\n          ∀ {r : ι},\n            A r r ≠ 0 →\n              A r r = B r r →\n                (∀ (j : ι),\n                    j ≠ r →\n                      ∀\n                        z ∈\n                          {QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseOne,\n                            QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseTwo,\n                            QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseThree},\n                        QatlibQuantumMeasurement.Concepts.Coherence.readout A r j z =\n                          QatlibQuantumMeasurement.Concepts.Coherence.readout B r j z) →\n                  A = B ∧ 1 + 3 * (Fintype.card ι - 1) = 3 * Fintype.card ι - 2",
+    "statement_sha256": "05bbbf82bc8c53ae54d2069e4e712909208f73e769b16dbd7cec48bc8a6424a1"
   },
   "QatlibQuantumMeasurement.Papers.FourDMin3P19.measurement_budget": {
     "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/BandedTomography.lean",
@@ -40872,6 +41112,22 @@
     "statement": "theorem pure_state_uniqueness : ∀ {d : ℕ} (a : ℝ),\n  0 < a →\n    ∀ (x y x' y' : Fin d → ℝ),\n      (∀ (k : Fin d),\n          QatlibQuantumMeasurement.Papers.FourDMin3P19.psiProb1 a (x k) (y k) =\n            QatlibQuantumMeasurement.Papers.FourDMin3P19.psiProb1 a (x' k) (y' k)) →\n        (∀ (k : Fin d),\n            QatlibQuantumMeasurement.Papers.FourDMin3P19.psiProb2 a (x k) (y k) =\n              QatlibQuantumMeasurement.Papers.FourDMin3P19.psiProb2 a (x' k) (y' k)) →\n          (∀ (k : Fin d),\n              QatlibQuantumMeasurement.Papers.FourDMin3P19.psiProb3 a (x k) (y k) =\n                QatlibQuantumMeasurement.Papers.FourDMin3P19.psiProb3 a (x' k) (y' k)) →\n            x = x' ∧ y = y'",
     "statement_sha256": "8ed609737ec8913bba6db49c7fd6d54704a09e6d09bfa43818fef15a3f29e9c1"
   },
+  "QatlibQuantumMeasurement.Papers.FourDMin3P19.purity_from_settings": {
+    "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/Polarization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization",
+    "note": "The visibility from the same three settings, including the diagonal\npopulation product on the right side of the test in Eq. (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FourDMin3P19"
+      }
+    ],
+    "statement": "theorem purity_from_settings : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ},\n  A.PosSemidef →\n    ∀ {r : ι},\n      A r r ≠ 0 →\n        (QatlibQuantumMeasurement.Concepts.Coherence.Pure A ↔\n          ∀ (j : ι),\n            j ≠ r →\n              have s :=\n                QatlibQuantumMeasurement.Concepts.Coherence.readout A r j\n                      QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseOne -\n                    QatlibQuantumMeasurement.Concepts.Coherence.readout A r j\n                      QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseTwo +\n                  Complex.I *\n                    (QatlibQuantumMeasurement.Concepts.Coherence.readout A r j\n                        QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseThree -\n                      QatlibQuantumMeasurement.Concepts.Coherence.readout A r j\n                        QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseTwo);\n              star s * s = 2 * A r r * A j j)",
+    "statement_sha256": "35710fcbc338ced2616dc9dac3230060adbc1eed4c6562ecf1c5fb705dc90ea4"
+  },
   "QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo_ne_zero": {
     "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/BandedTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography",
@@ -40931,6 +41187,22 @@
     ],
     "statement": "theorem sqrtTwo_sq : QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo * QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo = 2",
     "statement_sha256": "72972c6310e5835deb49ea19f9b72a8831ec204d1c553bbebd1e1b66a3699cb2"
+  },
+  "QatlibQuantumMeasurement.Papers.FourDMin3P19.three_projectors": {
+    "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/Polarization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization",
+    "note": "Eq. (3) directly from the normalized Born measurements of Eq. (2).\nThe matrix identity also applies to the mixed inputs of Eq. (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FourDMin3P19"
+      }
+    ],
+    "statement": "theorem three_projectors : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ) (i j : ι),\n  QatlibQuantumMeasurement.Concepts.Coherence.readout A i j QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseOne -\n        QatlibQuantumMeasurement.Concepts.Coherence.readout A i j\n          QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseTwo +\n      Complex.I *\n        (QatlibQuantumMeasurement.Concepts.Coherence.readout A i j\n            QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseThree -\n          QatlibQuantumMeasurement.Concepts.Coherence.readout A i j\n            QatlibQuantumMeasurement.Papers.FourDMin3P19.phaseTwo) =\n    ↑QatlibQuantumMeasurement.Papers.FourDMin3P19.sqrtTwo * A i j",
+    "statement_sha256": "83cdfc697aa3b11b7cd8e1fd810a21700dc262a292b6bb3b9637400d2ff5324c"
   },
   "QatlibQuantumMeasurement.Papers.FourDMin3P19.wernerPurity_eq": {
     "file": "QatlibQuantumMeasurement/Papers/FourDMin3P19/BandedTomography.lean",

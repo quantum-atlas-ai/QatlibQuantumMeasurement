@@ -1866,13 +1866,17 @@
       "A. Delgado"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 5,
     "file": "metadata/papers/FiveBasesPure14.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases"
+      "QatlibQuantumMeasurement.Papers.FiveBasesPure14.Interleaved",
+      "QatlibQuantumMeasurement.Papers.FiveBasesPure14.Products",
+      "QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases",
+      "QatlibQuantumMeasurement.Papers.FiveBasesPure14.ReadoutTests",
+      "QatlibQuantumMeasurement.Papers.FiveBasesPure14.SupportChain"
     ],
-    "supplemental_results": 28,
-    "theorems": 29,
+    "supplemental_results": 32,
+    "theorems": 39,
     "title": "Five measurement bases determine pure quantum states on any dimension",
     "year": "2014"
   },
@@ -1885,13 +1889,14 @@
       "Claudio Iemmi"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "file": "metadata/papers/FourDMin3P19.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography"
+      "QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography",
+      "QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization"
     ],
     "supplemental_results": 27,
-    "theorems": 29,
+    "theorems": 34,
     "title": "A set of 4d − 3 observables to determine any pure qudit state",
     "year": "2019"
   },

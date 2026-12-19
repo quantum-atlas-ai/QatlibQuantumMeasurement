@@ -1,0 +1,16 @@
+{
+  "id": "Coherence",
+  "level": "Concepts",
+  "title": "Two-coordinate coherence measurements",
+  "summary": "Born readout from normalized two-coordinate superpositions, dependence of columns at saturation of the coherence bound, and the reference-row criterion for purity of positive density matrices.",
+  "domains": [
+    "information-metrology",
+    "linear-algebra"
+  ],
+  "modules": [
+    {
+      "module": "QatlibQuantumMeasurement.Concepts.CoherenceReadout",
+      "file": "QatlibQuantumMeasurement/Concepts/CoherenceReadout.lean"
+    }
+  ]
+}
