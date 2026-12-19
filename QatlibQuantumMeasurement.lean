@@ -599,7 +599,12 @@ public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.RankRIPAndNoisyRecovery
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
+public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.Completeness
+public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.Dilation
+public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.Examples
+public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.JointSpectrum
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis
+public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.TraceOptimization
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.BellSDPLocc
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst
 public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
