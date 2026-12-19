@@ -21,6 +21,9 @@ public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
 public import QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
 public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedTomography
+public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.BasisCount
+public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.Support
+public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.Witness
 public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
 public import QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
@@ -161,9 +164,12 @@ public import QatlibQuantumMeasurement.Papers.ExcRing16.FockRingGram
 public import QatlibQuantumMeasurement.Papers.FastOptQST18.ProjectedLeastSquares
 public import QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection
 public import QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex
+public import QatlibQuantumMeasurement.Papers.FerrieMLE18.CrossLikelihood
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity
+public import QatlibQuantumMeasurement.Papers.FerrieMLE18.MixedPosterior
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior
+public import QatlibQuantumMeasurement.Papers.FerrieMLE18.RebitRisk
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior
 public import QatlibQuantumMeasurement.Papers.FewBasisQST20.CoherenceReconstruction
 public import QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound
