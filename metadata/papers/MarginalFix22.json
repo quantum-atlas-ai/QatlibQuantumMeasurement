@@ -14,16 +14,59 @@
     "kind": "paper",
     "version": "v1"
   },
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c006"
+      ],
+      "classification": "boundary",
+      "summary": "Positivity near the full-rank generator does not imply that every nearby input is fixed by the sweep.",
+      "source": {
+        "locator": "Supplemental Material A, p. 8, proof of Proposition 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.14154v1#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Impose the uniform first-qubit marginal around I/4 and perturb the first-qubit probabilities by opposite small amounts while keeping the second qubit uniform. The sweep returns I/4, different from the perturbed input. Continuity guarantees the positive output required by Proposition 9."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c007"
+      ],
+      "classification": "boundary",
+      "summary": "The strict negativity claimed below (19) fails for maximally mixed targets. Alternating signs in (18) also require control of both spectral endpoints.",
+      "source": {
+        "locator": "Supplemental Material A, p. 8, (18)–(19)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.14154v1#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "If every extended target is I/d, all the displayed discrepancies vanish. More generally, negating a discrepancy exchanges its smallest and largest eigenvalues with a sign change. The formal proof estimates the distance added by each replacement and establishes the original sufficient condition without this intermediate inequality."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF p. 2, Definition 2 and Eqs. (1)–(2)",
-      "statement": "For every positive complement dimension, tracing out a normalized identity extension recovers the original marginal. The reduction followed by its extension is idempotent.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 2, Eqs. (1)–(2) and Propositions 1, 2 and 4, pp. 3 and 6",
+      "statement": "Partial trace with normalized identity extension gives an idempotent reduction. Imposing a marginal fixes it, preserves a disjoint marginal of a state and is affine."
     },
     {
       "id": "c002",
@@ -51,13 +94,36 @@
     },
     {
       "id": "c005",
-      "locator": "PDF pp. 3–5, Propositions 8–10 and Supplemental Materials B–C",
-      "statement": "Derive the reduction identities for arbitrary multipartite subsets and compare compressed constraint counts. Establish the feasibility guarantees for noisy marginals, explicit reconstructions and convergence properties of the iterative procedure.",
       "aspects": [
-        "math",
         "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "p. 3 after Proposition 7 and p. 5, Conclusions",
+      "statement": "For n qubits and all k-body marginals the paper compares 4^k binom(n,k) scalar slots to 4^n. For n>5 and 0.7n<k<0.9n the saving exceeds 2^(1.4n). There is no count advantage for k<n/2."
+    },
+    {
+      "id": "c006",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 4, Propositions 8–9, proofs on pp. 7–8",
+      "statement": "For consistent data a positive semidefinite sweep of a density matrix is a compatible state. A full-rank compatible generator guarantees a set of successful initial states of positive volume."
+    },
+    {
+      "id": "c007",
+      "aspects": [
+        "math"
+      ],
+      "locator": "pp. 4 and 8, Proposition 10, Eqs. (18)–(19)",
+      "statement": "For self-consistent marginals a depolarizing fraction ε guarantees a compatible global state when |J|(1−ε)(d−1)≤1. The construction starts the sweep at the maximally mixed state."
+    },
+    {
+      "id": "c008",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 5, Eqs. (8)–(9), Supplemental Material B, pp. 8–9, Eqs. (20)–(24)",
+      "statement": "Starting from the maximally mixed state, imposing all singleton or all pair marginals gives the explicit linear combinations of extended targets and the maximally mixed state in (8)–(9)."
     }
   ],
   "supplemental_results": [
@@ -72,21 +138,21 @@
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.trace_extend",
-      "note": "The normalized tensor extension collapses by summing the complement diagonal.",
+      "note": "Traces out the inserted normalized identity.",
       "claims": [
         "c001"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.extension_idem",
-      "note": "A second application of the reduction and extension preserves the extended operator.",
+      "note": "Verifies the bipartite projection identity directly.",
       "claims": [
         "c001"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.imposed",
-      "note": "The replacement satisfies its own constraint.",
+      "note": "A replacement meets its own extended marginal equation.",
       "claims": [
         "c002"
       ]
@@ -100,42 +166,42 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.commute_iff",
-      "note": "Evaluating at zero proves necessity, and expansion proves sufficiency.",
+      "note": "Proves both implications for commuting projections.",
       "claims": [
         "c002"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_exact",
-      "note": "List induction shows every selected constraint holds after the sweep.",
+      "note": "A single sweep meets every compatible target.",
       "claims": [
         "c002"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.fixed_iff",
-      "note": "The fixed-point characterization requires no prior global state.",
+      "note": "Fixed points and simultaneous solutions coincide.",
       "claims": [
         "c002"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.term_sign",
-      "note": "Each successive restriction reverses the sign according to sublist length.",
+      "note": "The sign uses the number of selected positions.",
       "claims": [
         "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.closed_form",
-      "note": "Recursively adding one imposition generates the singleton and all new restricted intersection terms.",
+      "note": "The expansion covers every nonempty index sublist.",
       "claims": [
         "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.feasible_iff",
-      "note": "The closed form and fixed-point theorem are applied inside the density feasibility predicate.",
+      "note": "Proves the existential equivalence in (7) with unit trace and positive semidefiniteness.",
       "claims": [
         "c004"
       ]
@@ -145,84 +211,232 @@
       "note": "The pre-cancellation number of indexed nonempty sublists is exactly 2ᵐ−1, including repeated intersections.",
       "claims": [],
       "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.reduction_laws",
+      "claims": [
+        "c001"
+      ],
+      "note": "For arbitrary site dimensions and subsets derives commutation, idempotence, trace and Hermiticity preservation, unitality and self-adjointness for the trace pairing."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.preserve_disjoint",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the disjoint marginal assertion on actual products of finite site bases."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.affine_sweep",
+      "claims": [
+        "c001"
+      ],
+      "note": "The entire composition preserves affine combinations, including convex interpolation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.slot_counts",
+      "claims": [
+        "c005"
+      ],
+      "note": "Counts both indexing sets exactly."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.exponential_gap",
+      "claims": [
+        "c005"
+      ],
+      "note": "The fifth power of the integer gap exceeds 2^(7n). The fifth power is strictly increasing on nonnegative quantities."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.no_saving",
+      "claims": [
+        "c005"
+      ],
+      "note": "For 2k<n the original table is strictly smaller."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_positive",
+      "claims": [
+        "c006"
+      ],
+      "note": "A positive semidefinite output is a compatible density operator."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.positive_volume",
+      "claims": [
+        "c006"
+      ],
+      "note": "Exhibits a nonempty relatively open set with positive measure for any full-support measure on density matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.depolarized_sweep",
+      "claims": [
+        "c007"
+      ],
+      "note": "Proves compatibility at the given noise threshold and even with the number of imposed marginals replacing the intersection count. The proof uses the trace-pairing symmetry established in reduction_laws."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.all_singletons",
+      "claims": [
+        "c008"
+      ],
+      "note": "Proves (8) from disjoint-site reduction and support of the singleton targets."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.all_pairs",
+      "claims": [
+        "c008"
+      ],
+      "note": "Derives (9) and (21) under the aggregate equalities (22) and (23)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.pair_reconstruction",
+      "claims": [
+        "c008"
+      ],
+      "note": "Counts all unordered pairs and proves the formula directly from the rules for coincident, overlapping and disjoint labels."
     }
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Characterize marginal feasibility through affine imposition and the signed intersection equation.",
-      "boundary": "The model proves a concrete normalized bipartite extension and handles a general list under commuting idempotent reduction hypotheses. The multipartite coordinate construction, compression after cancellations, noisy bounds and numerical convergence remain open. Only the explicitly constrained witness must be a density operator.",
+      "rank": "A",
+      "target": "The imposition identities, fixed-point feasibility, positive-volume and noise guarantees, and the formulas for one- and two-body reductions.",
+      "boundary": "A product-basis equivalence realizes arbitrary finite sites and arbitrary subsets. Consistency requires extended density targets fixed by their own reductions, with agreement on overlaps. A full-rank generator gives an open neighborhood under any full-support state measure. The noise proof works directly with orthogonal replacements. The pair formula counts every unordered pair using the local intersection rule of Supplemental Material B. All closed expressions start at the normalized identity when so specified.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.affine_sweep",
+          "coverage": "full",
+          "note": "The entire composition preserves affine combinations, including convex interpolation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.all_pairs",
+          "coverage": "partial_support",
+          "note": "Derives (9) and (21) under the aggregate equalities (22) and (23)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.all_singletons",
+          "coverage": "full",
+          "note": "Proves (8) from disjoint-site reduction and support of the singleton targets."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.closed_form",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 6, Eqs. (3)–(4), (13), Proposition 3. Recursively adding one imposition generates the singleton and all new restricted intersection terms."
+          "coverage": "full",
+          "note": "The expansion covers every nonempty index sublist."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.commute_iff",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6. Evaluating at zero proves necessity, and expansion proves sufficiency."
+          "coverage": "full",
+          "note": "Proves both implications for commuting projections."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.depolarized_sweep",
+          "coverage": "full",
+          "note": "Proves compatibility at the given noise threshold and even with the number of imposed marginals replacing the intersection count. The proof uses the trace-pairing symmetry established in reduction_laws."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.extension_idem",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Definition 2 and Eqs. (1)–(2). A second application of the reduction and extension preserves the extended operator."
+          "coverage": "full",
+          "note": "Verifies the bipartite projection identity directly."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.feasible_iff",
-          "coverage": "restricted",
-          "note": "PDF pp. 3 and 7, Proposition 7, Eqs. (7), (15)–(17). The closed form and fixed-point theorem are applied inside the density feasibility predicate."
+          "coverage": "full",
+          "note": "Proves the existential equivalence in (7) with unit trace and positive semidefiniteness."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.fixed_iff",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6. The fixed-point characterization requires no prior global state."
+          "coverage": "full",
+          "note": "Fixed points and simultaneous solutions coincide."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.imposed",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6. The replacement satisfies its own constraint."
+          "coverage": "full",
+          "note": "A replacement meets its own extended marginal equation."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.preserved",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6. Commuting reductions and matching target restrictions preserve a previously satisfied constraint."
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.pair_reconstruction",
+          "coverage": "full",
+          "note": "Counts all unordered pairs and proves the formula directly from the rules for coincident, overlapping and disjoint labels."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.positive_volume",
+          "coverage": "full",
+          "note": "Exhibits a nonempty relatively open set with positive measure for any full-support measure on density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.preserve_disjoint",
+          "coverage": "full",
+          "note": "Proves the disjoint marginal assertion on actual products of finite site bases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.reduction_laws",
+          "coverage": "full",
+          "note": "For arbitrary site dimensions and subsets derives commutation, idempotence, trace and Hermiticity preservation, unitality and self-adjointness for the trace pairing."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_exact",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6. List induction shows every selected constraint holds after the sweep."
+          "coverage": "full",
+          "note": "A single sweep meets every compatible target."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_positive",
+          "coverage": "full",
+          "note": "A positive semidefinite output is a compatible density operator."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.term_sign",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3 and 6, Eqs. (3)–(4), (13), Proposition 3. Each successive restriction reverses the sign according to sublist length."
+          "coverage": "full",
+          "note": "The sign uses the number of selected positions."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.trace_extend",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Definition 2 and Eqs. (1)–(2). The normalized tensor extension collapses by summing the complement diagonal."
+          "coverage": "full",
+          "note": "Traces out the inserted normalized identity."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Justify large-system compression and limiting behavior of iterative reconstructions.",
-      "boundary": "The model proves a concrete normalized bipartite extension and handles a general list under commuting idempotent reduction hypotheses. The multipartite coordinate construction, compression after cancellations, noisy bounds and numerical convergence remain open. Only the explicitly constrained witness must be a density operator."
+      "rank": "A",
+      "target": "Exponential separation of the scalar equation counts in the specified k-window.",
+      "boundary": "The finite inequality holds for every n>5 in the open window. Taking fifth powers gives an exact integer comparison, with no exponent rounding. The lower-k comparison is proved separately. No iteration limit or runtime estimate is inferred.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.exponential_gap",
+          "coverage": "full",
+          "note": "The fifth power of the integer gap exceeds 2^(7n). The fifth power is strictly increasing on nonnegative quantities."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper discusses existing SDP solvers without specifying a new gate construction for these marginal equations."
+      "reason": "The imposition is an affine operation on candidate matrices. The discussion on p. 4 cites circuit-based algorithms from other work."
     },
     "resource": {
-      "rank": "D",
-      "target": "Quantify reduced constraint counts and costs of solving the compressed problem.",
-      "boundary": "The model proves a concrete normalized bipartite extension and handles a general list under commuting idempotent reduction hypotheses. The multipartite coordinate construction, compression after cancellations, noisy bounds and numerical convergence remain open. Only the explicitly constrained witness must be a density operator."
+      "rank": "A",
+      "target": "Count the entries of the marginal tables and the single operator equation, and compare them.",
+      "boundary": "Counts raw scalar slots before removing dependencies. This is the resource in the comparison on p. 3 and in the conclusion. No gate, sample or SDP running time is derived from these counts.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.exponential_gap",
+          "coverage": "full",
+          "note": "The fifth power of the integer gap exceeds 2^(7n). The fifth power is strictly increasing on nonnegative quantities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.no_saving",
+          "coverage": "full",
+          "note": "For 2k<n the original table is strictly smaller."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.slot_counts",
+          "coverage": "full",
+          "note": "Counts both indexing sets exactly."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e60929416fcc18e52c6812589d6c79d4825703ae",
-    "note": "The model proves a concrete normalized bipartite extension and handles a general list under commuting idempotent reduction hypotheses. The multipartite coordinate construction, compression after cancellations, noisy bounds and numerical convergence remain open. Only the explicitly constrained witness must be a density operator."
-  }
+    "library_commit": "ba741da4c7eaf8a46492a4541f41765424b98ed1"
+  },
+  "summary": "Commuting extended reductions yield an affine fixed-point test. The scalar equation count has the stated exponential gap for 0.7n<k<0.9n. Positive-volume feasibility, the white-noise guarantee and the two explicit marginal formulas hold under the specified consistency assumptions."
 }

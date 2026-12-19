@@ -61143,6 +61143,54 @@
     "statement": "theorem seQubit_eq_four_p2Qubit : ∀ (zh zv zh' zv' : ℂ),\n  ‖zh - zh'‖ ^ 2 + ‖zv - zv'‖ ^ 2 = 4 * QatlibQuantumMeasurement.Papers.MSEAdaptPure20.p2Qubit zh zv zh' zv'",
     "statement_sha256": "d3230274d8883236ebaf4fc21d3b005c56b0edc7405a6df030cb254ffd353698"
   },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.affine_sweep": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/ExplicitForms.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.ExplicitForms",
+    "note": "Proposition 4. The sweep respects affine combinations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem affine_sweep : ∀ {I : Type u_1} {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : I → V →ₗ[ℂ] V) (σ : I → V)\n  (is : List I) (x y : V) (t : ℂ),\n  QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is (t • x + (1 - t) • y) =\n    t • QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is x +\n      (1 - t) • QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is y",
+    "statement_sha256": "1de473816a06104da7bd9a34fb093bf4c34545c70c35a840af522457f2895af7"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.all_pairs": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/ExplicitForms.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.ExplicitForms",
+    "note": "Eq. (9) from the pair and singleton reduction tables (22) and\n(23). Each single-party target belongs to at least one pair.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem all_pairs : ∀ {I : Type u_1} {J : Type u_2} {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : I → V →ₗ[ℂ] V)\n  (σ : I → V) [inst_2 : Fintype I] [Nonempty I] [inst_4 : Fintype J] (C : V) (τ : J → V) (F : I → V),\n  (∀ (i j : I) (x : V), (R j) ((R i) x) = (R i) ((R j) x)) →\n    (∀ (i : I), (R i) C = C) →\n      (∀ (i : I), (R i) (σ i) = σ i) →\n        (∀ (j : J), ∃ i, (R i) (τ j) = τ j) →\n          (∀ (i : I),\n              (R i) (∑ a, σ a) =\n                σ i + (↑(Fintype.card J) - 2) • F i +\n                  (↑(Fintype.card J) * (↑(Fintype.card J) - 1) / 2 - 1 - 2 * (↑(Fintype.card J) - 2)) • C) →\n            (∀ (i : I), (R i) (∑ j, τ j) = F i + (↑(Fintype.card J) - 2) • C) →\n              ∀ (is : List I),\n                (∀ (i : I), i ∈ is) →\n                  QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is C =\n                    ∑ i, σ i - (↑(Fintype.card J) - 2) • ∑ j, τ j +\n                      (1 + ↑(Fintype.card J) ^ 2 / 2 - 3 * ↑(Fintype.card J) / 2) • C",
+    "statement_sha256": "12ba2297c1f2cc00a869dc499bbd40a384cf595a1e18d252ee2616c096afe5fa"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.all_singletons": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/ExplicitForms.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.ExplicitForms",
+    "note": "Eq. (8), using that every distinct singleton reduces to the\nmaximally mixed state on the tested site.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem all_singletons : ∀ {I : Type u_1} {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : I → V →ₗ[ℂ] V) (σ : I → V)\n  [inst_2 : Fintype I] [Nonempty I] (C : V),\n  (∀ (i j : I) (x : V), (R j) ((R i) x) = (R i) ((R j) x)) →\n    (∀ (i : I), (R i) C = C) →\n      (∀ (i : I), (R i) (σ i) = σ i) →\n        (∀ (i j : I), i ≠ j → (R i) (σ j) = C) →\n          ∀ (is : List I),\n            (∀ (i : I), i ∈ is) →\n              QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is C = ∑ i, σ i - (↑(Fintype.card I) - 1) • C",
+    "statement_sha256": "d685f8a71578fa60ebfc5f2bf3fbcb289186560a624bd5d23d22e95cdb1190f1"
+  },
   "QatlibQuantumMeasurement.Papers.MarginalFix22.closed_form": {
     "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Imposition.lean",
     "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
@@ -61174,6 +61222,38 @@
     ],
     "statement": "theorem commute_iff : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (i j : ι),\n  (∀ (Y : V), (R j) ((R i) Y) = (R i) ((R j) Y)) →\n    (Function.Commute (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ i)\n        (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ j) ↔\n      (R i) (σ j) = (R j) (σ i))",
     "statement_sha256": "0c55da66e23e1002f0aa107921b608e54db4ac292aea2f5485729c5b9553e238"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.depolarized_sweep": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Feasibility.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Feasibility",
+    "note": "Proposition 10. Each distinct marginal is imposed once. Every\ncount bounding this list length, in particular the size of the\nintersection family containing it, yields the stated guarantee.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem depolarized_sweep : ∀ {d : ℕ} {ι : Type u_1}\n  (R : ι → Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d)\n  (σ : ι → Qatlib.Foundations.PureStateMath.Operator d) [NeZero d],\n  QatlibQuantumMeasurement.Papers.MarginalFix22.Consistent R σ →\n    (∀ (i : ι), (R i) 1 = 1) →\n      (∀ (i : ι) (X Y : Qatlib.Foundations.PureStateMath.Operator d), ((R i) X * Y).trace = (X * (R i) Y).trace) →\n        ∀ (is : List ι) (t : ℝ),\n          0 ≤ t →\n            t ≤ 1 →\n              ↑is.length * t * (↑d - 1) ≤ 1 →\n                Qatlib.Foundations.PureStateMath.IsDensityOperator\n                    (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R\n                      (QatlibQuantumMeasurement.Papers.MarginalFix22.noisy σ t) is\n                      (QatlibQuantumMeasurement.Papers.MarginalFix22.centre d)) ∧\n                  ∀ i ∈ is,\n                    (R i)\n                        (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R\n                          (QatlibQuantumMeasurement.Papers.MarginalFix22.noisy σ t) is\n                          (QatlibQuantumMeasurement.Papers.MarginalFix22.centre d)) =\n                      QatlibQuantumMeasurement.Papers.MarginalFix22.noisy σ t i",
+    "statement_sha256": "8dd715a02446427b95ae9e303049094385b95f76299655bf72dc53857e21a600"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.exponential_gap": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/EquationCount.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.EquationCount",
+    "note": "For n>5 and .7n<k<.9n the difference is strictly greater\nthan 2^(7n/5), equivalently its fifth power exceeds 2^(7n).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem exponential_gap : ∀ {n k : ℕ}, 5 < n → 7 * n < 10 * k → 10 * k < 9 * n → 2 ^ (7 * n) < (4 ^ k * n.choose k - 4 ^ n) ^ 5",
+    "statement_sha256": "7fd99491fcb85516061f208f706ef3f75ea145925e0aba67745aea52de6413d1"
   },
   "QatlibQuantumMeasurement.Papers.MarginalFix22.extension_idem": {
     "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Imposition.lean",
@@ -61239,6 +61319,70 @@
     "statement": "theorem imposed : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (i : ι)\n  (X : V),\n  (∀ (Y : V), (R i) ((R i) Y) = (R i) Y) →\n    (R i) (σ i) = σ i → (R i) (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ i X) = σ i",
     "statement_sha256": "6cceb98acce10ba1b396d808a1f7c9c934748e8a7794dcc9699c759b988ca95a"
   },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.no_saving": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/EquationCount.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.EquationCount",
+    "note": "Below half the sites the direct system has fewer scalar slots.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem no_saving : ∀ {n k : ℕ}, 2 * k < n → 4 ^ k * n.choose k < 4 ^ n",
+    "statement_sha256": "64c0ac2fdaf26b7c3ff090c04ab545b3081d6560a2fbc16261f9bf02f40a1b55"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.pair_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/PairCounts.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.PairCounts",
+    "note": "Pair and singleton formulas from the local overlap rule alone.\nAn off-diagonal pair intersection contains at most one site.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem pair_reconstruction : ∀ {V : Type u_1} {J : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] [Nonempty J] [Nonempty (QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J)]\n  (R : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J → V →ₗ[ℂ] V)\n  (σ : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J → V) (τ : J → V) (C : V),\n  (∀ (i j : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J) (x : V), (R j) ((R i) x) = (R i) ((R j) x)) →\n    (∀ (i : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J), (R i) C = C) →\n      (∀ (i : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J), (R i) (σ i) = σ i) →\n        (∀ (e : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J) (j : J),\n            (R e) (τ j) = if j ∈ ↑e then τ j else C) →\n          (∀ (e f : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J),\n              e ≠ f → (R e) (σ f) = C + ∑ j ∈ ↑f, if j ∈ ↑e then τ j - C else 0) →\n            ∀ (is : List (QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J)),\n              (∀ (i : QatlibQuantumMeasurement.Papers.MarginalFix22.Pairs J), i ∈ is) →\n                QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is C =\n                  ∑ i, σ i - (↑(Fintype.card J) - 2) • ∑ j, τ j +\n                    (1 + ↑(Fintype.card J) ^ 2 / 2 - 3 * ↑(Fintype.card J) / 2) • C",
+    "statement_sha256": "43f0a1083d8d05539f96d6bc893b8d2c0b2b0be5c6ba061e66e67253d7eca5e1"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.positive_volume": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Feasibility.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Feasibility",
+    "note": "Proposition 9. The successful set contains an open neighborhood\nof the full-rank generator, for any full-support measure on states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem positive_volume : ∀ {d : ℕ} {ι : Type u_1}\n  (R : ι → Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d)\n  (σ : ι → Qatlib.Foundations.PureStateMath.Operator d) [NeZero d],\n  QatlibQuantumMeasurement.Papers.MarginalFix22.Consistent R σ →\n    ∀ (is : List ι) {X : Qatlib.Foundations.PureStateMath.Operator d},\n      Matrix.PosDef X →\n        Matrix.trace X = 1 →\n          (∀ i ∈ is, (R i) X = σ i) →\n            ∀ [inst : MeasurableSpace { Y // Qatlib.Foundations.PureStateMath.IsDensityOperator Y }]\n              (μ : MeasureTheory.Measure { Y // Qatlib.Foundations.PureStateMath.IsDensityOperator Y })\n              [μ.IsOpenPosMeasure],\n              ∃ U,\n                IsOpen U ∧\n                  0 < μ U ∧\n                    ∀ Y ∈ U,\n                      Qatlib.Foundations.PureStateMath.IsDensityOperator\n                          (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is ↑Y) ∧\n                        ∀ i ∈ is, (R i) (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is ↑Y) = σ i",
+    "statement_sha256": "87648ef3978b71b34c800efe6c41cf5e2a36b4b9a2fbd47b7dff80b25840a488"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.preserve_disjoint": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/SiteReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.SiteReduction",
+    "note": "Proposition 1, for arbitrary disjoint sets of sites. The supplied\ntarget is already extended on the complement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem preserve_disjoint : ∀ {d : ℕ} {I : Type u_1} [inst : DecidableEq I] {A : I → Type u_2} (e : Fin d ≃ ((i : I) → A i))\n  [inst_1 : (i : I) → Fintype (A i)] [inst_2 : (i : I) → DecidableEq (A i)] [∀ (i : I), Nonempty (A i)]\n  [inst_4 : Fintype I] [NeZero d] (S T : Finset I),\n  Disjoint S T →\n    ∀ (X Y : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.trace X = 1 →\n        Matrix.trace Y = 1 →\n          (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e S) Y = Y →\n            (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e T)\n                (X - (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e S) X + Y) =\n              (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e T) X",
+    "statement_sha256": "2b020eed2a4f83938f16af93d0abff00baa5a976781c4db87354cd66ff6aa89b"
+  },
   "QatlibQuantumMeasurement.Papers.MarginalFix22.preserved": {
     "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Imposition.lean",
     "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
@@ -61255,6 +61399,22 @@
     "statement": "theorem preserved : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (i j : ι)\n  (X : V),\n  (R j) X = σ j →\n    (∀ (Y : V), (R j) ((R i) Y) = (R i) ((R j) Y)) →\n      (R j) (σ i) = (R i) (σ j) → (R j) (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ i X) = σ j",
     "statement_sha256": "7af14e0f48535ef20ea7c25600ad2fc0c35faff1ac7ad6ea86a535c505374715"
   },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.reduction_laws": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/SiteReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.SiteReduction",
+    "note": "All projection identities used by Propositions 1–10, for arbitrary\nsubsets of sites, given density targets on the indicated supports\nwith the prescribed overlap agreement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem reduction_laws : ∀ {d : ℕ} {I : Type u_1} [inst : DecidableEq I] {A : I → Type u_2} (e : Fin d ≃ ((i : I) → A i))\n  [inst_1 : (i : I) → Fintype (A i)] [inst_2 : (i : I) → DecidableEq (A i)] [∀ (i : I), Nonempty (A i)]\n  [inst_4 : Fintype I] {ι : Type u_3} (S : ι → Finset I) (σ : ι → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (i : ι), Qatlib.Foundations.PureStateMath.IsDensityOperator (σ i)) →\n    (∀ (i : ι), (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S i)) (σ i) = σ i) →\n      (∀ (i j : ι),\n          (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S j)) (σ i) =\n            (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S i)) (σ j)) →\n        QatlibQuantumMeasurement.Papers.MarginalFix22.Consistent\n            (fun i => QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S i)) σ ∧\n          (∀ (i : ι), (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S i)) 1 = 1) ∧\n            ∀ (i : ι) (X Y : Qatlib.Foundations.PureStateMath.Operator d),\n              ((QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S i)) X * Y).trace =\n                (X * (QatlibQuantumMeasurement.Papers.MarginalFix22.reduction e (S i)) Y).trace",
+    "statement_sha256": "0727fecdfe16f08bda905e96a099f008745f40baf6fa287b45263751986e4af3"
+  },
   "QatlibQuantumMeasurement.Papers.MarginalFix22.selection_count": {
     "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Imposition.lean",
     "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
@@ -61269,6 +61429,22 @@
     ],
     "statement": "theorem selection_count : ∀ {ι : Type u_1} (is : List ι), (QatlibQuantumMeasurement.Papers.MarginalFix22.selections is).length + 1 = 2 ^ is.length",
     "statement_sha256": "db39dc9f306aabe4340d8e55b117d51a2eb2e818d71bc75382d20527f1fefed6"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.slot_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/EquationCount.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.EquationCount",
+    "note": "Direct marginal tables and the single global operator equation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem slot_counts : ∀ (n k : ℕ),\n  Fintype.card (↥(Finset.powersetCard k Finset.univ) × (Fin k → Fin 4)) = 4 ^ k * n.choose k ∧\n    Fintype.card (Fin n → Fin 4) = 4 ^ n",
+    "statement_sha256": "efb6df25eb0078daf535c227bec63b7620be22374b3815896d39c5c95308aefc"
   },
   "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_exact": {
     "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Imposition.lean",
@@ -61285,6 +61461,22 @@
     ],
     "statement": "theorem sweep_exact : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V),\n  (∀ (i : ι) (X : V), (R i) ((R i) X) = (R i) X) →\n    (∀ (i : ι), (R i) (σ i) = σ i) →\n      (∀ (i j : ι) (X : V), (R j) ((R i) X) = (R i) ((R j) X)) →\n        (∀ (i j : ι), (R j) (σ i) = (R i) (σ j)) →\n          ∀ (is : List ι) (X : V), ∀ j ∈ is, (R j) (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X) = σ j",
     "statement_sha256": "e59edcc734b6e1bfba7383cfa9425d22869f6dd3d728e784cd5557d6cf7536e7"
+  },
+  "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_positive": {
+    "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Feasibility.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Feasibility",
+    "note": "Proposition 8. Only the final operator has to be positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MarginalFix22"
+      }
+    ],
+    "statement": "theorem sweep_positive : ∀ {d : ℕ} {ι : Type u_1}\n  (R : ι → Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d)\n  (σ : ι → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibQuantumMeasurement.Papers.MarginalFix22.Consistent R σ →\n    ∀ (is : List ι) {X : Qatlib.Foundations.PureStateMath.Operator d},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator X →\n        Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X) →\n          Qatlib.Foundations.PureStateMath.IsDensityOperator\n              (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X) ∧\n            ∀ i ∈ is, (R i) (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X) = σ i",
+    "statement_sha256": "9f2378af42720fc035879f50aa766c5d7ac944abfab197999c4484e3c3ec688e"
   },
   "QatlibQuantumMeasurement.Papers.MarginalFix22.term_sign": {
     "file": "QatlibQuantumMeasurement/Papers/MarginalFix22/Imposition.lean",
@@ -84641,6 +84833,38 @@
     "statement": "theorem traceDistance_sq_eq_pureInfidelity : ∀ {ov : ℝ},\n  0 ≤ QatlibQuantumMeasurement.Papers.PureNoRegret24.pureInfidelity ov →\n    QatlibQuantumMeasurement.Papers.PureNoRegret24.traceDistance ov ^ 2 =\n      QatlibQuantumMeasurement.Papers.PureNoRegret24.pureInfidelity ov",
     "statement_sha256": "20ea5737f88347ebd664de22c4e218ba8e9b92703fcb404facc60573bbea8c57"
   },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/GroupedMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.GroupedMarginals",
+    "note": "Theorem 1(ii,iii) for any placement of the pairs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem additivity_grouped : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] [inst_4 : Fintype K] [inst_5 : DecidableEq K] {α : I → Type u}\n  [inst_6 : (i : I) → Fintype (α i)] [inst_7 : (i : I) → DecidableEq (α i)] {β : J → Type u}\n  [inst_8 : (j : J) → Fintype (β j)] [inst_9 : (j : J) → DecidableEq (β j)] {k : ℕ}\n  {A :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {B :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ}\n  (f : I ⊕ J → K),\n  k ≤ Fintype.card K →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k A →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k B →\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState A ∨\n            QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState B →\n          QatlibQuantumMeasurement.Papers.PureUDA23.GroupedUDA f k\n            (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B)",
+    "statement_sha256": "d90c8aa533c282ca86de2b0bdf75a7c8495e9df38b58ad16ac4e2f64a0e3e109"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped_max": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/GroupedMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.GroupedMarginals",
+    "note": "Corollary 1(ii,iii), allowing different marginal orders.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem additivity_grouped_max : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] [inst_4 : Fintype K] [inst_5 : DecidableEq K] {α : I → Type u}\n  [inst_6 : (i : I) → Fintype (α i)] [inst_7 : (i : I) → DecidableEq (α i)] {β : J → Type u}\n  [inst_8 : (j : J) → Fintype (β j)] [inst_9 : (j : J) → DecidableEq (β j)]\n  {A :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {B :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ}\n  (f : I ⊕ J → K) {r s : ℕ},\n  r ≤ Fintype.card I →\n    s ≤ Fintype.card J →\n      max r s ≤ Fintype.card K →\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA r A →\n          QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA s B →\n            QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState A ∨\n                QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState B →\n              QatlibQuantumMeasurement.Papers.PureUDA23.GroupedUDA f (max r s)\n                (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B)",
+    "statement_sha256": "f74f7e61fe90121a2e3a831439e3cf0988c81f7f7ffb3067e88cf0b080eb7997"
+  },
   "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor": {
     "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
     "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
@@ -84704,6 +84928,54 @@
     ],
     "statement": "theorem additivity_tensor_right_pure : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] {k : ℕ}\n  {ρA :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {ρB :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρA →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρB →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρB →\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k\n          (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor ρA ρB)",
     "statement_sha256": "4400dd9f058d39335fe5a2a7db8a3e3b93af091449278dd5cda18371418c64d8"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.compatible_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/GroupedMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.GroupedMarginals",
+    "note": "Lemma 4. Compatibility is precisely the positivity-constrained\ncorrelation decomposition for both ordinary and paired products.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem compatible_iff : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] [inst_4 : Fintype K] [inst_5 : DecidableEq K] {α : I → Type u}\n  [inst_6 : (i : I) → Fintype (α i)] [inst_7 : (i : I) → DecidableEq (α i)] {β : J → Type u}\n  [inst_8 : (j : J) → Fintype (β j)] [inst_9 : (j : J) → DecidableEq (β j)] {k : ℕ}\n  {A :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {B :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ}\n  (f : I ⊕ J → K),\n  k ≤ Fintype.card K →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k A →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k B →\n        ∀\n          (σ :\n            Matrix\n              (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n                (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n              (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n                (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n              ℂ),\n          (QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState σ ∧\n              ∀ (S : Finset K),\n                S.card = k →\n                  QatlibQuantumMeasurement.Papers.PureUDA23.reducedState\n                      (QatlibQuantumMeasurement.Papers.PureUDA23.block f S) σ =\n                    QatlibQuantumMeasurement.Papers.PureUDA23.reducedState\n                      (QatlibQuantumMeasurement.Papers.PureUDA23.block f S)\n                      (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B)) ↔\n            QatlibQuantumMeasurement.Papers.PureUDA23.Admissible f k A B\n              (σ - QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B)",
+    "statement_sha256": "8f076b564ff7c0f6327a676a584d2e5b16aa2a323ffdb45b47c3dec70759efae"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.genuine_grouped": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/EntangledProduct.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.EntangledProduct",
+    "note": "Proposition 1. A surjective party labelling with at least one\nshared label covers both K and Kc products.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem genuine_grouped : ∀ {I : Type u_3} {J : Type u_4} {K : Type u_5} {α : I → Type u} {β : J → Type u} [inst : Fintype I]\n  [inst_1 : DecidableEq I] [inst_2 : Fintype J] [inst_3 : DecidableEq J] [inst_4 : Fintype K] [inst_5 : DecidableEq K]\n  [inst_6 : (i : I) → Fintype (α i)] [inst_7 : (i : I) → DecidableEq (α i)] [inst_8 : (j : J) → Fintype (β j)]\n  [inst_9 : (j : J) → DecidableEq (β j)] {k : ℕ} (f : I ⊕ J → K),\n  Function.Surjective f →\n    (∃ i j, f (Sum.inl i) = f (Sum.inr j)) →\n      k ≤ Fintype.card K →\n        ∀\n          {A :\n            Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n              (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n          {B :\n            Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n              (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ},\n          QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k A →\n            QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k B →\n              QatlibQuantumMeasurement.Papers.PureUDA23.Genuine id A →\n                QatlibQuantumMeasurement.Papers.PureUDA23.Genuine id B →\n                  QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState A ∨\n                      QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState B →\n                    QatlibQuantumMeasurement.Papers.PureUDA23.Genuine f\n                        (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B) ∧\n                      QatlibQuantumMeasurement.Papers.PureUDA23.GroupedUDA f k\n                        (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B)",
+    "statement_sha256": "dc312d798ef023f826371387dcf96d81c784d9b8cc9cefdbcd827ad2a5b34164"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.infinite_invisible": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ZeroReductions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ZeroReductions",
+    "note": "Infinitely many different nonzero matrices, including when there\nis just one site left outside the observed subsystem.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem infinite_invisible : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (α : I → Type u_2) [inst_2 : (i : I) → Fintype (α i)]\n  [inst_3 : (i : I) → DecidableEq (α i)] [∀ (i : I), Nontrivial (α i)],\n  ∀ k < Fintype.card I,\n    {χ |\n        χ ≠ 0 ∧\n          χ.IsHermitian ∧\n            χ.trace = 0 ∧\n              ∀ (S : Finset I), S.card = k → QatlibQuantumMeasurement.Papers.PureUDA23.reducedState S χ = 0}.Infinite",
+    "statement_sha256": "a2d6b710752a580327830f55b522142382b0e6d3af982c3071ce85dc23e07f6c"
   },
   "QatlibQuantumMeasurement.Papers.PureUDA23.isDensityState_kronecker": {
     "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
@@ -85056,6 +85328,38 @@
     ],
     "statement": "theorem trace_partialTraceRight : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (ρ : Matrix (A × B) (A × B) ℂ),\n  (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight ρ).trace = ρ.trace",
     "statement_sha256": "066d3295644b194566d42cc75cf5870603f1fc80a4462c52bcbd28197a26567e"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.two_but_not_one": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/StrictOrder.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.StrictOrder",
+    "note": "A three-party witness for strictness in Lemma 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem two_but_not_one : ∃ A, QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA 2 A ∧ ¬QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA 1 A",
+    "statement_sha256": "11ea6516b0d2e3716dfec506fb04fec69ebeac52394107151fcb447295524402"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.uniqueness_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/GroupedMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.GroupedMarginals",
+    "note": "The criterion just after Lemma 4.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem uniqueness_iff : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] [inst_4 : Fintype K] [inst_5 : DecidableEq K] {α : I → Type u}\n  [inst_6 : (i : I) → Fintype (α i)] [inst_7 : (i : I) → DecidableEq (α i)] {β : J → Type u}\n  [inst_8 : (j : J) → Fintype (β j)] [inst_9 : (j : J) → DecidableEq (β j)] {k : ℕ}\n  {A :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {B :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ}\n  (f : I ⊕ J → K),\n  k ≤ Fintype.card K →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k A →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k B →\n        (QatlibQuantumMeasurement.Papers.PureUDA23.GroupedUDA f k\n            (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor A B) ↔\n          ∀\n            (χ :\n              Matrix\n                (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n                  (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n                (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n                  (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n                ℂ),\n            QatlibQuantumMeasurement.Papers.PureUDA23.Admissible f k A B χ → χ = 0)",
+    "statement_sha256": "ee4142bf647e8c79b9e80c7a33a8f61e4431044ec7db3ee60d79bd0660137cb7"
   },
   "QatlibQuantumMeasurement.Papers.PurifyRate26.expected_purityDefect_le": {
     "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",

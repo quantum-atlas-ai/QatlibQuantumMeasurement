@@ -1,0 +1,292 @@
+{
+  "paper_id": "MarginalFix22",
+  "source_sha256": "5d3ae35c032c075f322f378dfbaa9310b1e63b64a1df139bf49808c1a4438f3f",
+  "dimensions": {
+    "math": {
+      "target": "The imposition identities, fixed-point feasibility, positive-volume and noise guarantees, and the formulas for one- and two-body reductions.",
+      "boundary": "A product-basis equivalence realizes arbitrary finite sites and arbitrary subsets. Consistency requires extended density targets fixed by their own reductions, with agreement on overlaps. A full-rank generator gives an open neighborhood under any full-support state measure. The noise proof works directly with orthogonal replacements. The pair formula counts every unordered pair using the local intersection rule of Supplemental Material B. All closed expressions start at the normalized identity when so specified.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.reduction_laws": {
+              "coverage": "full",
+              "note": "For arbitrary site dimensions and subsets derives commutation, idempotence, trace and Hermiticity preservation, unitality and self-adjointness for the trace pairing."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.preserve_disjoint": {
+              "coverage": "full",
+              "note": "Proves the disjoint marginal assertion on actual products of finite site bases."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.affine_sweep": {
+              "coverage": "full",
+              "note": "The entire composition preserves affine combinations, including convex interpolation."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.trace_extend": {
+              "coverage": "full",
+              "note": "Traces out the inserted normalized identity."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.extension_idem": {
+              "coverage": "full",
+              "note": "Verifies the bipartite projection identity directly."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.imposed": {
+              "coverage": "full",
+              "note": "A replacement meets its own extended marginal equation."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.commute_iff": {
+              "coverage": "full",
+              "note": "Proves both implications for commuting projections."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_exact": {
+              "coverage": "full",
+              "note": "A single sweep meets every compatible target."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.fixed_iff": {
+              "coverage": "full",
+              "note": "Fixed points and simultaneous solutions coincide."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.term_sign": {
+              "coverage": "full",
+              "note": "The sign uses the number of selected positions."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.closed_form": {
+              "coverage": "full",
+              "note": "The expansion covers every nonempty index sublist."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.feasible_iff": {
+              "coverage": "full",
+              "note": "Proves the existential equivalence in (7) with unit trace and positive semidefiniteness."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_positive": {
+              "coverage": "full",
+              "note": "A positive semidefinite output is a compatible density operator."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.positive_volume": {
+              "coverage": "full",
+              "note": "Exhibits a nonempty relatively open set with positive measure for any full-support measure on density matrices."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.depolarized_sweep": {
+              "coverage": "full",
+              "note": "Proves compatibility at the given noise threshold and even with the number of imposed marginals replacing the intersection count. The proof uses the trace-pairing symmetry established in reduction_laws."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.all_singletons": {
+              "coverage": "full",
+              "note": "Proves (8) from disjoint-site reduction and support of the singleton targets."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.all_pairs": {
+              "coverage": "partial_support",
+              "note": "Derives (9) and (21) under the aggregate equalities (22) and (23)."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.pair_reconstruction": {
+              "coverage": "full",
+              "note": "Counts all unordered pairs and proves the formula directly from the rules for coincident, overlapping and disjoint labels."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Exponential separation of the scalar equation counts in the specified k-window.",
+      "boundary": "The finite inequality holds for every n>5 in the open window. Taking fifth powers gives an exact integer comparison, with no exponent rounding. The lower-k comparison is proved separately. No iteration limit or runtime estimate is inferred.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.exponential_gap": {
+              "coverage": "full",
+              "note": "The fifth power of the integer gap exceeds 2^(7n). The fifth power is strictly increasing on nonnegative quantities."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The imposition is an affine operation on candidate matrices. The discussion on p. 4 cites circuit-based algorithms from other work."
+    },
+    "resource": {
+      "target": "Count the entries of the marginal tables and the single operator equation, and compare them.",
+      "boundary": "Counts raw scalar slots before removing dependencies. This is the resource in the comparison on p. 3 and in the conclusion. No gate, sample or SDP running time is derived from these counts.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.slot_counts": {
+              "coverage": "full",
+              "note": "Counts both indexing sets exactly."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.exponential_gap": {
+              "coverage": "full",
+              "note": "The fifth power of the integer gap exceeds 2^(7n). The fifth power is strictly increasing on nonnegative quantities."
+            },
+            "QatlibQuantumMeasurement.Papers.MarginalFix22.no_saving": {
+              "coverage": "full",
+              "note": "For 2k<n the original table is strictly smaller."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Erasing a single site sums the diagonal blocks and inserts a normalized identity. Distinct erasures commute. Erasing every site of a trace-one operator gives the normalized identity, so disjoint marginals are unchanged.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Evaluating both orders on zero yields the overlap relation. With that relation a new imposition preserves all constraints already met. Fixed points are then characterized in both directions.",
+        "errata": []
+      },
+      "c003": {
+        "test": "If one set equals an intersection of two others, its occurrences have different parities. Counting selected indices preserves both terms before any cancellation.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Dropping positivity would make an indefinite fixed point an invalid density witness. The equivalence retains both constraints on the same matrix.",
+        "errata": []
+      },
+      "c005": {
+        "test": "A direct coefficient has a k-subset and a four-letter word. For j=n−k the estimate binom(n,j)>4^j follows by increasing n by three and j by one, with the j=1 boundary separate. For 2k<n use binom(n,k)≤2^n.",
+        "errata": []
+      },
+      "c006": {
+        "test": "The trace stays one. The smallest eigenvalue of the generator gives a radius in the space of outputs. The inverse image under the continuous sweep is open and contains the generator. Nearby inputs need not be fixed points.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c007": {
+        "test": "Set t=1−ε. Each orthogonal replacement raises the squared distance from the center by at most t²(1−1/d). For m≥2, mt(d−1)≤1 bounds the final squared distance by 1/d². The one-constraint case is a convex mixture. Each distinct imposed set belongs to the intersection family, so m≤|J|.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c008": {
+        "test": "For two sites the pair formula reduces to the sole pair target. At three sites the constant correction vanishes. After verifying every output marginal, annihilation of the initial difference by the residual linear map identifies the actual output.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "p. 2, Eqs. (1)–(2) and Propositions 1, 2 and 4, pp. 3 and 6": [
+        "c001"
+      ],
+      "PDF pp. 2–3 and 7, Propositions 1, 5 and 6": [
+        "c002"
+      ],
+      "PDF pp. 2–3 and 6, Eqs. (3)–(4), (13), Proposition 3": [
+        "c003"
+      ],
+      "PDF pp. 3 and 7, Proposition 7, Eqs. (7), (15)–(17)": [
+        "c004"
+      ],
+      "p. 3 after Proposition 7 and p. 5, Conclusions": [
+        "c005"
+      ],
+      "p. 4, Propositions 8–9, proofs on pp. 7–8": [
+        "c006"
+      ],
+      "pp. 4 and 8, Proposition 10, Eqs. (18)–(19)": [
+        "c007"
+      ],
+      "p. 5, Eqs. (8)–(9), Supplemental Material B, pp. 8–9, Eqs. (20)–(24)": [
+        "c008"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 2, Eqs. (1)–(2) and Propositions 1, 2 and 4, pp. 3 and 6 — Propositions 1, 2 and 4 give exact imposition, preservation on disjoint sites, idempotence and affinity."
+      },
+      "c002": {
+        "math": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6 — Propositions 5 and 6 identify overlap agreement with commutation, and the fixed points with simultaneous solutions."
+      },
+      "c003": {
+        "math": "PDF pp. 2–3 and 6, Eqs. (3)–(4), (13), Proposition 3 — Proposition 3 and the convention preceding it expand the composite map over indexed intersections with alternating sign."
+      },
+      "c004": {
+        "math": "PDF pp. 3 and 7, Proposition 7, Eqs. (7), (15)–(17) — Proposition 7 combines the closed affine equation with the trace and positivity restrictions on the same witness."
+      },
+      "c005": {
+        "asymptotic": "p. 3 after Proposition 7 and p. 5, Conclusions — The authors state a gap exceeding 2^(1.4n) for the entire window 0.7n<k<0.9n and n>5.",
+        "resource": "p. 3 after Proposition 7 and p. 5, Conclusions — The text compares a list of 4^k binom(n,k) scalar constraints with one operator equation of 4^n slots, including the no-saving regime."
+      },
+      "c006": {
+        "math": "p. 4, Propositions 8–9, proofs on pp. 7–8 — Propositions 8–9 give sufficiency of a positive output and a positive-volume success set around a full-rank generator."
+      },
+      "c007": {
+        "math": "pp. 4 and 8, Proposition 10, Eqs. (18)–(19) — Proposition 10 constructs a compatible density matrix for the stated range of the depolarizing fraction."
+      },
+      "c008": {
+        "math": "p. 5, Eqs. (8)–(9), Supplemental Material B, pp. 8–9, Eqs. (20)–(24) — Supplemental Material B derives the two explicit sweeps from the maximally mixed initial state."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "e60929416fcc18e52c6812589d6c79d4825703ae",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–5, Propositions 1–10 and Conclusions, Supplemental Materials A–D, pp. 6–12",
+    "disposition": "proved the scalar counts and exponential gap independently of the named SDP solvers, the multipartite reduction laws, positivity, noisy compatibility and both explicit formulas",
+    "reason": "The paragraph on pp. 3–4 cites runtimes of existing SDP algorithms and suggests a possible speedup. It asserts a strict inequality for the raw scalar equation counts. In Supplemental Material C, monotone approach to the tolerance describes the six plotted runs. The general convergence claim and a solver runtime theorem were introduced by the old review. The full-rank neighborhood and depolarizing threshold are explicit propositions. The separability question after Proposition 10 is left open.",
+    "added_from_source": {
+      "c006": "Positive output and an open neighborhood.",
+      "c007": "The white-noise sufficient condition.",
+      "c008": "One- and two-site formulas."
+    }
+  },
+  "library_commit": "ba741da4c7eaf8a46492a4541f41765424b98ed1"
+}

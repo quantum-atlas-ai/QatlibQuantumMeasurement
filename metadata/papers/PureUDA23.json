@@ -14,14 +14,14 @@
     "kind": "paper",
     "version": "v1"
   },
-  "summary": "Extends the notion of states uniquely determined among all states (UDA) from pure to arbitrary multipartite states and investigates additivity of k-UDA under tensor-product and merged-subsystem compositions, including mixed-order corollaries, correlation-matrix criteria and genuinely multipartite entangled constructions.",
+  "summary": "Marginal uniqueness is additive for ordinary, paired and partly paired products with one pure input. A shared output party also preserves genuine entanglement of two genuinely entangled inputs. For mixed products the exact criterion includes positivity of the perturbed product.",
   "errata": [],
   "relations": [],
   "claims": [
     {
       "id": "c001",
       "locator": "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2",
-      "statement": "For finite multipartite systems, k-UDA is invariant under local unitaries, a pure k-UDA state is k-UDP, and k-UDA is monotone in k within the effective range k ≤ |ι|.",
+      "statement": "For finite multipartite systems, k-UDA is invariant under local unitaries, a pure k-UDA state is k-UDP, and k-UDA is monotone in k within the effective range k ≤ |ι|. The converse to the increase from k to k+1 fails in general.",
       "aspects": [
         "math"
       ]
@@ -44,11 +44,35 @@
     },
     {
       "id": "c004",
-      "locator": "PDF pp. 4–8, Lemmas 3(ii)–(iii), 4–5, Theorem 1(ii)–(iii), Proposition 1 and Example 1",
-      "statement": "Establish the additivity conditions for two mixed k-UDA states via correlation matrices, the merged-subsystem and K_c-product tensor compositions, and the construction of genuinely multipartite entangled k-UDA states.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§§II–III, pp. 4–7, Lemma 3(ii)–(iii), Theorem 1(ii)–(iii) and Corollary 1(ii)–(iii)",
+      "statement": "Grouping corresponding parties by the Kronecker or partially merged product preserves k-UDA when at least one input is pure. For different orders the new order is the maximum."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§IV, pp. 7–8, Lemma 4, Eqs. (16)–(20) and paragraph following the proof",
+      "statement": "For the ordinary and paired products of two k-UDA states every compatible state equals the product plus a traceless correlation with zero block marginals and zero k-party reductions. Uniqueness is equivalent to the absence of a nonzero such correction that preserves positivity."
+    },
+    {
+      "id": "c006",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§IV, p. 8, Lemma 5, Eq. (24)",
+      "statement": "For k below the full party count there are infinitely many nonzero traceless Hermitian matrices with vanishing k-party reductions."
+    },
+    {
+      "id": "c007",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§V, p. 9, Proposition 1 and Example 1",
+      "statement": "If both k-UDA inputs are genuinely multipartite entangled and one is pure, pairing all or some corresponding parties gives a genuinely entangled k-UDA state. The paper applies this to the three-party seeds in (25)–(27) at k=2."
     }
   ],
   "supplemental_results": [],
@@ -76,21 +100,21 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDP_of_isKUDA",
-      "note": "For pure states, uniqueness among all states implies uniqueness among pure states.",
+      "note": "Restricts the class of competitors to pure density matrices.",
       "claims": [
         "c001"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_lu_equiv",
-      "note": "Lemma 1: local-unitary conjugation preserves k-UDA for arbitrary states.",
+      "note": "Transfers uniqueness through arbitrary products of unitary changes of basis.",
       "claims": [
         "c001"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_of_le",
-      "note": "Iterated Lemma 2: k₁-UDA implies k₂-UDA for k₁ ≤ k₂ ≤ |ι|.",
+      "note": "Extends to every larger marginal order up to the party count.",
       "claims": [
         "c001"
       ]
@@ -174,14 +198,14 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_left",
-      "note": "Lemma 3(i): a pure left marginal forces global tensor-product factorization.",
+      "note": "The extension with a pure left marginal must factor.",
       "claims": [
         "c002"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_right",
-      "note": "Lemma 3(i): symmetric pure right-marginal factorization.",
+      "note": "The same support argument with the roles reversed.",
       "claims": [
         "c002"
       ]
@@ -223,83 +247,161 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor",
-      "note": "Unified Theorem 1(i): additivity of k-UDA when either factor is pure.",
+      "note": "Proves uniqueness of the ordinary tensor product whenever either input is pure.",
       "claims": [
         "c002"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor_max",
-      "note": "Corollary 1(i): additivity at order max(k₁,k₂), including when that order exceeds one factor's party count.",
+      "note": "Applies partial-trace transitivity to the padded sets and factors out the pure input.",
       "claims": [
         "c003"
       ]
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.two_but_not_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "An explicit three-party counterexample to reversing the implication of Lemma 2, as required by its second assertion."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped",
+      "claims": [
+        "c004"
+      ],
+      "note": "Proves the equal-order statement for every grouping, including full and partial pairings."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped_max",
+      "claims": [
+        "c004"
+      ],
+      "note": "Proves the maximum-order statement with the same grouping operation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.compatible_iff",
+      "claims": [
+        "c005"
+      ],
+      "note": "For ordinary or grouped marginals, proves both directions of the characterization in terms of the difference from the product."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.uniqueness_iff",
+      "claims": [
+        "c005"
+      ],
+      "note": "Uniqueness is equivalent to triviality of the set of admissible corrections, including positivity of the sum."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.infinite_invisible",
+      "claims": [
+        "c006"
+      ],
+      "note": "The set is infinite for arbitrary finite systems with at least two local levels and any proper marginal order."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.genuine_grouped",
+      "claims": [
+        "c007"
+      ],
+      "note": "Proves both entanglement and uniqueness for every surjective grouping with a common party. In particular it applies to the W and mixed seeds with the properties cited in Example 1."
     }
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Prove additivity of marginal determination under tensor and merged-subsystem compositions, together with the basic k-UDA properties and GME constructions.",
-      "boundary": "The subset partial-trace interfaces, pure-marginal factorization, k-UDA monotonicity and range, local-unitary invariance and disjoint-union additivity with one pure factor are proved for arbitrary finite multipartite systems. Merged-subsystem (⊗_K) and K_c-product additivity, the mixed–mixed correlation-matrix criteria, and the genuinely multipartite entangled constructions remain open.",
+      "rank": "A",
+      "target": "Marginal uniqueness, all three compositions with a pure factor, correlations of mixed inputs, and the shared-party construction of genuinely entangled states.",
+      "boundary": "All finite input systems, with k in range. A surjective grouping of physical labels with a shared party realizes both identified-party constructions. The marginal proof even allows arbitrary groupings whenever the output order fits. Genuine multipartite entanglement uses the absence of a finite decomposition into pure vectors separable across possibly different cuts. The k=2 application takes the cited input properties as premises. No unconditional mixed-state additivity result is claimed.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped",
+          "coverage": "full",
+          "note": "Proves the equal-order statement for every grouping, including full and partial pairings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped_max",
+          "coverage": "full",
+          "note": "Proves the maximum-order statement with the same grouping operation."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor",
-          "coverage": "equivalent",
-          "note": "PDF pp. 5–6, Lemma 3(i) and Theorem 1(i), Eqs. (7)–(9). Proves Theorem 1(i): the disjoint-union tensor product of two k-UDA states with one pure factor is k-UDA."
+          "coverage": "full",
+          "note": "Proves uniqueness of the ordinary tensor product whenever either input is pure."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor_max",
-          "coverage": "generalization",
-          "note": "PDF pp. 6–7, Corollary 1(i). Proves Corollary 1(i) at order max(k₁,k₂), including when max(k₁,k₂) exceeds one factor's party count."
+          "coverage": "full",
+          "note": "Applies partial-trace transitivity to the padded sets and factors out the pure input."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.compatible_iff",
+          "coverage": "full",
+          "note": "For ordinary or grouped marginals, proves both directions of the characterization in terms of the difference from the product."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.genuine_grouped",
+          "coverage": "full",
+          "note": "Proves both entanglement and uniqueness for every surjective grouping with a common party. In particular it applies to the W and mixed seeds with the properties cited in Example 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.infinite_invisible",
+          "coverage": "full",
+          "note": "The set is infinite for arbitrary finite systems with at least two local levels and any proper marginal order."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_lu_equiv",
-          "coverage": "equivalent",
-          "note": "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2. Local-unitary invariance of k-UDA (Lemma 1)."
+          "coverage": "full",
+          "note": "Transfers uniqueness through arbitrary products of unitary changes of basis."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_of_le",
-          "coverage": "equivalent",
-          "note": "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2. Iterated monotonicity of k-UDA up to |ι|."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_succ",
-          "coverage": "equivalent",
-          "note": "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2. One-step monotonicity of k-UDA (Lemma 2)."
+          "coverage": "full",
+          "note": "Extends to every larger marginal order up to the party count."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDP_of_isKUDA",
-          "coverage": "equivalent",
-          "note": "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2. Pure k-UDA implies k-UDP."
+          "coverage": "full",
+          "note": "Restricts the class of competitors to pure density matrices."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_left",
-          "coverage": "partial_support",
-          "note": "PDF pp. 5–6, Lemma 3(i) and Theorem 1(i), Eqs. (7)–(9). Proves Lemma 3(i) factorization for a pure left marginal."
+          "coverage": "full",
+          "note": "The extension with a pure left marginal must factor."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_right",
-          "coverage": "partial_support",
-          "note": "PDF pp. 5–6, Lemma 3(i) and Theorem 1(i), Eqs. (7)–(9). Proves Lemma 3(i) factorization for a pure right marginal."
+          "coverage": "full",
+          "note": "The same support argument with the roles reversed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.two_but_not_one",
+          "coverage": "full",
+          "note": "An explicit three-party counterexample to reversing the implication of Lemma 2, as required by its second assertion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PureUDA23.uniqueness_iff",
+          "coverage": "full",
+          "note": "Uniqueness is equivalent to triviality of the set of admissible corrections, including positivity of the sum."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The additivity statements are exact finite-dimensional combinatorial facts without an asymptotic scaling target."
+      "reason": "Applications of the construction to larger systems in §V use the finite rule repeatedly. No rate or limiting law is asserted."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper studies marginal determination of finite multipartite states without a gate-circuit target."
+      "reason": "The products in Definition 3 are state and subsystem constructions. No circuit realization theorem is stated."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "No sample, gate or communication cost is stated for the additivity constructions."
+      "reason": "The number of parties in a marginal indexes the uniqueness property. The paper does not give a sample or experimental cost theorem."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "0b2362c3cff12f6c9489cd69d8681f761eeae41a",
-    "note": "The subset partial-trace interfaces, pure-marginal factorization, k-UDA monotonicity and range, local-unitary invariance and disjoint-union additivity with one pure factor are proved for arbitrary finite multipartite systems. Merged-subsystem (⊗_K) and K_c-product additivity, the mixed–mixed correlation-matrix criteria, and the genuinely multipartite entangled constructions remain open."
+    "library_commit": "ba741da4c7eaf8a46492a4541f41765424b98ed1"
   }
 }

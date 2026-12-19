@@ -1,0 +1,8 @@
+{
+  "paper_id": "MarginalFix22",
+  "source_sha256": "5d3ae35c032c075f322f378dfbaa9310b1e63b64a1df139bf49808c1a4438f3f",
+  "library_commit": "ba741da4c7eaf8a46492a4541f41765424b98ed1",
+  "scope": "e002",
+  "passed": true,
+  "assessment": "confirmed"
+}

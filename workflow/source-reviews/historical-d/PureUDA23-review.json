@@ -1,0 +1,222 @@
+{
+  "paper_id": "PureUDA23",
+  "source_sha256": "6cd6742c791a9833df85d772aec8af17b07aa0e721bf30552e57772cfa600be0",
+  "dimensions": {
+    "math": {
+      "target": "Marginal uniqueness, all three compositions with a pure factor, correlations of mixed inputs, and the shared-party construction of genuinely entangled states.",
+      "boundary": "All finite input systems, with k in range. A surjective grouping of physical labels with a shared party realizes both identified-party constructions. The marginal proof even allows arbitrary groupings whenever the output order fits. Genuine multipartite entanglement uses the absence of a finite decomposition into pure vectors separable across possibly different cuts. The k=2 application takes the cited input properties as premises. No unconditional mixed-state additivity result is claimed.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.two_but_not_one": {
+              "coverage": "full",
+              "note": "An explicit three-party counterexample to reversing the implication of Lemma 2, as required by its second assertion."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDP_of_isKUDA": {
+              "coverage": "full",
+              "note": "Restricts the class of competitors to pure density matrices."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_lu_equiv": {
+              "coverage": "full",
+              "note": "Transfers uniqueness through arbitrary products of unitary changes of basis."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_of_le": {
+              "coverage": "full",
+              "note": "Extends to every larger marginal order up to the party count."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_left": {
+              "coverage": "full",
+              "note": "The extension with a pure left marginal must factor."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_right": {
+              "coverage": "full",
+              "note": "The same support argument with the roles reversed."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor": {
+              "coverage": "full",
+              "note": "Proves uniqueness of the ordinary tensor product whenever either input is pure."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor_max": {
+              "coverage": "full",
+              "note": "Applies partial-trace transitivity to the padded sets and factors out the pure input."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped": {
+              "coverage": "full",
+              "note": "Proves the equal-order statement for every grouping, including full and partial pairings."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_grouped_max": {
+              "coverage": "full",
+              "note": "Proves the maximum-order statement with the same grouping operation."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.compatible_iff": {
+              "coverage": "full",
+              "note": "For ordinary or grouped marginals, proves both directions of the characterization in terms of the difference from the product."
+            },
+            "QatlibQuantumMeasurement.Papers.PureUDA23.uniqueness_iff": {
+              "coverage": "full",
+              "note": "Uniqueness is equivalent to triviality of the set of admissible corrections, including positivity of the sum."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.infinite_invisible": {
+              "coverage": "full",
+              "note": "The set is infinite for arbitrary finite systems with at least two local levels and any proper marginal order."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureUDA23.genuine_grouped": {
+              "coverage": "full",
+              "note": "Proves both entanglement and uniqueness for every surjective grouping with a common party. In particular it applies to the W and mixed seeds with the properties cited in Example 1."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Applications of the construction to larger systems in §V use the finite rule repeatedly. No rate or limiting law is asserted."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The products in Definition 3 are state and subsystem constructions. No circuit realization theorem is stated."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The number of parties in a marginal indexes the uniqueness property. The paper does not give a sample or experimental cost theorem."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Two opposite Bell signs with a common third pure qubit give the same three singleton marginals and distinct two-body data. The product theorem establishes uniqueness of each target at order two.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The k-body data fix each input reduction. A pure one has one-dimensional support, forcing the off-support blocks of any positive extension to vanish. Either input can supply that support.",
+        "errata": []
+      },
+      "c003": {
+        "test": "A smaller collection of sites can be padded to a collection of the maximum size in the disjoint union. This also covers a maximum larger than one of the original party counts.",
+        "errata": []
+      },
+      "c004": {
+        "test": "A set of k original sites occupies at most k output labels. Padding those labels to k and tracing the unused sites recovers each required original marginal. The coordinates keep both members of each identified pair.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Subtracting the product yields a traceless matrix. Both full block reductions vanish by input uniqueness. Conversely adding any correction with the required zero marginals, trace and positivity preserves all the data.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Choose two basis words differing at every site. Tracing out even one site kills their off-diagonal coherence in both directions. Arbitrarily many distinct real multiples are possible.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Every vector in a decomposition factors through the pure input. The other input contributes a genuinely entangled vector to the remaining decomposition. A cut on the merged labels that respects both factors is constant, because at least one label is shared.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2": [
+        "c001"
+      ],
+      "PDF pp. 5–6, Lemma 3(i) and Theorem 1(i), Eqs. (7)–(9)": [
+        "c002"
+      ],
+      "PDF pp. 6–7, Corollary 1(i)": [
+        "c003"
+      ],
+      "§§II–III, pp. 4–7, Lemma 3(ii)–(iii), Theorem 1(ii)–(iii) and Corollary 1(ii)–(iii)": [
+        "c004"
+      ],
+      "§IV, pp. 7–8, Lemma 4, Eqs. (16)–(20) and paragraph following the proof": [
+        "c005"
+      ],
+      "§IV, p. 8, Lemma 5, Eq. (24)": [
+        "c006"
+      ],
+      "§V, p. 9, Proposition 1 and Example 1": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 2–4, Definitions 1–2 and Lemmas 1–2 — The paper records the UDP implication, proves local-unitary invariance and monotonicity, and rejects the converse in Lemma 2."
+      },
+      "c002": {
+        "math": "PDF pp. 5–6, Lemma 3(i) and Theorem 1(i), Eqs. (7)–(9) — The pure marginal factors out of the global state. Theorem 1(i) applies this to compatible disjoint products."
+      },
+      "c003": {
+        "math": "PDF pp. 6–7, Corollary 1(i) — Corollary 1(i) uses the maximum input order for the ordinary tensor product."
+      },
+      "c004": {
+        "math": "§§II–III, pp. 4–7, Lemma 3(ii)–(iii), Theorem 1(ii)–(iii) and Corollary 1(ii)–(iii) — Theorem 1(ii)–(iii) and Corollary 1 extend the rule to corresponding pairs and partial pairings."
+      },
+      "c005": {
+        "math": "§IV, pp. 7–8, Lemma 4, Eqs. (16)–(20) and paragraph following the proof — Lemma 4 and the following paragraph characterize the entire compatible set and the zero-correlation criterion."
+      },
+      "c006": {
+        "math": "§IV, p. 8, Lemma 5, Eq. (24) — Lemma 5 exhibits infinitely many traceless Hermitian perturbations invisible to all k-body tests for k below the number of sites."
+      },
+      "c007": {
+        "math": "§V, p. 9, Proposition 1 and Example 1 — Proposition 1 constructs genuinely entangled k-UDA outputs when the factors are genuinely entangled and one is pure. Example 1 applies it at order two."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "0b2362c3cff12f6c9489cd69d8681f761eeae41a",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C01-Wave23-PureUDA23-score.json",
+    "locator": "pp. 2–9, Definitions 1–3, Lemmas 1–5, Theorem 1, Corollary 1, Proposition 1 and Example 1",
+    "disposition": "split c004 into the merged products, admissible correlations, vanishing reductions and the GME construction, and supplied the nonconverse in Lemma 2",
+    "reason": "The authors explicitly call general failure for two mixed inputs a conjecture on p. 8. Lemma 5 does not prove a positive perturbation. The new claims are the additivity and construction rules. The individual state properties used as seeds in Example 1 are credited to [22], [29] and [33]. The strict UDP versus UDA separation cited on p. 2 belongs to [3].",
+    "added_from_source": {
+      "c005": "The exact mixed-product criterion.",
+      "c006": "The independent existence lemma for a linear kernel.",
+      "c007": "Entangled product construction."
+    }
+  },
+  "library_commit": "ba741da4c7eaf8a46492a4541f41765424b98ed1"
+}

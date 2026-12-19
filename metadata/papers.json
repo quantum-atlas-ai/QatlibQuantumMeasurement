@@ -3200,13 +3200,18 @@
       "Dardo Goyeneche"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 8,
     "file": "metadata/papers/MarginalFix22.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition"
+      "QatlibQuantumMeasurement.Papers.MarginalFix22.EquationCount",
+      "QatlibQuantumMeasurement.Papers.MarginalFix22.ExplicitForms",
+      "QatlibQuantumMeasurement.Papers.MarginalFix22.Feasibility",
+      "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+      "QatlibQuantumMeasurement.Papers.MarginalFix22.PairCounts",
+      "QatlibQuantumMeasurement.Papers.MarginalFix22.SiteReduction"
     ],
     "supplemental_results": 1,
-    "theorems": 11,
+    "theorems": 23,
     "title": "Reconstructing the whole from its parts",
     "year": "2022"
   },
@@ -4802,13 +4807,17 @@
       "Lin Chen"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 7,
     "file": "metadata/papers/PureUDA23.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA"
+      "QatlibQuantumMeasurement.Papers.PureUDA23.EntangledProduct",
+      "QatlibQuantumMeasurement.Papers.PureUDA23.GroupedMarginals",
+      "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+      "QatlibQuantumMeasurement.Papers.PureUDA23.StrictOrder",
+      "QatlibQuantumMeasurement.Papers.PureUDA23.ZeroReductions"
     ],
     "supplemental_results": 0,
-    "theorems": 26,
+    "theorems": 33,
     "title": "The additivity of states uniquely determined by marginals",
     "year": "2023"
   },
