@@ -1,0 +1,200 @@
+{
+  "paper_id": "EdgeBlock08",
+  "source_sha256": "1c4ddf65068a0bcf57b6806363884f1d2814bed75799e7ba6c28a60902718001",
+  "library_commit": "a5771138303ac6e77f98afa6e29ef40f0ea4ef9c",
+  "dimensions": {
+    "math": {
+      "target": "The repeated-readout formula, spectral inversion, four-setting recovery, and the explicit two-qubit procedure.",
+      "boundary": "Exact compression and inversion hold under (5.9). Two independent equatorial measurement rows suffice, but the printed column specification permits dependent rows. All fifteen global-pulse words have the calculated effects. The last subtraction in Table II fails, with the full corrected inverse verified separately.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.upEmbedding_isometry": {
+              "coverage": "full",
+              "note": "Embedding the remaining sites with the first spin up preserves the inner product."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.transition_apply": {
+              "coverage": "full",
+              "note": "The compressed operator is the up-up block."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.joint_eq_reduced": {
+              "coverage": "full",
+              "note": "Every prefix probability is the reduced trace in Eq. (5.3)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_spectral": {
+              "coverage": "full",
+              "note": "The coefficient of each power contains the corresponding Gram entry."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_injective": {
+              "coverage": "full",
+              "note": "Under (5.9), the first d² power sums determine the entire unnormalized block."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_block": {
+              "coverage": "partial_support",
+              "note": "Eq. (5.4b) is an explicit quadratic form in the first row of the initial rotation."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.four_settings_injective": {
+              "coverage": "partial_support",
+              "note": "Four joint-trace records suffice under the spectral hypotheses and explicit independent equatorial rows."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_swap": {
+              "coverage": "partial_support",
+              "note": "At gτ=π/4 the exponential of the two-spin exchange gives the swap times a unit scalar."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_effect": {
+              "coverage": "partial_support",
+              "note": "The wait interchanges the two local effects."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sequences": {
+              "coverage": "full",
+              "note": "The fifteen words of Table I yield precisely the four populations and twelve signed differences."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The source gives a finite sequence count. The numerical depolarization examples do not state an asymptotic error rate."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The global rotations and exchange waits specify the measurements. There is no separate synthesis or gate complexity guarantee."
+    },
+    "resource": {
+      "target": "Four chains of prefix probabilities up to D²/4 in §V and fifteen sequences of two readouts in §III.",
+      "boundary": "The counts and the fifteen sequences are explicit. For the chain, sufficiency needs distinguishable equatorial rows in addition to the spectral assumptions. The counts are lengths and settings, with no statistical precision or control-search bound.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_injective": {
+              "coverage": "full",
+              "note": "Under (5.9), the first d² power sums determine the entire unnormalized block."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.four_settings_injective": {
+              "coverage": "partial_support",
+              "note": "Four joint-trace records suffice under the spectral hypotheses and explicit independent equatorial rows."
+            },
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_prefix_count": {
+              "coverage": "full",
+              "note": "The four lists have exactly 4·2^(2m) slots for m unmeasured spins."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sequences": {
+              "coverage": "full",
+              "note": "The fifteen words of Table I yield precisely the four populations and twelve signed differences."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At N=1 the compressed power is the identity. The unnormalized selected block retains the probability of the first result.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The first power is zero, and there is one node for every ordered pair. A repeated node makes columns equal. A zero eigenvector overlap erases a coefficient.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The determinant-one completions of the two equatorial first columns have proportional first rows. Opposite Y states are then indistinguishable even if all four reduced matrices are given. With relative phases differing by π/2 the off-diagonal blocks separate.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "For a down edge and a +Y second spin, settings 5 and 11 give zero and one. A global π rotation about Y leaves Y unchanged. Their sum is the local Y expectation.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 4–5, Sec. V, Eqs. (5.1) and (5.3)–(5.4)": [
+        "c001"
+      ],
+      "PDF p. 5, Sec. V, Eqs. (5.5)–(5.9)": [
+        "c002"
+      ],
+      "§V, pp. 4–5, Eqs. (5.1)–(5.4) and paragraph after (5.9). §VI, p. 5": [
+        "c003"
+      ],
+      "§III, pp. 2–3, Eq. (3.2) and Tables I–II": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 4–5, Sec. V, Eqs. (5.1) and (5.3)–(5.4) — After selection the probability of N successive up results is the reduced trace with N−1 compressed steps."
+      },
+      "c002": {
+        "math": "PDF p. 5, Sec. V, Eqs. (5.5)–(5.9) — The biorthogonal expansion gives a Vandermonde recovery with distinct nodes and nonzero coefficient factors.",
+        "resource": "PDF p. 5, Sec. V, Eqs. (5.5)–(5.9) — The first d² prefix probabilities are used for each initial rotation."
+      },
+      "c003": {
+        "math": "§V, pp. 4–5, Eqs. (5.1)–(5.4) and paragraph after (5.9). §VI, p. 5 — The authors infer complete recovery from the four settings of (5.1)–(5.2).",
+        "resource": "§V, pp. 4–5, Eqs. (5.1)–(5.4) and paragraph after (5.9). §VI, p. 5 — The text counts four sequences with prefix lengths through 2^(2(M−1))."
+      },
+      "c004": {
+        "math": "§III, pp. 2–3, Eq. (3.2) and Tables I–II — The authors use the fifteen settings to recover all entries by Table II.",
+        "resource": "§III, pp. 2–3, Eq. (3.2) and Tables I–II — The recipe consists of fifteen two-readout experiments, with two probabilities taken from the first."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Wave15-EdgeBlock08-score.json",
+    "previous_ids": [
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "new_proof": true,
+    "locator": "§§III–VI, pp. 2–5, Tables I and II, and endnote 18, p. 6",
+    "disposition": "verified the two-spin operators in Table I, checked the inverse on all entries after a sign correction, and separated the four-setting argument from the specification of an initial rotation.",
+    "reason": "Page 5 conditions the spectral inversion on (5.9). It gives no guarantee of finding controls for all couplings. It explicitly leaves efficient sequence generation to future work. Eq. (4.2) is the model adopted for the simulations of Figs. 3–4. Endnote 18 describes a more rigorous derivation as a possibility. The older c005 demanded a quantitative error theorem that these figures do not state.",
+    "withdrawn": [
+      "c005"
+    ]
+  }
+}

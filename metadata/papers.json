@@ -1366,14 +1366,21 @@
       "Kanji Yoh"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 4,
     "file": "metadata/papers/EdgeBlock08.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.ColumnAmbiguity",
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.ExchangeWait",
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.FourSettings",
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.GlobalPulses",
       "QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement",
-      "QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction"
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction",
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.TableData",
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.TableDecoding",
+      "QatlibQuantumMeasurement.Papers.EdgeBlock08.TableSign"
     ],
-    "supplemental_results": 0,
-    "theorems": 5,
+    "supplemental_results": 4,
+    "theorems": 15,
     "title": "State Tomography of a Chain of Qubits Embedded in a Spin Field-Effect Transistor via Repeated Spin-Blockade Measurements on the Edge Qubit",
     "year": "2008"
   },
@@ -2511,15 +2518,20 @@
       "Andrey A. Sukhorukov"
     ],
     "cited_by": [],
-    "claims": 8,
+    "claims": 6,
     "file": "metadata/papers/InlinePhoton18.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.InlinePhoton18.CoincidenceRows",
       "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
       "QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound",
-      "QatlibQuantumMeasurement.Papers.InlinePhoton18.FourDetectorLayout"
+      "QatlibQuantumMeasurement.Papers.InlinePhoton18.EvenLayouts",
+      "QatlibQuantumMeasurement.Papers.InlinePhoton18.FourDetectorLayout",
+      "QatlibQuantumMeasurement.Papers.InlinePhoton18.NumberProduct",
+      "QatlibQuantumMeasurement.Papers.InlinePhoton18.SixClicks",
+      "QatlibQuantumMeasurement.Papers.InlinePhoton18.SymmetricLoss"
     ],
-    "supplemental_results": 6,
-    "theorems": 14,
+    "supplemental_results": 8,
+    "theorems": 19,
     "title": "In-line detection and reconstruction of multi-photon quantum states",
     "year": "2018"
   },

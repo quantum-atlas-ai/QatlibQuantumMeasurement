@@ -37,29 +37,21 @@
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 4–5, Sec. V, Eqs. (5.1)–(5.2) and final paragraph after Eq. (5.9)",
-      "statement": "Combine the matrices from the paper’s four initial rotations to recover the entire chain density. For the physical chain, find wait and control parameters meeting Eq. (5.9).",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "locator": "§V, pp. 4–5, Eqs. (5.1)–(5.4) and paragraph after (5.9). §VI, p. 5",
+      "statement": "After inversion under (5.9), the authors assert that the four listed initial settings determine the entire chain state. Their protocol calls for four sequences and up to 2^(2(M−1)) readouts per sequence, with compression dimension 2^(M−1)."
     },
     {
       "id": "c004",
-      "locator": "PDF pp. 2–3, Sec. III, Eq. (3.2) and Tables I–II",
-      "statement": "The fifteen explicit sequences with waits under two-spin exchange and edge rotations give the complete linear reconstruction displayed in Table II.",
       "aspects": [
         "math",
         "resource"
-      ]
-    },
-    {
-      "id": "c005",
-      "locator": "PDF pp. 3–4, Sec. IV, Eqs. (4.1)–(4.2) and Figs. 3–4",
-      "statement": "Quantify the effects of imperfectly polarized spin readout on probabilities and the resulting reconstructed two-spin density.",
-      "aspects": [
-        "math"
-      ]
+      ],
+      "locator": "§III, pp. 2–3, Eq. (3.2) and Tables I–II",
+      "statement": "The fifteen two-readout sequences using the exchange wait π/(4g) and the given global rotations recover all sixteen entries of a normalized two-qubit state by Table II."
     }
   ],
   "theorem_bindings": [
@@ -68,96 +60,308 @@
       "claims": [
         "c001"
       ],
-      "note": "The edge-up embedding is an isometry on the unmeasured sites."
+      "note": "Embedding the remaining sites with the first spin up preserves the inner product."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.transition_apply",
       "claims": [
         "c001"
       ],
-      "note": "Its compressed dynamics are the actual up-to-up entries of the full evolution and rotation."
+      "note": "The compressed operator is the up-up block."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.joint_eq_reduced",
       "claims": [
         "c001"
       ],
-      "note": "The complete finite wait, rotation and projection sequence simplifies to Eq. (5.3)."
+      "note": "Every prefix probability is the reduced trace in Eq. (5.3)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_spectral",
       "claims": [
         "c002"
       ],
-      "note": "The actual reduced trace has the eigenvalue-product nodes and biorthogonal overlap weights of Eqs. (5.5)–(5.7)."
+      "note": "The coefficient of each power contains the corresponding Gram entry."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_injective",
       "claims": [
         "c002"
       ],
-      "note": "The source distinct/nonzero conditions make the finite sample window injective on the whole reduced block."
+      "note": "Under (5.9), the first d² power sums determine the entire unnormalized block."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_block",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (5.4b) is an explicit quadratic form in the first row of the initial rotation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.four_settings_injective",
+      "claims": [
+        "c003"
+      ],
+      "note": "Four joint-trace records suffice under the spectral hypotheses and explicit independent equatorial rows."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_prefix_count",
+      "claims": [
+        "c003"
+      ],
+      "note": "The four lists have exactly 4·2^(2m) slots for m unmeasured spins."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_swap",
+      "claims": [
+        "c004"
+      ],
+      "note": "At gτ=π/4 the exponential of the two-spin exchange gives the swap times a unit scalar."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_effect",
+      "claims": [
+        "c004"
+      ],
+      "note": "The wait interchanges the two local effects."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sequences",
+      "claims": [
+        "c004"
+      ],
+      "note": "The fifteen words of Table I yield precisely the four populations and twelve signed differences."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.column_ambiguity",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.equator_completion",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Unitary witness for e001."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sign_counterexample",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_reconstruction_corrected",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Corrected inverse for e002, separate from the printed decoder."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The column in (5.2) does not guarantee four independent measurement rows. Its determinant-one equatorial completion loses an entire phase quadrature, even given the full reduced matrices.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§V, pp. 4–5, Eq. (5.2), (5.4b) and the conclusion after (5.9)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The determinant-one completion of the equatorial column is unitary and has row (z,−z).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 4, Eq. (5.2)",
+        "note": "Unitary witness for e001."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "The expression for the second-spin Y expectation subtracts the signed readout of sequence 11. It should be added. The error affects both corner coherences and both middle anti-diagonal entries.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, final line of Table II and the four entries involving xx, yy, xy and yx",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Using signed readout 5 plus signed readout 11 for the local Y component recovers all sixteen entries from Table I.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, Table II",
+        "note": "Corrected inverse for e002, separate from the printed decoder."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The column in (5.2) does not guarantee four independent measurement rows. Its determinant-one equatorial completion loses an entire phase quadrature, even given the full reduced matrices.",
+      "source": {
+        "locator": "§V, pp. 4–5, Eq. (5.2), (5.4b) and the conclusion after (5.9)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/0806.1032v1#page=4",
+          "https://arxiv.org/pdf/0806.1032v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For z=exp(−iφ/2)/√2 the first column is (z,conj z). The unitary with columns (z,conj z) and (−z,conj z) has determinant one. Both equatorial rows are proportional to (1,−1). Two pure states with opposite Y polarization on the edge and an identical basis vector on the rest then have identical data for all later controls. This concerns assembly after block recovery and leaves the spectral lemma intact."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.column_ambiguity",
+          "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/ColumnAmbiguity.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.equator_completion",
+          "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/ColumnAmbiguity.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "The expression for the second-spin Y expectation subtracts the signed readout of sequence 11. It should be added. The error affects both corner coherences and both middle anti-diagonal entries.",
+      "source": {
+        "locator": "p. 3, final line of Table II and the four entries involving xx, yy, xy and yx",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/0806.1032v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On |↓⟩⊗(|↑⟩+i|↓⟩)/√2, the signed responses of 5 and 11 are 0 and 1 while the local Y expectation is 1. The printed table assigns (−1+i)/2 to the zero corner. Replacing the minus sign by plus recovers every entry for arbitrary complex input matrices."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sign_counterexample",
+          "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/TableSign.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Repeated spin-blockade measurement and finite-chain density reconstruction.",
-      "boundary": "The ideal full-chain success trace and the spectral recovery of a conditioned block are verified for the supplied diagonalizable transition and the exact restrictions of Eq. (5.9). The complete four-rotation inversion, existence of appropriate physical wait and control parameters, the explicit exchange-coupled two-qubit table and imperfect-readout analysis remain open.",
+      "rank": "B",
+      "target": "The repeated-readout formula, spectral inversion, four-setting recovery, and the explicit two-qubit procedure.",
+      "boundary": "Exact compression and inversion hold under (5.9). Two independent equatorial measurement rows suffice, but the printed column specification permits dependent rows. All fifteen global-pulse words have the calculated effects. The last subtraction in Table II fails, with the full corrected inverse verified separately.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_block",
+          "coverage": "partial_support",
+          "note": "Eq. (5.4b) is an explicit quadratic form in the first row of the initial rotation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_effect",
+          "coverage": "partial_support",
+          "note": "The wait interchanges the two local effects."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_swap",
+          "coverage": "partial_support",
+          "note": "At gτ=π/4 the exponential of the two-spin exchange gives the swap times a unit scalar."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.four_settings_injective",
+          "coverage": "partial_support",
+          "note": "Four joint-trace records suffice under the spectral hypotheses and explicit independent equatorial rows."
+        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.joint_eq_reduced",
           "coverage": "full",
-          "note": "The complete finite wait, rotation and projection sequence simplifies to Eq. (5.3)."
+          "note": "Every prefix probability is the reduced trace in Eq. (5.3)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_injective",
           "coverage": "full",
-          "note": "The source distinct/nonzero conditions make the finite sample window injective on the whole reduced block."
+          "note": "Under (5.9), the first d² power sums determine the entire unnormalized block."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_spectral",
           "coverage": "full",
-          "note": "The actual reduced trace has the eigenvalue-product nodes and biorthogonal overlap weights of Eqs. (5.5)–(5.7)."
+          "note": "The coefficient of each power contains the corresponding Gram entry."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sequences",
+          "coverage": "full",
+          "note": "The fifteen words of Table I yield precisely the four populations and twelve signed differences."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.transition_apply",
-          "coverage": "partial_support",
-          "note": "Its compressed dynamics are the actual up-to-up entries of the full evolution and rotation."
+          "coverage": "full",
+          "note": "The compressed operator is the up-up block."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.upEmbedding_isometry",
-          "coverage": "partial_support",
-          "note": "The edge-up embedding is an isometry on the unmeasured sites."
+          "coverage": "full",
+          "note": "Embedding the remaining sites with the first spin up preserves the inner product."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The reviewed claims concern exact finite-chain measurements and invertibility."
+      "reason": "The source gives a finite sequence count. The numerical depolarization examples do not state an asymptotic error rate."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The physical wait, rotations and readout are specified at operator level without a circuit compilation claim."
+      "reason": "The global rotations and exchange waits specify the measurements. There is no separate synthesis or gate complexity guarantee."
     },
     "resource": {
-      "rank": "C",
-      "target": "Count the settings and repeated readouts sufficient for the source reconstructions.",
-      "boundary": "The exact d² repetition window per initial setting suffices under Eq. (5.9). The complete four-setting and fifteen-sequence protocols remain open.",
+      "rank": "B",
+      "target": "Four chains of prefix probabilities up to D²/4 in §V and fifteen sequences of two readouts in §III.",
+      "boundary": "The counts and the fifteen sequences are explicit. For the chain, sufficiency needs distinguishable equatorial rows in addition to the spectral assumptions. The counts are lengths and settings, with no statistical precision or control-search bound.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_prefix_count",
+          "coverage": "full",
+          "note": "The four lists have exactly 4·2^(2m) slots for m unmeasured spins."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.four_settings_injective",
+          "coverage": "partial_support",
+          "note": "Four joint-trace records suffice under the spectral hypotheses and explicit independent equatorial rows."
+        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_injective",
           "coverage": "full",
-          "note": "Uniqueness uses exactly the success probabilities indexed by 0 ≤ k < d², corresponding to 1 ≤ N ≤ d²."
+          "note": "Under (5.9), the first d² power sums determine the entire unnormalized block."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sequences",
+          "coverage": "full",
+          "note": "The fifteen words of Table I yield precisely the four populations and twelve signed differences."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e4840118aea8acf5fb4e6e7595212d5bdad6802f"
-  }
+    "library_commit": "a5771138303ac6e77f98afa6e29ef40f0ea4ef9c"
+  },
+  "summary": "The two-spin sequence effects are verified. One sign in Table II needs correction. The chain protocol recovers each conditional block under its stated spectral assumptions and recovers the full matrix when the measured rows also resolve both quadratures."
 }

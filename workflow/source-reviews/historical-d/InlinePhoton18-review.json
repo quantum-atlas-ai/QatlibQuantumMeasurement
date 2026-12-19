@@ -1,0 +1,236 @@
+{
+  "paper_id": "InlinePhoton18",
+  "source_sha256": "f31391fda839c8bbf2feb22bdff851022b58478b5d436fc31b6915a5c604432a",
+  "library_commit": "a5771138303ac6e77f98afa6e29ef40f0ea4ef9c",
+  "dimensions": {
+    "asymptotic": {
+      "claims": {},
+      "reason": "The condition numbers in the figures are finite-layout values. No asymptotic sampling, loss or reconstruction guarantee is given."
+    },
+    "math": {
+      "target": "Counting and linearity, propagation and loss, and single-photon inversion in the symmetric and shifted designs.",
+      "boundary": "The revival is exact, with scalar surviving loss for matched attenuations. The coefficient matrix is real for Hermitian combined effects. The printed ordered number product need not satisfy this. Six symmetric detectors have the stated ratio in Pauli coordinates. Eight symmetric or four shifted detectors do not give the claimed general recovery.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.card_coincidence": {
+              "coverage": "full",
+              "note": "Cardinality of the family of N-detector subsets."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount_le_card_iff": {
+              "coverage": "full",
+              "note": "With the displayed parameter count, the row-count inequality is equivalent to M≥N+3."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.detector_bound": {
+              "coverage": "full",
+              "note": "Injectivity on all of the specified real coordinates requires the stated number of detectors."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.symmetric_revival": {
+              "coverage": "partial_support",
+              "note": "A full period with equal attenuation in each detector pair acts by a scalar on the surviving single-photon density operator."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.coupler_revives": {
+              "coverage": "full",
+              "note": "At L=2π/η the exact ideal transfer is the identity for η≠0."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.signState_density": {
+              "coverage": "full",
+              "note": "Both witnesses have trace one and are positive."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.signState_distinct": {
+              "coverage": "full",
+              "note": "The witnesses differ in an off-diagonal entry."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.resonant_signState_eq": {
+              "coverage": "full",
+              "note": "The resonant detector responses coincide at every phase."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.coincidence_matrix_eq4": {
+              "coverage": "restricted",
+              "note": "The full real trace response is a matrix applied to the given real coordinates for any family of Hermitian coincidence effects. No independent-coordinate count or normal-order prescription is assumed proved."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.six_clicks_power": {
+              "coverage": "restricted",
+              "note": "With b²=1/3 and c²=2/3 the six intensities have squared norm 6t²+2(x²+y²+z²) on Pauli coordinates. This proves injectivity and the stated ratio for the six-detector case."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The waveguides specify a transfer model. The paper states no theorem on circuit synthesis, depth or gate resources."
+    },
+    "resource": {
+      "target": "The detector-count necessary condition and the claimed sufficiency of particular detector layouts.",
+      "boundary": "The binomial threshold is necessary under the paper’s parameter convention. The six-click frame is nondegenerate at the specified detuning. Detector count alone cannot certify full rank. The four-detector sufficiency assertion fails.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.card_coincidence": {
+              "coverage": "full",
+              "note": "Cardinality of the family of N-detector subsets."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount_le_card_iff": {
+              "coverage": "full",
+              "note": "With the displayed parameter count, the row-count inequality is equivalent to M≥N+3."
+            },
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.detector_bound": {
+              "coverage": "full",
+              "note": "Injectivity on all of the specified real coordinates requires the stated number of detectors."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InlinePhoton18.six_clicks_power": {
+              "coverage": "restricted",
+              "note": "With b²=1/3 and c²=2/3 the six intensities have squared norm 6t²+2(x²+y²+z²) on Pauli coordinates. This proves injectivity and the stated ratio for the six-detector case."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For N=1, four unknown real entries require at least four rows. For M<N there are no rows. The claim is a dimension obstruction only.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At ηL=2π the transfer is the identity. Equal scalar losses commute with the successive rotations. Unequal attenuation or inclusion of lost-photon sectors is outside the calculated evolution.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Two normalized positive states with opposite real coherences give identical measured probabilities for either guide at every position.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Two number operators with different propagated rows need not commute. At phases 0 and π/4 the actual two-photon sector gives a nonreal trace. The matrix reduction holds for Hermitian combined observables.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c005": {
+        "test": "At M=6 the phases are 0,2π/3,4π/3. At M=8 they are multiples of π/2, so the two guides cannot detect imaginary coherence for the layout starting at zero.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c006": {
+        "test": "Spacing L/2 duplicates the two detectors in each guide. The reported inverse cannot exist for Eq. (2) with that spacing. The finding has no positive reconstruction credit.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 2–3, Eqs. (4)–(5), coincidence rows and necessary detector bound": [
+        "c001"
+      ],
+      "p. 1, Eqs. (1)–(2) and the paragraph following them": [
+        "c002"
+      ],
+      "PDF pp. 2–3, Eq. (3), Fig. 2(a), and the discussion of zero detuning": [
+        "c003"
+      ],
+      "pp. 1–2, Eqs. (2)–(4) before the count inequality": [
+        "c004"
+      ],
+      "pp. 1–3, symmetric layout in Figs. 1–2 and discussion of Eq. (5)": [
+        "c005"
+      ],
+      "p. 4, Fig. 4(a)–(c) and the single-photon inversion assertion": [
+        "c006"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 2–3, Eqs. (4)–(5), coincidence rows and necessary detector bound — Eq. (4) uses one row per subset of N different detectors and assumes the parameter count S.",
+        "resource": "PDF pp. 2–3, Eqs. (4)–(5), coincidence rows and necessary detector bound — Injectivity of that real system requires M≥N+3 according to Eq. (5)."
+      },
+      "c002": {
+        "math": "p. 1, Eqs. (1)–(2) and the paragraph following them — Eq. (2) gives revival and the text predicts scalar loss for a symmetric arrangement."
+      },
+      "c003": {
+        "math": "PDF pp. 2–3, Eq. (3), Fig. 2(a), and the discussion of zero detuning — For zero detuning the analysis directions lie in one plane and cannot determine the input."
+      },
+      "c004": {
+        "math": "pp. 1–2, Eqs. (2)–(4) before the count inequality — The authors use the ordered trace in (3) as real coincidence data for (4)."
+      },
+      "c005": {
+        "math": "pp. 1–3, symmetric layout in Figs. 1–2 and discussion of Eq. (5) — The symmetric design is claimed to have a nonzero lower singular value at the optimum detuning for all even M≥6.",
+        "resource": "pp. 1–3, symmetric layout in Figs. 1–2 and discussion of Eq. (5) — M=6 and every larger even detector count are reported sufficient for a single photon."
+      },
+      "c006": {
+        "math": "p. 4, Fig. 4(a)–(c) and the single-photon inversion assertion — An inverse condition number 1/√3 requires a full-rank matrix for the displayed zig-zag spacing.",
+        "resource": "p. 4, Fig. 4(a)–(c) and the single-photon inversion assertion — The purported minimum four-detector construction would recover the single-photon state."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Wave18-InlinePhoton18-score.json",
+    "previous_ids": [
+      "c004",
+      "c005",
+      "c006",
+      "c007",
+      "c008"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–4, Eqs. (2)–(5), discussion of Figs. 1–4",
+    "disposition": "tested the algebraic correlation model and the stated rank guarantees. Excluded empirical fit quality and open design suggestions.",
+    "reason": "The P≥S condition is explicitly called necessary on p. 3. The qubit claim for every even M≥6 and the four-detector inversion are definite statements about the printed matrix. By contrast c007 joined the Fig. 4 numerical optimum for two and three photons with a tentative impossibility for N≥4 and future modulation. The classical fluorescence fidelity in c008 is a measured average. No general optimizer, loss tolerance bound or circuit size theorem is stated.",
+    "withdrawn": [
+      "c007",
+      "c008"
+    ]
+  }
+}

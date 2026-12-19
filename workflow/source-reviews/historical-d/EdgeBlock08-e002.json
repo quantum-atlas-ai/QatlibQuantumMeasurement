@@ -1,0 +1,8 @@
+{
+  "paper_id": "EdgeBlock08",
+  "source_sha256": "1c4ddf65068a0bcf57b6806363884f1d2814bed75799e7ba6c28a60902718001",
+  "library_commit": "a5771138303ac6e77f98afa6e29ef40f0ea4ef9c",
+  "scope": "e002",
+  "passed": true,
+  "assessment": "confirmed"
+}

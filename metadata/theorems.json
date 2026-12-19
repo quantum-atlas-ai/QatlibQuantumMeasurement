@@ -29315,6 +29315,116 @@
     "statement": "theorem with_constant : ∀ {n : ℕ} {a : Fin n → ℝ}, Function.Injective a → (∀ (i : Fin n), 0 < a i) → Function.Injective (Fin.cons 0 a)",
     "statement_sha256": "0e3155d4f505f1bba4fd1d75533916c444664adb9ac1d69e175756ec3ef9444a"
   },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.column_ambiguity": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/ColumnAmbiguity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.ColumnAmbiguity",
+    "note": "The lost coherence is undetectable for every subsequent wait and rotation,\neven with an unbounded number of repetitions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EdgeBlock08",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem column_ambiguity : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (k : d) (a b : ℂ),\n  ∃ ρ σ,\n    ρ.PosSemidef ∧\n      σ.PosSemidef ∧\n        ρ.trace = 1 ∧\n          σ.trace = 1 ∧\n            ρ ≠ σ ∧\n              ∀ (W : Matrix (Fin 2 × d) (Fin 2 × d) ℂ) (n : ℕ),\n                ∀\n                  R ∈\n                    {1, !![0, -1; 1, 0], QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn a,\n                      QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn b},\n                  QatlibQuantumMeasurement.Papers.EdgeBlock08.jointTrace W\n                      (QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeAction R) ρ n =\n                    QatlibQuantumMeasurement.Papers.EdgeBlock08.jointTrace W\n                      (QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeAction R) σ n",
+    "statement_sha256": "cd0d360bf0dcb273e1aba518297881d999b32b63fcf7b6aedc4c28b1c71de1d0"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_block": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/FourSettings.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.FourSettings",
+    "note": "Formula (5.4b) in block coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "EdgeBlock08"
+      }
+    ],
+    "statement": "theorem edge_block : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (R : Matrix (Fin 2) (Fin 2) ℂ)\n  (ρ : Matrix (Fin 2 × d) (Fin 2 × d) ℂ) (i j : d),\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.initialBlock (QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeAction R) ρ\n      i j =\n    R 0 0 * ρ (0, i) (0, j) * (starRingEnd ℂ) (R 0 0) + R 0 1 * ρ (1, i) (0, j) * (starRingEnd ℂ) (R 0 0) +\n      (R 0 0 * ρ (0, i) (1, j) * (starRingEnd ℂ) (R 0 1) + R 0 1 * ρ (1, i) (1, j) * (starRingEnd ℂ) (R 0 1))",
+    "statement_sha256": "5b164d65d0271ea122d1bbe09b781a8bd93620199a4397e310f3391a6df15f48"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.edge_prefix_count": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/FourSettings.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.FourSettings",
+    "note": "Four initial settings, each observed at all prefix lengths through\nthe square of the unmeasured dimension. Here m = M−1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "EdgeBlock08"
+      }
+    ],
+    "statement": "theorem edge_prefix_count : ∀ (m : ℕ), Fintype.card (Fin 4 × Fin (2 ^ m) × Fin (2 ^ m)) = 4 * 2 ^ (2 * m)",
+    "statement_sha256": "634defcc15c2cbf30319dd92b42c522b5d366be2e48d439e53733c085d0d3314"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.equator_completion": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/ColumnAmbiguity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.ColumnAmbiguity",
+    "note": "theorem equator_completion : ∀ {z : ℂ},\n  z * (starRingEnd ℂ) z = 1 / 2 →\n    (QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z).conjTranspose *\n          QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z =\n        1 ∧\n      (QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z).det = 1 ∧\n        QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z 0 0 = z ∧\n          QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z 1 0 = (starRingEnd ℂ) z",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EdgeBlock08",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem equator_completion : ∀ {z : ℂ},\n  z * (starRingEnd ℂ) z = 1 / 2 →\n    (QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z).conjTranspose *\n          QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z =\n        1 ∧\n      (QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z).det = 1 ∧\n        QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z 0 0 = z ∧\n          QatlibQuantumMeasurement.Papers.EdgeBlock08.equatorTurn z 1 0 = (starRingEnd ℂ) z",
+    "statement_sha256": "f101eb81677c68a874f0cea76461b1ea128a8d8b023390b20c8fd4f0e828f70f"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_effect": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/ExchangeWait.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.ExchangeWait",
+    "note": "Pull a pair of local observables back through the full exchange wait.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EdgeBlock08"
+      }
+    ],
+    "statement": "theorem exchange_effect : ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.exchangeStep.conjTranspose *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B *\n      QatlibQuantumMeasurement.Papers.EdgeBlock08.exchangeStep =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) B A",
+    "statement_sha256": "3f4778edcd9949d9669267ca16ae376d0ecf5ffb437dd2c531e1be125b233595"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.exchange_swap": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/ExchangeWait.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.ExchangeWait",
+    "note": "Exact wait at gτ=π/4, including the phase in the propagator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EdgeBlock08"
+      }
+    ],
+    "statement": "theorem exchange_swap : ∃ c,\n  (starRingEnd ℂ) c * c = 1 ∧\n    QatlibQuantumMeasurement.Papers.EdgeBlock08.exchangeStep = c • QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeSwap",
+    "statement_sha256": "d0e09c78db7af0aad70917b6a61c824966658e48e805bad3c983ce93bbacc084"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.four_settings_injective": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/FourSettings.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.FourSettings",
+    "note": "Four initial settings and all the prescribed prefix lengths suffice when\n(5.9) holds and the two equatorial measurement rows resolve both quadratures.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "EdgeBlock08"
+      }
+    ],
+    "statement": "theorem four_settings_injective : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W : Matrix (Fin 2 × d) (Fin 2 × d) ℂ) (S L : Matrix d d ℂ)\n  (lam : d → ℂ),\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.transition W * S = S * Matrix.diagonal lam →\n    S * L = 1 →\n      Function.Injective (QatlibQuantumMeasurement.Papers.EdgeBlock08.spectralNode lam) →\n        (∀ (p : d × d),\n            QatlibQuantumMeasurement.Papers.EdgeBlock08.spectralNode lam p * (S.conjTranspose * S) p.2 p.1 ≠ 0) →\n          ∀ (R : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) (a b : ℂ),\n            a ≠ 0 →\n              b ≠ 0 →\n                R 0 0 = ![1, 0] →\n                  R 1 0 = ![0, -1] →\n                    R 2 0 = ![a, -a] →\n                      R 3 0 = ![b, -Complex.I * b] →\n                        ∀ {ρ σ : Matrix (Fin 2 × d) (Fin 2 × d) ℂ},\n                          (∀ (r : Fin 4),\n                              ∀ k < Fintype.card d ^ 2,\n                                QatlibQuantumMeasurement.Papers.EdgeBlock08.jointTrace W\n                                    (QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeAction (R r)) ρ k =\n                                  QatlibQuantumMeasurement.Papers.EdgeBlock08.jointTrace W\n                                    (QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeAction (R r)) σ k) →\n                            ρ = σ",
+    "statement_sha256": "419bdd41495f665294c45a46f21fc4c4800014b704c12a53f3022cd7adaf979d"
+  },
   "QatlibQuantumMeasurement.Papers.EdgeBlock08.joint_eq_reduced": {
     "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/RepeatedMeasurement.lean",
     "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement",
@@ -29362,6 +29472,52 @@
     ],
     "statement": "theorem reducedTrace_spectral : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (V S L B : Matrix d d ℂ) (eigenvalues : d → ℂ),\n  V * S = S * Matrix.diagonal eigenvalues →\n    S * L = 1 →\n      ∀ (k : ℕ),\n        QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace V B k =\n          ∑ p,\n            QatlibQuantumMeasurement.Papers.EdgeBlock08.spectralNode eigenvalues p ^ k *\n              QatlibQuantumMeasurement.Papers.EdgeBlock08.coefficient S L B p",
     "statement_sha256": "55d12496d225ffb1724f5b5f384347bfbd1d91687fd2e3d98ca629517849737b"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_reconstruction_corrected": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/TableDecoding.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.TableDecoding",
+    "note": "With the corrected sign, Table II reconstructs all sixteen entries from the signed expectations\nof Table I. The identity also holds without Hermiticity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EdgeBlock08",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem table_reconstruction_corrected : ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.correctedTable (QatlibQuantumMeasurement.Papers.EdgeBlock08.tableI ρ) = ρ",
+    "statement_sha256": "19788b6cb51667a48755f62887e9e50f0157f65ffcc35fedf9c2731aff3f121e"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sequences": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/GlobalPulses.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.GlobalPulses",
+    "note": "Every word of Table I has the population or signed difference used\nby the reconstruction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EdgeBlock08"
+      }
+    ],
+    "statement": "theorem table_sequences : ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  (fun i => (ρ * QatlibQuantumMeasurement.Papers.EdgeBlock08.tableOperations i).trace) =\n    QatlibQuantumMeasurement.Papers.EdgeBlock08.tableI ρ",
+    "statement_sha256": "7ffdaabfcd542f1662786fe8f1bf02f2caba8af1ee19a414d62a0f2128851af1"
+  },
+  "QatlibQuantumMeasurement.Papers.EdgeBlock08.table_sign_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/TableSign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.TableSign",
+    "note": "A physical product state gives the wrong Y expectation under the\nprinted subtraction and an incorrect corner entry of the density matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EdgeBlock08",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem table_sign_counterexample : ∃ ρ,\n  ρ.PosSemidef ∧\n    ρ.trace = 1 ∧\n      QatlibQuantumMeasurement.Papers.EdgeBlock08.tableI ρ 5 = 0 ∧\n        QatlibQuantumMeasurement.Papers.EdgeBlock08.tableI ρ 11 = 1 ∧\n          QatlibQuantumMeasurement.Papers.EdgeBlock08.pairRead ρ 1 QatlibQuantumMeasurement.Papers.EdgeBlock08.edgeY =\n              1 ∧\n            ρ (0, 0) (1, 1) = 0 ∧\n              QatlibQuantumMeasurement.Papers.EdgeBlock08.tableII (QatlibQuantumMeasurement.Papers.EdgeBlock08.tableI ρ)\n                  (0, 0) (1, 1) =\n                (-1 + Complex.I) / 2",
+    "statement_sha256": "5fdc446580deae55c0f9ec7f810a486a4fdb091afddd19a279d4cb5797edf5ab"
   },
   "QatlibQuantumMeasurement.Papers.EdgeBlock08.transition_apply": {
     "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/RepeatedMeasurement.lean",
@@ -49347,6 +49503,22 @@
     "statement": "theorem card_coincidence : ∀ (M N : ℕ), Fintype.card (QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N) = M.choose N",
     "statement_sha256": "99db7fdde1e8e124802fabcd682d4f72cd4334b33a1812c59a12faa4394e9037"
   },
+  "QatlibQuantumMeasurement.Papers.InlinePhoton18.coincidence_matrix_eq4": {
+    "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/CoincidenceRows.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CoincidenceRows",
+    "note": "Given Hermitian coordinates and Hermitian coincidence observables,\nthe real matrix with rows indexed by detector subsets gives the full\ntrace, including its reality.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "InlinePhoton18"
+      }
+    ],
+    "statement": "theorem coincidence_matrix_eq4 : ∀ {ι : Type u_1} [inst : Fintype ι] (M N : ℕ)\n  (R : Fin (QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount N) → Matrix ι ι ℂ)\n  (E : QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N → Matrix ι ι ℂ),\n  (∀ (i : Fin (QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount N)), (R i).IsHermitian) →\n    (∀ (j : QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N), (E j).IsHermitian) →\n      ∃ B,\n        ∀ (r : Fin (QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount N) → ℝ)\n          (j : QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N),\n          ((∑ i, ↑(r i) • R i) * E j).trace = ↑(B.mulVec r j)",
+    "statement_sha256": "a15d0563db37fc749ed02c2021b3842a2c493ec544403641a1d6e7889342f5ca"
+  },
   "QatlibQuantumMeasurement.Papers.InlinePhoton18.coupler_revives": {
     "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/CouplerCounts.lean",
     "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
@@ -49424,6 +49596,21 @@
     "statement": "theorem fourReadout_repeat : ∀ (β C : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    ∀ (start : Fin 2 → ℝ) (u : Fin 4 → ℝ) (q : Fin 2),\n      QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout β C start u (q, true) =\n        QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout β C start u (q, false)",
     "statement_sha256": "c01635486eb1c5cd57139822812916a0e196d2735d6a31236c502d3f68ef3530"
   },
+  "QatlibQuantumMeasurement.Papers.InlinePhoton18.ordered_product_nonreal": {
+    "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/NumberProduct.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.NumberProduct",
+    "note": "At zero detuning take two different detectors in the first guide,\nat phases 0 and π/4. The ordered product has a non-real expectation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "InlinePhoton18",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem ordered_product_nonreal : ∃ ρ,\n  ρ.PosSemidef ∧\n    ρ.trace = 1 ∧\n      (ρ *\n                  QatlibQuantumMeasurement.Papers.InlinePhoton18.twoNumber\n                    (QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer 0 1 0 0) *\n                QatlibQuantumMeasurement.Papers.InlinePhoton18.twoNumber\n                  (QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer 0 1 (Real.pi / 4) 0)).trace.im =\n          √2 / 4 ∧\n        0 < √2 / 4",
+    "statement_sha256": "41f5e4f0d2a9f92c31736153c424c477a71acf50b6694ddd2350e7f4e171a13b"
+  },
   "QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount_le_card_iff": {
     "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/DetectorBound.lean",
     "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound",
@@ -49454,6 +49641,21 @@
     ],
     "statement": "theorem physicalCount_add_half_revival : ∀ (β C z : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    ∀ (q : Fin 2) (ρ : QatlibQuantumMeasurement.Papers.InlinePhoton18.ModeMatrix),\n      QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount β C\n          (z + QatlibQuantumMeasurement.Papers.InlinePhoton18.revivalLength β C / 2) q ρ =\n        QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount β C z q ρ",
     "statement_sha256": "b1fe197a3158aa5d0c5735d9c3b978fec9a451ce2caba4b33222b473c1da773a"
+  },
+  "QatlibQuantumMeasurement.Papers.InlinePhoton18.quarter_revival_ambiguity": {
+    "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/EvenLayouts.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.EvenLayouts",
+    "note": "Two distinct pure states give identical readings on both guides at\nevery quarter-revival multiple, at any nondegenerate detuning. In\nparticular M=8 has spacing 2L/8 and fails the claimed M≥6 guarantee.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "InlinePhoton18",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem quarter_revival_ambiguity : ∀ (β C : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    ∃ ρ σ,\n      Matrix.PosSemidef ρ ∧\n        Matrix.PosSemidef σ ∧\n          Matrix.trace ρ = 1 ∧\n            Matrix.trace σ = 1 ∧\n              ρ ≠ σ ∧\n                ∀ (m : ℕ) (q : Fin 2),\n                  QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount β C\n                      (↑m * QatlibQuantumMeasurement.Papers.InlinePhoton18.revivalLength β C / 4) q ρ =\n                    QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount β C\n                      (↑m * QatlibQuantumMeasurement.Papers.InlinePhoton18.revivalLength β C / 4) q σ",
+    "statement_sha256": "43433dd40f97932622541eb81918b8d5c5bbbc66cad234f39f56ec56c7fad808"
   },
   "QatlibQuantumMeasurement.Papers.InlinePhoton18.resonant_signState_eq": {
     "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/CouplerCounts.lean",
@@ -49502,6 +49704,38 @@
     ],
     "statement": "theorem signState_distinct : QatlibQuantumMeasurement.Papers.InlinePhoton18.signState true ≠\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.signState false",
     "statement_sha256": "52d69a4ca68f8bb6ce1f97bb2f9c7a0275d4df481604f61fabd54c07398e2ac4"
+  },
+  "QatlibQuantumMeasurement.Papers.InlinePhoton18.six_clicks_power": {
+    "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/SixClicks.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.SixClicks",
+    "note": "Exact single-photon readout Gram form at z=0,L/3,2L/3. In particular\nthe least-to-greatest singular value ratio in these coordinates is 1/√3.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "InlinePhoton18"
+      }
+    ],
+    "statement": "theorem six_clicks_power : ∀ (b c : ℝ),\n  b ^ 2 = 1 / 3 →\n    c ^ 2 = 2 / 3 →\n      ∀ (t x y z : ℝ),\n        have ρ := QatlibQuantumMeasurement.Papers.InlinePhoton18.pauliInput t x y z;\n        QatlibQuantumMeasurement.Papers.InlinePhoton18.pairPower b c 0 ρ +\n              QatlibQuantumMeasurement.Papers.InlinePhoton18.pairPower b c (2 * Real.pi / 3) ρ +\n            QatlibQuantumMeasurement.Papers.InlinePhoton18.pairPower b c (4 * Real.pi / 3) ρ =\n          6 * t ^ 2 + 2 * (x ^ 2 + y ^ 2 + z ^ 2)",
+    "statement_sha256": "e3cfb1813036161619f5b35e6f501c6d475e96f955043733419d1e87d42da43c"
+  },
+  "QatlibQuantumMeasurement.Papers.InlinePhoton18.symmetric_revival": {
+    "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/SymmetricLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.SymmetricLoss",
+    "note": "For a full period the surviving output operator is the input times\nthe product of power transmissions. This statement assumes equal loss\nwithin each pair and does not include the lost-photon sector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "InlinePhoton18"
+      }
+    ],
+    "statement": "theorem symmetric_revival : ∀ (b c : ℝ),\n  b ^ 2 + c ^ 2 = 1 →\n    ∀ (path : List (ℝ × ℝ)),\n      (List.map Prod.fst path).sum = 2 * Real.pi →\n        ∀ (ρ : QatlibQuantumMeasurement.Papers.InlinePhoton18.ModeMatrix),\n          QatlibQuantumMeasurement.Papers.InlinePhoton18.lossyPath b c path * ρ *\n              Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.InlinePhoton18.lossyPath b c path) =\n            ↑(List.map Prod.snd path).prod ^ 2 • ρ",
+    "statement_sha256": "2b600bf05585e64eea798e2e856192ee3e90b2369f0262f758d2a20b2fcf5f45"
   },
   "QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer_add_pi": {
     "file": "QatlibQuantumMeasurement/Papers/InlinePhoton18/CouplerCounts.lean",
