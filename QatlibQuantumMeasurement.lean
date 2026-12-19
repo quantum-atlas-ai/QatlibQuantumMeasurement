@@ -68,7 +68,14 @@ public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
 public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
+public import QatlibQuantumMeasurement.Papers.BuresRank16.CoordinateLimits
+public import QatlibQuantumMeasurement.Papers.BuresRank16.FlatDirection
+public import QatlibQuantumMeasurement.Papers.BuresRank16.Illustrations
 public import QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.RankChange
+public import QatlibQuantumMeasurement.Papers.BuresRank16.MetricCorrection
+public import QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations
+public import QatlibQuantumMeasurement.Papers.BuresRank16.PurityCurve
+public import QatlibQuantumMeasurement.Papers.BuresRank16.Regularize
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CopyLowerBound
 public import QatlibQuantumMeasurement.Papers.CSBounds12.MatrixBernsteinAndDFE
