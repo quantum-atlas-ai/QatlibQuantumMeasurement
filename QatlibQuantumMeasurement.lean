@@ -407,7 +407,12 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
 public import QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace
 public import QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE
 public import QatlibQuantumMeasurement.Papers.MSEAdaptPure20.AdaptiveMeanSquareError
+public import QatlibQuantumMeasurement.Papers.MarginalFix22.EquationCount
+public import QatlibQuantumMeasurement.Papers.MarginalFix22.ExplicitForms
+public import QatlibQuantumMeasurement.Papers.MarginalFix22.Feasibility
 public import QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition
+public import QatlibQuantumMeasurement.Papers.MarginalFix22.PairCounts
+public import QatlibQuantumMeasurement.Papers.MarginalFix22.SiteReduction
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.MaxEntVariational
 public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
@@ -583,7 +588,11 @@ public import QatlibQuantumMeasurement.Papers.PureEntEst07.BellSDPLocc
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst
 public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
 public import QatlibQuantumMeasurement.Papers.PureNoRegret24.PureNoRegret
+public import QatlibQuantumMeasurement.Papers.PureUDA23.EntangledProduct
+public import QatlibQuantumMeasurement.Papers.PureUDA23.GroupedMarginals
 public import QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA
+public import QatlibQuantumMeasurement.Papers.PureUDA23.StrictOrder
+public import QatlibQuantumMeasurement.Papers.PureUDA23.ZeroReductions
 public import QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect
 public import QatlibQuantumMeasurement.Papers.QClockBuzek98.MainResults
 public import QatlibQuantumMeasurement.Papers.QImagingLimit06.MainResults.Comparison
