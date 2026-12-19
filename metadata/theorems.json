@@ -62573,6 +62573,54 @@
     "statement": "theorem first_cross_moment : ∀ {A : Type u_1} {V : Type u_2} {H : Type u_3} {J : Type u_4} [inst : Fintype A] [inst_1 : Fintype V]\n  [inst_2 : Fintype H] [inst_3 : Fintype J] [inst_4 : DecidableEq A] [inst_5 : DecidableEq V] [inst_6 : DecidableEq H]\n  [inst_7 : DecidableEq J] (a ρ : Matrix A A ℂ) (v ρv : Matrix V V ℂ) (h₁ ρ₁ : Matrix H H ℂ) (h₂ ρ₂ : Matrix J J ℂ),\n  ρv.trace = 1 →\n    ρ₁.trace = 1 →\n      ρ₂.trace = 1 →\n        ρv.IsHermitian →\n          v * ρv = 0 →\n            (ρ₁ * h₁).trace = 0 →\n              (ρ₂ * h₂.conjTranspose).trace = 0 →\n                (QatlibQuantumMeasurement.Papers.Microwave12.fourModes ρ ρv ρ₁ ρ₂ *\n                      ((QatlibQuantumMeasurement.Papers.Microwave12.firstChannel a v h₁).conjTranspose *\n                        QatlibQuantumMeasurement.Papers.Microwave12.secondChannel a v h₂)).trace =\n                  (ρ * (a.conjTranspose * a)).trace",
     "statement_sha256": "b84e4cf8f6d65e2b8b7672e874f8a5b602db839035572044f4462e5c6f9fa1cd"
   },
+  "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptive_slits": {
+    "file": "QatlibQuantumMeasurement/Papers/MinPureQudit17/SlitRecords.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinPureQudit17.SlitRecords",
+    "note": "A largest population can always be chosen. Its adaptive record\nidentifies the pure input even against positive mixed alternatives.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MinPureQudit17"
+      }
+    ],
+    "statement": "theorem adaptive_slits : ∀ {d : ℕ} [NeZero d] (A : Matrix (Fin d) (Fin d) ℂ),\n  A.PosSemidef →\n    A.trace = 1 →\n      QatlibQuantumMeasurement.Concepts.Coherence.Pure A →\n        ∃ r,\n          (∀ (i : Fin d), (A i i).re ≤ (A r r).re) ∧\n            Fintype.card (QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.AdaptiveIndex r) = 4 * d - 3 ∧\n              ∀ (B : Matrix (Fin d) (Fin d) ℂ),\n                B.PosSemidef →\n                  QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptiveData A r =\n                      QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptiveData B r →\n                    A = B",
+    "statement_sha256": "f9b1203357dd528156691538b1ddbeac3ec7ac99aae98aa270b2127b874f2f75"
+  },
+  "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.born_differences": {
+    "file": "QatlibQuantumMeasurement/Papers/MinPureQudit17/SlitRecords.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinPureQudit17.SlitRecords",
+    "note": "Eq. (6) as a complex equality from the actual rank-one readouts.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinPureQudit17"
+      }
+    ],
+    "statement": "theorem born_differences : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (x : ι → ℂ) (r j : ι),\n  have p := fun i =>\n    QatlibQuantumMeasurement.Concepts.Coherence.readout (Matrix.vecMulVec x (star x)) r j\n      (QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.phase i);\n  p 0 - p 1 + Complex.I * (p 2 - p 1) = ↑√2 * x r * star (x j)",
+    "statement_sha256": "637957901eb0c1277188af9f463710b9638af99fa9854dc386c4a20194c3c82b"
+  },
+  "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.calibrated_snapshots": {
+    "file": "QatlibQuantumMeasurement/Papers/MinPureQudit17/SlitRecords.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinPureQudit17.SlitRecords",
+    "note": "Four exposures suffice with a calibrated reference. Every trial\ncovers all target slits at once.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinPureQudit17"
+      }
+    ],
+    "statement": "theorem calibrated_snapshots : ∀ {d : ℕ} (A B : Matrix (Option (Fin d)) (Option (Fin d)) ℂ),\n  A.PosSemidef →\n    B.PosSemidef →\n      QatlibQuantumMeasurement.Concepts.Coherence.Pure A →\n        A none none ≠ 0 →\n          A none none = B none none →\n            QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.snapshots A =\n                QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.snapshots B →\n              A = B ∧ Fintype.card (Fin 4 × Fin d) = 4 * d",
+    "statement_sha256": "1970e5e7df982ee6baaf01bc96a881d6f19012e62a6ad14a6ae9e1e1ff6780b8"
+  },
   "QatlibQuantumMeasurement.Papers.MinPureQudit17.amplitudeOfModulusPhase_im": {
     "file": "QatlibQuantumMeasurement/Papers/MinPureQudit17/PureQuditTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography",
@@ -63167,6 +63215,147 @@
     "statement": "theorem relEnt_self : ∀ {n : ℕ} (rho : Fin n → ℝ), (∀ (i : Fin n), rho i ≠ 0) → QatlibQuantumMeasurement.Papers.MinRelEnt13.relEnt rho rho = 0",
     "statement_sha256": "e721e04c68885a8423abdccc8fd694ad60c35409a93a09845f86a83f6c337f71"
   },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry_scale": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/TreeRecovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.TreeRecovery",
+    "note": "theorem carry_scale : ∀ {ι : Type u_1} (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι)\n  (p : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.Setting) (x y : ι → ℂ) (a : ℂ),\n  (∀ i ∈ t.leaves, y i = a * x i) →\n    QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry p y t =\n      a * QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry p x t",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinimalONB23"
+      }
+    ],
+    "statement": "theorem carry_scale : ∀ {ι : Type u_1} (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι)\n  (p : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.Setting) (x y : ι → ℂ) (a : ℂ),\n  (∀ i ∈ t.leaves, y i = a * x i) →\n    QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry p y t =\n      a * QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry p x t",
+    "statement_sha256": "9db449daf2a848774b28aa84b76ac953267f3edce05b1de74e00fbf75bc5eb24"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.corrected_basis": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/BasisPacking.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.BasisPacking",
+    "note": "The corrected construction has one coefficient per leaf and\npreserves the full scalar product, including the final completion row.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem corrected_basis : ∀ {ι : Type u_1} (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι) (z : ℂ),\n  star z * z = 1 →\n    ∀ (x y : ι → ℂ),\n      t.merges + 1 = t.leaves.length ∧\n        QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.internalGram z x y t +\n            star (QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry { z := z, w := z } x t) *\n              QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry { z := z, w := z } y t =\n          QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.leafGram x y t",
+    "statement_sha256": "85ac646a3c75c651837caec5e83d89b67d7de33ebe30ae62e8d74775e7ed1638"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.printed_rows_collide": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/BasisPacking.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.BasisPacking",
+    "note": "At φ=π/2 the two printed ket coefficients of the second input\nare both i/√2. For a normalized two-leaf input both bra readings\nequal one. Even the two internal rows of a three-leaf tree then\nexceed the total input norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem printed_rows_collide : have s := ↑√2;\nhave a := 1 / s;\nhave b := Complex.I / s;\nhave r := (a + -Complex.I * b) / s;\nhave u := (a - Complex.I * b) / s;\nComplex.normSq a + Complex.normSq b = 1 ∧\n  r = 1 ∧ u = 1 ∧ 1 < Complex.normSq r + Complex.normSq ((u + -Complex.I * 0) / s)",
+    "statement_sha256": "273180cb337355d8de675078058e41ffd0f23ee3838f9268d6161509533acc77"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.reconstruct": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/TreeRecovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.TreeRecovery",
+    "note": "All local phase comparisons combine into a single global phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinimalONB23"
+      }
+    ],
+    "statement": "theorem reconstruct : ∀ {ι : Type u_1} (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι)\n  (p q : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.Setting) (x y : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.regular p q x t →\n    QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.same p q x y t →\n      ∃ a, Complex.normSq a = 1 ∧ ∀ i ∈ t.leaves, y i = a * x i",
+    "statement_sha256": "d5ba9ca2c1c4244944a92f6472b6635112955ed85eca02ee6897609a069c9c52"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_cost": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/BasisPacking.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.BasisPacking",
+    "note": "Exact linear dependence under the stated cost model.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinimalONB23"
+      }
+    ],
+    "statement": "theorem solve_cost : ∀ {ι : Type u_1} (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι) (c : ℝ),\n  QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solveCost c t = c * ↑t.leaves.length - c",
+    "statement_sha256": "b5f1210ded0f18c1a5b23961016ad43691795689cae26ecf0c749569305c228a"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_count": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/TreeRecovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.TreeRecovery",
+    "note": "One constant-size solve per internal node.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinimalONB23"
+      }
+    ],
+    "statement": "theorem solve_count : ∀ {ι : Type u_1} (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι),\n  t.merges + 1 = t.leaves.length ∧ 2 * t.merges + 2 = 2 * t.leaves.length",
+    "statement_sha256": "c9cdb94607954a1e90d18357227274052a9034c958503a4b459e28c52cd1ebce"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.sphere_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/Regular.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.Regular",
+    "note": "Appendix A, with unit normalization. Use the coordinate isomorphism\nof a complex orthonormal basis, viewed as a real-linear map. Every\ninput outside a surface-null set is determined up to global phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinimalONB23"
+      }
+    ],
+    "statement": "theorem sphere_reconstruction : ∀ {ι : Type u_1} [Fintype ι] {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] (μ : MeasureTheory.Measure E)\n  [μ.IsAddHaarMeasure] [MeasureTheory.SFinite μ] (e : E ≃L[ℝ] ι → ℂ)\n  (t : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree ι)\n  (p q : QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.Setting),\n  t.leaves.Nodup →\n    (∀ (i : ι), i ∈ t.leaves) →\n      (p.z * star q.z).im ≠ 0 →\n        ∀ᵐ (x : ↑(Metric.sphere 0 1)) ∂μ.toSphere,\n          ∀ (y : ι → ℂ),\n            QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.same p q (e ↑x) y t →\n              ∃ a, Complex.normSq a = 1 ∧ ∀ (i : ι), y i = a * e (↑x) i",
+    "statement_sha256": "1ac5c5f2e6547f28f4a4b781859b21a21709d1c1f915a73c1c8a0b5e921751ab"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.printed_shift": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/WhiteNoise.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise",
+    "note": "Normalized balanced projectors and a pure input of equal real\namplitudes. The extra factor in (34) halves the observed shift.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem printed_shift : have a := √2 / 2;\nhave p := QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.population 2 (1 / 4) a;\na ^ 2 + a ^ 2 = 1 ∧\n  QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.shift p p a a\n        (QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.reading 2 (1 / 4) a a a a 1) =\n      3 / 4 ∧\n    2 * (1 - 1 / 4) * a * a * a * a * 1 = 3 / 8",
+    "statement_sha256": "ea582b58728bd050dc9cd6c73c15f489ecf3eafeb95c28b0d95e9679724afa6a"
+  },
+  "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.recover_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/WhiteNoise.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise",
+    "note": "Equations (32)–(33) and (35)–(39), from probabilities to the\nmixture weight and the original pair of populations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinimalONB23"
+      }
+    ],
+    "statement": "theorem recover_pair : ∀ (d t u v a b c s : ℝ),\n  0 < d →\n    t < 1 →\n      a * b ≠ 0 →\n        c ^ 2 + s ^ 2 = 1 →\n          have p := QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.population d t u;\n          have q := QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.population d t v;\n          have x :=\n            QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.shift p q a b\n              (QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.reading d t u v a b c);\n          have y :=\n            QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.shift p q a b\n              (QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.reading d t u v a b s);\n          have w := QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.recover d p q x y;\n          x ^ 2 + y ^ 2 = 4 * (1 - t) ^ 2 * u ^ 2 * v ^ 2 ∧\n            w = t ∧ (p - w / d) / (1 - w) = u ^ 2 ∧ (q - w / d) / (1 - w) = v ^ 2",
+    "statement_sha256": "90f98b4a3e41d7be7a64dfeea49ee4d2036683edfb16c9c5b4fba29b631773ef"
+  },
   "QatlibQuantumMeasurement.Papers.MinimalONB23.binaryTree_internal_nodes": {
     "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/MinimalPureBases.lean",
     "module": "QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases",
@@ -63175,7 +63364,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c005"
         ],
         "paper_id": "MinimalONB23"
       }
@@ -63190,10 +63379,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "MinimalONB23"
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem compBasisMeas_not_strictlyComplete_qubit : ¬QatlibQuantumMeasurement.Concepts.StrictComplete.IsStrictlyCompleteAt\n    (QatlibQuantumMeasurement.Papers.MinimalONB23.compBasisMeas 2)\n    (QatlibQuantumMeasurement.Papers.MinimalONB23.pureDensity ![1, 1])",
@@ -63334,10 +63522,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "MinimalONB23"
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem pureDensity_posSemidef : ∀ {d : ℕ} (ψ : Fin d → ℂ), (QatlibQuantumMeasurement.Papers.MinimalONB23.pureDensity ψ).PosSemidef",
@@ -63350,10 +63537,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "MinimalONB23"
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem pureState_injOn_of_strictComplete : ∀ {d m : ℕ} {A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ},\n  QatlibQuantumMeasurement.Concepts.StrictComplete.IsStrictlyCompleteOn A\n      (QatlibQuantumMeasurement.Papers.MinimalONB23.PureStateSet d) →\n    Set.InjOn (⇑A) (QatlibQuantumMeasurement.Papers.MinimalONB23.PureStateSet d)",
@@ -63366,10 +63552,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "MinimalONB23"
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem pureState_strictComplete_feasible_singleton : ∀ {d m : ℕ} {A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ},\n  QatlibQuantumMeasurement.Concepts.StrictComplete.IsStrictlyCompleteOn A\n      (QatlibQuantumMeasurement.Papers.MinimalONB23.PureStateSet d) →\n    ∀ (ψ : Fin d → ℂ),\n      QatlibQuantumMeasurement.Concepts.StrictComplete.psdFeasibleSet A\n          (QatlibQuantumMeasurement.Papers.MinimalONB23.pureDensity ψ) =\n        {QatlibQuantumMeasurement.Papers.MinimalONB23.pureDensity ψ}",
@@ -63382,10 +63567,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "MinimalONB23"
+        "claims": [],
+        "paper_id": "MinimalONB23",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem three_bases_outcome_count_ge_psic : ∀ {d : ℕ}, 1 ≤ d → 2 * d < 3 * d",

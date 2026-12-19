@@ -18,19 +18,45 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. 1–2.2, Eqs. (1)–(6) and (8)–(9)",
-      "statement": "Orthogonal-subspace direct-sum interference identity Eq. (2), shifted interference linear system Eqs. (3)–(5) with determinant Im(Γ_1 Γ_2*), exact closed-form analytical relative-phase recovery Eq. (6) and uniqueness, binary-tree internal-node merge count d - 1 and 3d > 2d outcome count, pure-state strict completeness via Concepts.StrictComplete, and explicit non-completeness of single computational-basis measurements on qubit superpositions.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–4, Eqs. (2)–(10) and §2.2",
+      "statement": "Each nondegenerate two-row interference system identifies one relative phase. Applying these merges from the leaves upwards reconstructs the pure input up to a single global phase."
     },
     {
       "id": "c002",
-      "locator": "Sec. 2.3 explicit three-basis orthonormalization algorithm in arbitrary dimension d and Sec. 3 noisy numerical simulations",
-      "statement": "Constructive binary-tree grouping of all d - 1 merge projectors into exactly three orthonormal bases in arbitrary dimension d and fidelity benchmarks under white noise.",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§2.3, pp. 4–5, Eqs. (15)–(18)",
+      "statement": "The paper asserts that the two rows (16)–(17) are orthonormal for arbitrary choices of the phases and that the recursive grouping gives two orthonormal measurements in addition to the canonical basis."
+    },
+    {
+      "id": "c003",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 5–6, Appendix A, pp. 8–9, Eqs. (19)–(22)",
+      "statement": "The determinant failures at any internal node are asserted to form a measure-zero exceptional set, giving pure-state informational completeness almost everywhere."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Appendix D, pp. 10–11, Eqs. (30)–(39)",
+      "statement": "The shifted probabilities from a pair of coordinates give the noisy interference term. Its modulus and two diagonal probabilities determine the white-noise weight by the smaller root in (39), enabling correction of the populations."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "p. 2, paragraph on the number of linear problems, §2.2 p. 4 and Appendix B, Eq. (23)",
+      "statement": "On d coordinates there are d−1 internal nodes. Charging one fixed-cost two by two solve per node gives time linear in d."
     }
   ],
   "theorem_bindings": [
@@ -74,164 +100,363 @@
       "claims": [
         "c001"
       ],
-      "note": "Eq. (6): whenever `Im(Γ₁ Γ₂*) ≠ 0` and `(p₁, p₂)` satisfy the 2×2 system `p_j = Re(z Γ_j)` of Eq. (5), the closed-form formula `phaseRecover` recovers `z` exactly."
+      "note": "Inverts the interference system for arbitrary complex coefficients with nonzero determinant."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.phase_unique_of_im_ne_zero",
       "claims": [
         "c001"
       ],
-      "note": "Uniqueness of the relative phase from two independent projectors (Eqs. (5)–(6)): if `Im(Γ₁ Γ₂*) ≠ 0`, two complex numbers producing the same real projections `Re(z Γ_j)` must coincide."
+      "note": "The phases identified by the two rows are unique."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.binaryTree_internal_nodes",
       "claims": [
-        "c001"
+        "c005"
       ],
-      "note": "Sec. 2.2: a full binary tree with `d ≥ 1` leaves (one-dimensional subspaces) has `2d - 1` total nodes and `d - 1` internal merge nodes, so the analytical protocol solves exactly `d - 1` linear 2×2 phase problems."
+      "note": "Node-count arithmetic used in the resource calculation."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.three_bases_outcome_count_ge_psic",
-      "claims": [
-        "c001"
-      ],
-      "note": "Sec. 1 and Sec. 2.2: three orthonormal bases in dimension `d` supply `3d` projective outcomes, exceeding the `2d` PSIC-POVM lower bound for every `d ≥ 1`."
+      "claims": [],
+      "note": "General background outside the original claims about reconstruction among pure vectors.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.pureDensity_posSemidef",
-      "claims": [
-        "c001"
-      ],
-      "note": "Every pure-state density operator `|ψ⟩⟨ψ|` is positive semidefinite."
+      "claims": [],
+      "note": "General background outside the original claims about reconstruction among pure vectors.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.compBasisMeas_pureDensity",
       "claims": [
         "c001"
       ],
-      "note": "Eqs. (8)–(9): measuring a pure state `|ψ⟩⟨ψ|` in the computational basis yields the squared amplitudes `|ψ_k|²`."
+      "note": "The canonical measurement gives exactly the leaf intensities."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.pureState_strictComplete_feasible_singleton",
-      "claims": [
-        "c001"
-      ],
-      "note": "Reuse of `Concepts.StrictComplete`: any linear measurement map strictly complete on `PureStateSet d` uniquely recovers every pure state `|ψ⟩⟨ψ|` among all PSD matrices (singleton PSD feasible set) and is injective on `PureStateSet d`."
+      "claims": [],
+      "note": "General background outside the original claims about reconstruction among pure vectors.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.pureState_injOn_of_strictComplete",
-      "claims": [
-        "c001"
-      ],
-      "note": "Reuse of `Concepts.StrictComplete`: strict completeness on `PureStateSet d` implies pure-state informational completeness (injectivity on `PureStateSet d`)."
+      "claims": [],
+      "note": "General background outside the original claims about reconstruction among pure vectors.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.compBasisMeas_not_strictlyComplete_qubit",
+      "claims": [],
+      "note": "General background outside the original claims about reconstruction among pure vectors.",
+      "supplemental": "s003"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.reconstruct",
       "claims": [
         "c001"
       ],
-      "note": "Insufficiency of a single computational basis (Sec. 1–2): for a qubit superposition `|ψ_+⟩ = (|0⟩ + |1⟩)/√2` and phase-flipped `|ψ_-⟩ = (|0⟩ - |1⟩)/√2`, both states produce identical computational-basis probabilities, so `compBasisMeas 2` is not strictly complete at `|ψ_+⟩⟨ψ_+|` (certified via `Concepts.StrictComplete.strictlyCompleteAt_iff_ker_disjoint`)."
+      "note": "Equality of all leaf populations and both tested intensities at every node determines the input up to a common phase on every leaf."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry_scale",
+      "claims": [
+        "c001"
+      ],
+      "note": "Shows that a common phase on a subtree passes through its entire outgoing recursion."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.sphere_reconstruction",
+      "claims": [
+        "c003"
+      ],
+      "note": "Outside a surface-null set of normalized inputs, every matching pure amplitude vector differs by one global phase. Requires disjoint complete labelling and a nonparallel pair of balanced measurements."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.recover_pair",
+      "claims": [
+        "c004"
+      ],
+      "note": "For phase settings zero and π/2 the actual readings recover the squared modulus, the smaller root t and both corrected populations for 0≤t<1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_cost",
+      "claims": [
+        "c005"
+      ],
+      "note": "A recursive sum of the charges equals exactly c times the number of leaves minus c."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_count",
+      "claims": [
+        "c005"
+      ],
+      "note": "Counts internal nodes and the two measured intensities at each node directly from the tree."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.printed_rows_collide",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.corrected_basis",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Independent corrected construction. The printed assertion remains refuted."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.printed_shift",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Reuse of `Concepts.StrictComplete`: any linear measurement map strictly complete on `PureStateSet d` uniquely recovers every pure state `|ψ⟩⟨ψ|` among all PSD matrices (singleton PSD feasible set) and is injective on `PureStateSet d`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, background and setup",
+        "note": "General background outside the original claims about reconstruction among pure vectors."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Reuse of `Concepts.StrictComplete`: strict completeness on `PureStateSet d` implies pure-state informational completeness (injectivity on `PureStateSet d`).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, background and setup",
+        "note": "General background outside the original claims about reconstruction among pure vectors."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Insufficiency of a single computational basis (Sec. 1–2): for a qubit superposition `|ψ_+⟩ = (|0⟩ + |1⟩)/√2` and phase-flipped `|ψ_-⟩ = (|0⟩ - |1⟩)/√2`, both states produce identical computational-basis probabilities, so `compBasisMeas 2` is not strictly complete at `|ψ_+⟩⟨ψ_+|` (certified via `Concepts.StrictComplete.strictlyCompleteAt_iff_ker_disjoint`).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, background and setup",
+        "note": "General background outside the original claims about reconstruction among pure vectors."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Sec. 1 and Sec. 2.2: three orthonormal bases in dimension `d` supply `3d` projective outcomes, exceeding the `2d` PSIC-POVM lower bound for every `d ≥ 1`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, background and setup",
+        "note": "General background outside the original claims about reconstruction among pure vectors."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Every pure-state density operator `|ψ⟩⟨ψ|` is positive semidefinite.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, background and setup",
+        "note": "General background outside the original claims about reconstruction among pure vectors."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "With equal weights and phase π/2 the outgoing ket in (17) coincides with (16). The measured rows of consecutive nodes can therefore overlap.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.3, p. 4, Eqs. (16)–(17)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "Using the same phase in both balanced ket rows preserves every inner product and yields one row per leaf, including the final completion.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.3, p. 4, Eqs. (16)–(17)",
+        "note": "Independent corrected construction. The printed assertion remains refuted."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "The normalization in (33) cancels |a||b|. Retaining it in (34) understates the interference. Equation (35) has the correct normalization.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix D, p. 10, Eqs. (31)–(35)",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "With equal weights and phase π/2 the outgoing ket in (17) coincides with (16). The measured rows of consecutive nodes can therefore overlap.",
+      "source": {
+        "locator": "§2.3, p. 4, Eqs. (16)–(17)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2305.08774v2#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the normalized input (1,i,0)/√2 both two-leaf overlaps are one. Mixing the outgoing overlap with the zero third leaf gives another measured probability 1/2. The total exceeds one in the alleged basis. The solve count is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.printed_rows_collide",
+          "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/BasisPacking.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "The normalization in (33) cancels |a||b|. Retaining it in (34) understates the interference. Equation (35) has the correct normalization.",
+      "source": {
+        "locator": "Appendix D, p. 10, Eqs. (31)–(35)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2305.08774v2#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With d=2, noise 1/4, equal normalized positive amplitudes and in-phase balanced mixing, (33) gives 3/4 and (34) gives 3/8. The inversion from (35) survives."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.printed_shift",
+          "file": "QatlibQuantumMeasurement/Papers/MinimalONB23/WhiteNoise.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "summary": "Vanishing of one matrix element does not force either test vector into the stated kernel. The exceptional-set argument requires a nondegeneracy condition.",
+      "source": {
+        "locator": "Appendix A, p. 8, paragraph after Eq. (22)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2305.08774v2#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take both left and right test pairs to be the two standard vectors in their respective subspaces and c=1. Then A=diag(1,−1) between the two spaces. Equal superpositions have zero matrix element, both individual overlaps are nonzero and both kernels are trivial. The formal proof uses a nonzero witness for each analytic determinant. If the two measurements are identical, the determinant vanishes identically."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Direct-sum interference Eq. (2), 2×2 phase system Eqs. (5)–(6), binary-tree merge count, and pure-state strict completeness via Concepts.StrictComplete.",
-      "boundary": "Proves orthogonal-subspace interference, exact 2×2 complex phase recovery, uniqueness, binary-tree counting, pure-state strict completeness, and single-basis insufficiency; general-d three-basis packing and noisy simulations remain open.",
+      "rank": "C",
+      "target": "Two-row phase inversion and recursive reconstruction, orthogonality, the exceptional set, and the white-noise pair formula.",
+      "boundary": "The local identity allows arbitrary direct sums. The recursive proof uses balanced measurements and arbitrary outgoing phases on every binary tree. For nonparallel measured phases the failure set on the unit sphere has zero surface measure. This does not validate the unrestricted choice of phases or the printed outgoing row. The corrected balanced construction is supplemental. Appendix D works for the two quadratures after cancellation in (33).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.innerProd_directSum",
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry_scale",
           "coverage": "partial_support",
-          "note": "Linearity of the complex inner product in the second argument with orthogonal subspaces: if `⟨α | ψ_β⟩ = 0` and `⟨β | ψ_α⟩ = 0`, then `⟨α + β | ψ_α + z ψ_β⟩ = ⟨α | ψ_α⟩ + z ⟨β | ψ_β⟩` (Eqs. (1)–(2))."
+          "note": "Shows that a common phase on a subtree passes through its entire outgoing recursion."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.normSq_add_phase_mul",
-          "coverage": "partial_support",
-          "note": "Fundamental squared-modulus expansion `|a + z b|² = |a|² + |b|² + 2 Re(z · conj(a) · b)` whenever `|z|² = 1` (Eq. (2) of 2305.08774v2)."
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.reconstruct",
+          "coverage": "full",
+          "note": "Equality of all leaf populations and both tested intensities at every node determines the input up to a common phase on every leaf."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.projProb_directSum",
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.sphere_reconstruction",
           "coverage": "partial_support",
-          "note": "Eq. (2): for orthogonal subspaces `H_α ⊥ H_β` and a unit-modulus relative phase `z = e^{iφ}`, `|⟨α + β | ψ_α + z ψ_β⟩|² = |⟨α|ψ_α⟩|² + |⟨β|ψ_β⟩|² + 2 Re(z Γ)`."
+          "note": "Outside a surface-null set of normalized inputs, every matching pure amplitude vector differs by one global phase. Requires disjoint complete labelling and a nonparallel pair of balanced measurements."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.interferenceShift_eq_linear",
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.recover_pair",
           "coverage": "partial_support",
-          "note": "Eqs. (3)–(5): the shifted interference probability equals the linear equation `p̃ = Re(Γ) Re(z) - Im(Γ) Im(z)` for `z = cos φ + i sin φ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.det_phaseMatrix_eq_im",
-          "coverage": "partial_support",
-          "note": "Eq. (5)–(6): the determinant of the 2×2 linear phase system equals `Im(Γ₁ Γ₂*)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.phaseRecover_eq",
-          "coverage": "partial_support",
-          "note": "Eq. (6): whenever `Im(Γ₁ Γ₂*) ≠ 0` and `(p₁, p₂)` satisfy the 2×2 system `p_j = Re(z Γ_j)` of Eq. (5), the closed-form formula `phaseRecover` recovers `z` exactly."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.phase_unique_of_im_ne_zero",
-          "coverage": "partial_support",
-          "note": "Uniqueness of the relative phase from two independent projectors (Eqs. (5)–(6)): if `Im(Γ₁ Γ₂*) ≠ 0`, two complex numbers producing the same real projections `Re(z Γ_j)` must coincide."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.binaryTree_internal_nodes",
-          "coverage": "partial_support",
-          "note": "Sec. 2.2: a full binary tree with `d ≥ 1` leaves (one-dimensional subspaces) has `2d - 1` total nodes and `d - 1` internal merge nodes, so the analytical protocol solves exactly `d - 1` linear 2×2 phase problems."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.three_bases_outcome_count_ge_psic",
-          "coverage": "partial_support",
-          "note": "Sec. 1 and Sec. 2.2: three orthonormal bases in dimension `d` supply `3d` projective outcomes, exceeding the `2d` PSIC-POVM lower bound for every `d ≥ 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.pureDensity_posSemidef",
-          "coverage": "partial_support",
-          "note": "Every pure-state density operator `|ψ⟩⟨ψ|` is positive semidefinite."
+          "note": "For phase settings zero and π/2 the actual readings recover the squared modulus, the smaller root t and both corrected populations for 0≤t<1."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.compBasisMeas_pureDensity",
           "coverage": "partial_support",
-          "note": "Eqs. (8)–(9): measuring a pure state `|ψ⟩⟨ψ|` in the computational basis yields the squared amplitudes `|ψ_k|²`."
+          "note": "The canonical measurement gives exactly the leaf intensities."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.pureState_strictComplete_feasible_singleton",
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.phaseRecover_eq",
           "coverage": "partial_support",
-          "note": "Reuse of `Concepts.StrictComplete`: any linear measurement map strictly complete on `PureStateSet d` uniquely recovers every pure state `|ψ⟩⟨ψ|` among all PSD matrices (singleton PSD feasible set) and is injective on `PureStateSet d`."
+          "note": "Inverts the interference system for arbitrary complex coefficients with nonzero determinant."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.pureState_injOn_of_strictComplete",
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.phase_unique_of_im_ne_zero",
           "coverage": "partial_support",
-          "note": "Reuse of `Concepts.StrictComplete`: strict completeness on `PureStateSet d` implies pure-state informational completeness (injectivity on `PureStateSet d`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.compBasisMeas_not_strictlyComplete_qubit",
-          "coverage": "partial_support",
-          "note": "Insufficiency of a single computational basis (Sec. 1–2): for a qubit superposition `|ψ_+⟩ = (|0⟩ + |1⟩)/√2` and phase-flipped `|ψ_-⟩ = (|0⟩ - |1⟩)/√2`, both states produce identical computational-basis probabilities, so `compBasisMeas 2` is not strictly complete at `|ψ_+⟩⟨ψ_+|` (certified via `Concepts.StrictComplete.strictlyCompleteAt_iff_ker_disjoint`)."
+          "note": "The phases identified by the two rows are unique."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
-      "boundary": "Finite-shot infidelity scaling with copy number remains open."
+      "rank": "A",
+      "target": "Linear solve time under the cost model specified on p. 2.",
+      "boundary": "With fixed per-node charge c the total is exactly cd−c. The timing fits in Appendix E and the cost of materializing all basis vectors are outside that model.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_cost",
+          "coverage": "full",
+          "note": "A recursive sum of the charges equals exactly c times the number of leaves minus c."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper constructs projective orthonormal bases without gate-count circuit bounds."
+      "reason": "Sections 2.2–2.3 specify linear combinations and projector groups. The tree is a classical reconstruction procedure. No gate synthesis claim is made."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Classical O(d) post-processing timing and shot-noise variance scaling remain open."
+      "rank": "C",
+      "target": "Number of two by two systems and realization of the measurements as three orthonormal bases.",
+      "boundary": "The exact d−1 count holds independently of the proposed hardware grouping. The printed phases can cause even two measured rows to overlap. A separate balanced repair preserves the full inner product.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_count",
+          "coverage": "full",
+          "note": "Counts internal nodes and the two measured intensities at each node directly from the tree."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "0faa68fe77b2c11ca8d2a19b7f518d5cd7fc0420",
-    "note": "Proves orthogonal-subspace interference, exact 2×2 complex phase recovery, uniqueness, binary-tree counting, pure-state strict completeness, and single-basis insufficiency; general-d three-basis packing and noisy simulations remain open."
-  }
+    "library_commit": "7751049c79f7427731b67b2e48bc61c170b72d6f",
+    "status": "reviewed"
+  },
+  "summary": "A tree with d leaves has d−1 phase comparisons. A nonparallel balanced pair determines almost every normalized pure vector. The printed outgoing phase need not give orthogonal rows. A separate correction preserves inner products. The white-noise inversion holds for two quadratures after the cancellation in (33)."
 }

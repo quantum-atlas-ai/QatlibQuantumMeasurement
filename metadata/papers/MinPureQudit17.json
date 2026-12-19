@@ -19,11 +19,29 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "p. 4, Eqs. (4)–(6)",
-      "statement": "For reference amplitude a real and cₖ=x+iy, the first-minus-second phase-stepping probability equals 2ax/√2 and the third-minus-second equals −2ay/√2 in the specified three-phase model.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 3–4, Eqs. (2)–(6)",
+      "statement": "With a positive real reference amplitude the two signed differences of the three phase-stepping probabilities give √2 times the reference amplitude times the conjugate target amplitude. The authors recover the relative phases and test purity by fringe visibility."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "pp. 2–4, choice of the brightest slit and conclusion after (6)",
+      "statement": "After measuring the populations one can use a nonzero reference slit to determine any pure input and certify purity. The adaptive data consist of d populations and 3(d−1) projectors, a total of 4d−3."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "pp. 2–3, four snapshots and the extra reference slit, pp. 4–5 conclusion",
+      "statement": "The fixed spatial configuration uses one additional coherent reference slit and four snapshots with d target readings each. These data determine the d encoded amplitudes without relocating the reference."
     }
   ],
   "theorem_bindings": [
@@ -32,14 +50,14 @@
       "claims": [
         "c001"
       ],
-      "note": "Eq. (6), first real component, solved for the outcome difference:\n`p₁ - p₂ = 2 a x / √2`."
+      "note": "Real quadrature in the real-reference convention."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.psiOutcomeThree_sub_two_div",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (6), second real component, solved for the outcome difference:\n`p₃ - p₂ = - 2 a y / √2`."
+      "note": "Imaginary quadrature with the sign of the conjugate in (6)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.amplitudeOfModulusPhase_im",
@@ -166,6 +184,27 @@
       "claims": [],
       "supplemental": "s021",
       "note": "The qubit example of the Letter: `d = 2` needs `4 * 2 - 3 = 5` outcomes."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.born_differences",
+      "claims": [
+        "c001"
+      ],
+      "note": "Derives the reference coherence in (6) from three rank-one readouts of the pure density matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptive_slits",
+      "claims": [
+        "c002"
+      ],
+      "note": "Chooses a maximizing reference, counts the actual indexed measurements, and proves uniqueness against every positive competitor consistent with them."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.calibrated_snapshots",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves uniqueness and the size of the array of four images indexed by the target slits."
     }
   ],
   "supplemental_results": [
@@ -342,39 +381,66 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B-",
-      "target": "The two stated differences of outcome probabilities give the real and imaginary parts of the reference-amplitude product scaled by the square root of two.",
-      "boundary": "The two real phase-stepping differences are proved for the real-reference chart in Eqs. (4)–(6). Verification of the complete spatial measurement implementation and its noise robustness remains open.",
+      "rank": "A",
+      "target": "Three-phase inversion, recovery for an adaptively chosen reference, and recovery with an additional fixed coherent reference.",
+      "boundary": "Exact Born data. Relative phase is represented by the complex quadratures of (6), avoiding a choice of branch for the phase angle in (3). Zero target amplitudes have no phase. Equality of the adaptive record identifies a pure target among all positive matrices. The fixed version uses the common calibrated nonzero reference intensity, in the enlarged coherent preparation described on p. 3. The near-purity observations on p. 4 are experimental.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptive_slits",
+          "coverage": "full",
+          "note": "Chooses a maximizing reference, counts the actual indexed measurements, and proves uniqueness against every positive competitor consistent with them."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.born_differences",
+          "coverage": "full",
+          "note": "Derives the reference coherence in (6) from three rank-one readouts of the pure density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.calibrated_snapshots",
+          "coverage": "full",
+          "note": "Proves uniqueness and the size of the array of four images indexed by the target slits."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.psiOutcomeOne_sub_two_div",
-          "note": "Eq. (6), first real component, solved for the outcome difference:\n`p₁ - p₂ = 2 a x / √2`.",
-          "coverage": "restricted"
+          "coverage": "partial_support",
+          "note": "Real quadrature in the real-reference convention."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.psiOutcomeThree_sub_two_div",
-          "note": "Eq. (6), second real component, solved for the outcome difference:\n`p₃ - p₂ = - 2 a y / √2`.",
-          "coverage": "restricted"
+          "coverage": "partial_support",
+          "note": "Imaginary quadrature with the sign of the conjugate in (6)."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns a fixed finite or operator-algebraic statement without an asymptotic rate."
+      "reason": "The explicit affine counts on p. 2 are exact for each d. The paper supplies no separate limiting-risk assertion for this scheme."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The two-arm optical arrangement specifies how to take the readings. The paper states no circuit synthesis or gate bound."
     },
     "resource": {
-      "rank": "D",
-      "target": "The number of phase-stepped spatial projections realized by the experimental configuration.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "A",
+      "target": "Outcome counts for the two interferometric schemes of pp. 2–4.",
+      "boundary": "The adaptive list includes one population for each slit and three outcomes per nonreference slit. The fixed array has four exposures, each with d recorded target regions. Its additional reference slit has known intensity and does not encode an extra state coordinate.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptive_slits",
+          "coverage": "full",
+          "note": "Chooses a maximizing reference, counts the actual indexed measurements, and proves uniqueness against every positive competitor consistent with them."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.calibrated_snapshots",
+          "coverage": "full",
+          "note": "Proves uniqueness and the size of the array of four images indexed by the target slits."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The two real phase-stepping differences are proved for the real-reference chart in Eqs. (4)–(6). Verification of the complete spatial measurement implementation and its noise robustness remains open."
-  }
+    "library_commit": "7751049c79f7427731b67b2e48bc61c170b72d6f"
+  },
+  "summary": "Three phase steps recover reference coherences. A brightest-slit choice uses 4d−3 outcomes and identifies a pure target among positive alternatives. A coherent extra slit of known nonzero intensity permits four fixed images of d target regions each."
 }

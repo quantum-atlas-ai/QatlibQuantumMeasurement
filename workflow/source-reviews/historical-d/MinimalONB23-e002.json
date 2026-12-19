@@ -1,0 +1,8 @@
+{
+  "paper_id": "MinimalONB23",
+  "source_sha256": "13100d3079cd4eed506e75772ebf9311c8a5d9d6cea2bfba9871cb87ee49beb0",
+  "library_commit": "7751049c79f7427731b67b2e48bc61c170b72d6f",
+  "scope": "e002",
+  "passed": true,
+  "assessment": "confirmed"
+}

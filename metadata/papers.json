@@ -3335,13 +3335,14 @@
       "Lorena Rebón"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 3,
     "file": "metadata/papers/MinPureQudit17.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography"
+      "QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography",
+      "QatlibQuantumMeasurement.Papers.MinPureQudit17.SlitRecords"
     ],
     "supplemental_results": 21,
-    "theorems": 23,
+    "theorems": 26,
     "title": "Determination of any pure spatial qudits from a minimum number of measurements by phase stepping interferometry",
     "year": "2017"
   },
@@ -3372,13 +3373,17 @@
       "Aldo Delgado"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 5,
     "file": "metadata/papers/MinimalONB23.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases"
+      "QatlibQuantumMeasurement.Papers.MinimalONB23.BasisPacking",
+      "QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases",
+      "QatlibQuantumMeasurement.Papers.MinimalONB23.Regular",
+      "QatlibQuantumMeasurement.Papers.MinimalONB23.TreeRecovery",
+      "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise"
     ],
-    "supplemental_results": 0,
-    "theorems": 14,
+    "supplemental_results": 8,
+    "theorems": 23,
     "title": "Minimal orthonormal bases for pure quantum state estimation",
     "year": "2023"
   },

@@ -81,12 +81,13 @@
     "e60929416fcc18e52c6812589d6c79d4825703ae",
     "e89d3303893a81ea542d9b158080ec403930d14e",
     "fa59f6081ee3969be8864750174cf985ae7c0ee6",
+    "fb14e913682333de68ae90db45e27746b34e922e",
     "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
     "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378"
   ],
   "libraries": [
     {
-      "commit": "fb14e913682333de68ae90db45e27746b34e922e",
+      "commit": "7751049c79f7427731b67b2e48bc61c170b72d6f",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumMeasurement",
       "repository": "quantum-atlas-ai/QatlibQuantumMeasurement"
@@ -99,5 +100,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "0cff97b3d337f8ade29c287786046af7bd183c09c1027daeedd1c1d88678c4cb"
+  "transition_sha256": "68b517835e2d362aba4a9aa788f67e505aa01e15941972baf72df444ae438be1"
 }

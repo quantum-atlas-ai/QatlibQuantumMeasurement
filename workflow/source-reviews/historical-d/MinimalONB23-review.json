@@ -1,0 +1,197 @@
+{
+  "paper_id": "MinimalONB23",
+  "source_sha256": "13100d3079cd4eed506e75772ebf9311c8a5d9d6cea2bfba9871cb87ee49beb0",
+  "dimensions": {
+    "math": {
+      "target": "Two-row phase inversion and recursive reconstruction, orthogonality, the exceptional set, and the white-noise pair formula.",
+      "boundary": "The local identity allows arbitrary direct sums. The recursive proof uses balanced measurements and arbitrary outgoing phases on every binary tree. For nonparallel measured phases the failure set on the unit sphere has zero surface measure. This does not validate the unrestricted choice of phases or the printed outgoing row. The corrected balanced construction is supplemental. Appendix D works for the two quadratures after cancellation in (33).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.reconstruct": {
+              "coverage": "full",
+              "note": "Equality of all leaf populations and both tested intensities at every node determines the input up to a common phase on every leaf."
+            },
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.carry_scale": {
+              "coverage": "partial_support",
+              "note": "Shows that a common phase on a subtree passes through its entire outgoing recursion."
+            },
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.phaseRecover_eq": {
+              "coverage": "partial_support",
+              "note": "Inverts the interference system for arbitrary complex coefficients with nonzero determinant."
+            },
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.phase_unique_of_im_ne_zero": {
+              "coverage": "partial_support",
+              "note": "The phases identified by the two rows are unique."
+            },
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.compBasisMeas_pureDensity": {
+              "coverage": "partial_support",
+              "note": "The canonical measurement gives exactly the leaf intensities."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.sphere_reconstruction": {
+              "coverage": "partial_support",
+              "note": "Outside a surface-null set of normalized inputs, every matching pure amplitude vector differs by one global phase. Requires disjoint complete labelling and a nonparallel pair of balanced measurements."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise.recover_pair": {
+              "coverage": "partial_support",
+              "note": "For phase settings zero and π/2 the actual readings recover the squared modulus, the smaller root t and both corrected populations for 0≤t<1."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Linear solve time under the cost model specified on p. 2.",
+      "boundary": "With fixed per-node charge c the total is exactly cd−c. The timing fits in Appendix E and the cost of materializing all basis vectors are outside that model.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_cost": {
+              "coverage": "full",
+              "note": "A recursive sum of the charges equals exactly c times the number of leaves minus c."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Sections 2.2–2.3 specify linear combinations and projector groups. The tree is a classical reconstruction procedure. No gate synthesis claim is made."
+    },
+    "resource": {
+      "target": "Number of two by two systems and realization of the measurements as three orthonormal bases.",
+      "boundary": "The exact d−1 count holds independently of the proposed hardware grouping. The printed phases can cause even two measured rows to overlap. A separate balanced repair preserves the full inner product.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinimalONB23.Tree.solve_count": {
+              "coverage": "full",
+              "note": "Counts internal nodes and the two measured intensities at each node directly from the tree."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "A zero leaf can be assigned any phase. At each regular merge the two comparisons force the two child phases to agree. The induction does not require the printed orthogonality argument.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For equal mixing and phase π/2 the first pair of rows coincides. With a third leaf the new measured row overlaps the preceding one. Their probabilities can sum to 3/2. The separate repaired construction does not establish (17).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "On a disjoint pair of subtrees choose one amplitude vector with both outgoing overlaps one. The determinant at that point is nonzero for nonparallel measured phases. Each exceptional set is thus a proper analytic zero set. Homogeneity gives the surface-measure result. Two identical measured phases at every node can already fail for two leaves.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "At balanced weights the extra factor in (34) gives 3/8 instead of 3/4. The two quadratures of (35) recover the correct modulus. The square root simplifies using nonnegativity of the clean populations, even at zero.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c005": {
+        "test": "A one-leaf tree costs zero. Joining any two trees adds one system and one fixed charge. This proves the formula even for unbalanced shapes.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 2–4, Eqs. (2)–(10) and §2.2": [
+        "c001"
+      ],
+      "§2.3, pp. 4–5, Eqs. (15)–(18)": [
+        "c002"
+      ],
+      "pp. 5–6, Appendix A, pp. 8–9, Eqs. (19)–(22)": [
+        "c003"
+      ],
+      "Appendix D, pp. 10–11, Eqs. (30)–(39)": [
+        "c004"
+      ],
+      "p. 2, paragraph on the number of linear problems, §2.2 p. 4 and Appendix B, Eq. (23)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–4, Eqs. (2)–(10) and §2.2 — Equations (2)–(6) solve the two by two comparison at every nonsingular merge, and §2.2 reconstructs the vector at the root up to global phase."
+      },
+      "c002": {
+        "math": "§2.3, pp. 4–5, Eqs. (15)–(18) — The two printed rows are asserted orthonormal and the recursive measurements pairwise orthogonal.",
+        "resource": "§2.3, pp. 4–5, Eqs. (15)–(18) — Section 2.3 claims an explicit realization using the canonical basis and two additional bases from the stated recursion."
+      },
+      "c003": {
+        "math": "pp. 5–6, Appendix A, pp. 8–9, Eqs. (19)–(22) — Appendix A asserts generic nonsingularity of all node comparisons and hence pure-state identification outside a null set."
+      },
+      "c004": {
+        "math": "Appendix D, pp. 10–11, Eqs. (30)–(39) — Equations (35)–(39) use the length of the recovered interference vector to invert the noise model and correct populations."
+      },
+      "c005": {
+        "asymptotic": "p. 2, paragraph on the number of linear problems, §2.2 p. 4 and Appendix B, Eq. (23) — Page 2 states linear time with one constant charge per solved two by two system.",
+        "resource": "p. 2, paragraph on the number of linear problems, §2.2 p. 4 and Appendix B, Eq. (23) — Appendix B and §2.2 give precisely d−1 solves for d leaves."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "0faa68fe77b2c11ca8d2a19b7f518d5cd7fc0420",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–6 and Appendices A–E, pp. 8–12",
+    "disposition": "separated the false printed packing from the exact count of solves, generic recovery and inversion of white noise",
+    "reason": "Page 2 explicitly specifies the cost model. Appendix E reports measured timings and fits. These are distinct from the proof of the number of linear systems. Two-basis impossibility is attributed to [10]. Strict completeness against mixed alternatives and the single-basis qubit obstruction are not the stated theorem. Appendix D gives a symbolic noise inversion. Figs. 2, 4 and 5 give experimental or numerical comparisons only.",
+    "added_from_source": {
+      "c003": "Appendix A, including unit normalization.",
+      "c004": "Appendix D white noise.",
+      "c005": "Separate the count from the disputed orthogonality in c002."
+    }
+  },
+  "library_commit": "7751049c79f7427731b67b2e48bc61c170b72d6f"
+}

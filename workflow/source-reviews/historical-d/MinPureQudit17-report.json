@@ -1,0 +1,39 @@
+{
+  "paper_id": "MinPureQudit17",
+  "source_sha256": "77b5f2c4911dbc0238e4715e3fbf83e72494cfa7755ac7101825565c0f1f8ed2",
+  "library_commit": "7751049c79f7427731b67b2e48bc61c170b72d6f",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

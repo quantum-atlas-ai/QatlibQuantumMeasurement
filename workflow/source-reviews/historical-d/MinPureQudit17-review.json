@@ -1,0 +1,143 @@
+{
+  "paper_id": "MinPureQudit17",
+  "source_sha256": "77b5f2c4911dbc0238e4715e3fbf83e72494cfa7755ac7101825565c0f1f8ed2",
+  "dimensions": {
+    "math": {
+      "target": "Three-phase inversion, recovery for an adaptively chosen reference, and recovery with an additional fixed coherent reference.",
+      "boundary": "Exact Born data. Relative phase is represented by the complex quadratures of (6), avoiding a choice of branch for the phase angle in (3). Zero target amplitudes have no phase. Equality of the adaptive record identifies a pure target among all positive matrices. The fixed version uses the common calibrated nonzero reference intensity, in the enlarged coherent preparation described on p. 3. The near-purity observations on p. 4 are experimental.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.born_differences": {
+              "coverage": "full",
+              "note": "Derives the reference coherence in (6) from three rank-one readouts of the pure density matrix."
+            },
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.psiOutcomeOne_sub_two_div": {
+              "coverage": "partial_support",
+              "note": "Real quadrature in the real-reference convention."
+            },
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.psiOutcomeThree_sub_two_div": {
+              "coverage": "partial_support",
+              "note": "Imaginary quadrature with the sign of the conjugate in (6)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptive_slits": {
+              "coverage": "full",
+              "note": "Chooses a maximizing reference, counts the actual indexed measurements, and proves uniqueness against every positive competitor consistent with them."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.calibrated_snapshots": {
+              "coverage": "full",
+              "note": "Proves uniqueness and the size of the array of four images indexed by the target slits."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The explicit affine counts on p. 2 are exact for each d. The paper supplies no separate limiting-risk assertion for this scheme."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The two-arm optical arrangement specifies how to take the readings. The paper states no circuit synthesis or gate bound."
+    },
+    "resource": {
+      "target": "Outcome counts for the two interferometric schemes of pp. 2–4.",
+      "boundary": "The adaptive list includes one population for each slit and three outcomes per nonreference slit. The fixed array has four exposures, each with d recorded target regions. Its additional reference slit has known intensity and does not encode an extra state coordinate.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.adaptive_slits": {
+              "coverage": "full",
+              "note": "Chooses a maximizing reference, counts the actual indexed measurements, and proves uniqueness against every positive competitor consistent with them."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.MinPureQudit17.PSI.calibrated_snapshots": {
+              "coverage": "full",
+              "note": "Proves uniqueness and the size of the array of four images indexed by the target slits."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For an imaginary target and a real reference the third-minus-second reading has negative sign. For a vanishing reference both quadratures vanish. The complex identity works even at a zero target.",
+        "errata": []
+      },
+      "c002": {
+        "test": "A positive trace-one matrix always has a strictly positive largest diagonal. Mixed alternatives with identical records would saturate all reference coherence inequalities and coincide with the pure target. For d=1 there is only the population.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The reference has its own index outside Fin d. One population image and three shifted images contain the entire target record. Equality of these images and of the known reference intensity determines even the enlarged coherent density matrix.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 3–4, Eqs. (2)–(6)": [
+        "c001"
+      ],
+      "pp. 2–4, choice of the brightest slit and conclusion after (6)": [
+        "c002"
+      ],
+      "pp. 2–3, four snapshots and the extra reference slit, pp. 4–5 conclusion": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 3–4, Eqs. (2)–(6) — Equations (4)–(6) give the two signed quadratures of the reference coherence and hence the relative phase when defined."
+      },
+      "c002": {
+        "math": "pp. 2–4, choice of the brightest slit and conclusion after (6) — Page 3 chooses a brightest nonzero reference, and p. 4 claims that these probabilities determine a pure input and certify its purity.",
+        "resource": "pp. 2–4, choice of the brightest slit and conclusion after (6) — The adaptive budget on p. 2 and after (6) is d+3(d−1)."
+      },
+      "c003": {
+        "math": "pp. 2–3, four snapshots and the extra reference slit, pp. 4–5 conclusion — Page 3 uses an added slit of fixed transmission to recover the encoded state from four exposures.",
+        "resource": "pp. 2–3, four snapshots and the extra reference slit, pp. 4–5 conclusion — Pages 2–3 count 4d target readings at fixed settings and d+1 slits."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–4, choice of reference and outcome counts on pp. 2–3, Eqs. (4)–(6)",
+    "disposition": "proved both resource counts together with the respective reconstruction guarantees",
+    "reason": "The lower bounds on p. 1 are attributed to [13]–[15]. The authors state the counts and sufficiency of their own two protocols. The word minimum does not specify a new extremal class or a proof of optimality. The measured fidelities and visibility errors do not assert a uniform stability result. The extra slit is part of the fixed optical preparation.",
+    "added_from_source": {
+      "c002": "Adaptive reconstruction and purity test.",
+      "c003": "Extra reference slit and fixed settings."
+    }
+  },
+  "library_commit": "7751049c79f7427731b67b2e48bc61c170b72d6f"
+}
