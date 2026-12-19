@@ -51,6 +51,7 @@ public import QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.ConfidenceRegions
+public import QatlibQuantumMeasurement.Papers.BlumeKohout12.IndependentTail
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
@@ -58,6 +59,7 @@ public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
 public import QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.RankChange
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
+public import QatlibQuantumMeasurement.Papers.CSBounds12.CopyLowerBound
 public import QatlibQuantumMeasurement.Papers.CSBounds12.MatrixBernsteinAndDFE
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
 public import QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness
@@ -161,6 +163,7 @@ public import QatlibQuantumMeasurement.Papers.FewBasisQST20.CoherenceReconstruct
 public import QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound
 public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.DensityDerivative
 public import QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence
+public import QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
 public import QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature
@@ -511,6 +514,7 @@ public import QatlibQuantumMeasurement.Papers.RandMeas18.TwoDesignPurity
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
 public import QatlibQuantumMeasurement.Papers.RankModel12.ModelSelectionAndCholesky
+public import QatlibQuantumMeasurement.Papers.RankModel12.OverfitProbability
 public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.ReadoutModel20.ParityTail.SampleConcentration
 public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
