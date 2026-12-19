@@ -1,0 +1,121 @@
+{
+  "paper_id": "NanoEmitter12",
+  "source_sha256": "99de9eab22d1e705bd6917fc6f58007bced9ac475f6ed7f5d0dce9137086822e",
+  "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9",
+  "dimensions": {
+    "math": {
+      "target": "The two site-dependent pathway terms, recovery in the isolated and localized regime, and removal of a chosen orthogonal resonance.",
+      "boundary": "The signed kernel is derived by combining the two specified pathway amplitudes under the paper’s optical model. Exact coefficient recovery uses the ideal local pulse, a nonzero dipole and a nonzero common line amplitude. The exact orthogonal line filter requires the modal decomposition of [34]. Simulations with nonzero sidelobes do not give a universal guarantee.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.localizedSignal_ideal": {
+              "coverage": "full",
+              "note": "Ideal localization reduces the field sum to the chosen emitter."
+            },
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.isolated_proportional": {
+              "coverage": "full",
+              "note": "The divided signal isolates the conjugate coefficient times a common factor."
+            },
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.localized_coefficient": {
+              "coverage": "full",
+              "note": "Applying the two-pathway kernel gives the calibrated coefficient formula."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.extractLine_eq": {
+              "coverage": "full",
+              "note": "Projection gives the selected line in the modal model of [34]."
+            },
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.filteredSpectrum_eq": {
+              "coverage": "full",
+              "note": "Subtraction preserves the complete sum over the other modes."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.first_transition": {
+              "coverage": "full",
+              "note": "The conjugate transition amplitude from the delocalized expansion in [33] is the sum of the conjugate coefficient, conjugate dipole and local field products."
+            },
+            "QatlibQuantumMeasurement.Papers.NanoEmitter12.paths_eq5": {
+              "coverage": "full",
+              "note": "The two specified path sums reduce exactly to the response kernel used by the reconstruction. Both propagation denominators and the full sum over sites are retained."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The figures compare finite optical simulations without a claimed asymptotic approximation rate."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The spatially shaped pulses and dipole model give no quantum circuit synthesis claim."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper describes repetitions with different phases and targets. It claims no exact finite phase count, sample budget or optimization complexity."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "With the ideal pulse only the selected coordinate survives. A zero dipole makes the division undefined. The selected line must have nonzero amplitude.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For two distinct orthogonal modes the unwanted coefficient vanishes by orthogonality. The conjugated dipoles cancel before projection.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Interchanging pulses 3 and 4 must also change the propagation frequency. Equal pathway amplitudes cancel. The algebra keeps every site and makes no exact localization assumption at this stage.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF pp. 7–8, Eq. (5) and (iii) Postprocessing": [
+        "c001"
+      ],
+      "PDF p. 9, filter equation and Fig. 4(d), and p. 12, endnote [34]": [
+        "c002"
+      ],
+      "pp. 6–7, Eq. (5), Fig. 3 and p. 12, endnote [33]": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 7–8, Eq. (5) and (iii) Postprocessing — At an isolated peak the divided signal is proportional to the conjugate coefficient with a common normalization."
+      },
+      "c002": {
+        "math": "PDF p. 9, filter equation and Fig. 4(d), and p. 12, endnote [34] — The projected site spectra give one resonance amplitude, which can be subtracted without disturbing the other lines."
+      },
+      "c004": {
+        "math": "pp. 6–7, Eq. (5), Fig. 3 and p. 12, endnote [33] — For the selected DQCS contributions the source uses local dipole contractions in the first transition and combines the two signed paths with their own propagation factors."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Wave15-NanoEmitter12-score.json",
+    "previous_ids": [
+      "c003",
+      "c004"
+    ],
+    "new_proof": true,
+    "locator": "pp. 4–9, Eq. (5) and Figs. 2–5, endnotes [32]–[34] p. 12",
+    "disposition": "removed the supposed optimization and leakage bound. Replaced an inferred finite phase selection protocol by the explicit site-dependent response in (5)",
+    "reason": "The authors illustrate the optimized pulses by simulations and rely on prior pulse shaping methods. Figures 2 and 5 provide no uniform reconstruction bound under residual illumination. The phase-cycling method and the two optical pathways are attributed to earlier work on p. 6. No phase grid or finite isolation theorem is proposed. The paper explicitly modifies the first pulse in those paths, derives the local inversion and proposes the filter."
+  }
+}

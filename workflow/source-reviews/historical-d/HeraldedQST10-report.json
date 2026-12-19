@@ -1,0 +1,40 @@
+{
+  "paper_id": "HeraldedQST10",
+  "source_sha256": "2baa9bb7180ddce897c4aa54cb073a2d7370aee953a2f070578a35ddd4cbc313",
+  "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "C",
+      "aspects": {
+        "resource": "C"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

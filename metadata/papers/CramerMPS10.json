@@ -24,13 +24,11 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Certification of estimated state, Eqs. (2) and (4)",
-      "statement": "For a candidate state supported in the zero-energy ground space of a gapped local projector Hamiltonian, the laboratory-state fidelity (or degenerate ground-space overlap) is at least one minus the actual local energy sum divided by the gap, and at least one minus the sum of estimated local energies plus trace-norm error budgets divided by the gap.",
       "aspects": [
-        "math",
-        "resource"
+        "math"
       ],
-      "kind": "theorem"
+      "locator": "§II.B–C, p. 3, Eqs. (2)–(4), and p. 4, Eq. (7)",
+      "statement": "The authors certify a candidate by comparing its local parent energies with estimated reductions and trace-norm error budgets. The global infidelity or out-of-ground-space weight is bounded by this sum divided by a positive gap. They discuss a cluster-state application."
     },
     {
       "id": "c002",
@@ -43,34 +41,31 @@
     },
     {
       "id": "c003",
-      "locator": "Sec. II.A, III & Methods IV.A, Eqs. (1), (11)–(16) (repaired)",
-      "statement": "Scheme A sequential disentangling unitary Eq. (1), exact normalized multi-step recursion 1 + ε_{i+1}^{cm} = (1 + ρ_{i+1})(1 + ε_i^{cm}), repaired linear fidelity accumulation F = ∏(1 - δ_i) ≥ 1 - ∑ δ_i and Euclidean bound ‖|φ⟩ - |ψ⟩‖² ≤ 2 ∑ δ_i, plus mixed-MPS block length κ = ⌈log_d(MD)⌉ + 1 and linear block count N - k + 1 ≤ N.",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
       ],
-      "kind": "theorem"
+      "locator": "§II.A, pp. 2–3, Eq. (1), §III, pp. 5–6, and §IV.A, pp. 6–7, Eqs. (10)–(16)",
+      "statement": "Scheme A uses sequential local disentangling unitaries on bounded windows and local measurements to recover a bounded-bond MPS. The authors claim linear error accumulation and give a mixed-state extension with larger windows."
     },
     {
       "id": "c004",
-      "locator": "Sec. II.C & Methods IV.B, Eqs. (20)–(24), p. 3, p. 8",
-      "statement": "Spectral gap characterization H(H - λ I) ≥ 0 Eq. (20), Knabe-type local projector gap lower bound ΔE ≥ 1 - γ_max Eqs. (21)–(24), unit-gap stabilizer/cluster Hamiltonians, and complete arbitrary-N GHZ benchmark (phase-independent proper marginals, 2D gapped ground space, and global σ_x^{⊗N} / σ_y σ_x^{⊗(N-1)} phase recovery).",
       "aspects": [
         "math"
       ],
-      "kind": "theorem"
+      "locator": "§II.C p. 3, §IV.B p. 8, Eqs. (20)–(24)",
+      "statement": "The gap can be bounded below from the local projection pairs. For the cluster-state benchmark the commuting stabilizer parent has gap one. The GHZ example has phase-independent local data, a two-dimensional ground space and a global X string with expectation cos φ."
     },
     {
       "id": "c005",
-      "locator": "Sec. II.B–C, Methods IV.B, Eqs. (5)–(10), (17)–(19)",
-      "statement": "End-to-end Scheme B MPS-SVT singular-value-thresholding reconstruction algorithm, injective MPS parent-Hamiltonian uniqueness construction Eqs. (17)–(19), and full finite-copy statistical sample complexity O(N poly(D) / ε²) from local tomography.",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
       ],
-      "kind": "algorithm"
+      "locator": "§II.B–D, pp. 3–4, Eqs. (5)–(7), §IV.B, pp. 7–8, Eqs. (17)–(19) and summary pp. 1–2",
+      "statement": "In Scheme B the iterates of (6) are sums of local Pauli terms for the stated zero seed, and for an injective open-boundary MPS the adjacent block support tests of (17)–(19) give a unique parent ground state. The method uses a linear number of local measurements and the paper describes polynomial classical processing."
     }
   ],
   "theorem_bindings": [
@@ -91,14 +86,14 @@
       "claims": [
         "c001"
       ],
-      "note": "Both inequalities in Eq. (4) are stated for an arbitrary density operator and a known gapped local projector Hamiltonian. The actual reductions enter through a genuine partial trace and the local errors are trace-norm discrepancies."
+      "note": "The global estimate uses a positive gap and a local trace budget at every measured block."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.energy_ge_gap_mul_infidelity",
       "claims": [
         "c002"
       ],
-      "note": "The energy expectation of the actual Hamiltonian bounds the product of the spectral gap and one minus the laboratory state’s occupation of the ground state."
+      "note": "The spectral lower bound controls the component outside the ground space."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.degenerate_ground_space_certification",
@@ -106,28 +101,26 @@
         "c001",
         "c002"
       ],
-      "note": "**Degenerate Ground-Space Overlap Certification (Methods IV.B, p. 8)**:\nFor any positive semidefinite Hamiltonian `H` whose nonzero eigenvalues are all at least\n`Δ > 0` (allowing an arbitrary-dimensional degenerate zero-energy ground space with\nprojector `P_0`), every density matrix `ρ` satisfies\n`Δ * (1 - Re(Tr(P_0 ρ))) ≤ Re(Tr(H ρ))`, hence `Re(Tr(P_0 ρ)) ≥ 1 - Re(Tr(H ρ)) / Δ`."
+      "note": "In the degenerate case the certified quantity is the weight in the ground space."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.disentangleUnitary_eq1",
       "claims": [
         "c003"
       ],
-      "note": "Unitarity and exact disentanglement of Eq. (1):\nIf `{φ_i}` is an orthonormal basis (`∑_k star (φ i k) * φ j k = δ_{ij}` and\n`∑_k φ k i * star (φ k j) = δ_{ij}`), then `U = disentangleUnitary φ` is unitary, and for\nany pure state `ψ : (Fin d × Fin b) × E → ℂ` whose left block is supported solely on the\n`s = 0` frame `{φ (0, s')}` (i.e. `⟨φ (s, s') | ψ(·, e)⟩ = 0` for all `s ≠ 0`),\n`(U ⊗ I_E) |ψ⟩ = |0⟩ ⊗ |η⟩` completely disentangles the first qudit."
+      "note": "The change of orthonormal coordinates is unitary and clears the leading site under the exact support condition."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.sequential_normalized_recursion",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact single-step normalized orthogonal recursion (correcting Eqs. 11–15, p. 7):\nIf `v_i = (g_i + e_i) / √(1 + ‖e_i‖²)` with `‖g_i‖ = 1`, `⟨g_i, e_i⟩ = 0`, and applying a\nunitary `U` yields `U g_i = (g_{i+1} + r_{i+1}) / √(1 + ‖r_{i+1}‖²)` with `‖g_{i+1}‖ = 1`,\n`⟨g_{i+1}, r_{i+1}⟩ = 0`, and `U e_i` orthogonal to both `g_{i+1}` and `r_{i+1}`, then\nsetting `e_{i+1} = r_{i+1} + √(1 + ‖r_{i+1}‖²) • (U e_i)` gives the exact normalized\nstate `U v_i = (g_{i+1} + e_{i+1}) / √(1 + ‖e_{i+1}‖²)` with exact squared-norm\nmultiplicative law `1 + ‖e_{i+1}‖² = (1 + ‖r_{i+1}‖²)(1 + ‖e_i‖²)`."
+      "claims": [],
+      "note": "The normalized recursion is a correction and does not verify the printed squared-error step.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.schemeA_repaired_linear_fidelity_bound",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Repaired Scheme A Linear Error Accumulation (Fidelity Product & Euclidean Distance,\nrepairing Eqs. 11–16)**:\nIn terms of the genuine per-step post-selection failure probabilities\n`δ_i = ε_i / (1 + ε_i) ∈ [0, 1)` (`i = 0, …, m - 1`):\n1. The overall fidelity equals `F = ∏_i (1 - δ_i) = (∏_i (1 + ε_i))⁻¹`;\n2. `F ≥ 1 - ∑_i δ_i ≥ 1 - m · δ_max` (linear infidelity accumulation: `1 - F ≤ ∑ δ_i ≤ m δ_max`);\n3. For normalized state vectors `|φ⟩, |ψ⟩` with `⟨φ|ψ⟩ = √F ≥ 0`, the Euclidean distance\n   satisfies `‖|φ⟩ - |ψ⟩‖² = 2 (1 - √F) ≤ 2 (1 - F) ≤ 2 ∑_i δ_i`."
+      "claims": [],
+      "note": "This is the probability-based replacement for the erroneous recursion in e001. It supplies no proof of Eq. (16) as printed.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.posSemidef_finset_sum",
@@ -148,7 +141,7 @@
       "claims": [
         "c004"
       ],
-      "note": "**Eq. (20) Spectral Gap Characterization**:\nFor any positive semidefinite Hermitian Hamiltonian `H` and any real `λ`,\n`H (H - λ I) ≥ 0` if and only if every nonzero eigenvalue of `H` is at least `λ`."
+      "note": "Quadratic spectral characterization of the gap."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_projector_sq_ge_eq21",
@@ -162,28 +155,28 @@
       "claims": [
         "c004"
       ],
-      "note": "**Eq. (22) Pairwise Projector Overlap Equivalence**:\nFor any two orthogonal projectors `P, Q` and any real scalar `λ`:\n`P Q + Q P + λ (P + Q) ≥ 0  ↔  (P + Q)² ≥ (1 - λ)(P + Q)`."
+      "note": "Two-projector overlap inequality."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_gap_lower_bound_eq23_eq24",
       "claims": [
         "c004"
       ],
-      "note": "**Eqs. (23)–(24) Main Knabe-Type Local Gap Certificate**:\nLet `H = ∑_{n : Fin M} P_n` be a sum of orthogonal projectors with non-adjacent pairs\ncommuting (`n ≠ m → ¬ adj n m → [P_n, P_m] = 0`). Suppose for every adjacent pair\n`adj n m`, `γ n m = γ m n` satisfies the local pairwise bound\n`P_n P_m + P_m P_n + γ n m • (P_n + P_m) ≥ 0` (Eq. 22), and let\n`γ_max ≥ ∑_{m : adj n m} γ n m` for every `n` (Eq. 24). Then:\n1. `H² ≥ (1 - γ_max) H` (Eq. 23);\n2. Every nonzero eigenvalue of `H` is at least `1 - γ_max`, i.e., **`ΔE ≥ 1 - γ_max`**!"
+      "note": "The summed correction is bounded by the largest local sum."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.stabilizer_hamiltonian_gap_one",
       "claims": [
         "c004"
       ],
-      "note": "**Sec. II.C Stabilizer / Cluster-State Parent Hamiltonian (`ΔE ≥ 1`)**:\nGiven any family of pairwise-commuting Hermitian involutions `K_n` (`K_nᴴ = K_n`, `K_n² = 1`,\n`K_n K_m = K_m K_n`), such as the linear cluster-state stabilizers `Z_{i-1} X_i Z_{i+1}`,\nthe local operators `h_n = (1 - K_n) / 2` are pairwise-commuting orthogonal projectors, so\n`H = ∑ h_n` satisfies `H² ≥ H` (`γ = 0`, `ΔE ≥ 1`)."
+      "note": "Commuting stabilizer Hamiltonian benchmark."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.ghz_family_complete_benchmark",
       "claims": [
         "c004"
       ],
-      "note": "**Complete GHZ Benchmark Theorem (Methods IV.B, p. 8)**:\nFor any `N ≥ 2` qubits and any phase `φ ∈ ℝ`:\n1. `|GHZ_φ⟩` is normalized (`∑ |ψ_x|² = 1`);\n2. Every proper subsystem marginal `A ⊊ Fin N` of `|GHZ_φ⟩⟨GHZ_φ|` is **completely\n   independent of `φ`** (`reducedOnSubset A (pureKetBra (ghzVec N φ₁)) = reducedOnSubset A (pureKetBra (ghzVec N φ₂))`),\n   so local tomography alone cannot distinguish members of the GHZ family;\n3. The nearest-neighbor parent Hamiltonian `H_GHZ = ∑_{i=0}^{N-2} (I - Z_i Z_{i+1})/2`\n   is a sum of pairwise-commuting orthogonal projectors with spectral gap `ΔE ≥ 1`\n   (`H_GHZ (H_GHZ - I) ≥ 0`) and exact 2-dimensional zero-energy ground space\n   `{x | H_GHZ x x = 0} = {allFalse N, allTrue N}`;\n4. Measuring the global string operator `S_X = σ_x^{⊗ N}` yields **`⟨GHZ_φ|S_X|GHZ_φ⟩ = cos φ`**\n   (and `⟨GHZ_φ|σ_y ⊗ σ_x^{⊗(N-1)}|GHZ_φ⟩ = -sin φ`), lifting the ground-space phase ambiguity."
+      "note": "The GHZ basis, proper marginals and X-string cosine."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks",
@@ -191,7 +184,7 @@
         "c003",
         "c004"
       ],
-      "note": "**Sec. II.A & Sec. III Block-Length and Linear Scaling Bounds**:\n1. For a mixture of `M ≥ 1` pure MPS each of bond dimension `D ≥ 1` on `d ≥ 2`-level qudits,\n   choosing `κ = ⌈log_d(M D)⌉ + 1 = Nat.clog d (M * D) + 1` ensures `M * D ≤ d ^ (κ - 1)`\n   so every reduced state of rank `≤ M * D` fits inside the disentangling subspace;\n2. The number of contiguous `k`-site blocks on an `N`-site chain (`N ≥ 1, k ≥ 1`) is\n   `N - k + 1 ≤ N` (linear in the system size `N`)."
+      "note": "The stated mixed support dimension fits the window and the number of windows does not exceed the length."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.erratum_e001_schemeA_squared_norm_and_eq16",
@@ -204,6 +197,41 @@
       "claims": [],
       "note": "**Confirmed Erratum `e002` (Sec. II.C, p. 3, lines 174–175)**:\nPage 3 prints the cluster-state fidelity bound as an equality\n`⟨ψ_CS|ρ̂|ψ_CS⟩ = 1 - ∑_i (tr[ĥ_i σ̂_i] + ε_i)` instead of `≥` (and cites Eq. 3 instead of\nEq. 2 for `ε_i`). When the laboratory state is the exact cluster state (`⟨ψ_CS|ρ̂|ψ_CS⟩ = 1`,\n`tr[ĥ_i σ̂_i] = 0`) with any positive local tomography budget `ε_i > 0`, LHS `= 1 > 1 - ∑ ε_i = RHS`.",
       "supplemental": "s004"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_unique",
+      "claims": [
+        "c005"
+      ],
+      "note": "All amplitudes on the finite open chain satisfying each two-block support condition are proportional to the stated MPS."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_in_support",
+      "claims": [
+        "c005"
+      ],
+      "note": "The matrix product itself satisfies every required support condition."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.middle_of_matrix_units",
+      "claims": [
+        "c005"
+      ],
+      "note": "Expansion of all matrix units as in (17) gives the separation property used in the proof."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_iterates_eq6",
+      "claims": [
+        "c005"
+      ],
+      "note": "The coefficients of each update stay in the span of the fixed local observables for the explicit zero seed."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_record_count",
+      "claims": [
+        "c005"
+      ],
+      "note": "For positive k the number of translated Pauli slots is (N+1−k)4^k, at most N4^k."
     }
   ],
   "supplemental_results": [
@@ -249,6 +277,28 @@
       "basis": {
         "locator": "Fixed PDF p. 3, Sec. II.C, lines 174–175",
         "note": "Confirmed erratum witness e002; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Using the product of conditional success probabilities gives a corrected linear infidelity bound.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV.A p. 7, Eqs. (11)–(16)",
+        "note": "This is the probability-based replacement for the erroneous recursion in e001. It supplies no proof of Eq. (16) as printed."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "The correct unnormalized squared-error recursion carries a multiplicative term.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV.A p. 7, Eqs. (11)–(16)",
+        "note": "The normalized recursion is a correction and does not verify the printed squared-error step."
       }
     }
   ],
@@ -306,165 +356,172 @@
           "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/SequentialAndGap.lean"
         }
       ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c005"
+      ],
+      "classification": "boundary",
+      "summary": "The statement that every Yₙ is local requires a local initial value such as the paper’s zero choice.",
+      "source": {
+        "locator": "p. 4, definition of the initial matrix and locality assertion after (6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1101.4366v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "All increments are in the local linear span. Any component of Y₀ outside that span persists. For k<N, the full string X on every site has zero trace pairing with every proper-window observable but nonzero self-pairing. It cannot be removed by (6)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c005"
+      ],
+      "classification": "boundary",
+      "summary": "The factor 2^−N in (5) is a global-operator normalization. The reduced k-site matrix itself has factor 2^−k.",
+      "source": {
+        "locator": "p. 4, Eq. (5) and the Pauli operators used in Eq. (6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1101.4366v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With the identity coefficient one and all others zero, the trace of I on k sites divided by 2^N is 2^(k−N). The formula with 2^−N is normalized if the k-site matrix is lifted with maximally mixed spectator sites. The locality argument for global Yₙ is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [],
   "doi": "10.1038/ncomms1147",
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Fidelity certification Eqs. (2)–(4), Scheme A sequential disentangling & linear error accumulation, Knabe-type local parent-Hamiltonian gap certification Eqs. (20)–(24), stabilizer/GHZ benchmarks, and Scheme B MPS-SVT reconstruction.",
-      "boundary": "Proves 15 claim-bound theorems covering Eqs. (2)–(4) (both unique and degenerate ground spaces), Scheme A disentangling Eq. (1), exact normalized recursion & repaired linear fidelity bound, Knabe local gap Eqs. (20)–(24), stabilizer/cluster gap, arbitrary-N GHZ benchmark, and mixed-MPS block sizing, plus two confirmed errata witnesses e001–e002. Injective MPS parent-Hamiltonian construction Eqs. (17)–(19) and Scheme B MPS-SVT convergence remain open.",
+      "rank": "C",
+      "target": "Reconstruction by local unitaries, local Hamiltonian updates, open-chain parent support, and trace-error certificates.",
+      "boundary": "The ideal unitary action, local SVT form for the zero seed, and uniqueness of the product vector under all adjacent support constraints are proved. The support condition is given in coordinates on the blocked chain. Constructing numerical ground-state solvers is not part of these proofs. The linear error formulas in e001 and cluster equality in e002 remain separate from the valid bounds.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.degenerate_ground_space_certification",
-          "coverage": "full",
-          "note": "**Degenerate Ground-Space Overlap Certification (Methods IV.B, p. 8)**:\nFor any positive semidefinite Hamiltonian `H` whose nonzero eigenvalues are all at least\n`Δ > 0` (allowing an arbitrary-dimensional degenerate zero-energy ground space with\nprojector `P_0`), every density matrix `ρ` satisfies\n`Δ * (1 - Re(Tr(P_0 ρ))) ≤ Re(Tr(H ρ))`, hence `Re(Tr(P_0 ρ)) ≥ 1 - Re(Tr(H ρ)) / Δ`."
+          "coverage": "partial_support",
+          "note": "In the degenerate case the certified quantity is the weight in the ground space."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.disentangleUnitary_eq1",
-          "coverage": "full",
-          "note": "Unitarity and exact disentanglement of Eq. (1):\nIf `{φ_i}` is an orthonormal basis (`∑_k star (φ i k) * φ j k = δ_{ij}` and\n`∑_k φ k i * star (φ k j) = δ_{ij}`), then `U = disentangleUnitary φ` is unitary, and for\nany pure state `ψ : (Fin d × Fin b) × E → ℂ` whose left block is supported solely on the\n`s = 0` frame `{φ (0, s')}` (i.e. `⟨φ (s, s') | ψ(·, e)⟩ = 0` for all `s ≠ 0`),\n`(U ⊗ I_E) |ψ⟩ = |0⟩ ⊗ |η⟩` completely disentangles the first qudit."
+          "coverage": "restricted",
+          "note": "The change of orthonormal coordinates is unitary and clears the leading site under the exact support condition."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.energy_ge_gap_mul_infidelity",
           "coverage": "full",
-          "note": "The energy expectation of the actual Hamiltonian bounds the product of the spectral gap and one minus the laboratory state’s occupation of the ground state."
+          "note": "The spectral lower bound controls the component outside the ground space."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.fidelity_ge_of_local_estimates",
-          "coverage": "full",
-          "note": "Both inequalities in Eq. (4) are stated for an arbitrary density operator and a known gapped local projector Hamiltonian. The actual reductions enter through a genuine partial trace and the local errors are trace-norm discrepancies."
+          "coverage": "partial_support",
+          "note": "The global estimate uses a positive gap and a local trace budget at every measured block."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.gap_iff_hamiltonian_sq_ge_eq20",
           "coverage": "full",
-          "note": "**Eq. (20) Spectral Gap Characterization**:\nFor any positive semidefinite Hermitian Hamiltonian `H` and any real `λ`,\n`H (H - λ I) ≥ 0` if and only if every nonzero eigenvalue of `H` is at least `λ`."
+          "note": "Quadratic spectral characterization of the gap."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.ghz_family_complete_benchmark",
           "coverage": "full",
-          "note": "**Complete GHZ Benchmark Theorem (Methods IV.B, p. 8)**:\nFor any `N ≥ 2` qubits and any phase `φ ∈ ℝ`:\n1. `|GHZ_φ⟩` is normalized (`∑ |ψ_x|² = 1`);\n2. Every proper subsystem marginal `A ⊊ Fin N` of `|GHZ_φ⟩⟨GHZ_φ|` is **completely\n   independent of `φ`** (`reducedOnSubset A (pureKetBra (ghzVec N φ₁)) = reducedOnSubset A (pureKetBra (ghzVec N φ₂))`),\n   so local tomography alone cannot distinguish members of the GHZ family;\n3. The nearest-neighbor parent Hamiltonian `H_GHZ = ∑_{i=0}^{N-2} (I - Z_i Z_{i+1})/2`\n   is a sum of pairwise-commuting orthogonal projectors with spectral gap `ΔE ≥ 1`\n   (`H_GHZ (H_GHZ - I) ≥ 0`) and exact 2-dimensional zero-energy ground space\n   `{x | H_GHZ x x = 0} = {allFalse N, allTrue N}`;\n4. Measuring the global string operator `S_X = σ_x^{⊗ N}` yields **`⟨GHZ_φ|S_X|GHZ_φ⟩ = cos φ`**\n   (and `⟨GHZ_φ|σ_y ⊗ σ_x^{⊗(N-1)}|GHZ_φ⟩ = -sin φ`), lifting the ground-space phase ambiguity."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.isStarProjection_posSemidef",
-          "coverage": "partial_support",
-          "note": "Helper: every orthogonal matrix projector (`P² = P`, `Pᴴ = P`) is positive semidefinite."
+          "note": "The GHZ basis, proper marginals and X-string cosine."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_gap_lower_bound_eq23_eq24",
           "coverage": "full",
-          "note": "**Eqs. (23)–(24) Main Knabe-Type Local Gap Certificate**:\nLet `H = ∑_{n : Fin M} P_n` be a sum of orthogonal projectors with non-adjacent pairs\ncommuting (`n ≠ m → ¬ adj n m → [P_n, P_m] = 0`). Suppose for every adjacent pair\n`adj n m`, `γ n m = γ m n` satisfies the local pairwise bound\n`P_n P_m + P_m P_n + γ n m • (P_n + P_m) ≥ 0` (Eq. 22), and let\n`γ_max ≥ ∑_{m : adj n m} γ n m` for every `n` (Eq. 24). Then:\n1. `H² ≥ (1 - γ_max) H` (Eq. 23);\n2. Every nonzero eigenvalue of `H` is at least `1 - γ_max`, i.e., **`ΔE ≥ 1 - γ_max`**!"
+          "note": "The summed correction is bounded by the largest local sum."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_projector_sq_ge_eq21",
-          "coverage": "full",
-          "note": "**Eq. (21) Local Projector Hamiltonian Square Bound**:\nLet `H = ∑_{n : Fin M} P_n` where each `P_n` is an orthogonal projector (`P_nᴴ = P_n`, `P_n² = P_n`),\nand let `adj : Fin M → Fin M → Prop` be a symmetric irreflexive adjacency relation such that\nall non-adjacent pairs commute (`n ≠ m → ¬ adj n m → P_n * P_m = P_m * P_n`). Then\n`H² ≥ H + ∑_{n, m : adj n m} (1/2) (P_n P_m + P_m P_n)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks",
-          "coverage": "full",
-          "note": "**Sec. II.A & Sec. III Block-Length and Linear Scaling Bounds**:\n1. For a mixture of `M ≥ 1` pure MPS each of bond dimension `D ≥ 1` on `d ≥ 2`-level qudits,\n   choosing `κ = ⌈log_d(M D)⌉ + 1 = Nat.clog d (M * D) + 1` ensures `M * D ≤ d ^ (κ - 1)`\n   so every reduced state of rank `≤ M * D` fits inside the disentangling subspace;\n2. The number of contiguous `k`-site blocks on an `N`-site chain (`N ≥ 1, k ≥ 1`) is\n   `N - k + 1 ≤ N` (linear in the system size `N`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.posSemidef_finset_sum",
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_iterates_eq6",
           "coverage": "partial_support",
-          "note": "Helper: a finite sum of positive semidefinite matrices is positive semidefinite."
+          "note": "The coefficients of each update stay in the span of the fixed local observables for the explicit zero seed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.middle_of_matrix_units",
+          "coverage": "partial_support",
+          "note": "Expansion of all matrix units as in (17) gives the separation property used in the proof."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_in_support",
+          "coverage": "partial_support",
+          "note": "The matrix product itself satisfies every required support condition."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_unique",
+          "coverage": "partial_support",
+          "note": "All amplitudes on the finite open chain satisfying each two-block support condition are proportional to the stated MPS."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.projector_pair_overlap_iff_eq22",
           "coverage": "full",
-          "note": "**Eq. (22) Pairwise Projector Overlap Equivalence**:\nFor any two orthogonal projectors `P, Q` and any real scalar `λ`:\n`P Q + Q P + λ (P + Q) ≥ 0  ↔  (P + Q)² ≥ (1 - λ)(P + Q)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.schemeA_repaired_linear_fidelity_bound",
-          "coverage": "full",
-          "note": "**Repaired Scheme A Linear Error Accumulation (Fidelity Product & Euclidean Distance,\nrepairing Eqs. 11–16)**:\nIn terms of the genuine per-step post-selection failure probabilities\n`δ_i = ε_i / (1 + ε_i) ∈ [0, 1)` (`i = 0, …, m - 1`):\n1. The overall fidelity equals `F = ∏_i (1 - δ_i) = (∏_i (1 + ε_i))⁻¹`;\n2. `F ≥ 1 - ∑_i δ_i ≥ 1 - m · δ_max` (linear infidelity accumulation: `1 - F ≤ ∑ δ_i ≤ m δ_max`);\n3. For normalized state vectors `|φ⟩, |ψ⟩` with `⟨φ|ψ⟩ = √F ≥ 0`, the Euclidean distance\n   satisfies `‖|φ⟩ - |ψ⟩‖² = 2 (1 - √F) ≤ 2 (1 - F) ≤ 2 ∑_i δ_i`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.sequential_normalized_recursion",
-          "coverage": "full",
-          "note": "Exact single-step normalized orthogonal recursion (correcting Eqs. 11–15, p. 7):\nIf `v_i = (g_i + e_i) / √(1 + ‖e_i‖²)` with `‖g_i‖ = 1`, `⟨g_i, e_i⟩ = 0`, and applying a\nunitary `U` yields `U g_i = (g_{i+1} + r_{i+1}) / √(1 + ‖r_{i+1}‖²)` with `‖g_{i+1}‖ = 1`,\n`⟨g_{i+1}, r_{i+1}⟩ = 0`, and `U e_i` orthogonal to both `g_{i+1}` and `r_{i+1}`, then\nsetting `e_{i+1} = r_{i+1} + √(1 + ‖r_{i+1}‖²) • (U e_i)` gives the exact normalized\nstate `U v_i = (g_{i+1} + e_{i+1}) / √(1 + ‖e_{i+1}‖²)` with exact squared-norm\nmultiplicative law `1 + ‖e_{i+1}‖² = (1 + ‖r_{i+1}‖²)(1 + ‖e_i‖²)`."
+          "note": "Two-projector overlap inequality."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.stabilizer_hamiltonian_gap_one",
           "coverage": "full",
-          "note": "**Sec. II.C Stabilizer / Cluster-State Parent Hamiltonian (`ΔE ≥ 1`)**:\nGiven any family of pairwise-commuting Hermitian involutions `K_n` (`K_nᴴ = K_n`, `K_n² = 1`,\n`K_n K_m = K_m K_n`), such as the linear cluster-state stabilizers `Z_{i-1} X_i Z_{i+1}`,\nthe local operators `h_n = (1 - K_n) / 2` are pairwise-commuting orthogonal projectors, so\n`H = ∑ h_n` satisfies `H² ≥ H` (`γ = 0`, `ΔE ≥ 1`)."
+          "note": "Commuting stabilizer Hamiltonian benchmark."
         }
       ]
     },
     "asymptotic": {
       "rank": "C",
-      "target": "Linear-in-N block count and error accumulation, logarithmic block length κ = ⌈log_d(MD)⌉ + 1, and polynomial O(N poly(D)/ε²) statistical sample scaling.",
-      "boundary": "Proves linear block count N - k + 1 ≤ N, block length κ = ⌈log_d(MD)⌉ + 1, and linear fidelity error accumulation 1 - F ≤ ∑ δ_i; end-to-end statistical sample-complexity scaling O(N poly(D)/ε²) remains open.",
+      "target": "Growth of the number of local operations and records in the two schemes for fixed block size.",
+      "boundary": "The number of windows is at most linear. The ideal first step and local-record count support this scaling. The printed accumulation of the squared errors in Scheme A does not follow, and polynomial time for the entire postprocessing is not established.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.disentangleUnitary_eq1",
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_record_count",
           "coverage": "full",
-          "note": "Unitarity and exact disentanglement of Eq. (1):\nIf `{φ_i}` is an orthonormal basis (`∑_k star (φ i k) * φ j k = δ_{ij}` and\n`∑_k φ k i * star (φ k j) = δ_{ij}`), then `U = disentangleUnitary φ` is unitary, and for\nany pure state `ψ : (Fin d × Fin b) × E → ℂ` whose left block is supported solely on the\n`s = 0` frame `{φ (0, s')}` (i.e. `⟨φ (s, s') | ψ(·, e)⟩ = 0` for all `s ≠ 0`),\n`(U ⊗ I_E) |ψ⟩ = |0⟩ ⊗ |η⟩` completely disentangles the first qudit."
+          "note": "For positive k the number of translated Pauli slots is (N+1−k)4^k, at most N4^k."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks",
-          "coverage": "full",
-          "note": "**Sec. II.A & Sec. III Block-Length and Linear Scaling Bounds**:\n1. For a mixture of `M ≥ 1` pure MPS each of bond dimension `D ≥ 1` on `d ≥ 2`-level qudits,\n   choosing `κ = ⌈log_d(M D)⌉ + 1 = Nat.clog d (M * D) + 1` ensures `M * D ≤ d ^ (κ - 1)`\n   so every reduced state of rank `≤ M * D` fits inside the disentangling subspace;\n2. The number of contiguous `k`-site blocks on an `N`-site chain (`N ≥ 1, k ≥ 1`) is\n   `N - k + 1 ≤ N` (linear in the system size `N`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.schemeA_repaired_linear_fidelity_bound",
-          "coverage": "full",
-          "note": "**Repaired Scheme A Linear Error Accumulation (Fidelity Product & Euclidean Distance,\nrepairing Eqs. 11–16)**:\nIn terms of the genuine per-step post-selection failure probabilities\n`δ_i = ε_i / (1 + ε_i) ∈ [0, 1)` (`i = 0, …, m - 1`):\n1. The overall fidelity equals `F = ∏_i (1 - δ_i) = (∏_i (1 + ε_i))⁻¹`;\n2. `F ≥ 1 - ∑_i δ_i ≥ 1 - m · δ_max` (linear infidelity accumulation: `1 - F ≤ ∑ δ_i ≤ m δ_max`);\n3. For normalized state vectors `|φ⟩, |ψ⟩` with `⟨φ|ψ⟩ = √F ≥ 0`, the Euclidean distance\n   satisfies `‖|φ⟩ - |ψ⟩‖² = 2 (1 - √F) ≤ 2 (1 - F) ≤ 2 ∑_i δ_i`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.sequential_normalized_recursion",
-          "coverage": "full",
-          "note": "Exact single-step normalized orthogonal recursion (correcting Eqs. 11–15, p. 7):\nIf `v_i = (g_i + e_i) / √(1 + ‖e_i‖²)` with `‖g_i‖ = 1`, `⟨g_i, e_i⟩ = 0`, and applying a\nunitary `U` yields `U g_i = (g_{i+1} + r_{i+1}) / √(1 + ‖r_{i+1}‖²)` with `‖g_{i+1}‖ = 1`,\n`⟨g_{i+1}, r_{i+1}⟩ = 0`, and `U e_i` orthogonal to both `g_{i+1}` and `r_{i+1}`, then\nsetting `e_{i+1} = r_{i+1} + √(1 + ‖r_{i+1}‖²) • (U e_i)` gives the exact normalized\nstate `U v_i = (g_{i+1} + e_{i+1}) / √(1 + ‖e_{i+1}‖²)` with exact squared-norm\nmultiplicative law `1 + ‖e_{i+1}‖² = (1 + ‖r_{i+1}‖²)(1 + ‖e_i‖²)`."
+          "coverage": "restricted",
+          "note": "The stated mixed support dimension fits the window and the number of windows does not exceed the length."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper presents abstract local disentangling unitaries and local reduced-state measurements without gate-level circuit compilation bounds."
+      "reason": "The local unitaries in Scheme A are the reconstruction operations. The paper gives no gate synthesis, circuit depth or fault-tolerance theorem."
     },
     "resource": {
       "rank": "C",
-      "target": "Finite-budget fidelity certification Eq. (4), linear number of local blocks, logarithmic block size κ, and end-to-end O(N poly(D)/ε²) copy & classical SVD complexity.",
-      "boundary": "Proves exact finite-budget fidelity certification from local trace-norm error budgets Eq. (4) and exact block-length / linear-block-count scaling; end-to-end finite-copy Hoeffding sample complexity and classical MPS-SVT runtime remain open.",
+      "target": "Local window size, number of settings and claimed polynomial processing.",
+      "boundary": "The direct protocol has a bounded window at fixed local dimension, mixture size and bond dimension. A complete local Pauli record has at most N4^k coordinates. The count does not bound repeat measurements for noise or the classical complexity of approximate energy maximization.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.degenerate_ground_space_certification",
-          "coverage": "full",
-          "note": "**Degenerate Ground-Space Overlap Certification (Methods IV.B, p. 8)**:\nFor any positive semidefinite Hamiltonian `H` whose nonzero eigenvalues are all at least\n`Δ > 0` (allowing an arbitrary-dimensional degenerate zero-energy ground space with\nprojector `P_0`), every density matrix `ρ` satisfies\n`Δ * (1 - Re(Tr(P_0 ρ))) ≤ Re(Tr(H ρ))`, hence `Re(Tr(P_0 ρ)) ≥ 1 - Re(Tr(H ρ)) / Δ`."
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_iterates_eq6",
+          "coverage": "restricted",
+          "note": "The coefficients of each update stay in the span of the fixed local observables for the explicit zero seed."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.disentangleUnitary_eq1",
-          "coverage": "full",
-          "note": "Unitarity and exact disentanglement of Eq. (1):\nIf `{φ_i}` is an orthonormal basis (`∑_k star (φ i k) * φ j k = δ_{ij}` and\n`∑_k φ k i * star (φ k j) = δ_{ij}`), then `U = disentangleUnitary φ` is unitary, and for\nany pure state `ψ : (Fin d × Fin b) × E → ℂ` whose left block is supported solely on the\n`s = 0` frame `{φ (0, s')}` (i.e. `⟨φ (s, s') | ψ(·, e)⟩ = 0` for all `s ≠ 0`),\n`(U ⊗ I_E) |ψ⟩ = |0⟩ ⊗ |η⟩` completely disentangles the first qudit."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.fidelity_ge_of_local_estimates",
-          "coverage": "full",
-          "note": "Both inequalities in Eq. (4) are stated for an arbitrary density operator and a known gapped local projector Hamiltonian. The actual reductions enter through a genuine partial trace and the local errors are trace-norm discrepancies."
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.local_record_count",
+          "coverage": "restricted",
+          "note": "For positive k the number of translated Pauli slots is (N+1−k)4^k, at most N4^k."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks",
-          "coverage": "full",
-          "note": "**Sec. II.A & Sec. III Block-Length and Linear Scaling Bounds**:\n1. For a mixture of `M ≥ 1` pure MPS each of bond dimension `D ≥ 1` on `d ≥ 2`-level qudits,\n   choosing `κ = ⌈log_d(M D)⌉ + 1 = Nat.clog d (M * D) + 1` ensures `M * D ≤ d ^ (κ - 1)`\n   so every reduced state of rank `≤ M * D` fits inside the disentangling subspace;\n2. The number of contiguous `k`-site blocks on an `N`-site chain (`N ≥ 1, k ≥ 1`) is\n   `N - k + 1 ≤ N` (linear in the system size `N`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.schemeA_repaired_linear_fidelity_bound",
-          "coverage": "full",
-          "note": "**Repaired Scheme A Linear Error Accumulation (Fidelity Product & Euclidean Distance,\nrepairing Eqs. 11–16)**:\nIn terms of the genuine per-step post-selection failure probabilities\n`δ_i = ε_i / (1 + ε_i) ∈ [0, 1)` (`i = 0, …, m - 1`):\n1. The overall fidelity equals `F = ∏_i (1 - δ_i) = (∏_i (1 + ε_i))⁻¹`;\n2. `F ≥ 1 - ∑_i δ_i ≥ 1 - m · δ_max` (linear infidelity accumulation: `1 - F ≤ ∑ δ_i ≤ m δ_max`);\n3. For normalized state vectors `|φ⟩, |ψ⟩` with `⟨φ|ψ⟩ = √F ≥ 0`, the Euclidean distance\n   satisfies `‖|φ⟩ - |ψ⟩‖² = 2 (1 - √F) ≤ 2 (1 - F) ≤ 2 ∑_i δ_i`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.sequential_normalized_recursion",
-          "coverage": "full",
-          "note": "Exact single-step normalized orthogonal recursion (correcting Eqs. 11–15, p. 7):\nIf `v_i = (g_i + e_i) / √(1 + ‖e_i‖²)` with `‖g_i‖ = 1`, `⟨g_i, e_i⟩ = 0`, and applying a\nunitary `U` yields `U g_i = (g_{i+1} + r_{i+1}) / √(1 + ‖r_{i+1}‖²)` with `‖g_{i+1}‖ = 1`,\n`⟨g_{i+1}, r_{i+1}⟩ = 0`, and `U e_i` orthogonal to both `g_{i+1}` and `r_{i+1}`, then\nsetting `e_{i+1} = r_{i+1} + √(1 + ‖r_{i+1}‖²) • (U e_i)` gives the exact normalized\nstate `U v_i = (g_{i+1} + e_{i+1}) / √(1 + ‖e_{i+1}‖²)` with exact squared-norm\nmultiplicative law `1 + ‖e_{i+1}‖² = (1 + ‖r_{i+1}‖²)(1 + ‖e_i‖²)`."
+          "coverage": "restricted",
+          "note": "The stated mixed support dimension fits the window and the number of windows does not exceed the length."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
-    "note": "Proves 15 claim-bound theorems covering fidelity certification Eqs. (2)–(4), degenerate ground spaces, Scheme A disentangling & repaired linear fidelity bound, Knabe local gap Eqs. (20)–(24), stabilizer/GHZ benchmarks, and mixed-MPS block scaling, plus confirmed errata e001–e002; MPS-SVT reconstruction and full O(N poly(D)/ε²) sample complexity remain open."
-  }
+    "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9"
+  },
+  "summary": "Exact local unitary updates and local-energy certificates are combined with an open-boundary support argument for MPS candidates. The zero-seeded iterative Hamiltonian stays local. The efficient heuristic is tested numerically, and the first scheme’s error recursion needs correction."
 }

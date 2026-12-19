@@ -37,20 +37,12 @@
       ]
     },
     {
-      "id": "c003",
-      "locator": "PDF pp. 4–5, Eqs. (2)–(3) and Fig. 2(b), pp. 7–9, Figs. 4–5",
-      "statement": "Audit the source Maxwell pulse optimization and quantitative addressing selectivity, and establish reconstruction accuracy with the nonzero cross-illumination present in the optical simulation.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
       "id": "c004",
-      "locator": "PDF pp. 6–7, Eq. (4), Fig. 3 and Eq. (5), and p. 12, endnote [33]",
-      "statement": "Derive the third-order phase-cycled response from the interaction Hamiltonian and prove that a physically specified finite phase-cycling procedure isolates its two contributing pathways.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 6–7, Eq. (5), Fig. 3 and p. 12, endnote [33]",
+      "statement": "For the selected double-quantum-coherence pathways the paper replaces the first transition dipole by the sum of the local dipole contractions weighted by the conjugate exciton coefficients. The two pathways have opposite signs, exchanged third and fourth pulse factors and distinct propagation phases."
     }
   ],
   "theorem_bindings": [
@@ -59,14 +51,14 @@
       "claims": [
         "c001"
       ],
-      "note": "The finite site sum in Eq. (5) collapses exactly under perfect localization."
+      "note": "Ideal localization reduces the field sum to the chosen emitter."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.isolated_proportional",
       "claims": [
         "c001"
       ],
-      "note": "Conjugated dipole calibration leaves the original coefficient times one mode amplitude shared by all sites."
+      "note": "The divided signal isolates the conjugate coefficient times a common factor."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.recover_isolated",
@@ -80,21 +72,35 @@
       "claims": [
         "c001"
       ],
-      "note": "The recovery is applied directly to the two actual signed and broadened pathways of Eq. (5)."
+      "note": "Applying the two-pathway kernel gives the calibrated coefficient formula."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.extractLine_eq",
       "claims": [
         "c002"
       ],
-      "note": "Projection using the conjugated denominator printed on p. 9 extracts exactly one amplitude."
+      "note": "Projection gives the selected line in the modal model of [34]."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.filteredSpectrum_eq",
       "claims": [
         "c002"
       ],
-      "note": "Actual subtraction of the recovered mode equals the far-field sum over all remaining modes."
+      "note": "Subtraction preserves the complete sum over the other modes."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.first_transition",
+      "claims": [
+        "c004"
+      ],
+      "note": "The conjugate transition amplitude from the delocalized expansion in [33] is the sum of the conjugate coefficient, conjugate dipole and local field products."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.paths_eq5",
+      "claims": [
+        "c004"
+      ],
+      "note": "The two specified path sums reduce exactly to the response kernel used by the reconstruction. Both propagation denominators and the full sum over sites are retained."
     }
   ],
   "supplemental_results": [],
@@ -102,57 +108,63 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Localized optical wavefunction reconstruction and removal of selected excitonic resonances.",
-      "boundary": "The original idealized finite coefficient recovery and spectral filter are verified at each spectral point, under perfect first-pulse addressing, exact isolated-mode data for coefficient recovery, nonzero known local dipoles, and orthonormal mode vectors for filtering. The filter handles general complex nonzero dipoles by using the conjugation printed in the v1 PDF. Deriving the phase-cycled model, quantifying background, finite leakage and experimental accuracy, and reproducing Maxwell pulse optimization remain open. The source uses the v1 title Quantum state tomography with nanooptical fields.",
+      "rank": "A",
+      "target": "The two site-dependent pathway terms, recovery in the isolated and localized regime, and removal of a chosen orthogonal resonance.",
+      "boundary": "The signed kernel is derived by combining the two specified pathway amplitudes under the paper’s optical model. Exact coefficient recovery uses the ideal local pulse, a nonzero dipole and a nonzero common line amplitude. The exact orthogonal line filter requires the modal decomposition of [34]. Simulations with nonzero sidelobes do not give a universal guarantee.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.extractLine_eq",
           "coverage": "full",
-          "note": "Projection using the conjugated denominator printed on p. 9 extracts exactly one amplitude."
+          "note": "Projection gives the selected line in the modal model of [34]."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.filteredSpectrum_eq",
           "coverage": "full",
-          "note": "Actual subtraction of the recovered mode equals the far-field sum over all remaining modes."
+          "note": "Subtraction preserves the complete sum over the other modes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.first_transition",
+          "coverage": "full",
+          "note": "The conjugate transition amplitude from the delocalized expansion in [33] is the sum of the conjugate coefficient, conjugate dipole and local field products."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.isolated_proportional",
           "coverage": "full",
-          "note": "Conjugated dipole calibration leaves the original coefficient times one mode amplitude shared by all sites."
+          "note": "The divided signal isolates the conjugate coefficient times a common factor."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.localizedSignal_ideal",
           "coverage": "full",
-          "note": "The finite site sum in Eq. (5) collapses exactly under perfect localization."
+          "note": "Ideal localization reduces the field sum to the chosen emitter."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.localized_coefficient",
           "coverage": "full",
-          "note": "The recovery is applied directly to the two actual signed and broadened pathways of Eq. (5)."
+          "note": "Applying the two-pathway kernel gives the calibrated coefficient formula."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.recover_isolated",
+          "fqn": "QatlibQuantumMeasurement.Papers.NanoEmitter12.paths_eq5",
           "coverage": "full",
-          "note": "Dividing by the common nonzero amplitude yields the conjugated coefficient."
+          "note": "The two specified path sums reduce exactly to the response kernel used by the reconstruction. Both propagation denominators and the full sum over sites are retained."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The reviewed claims state finite modal identities and simulated optical profiles without an asymptotic theorem."
+      "reason": "The figures compare finite optical simulations without a claimed asymptotic approximation rate."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The optical model uses shaped pulses and heterodyne detection without gate-level compilation."
+      "reason": "The spatially shaped pulses and dipole model give no quantum circuit synthesis claim."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The source gives an experimental readout recipe without a quantitative theorem about computational, circuit or sampling resources."
+      "reason": "The paper describes repetitions with different phases and targets. It claims no exact finite phase count, sample budget or optimization complexity."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e4840118aea8acf5fb4e6e7595212d5bdad6802f"
-  }
+    "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9"
+  },
+  "summary": "The site-dependent first pulse enters two signed pathways. For an isolated line and ideally localized field the divided signal gives its coefficient up to a common factor. The orthogonal filter removes one line from the modal spectrum."
 }

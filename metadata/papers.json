@@ -970,11 +970,13 @@
     "modules": [
       "QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate",
       "QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness",
+      "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalIterates",
       "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness",
+      "QatlibQuantumMeasurement.Papers.CramerMPS10.OpenChain",
       "QatlibQuantumMeasurement.Papers.CramerMPS10.SequentialAndGap"
     ],
-    "supplemental_results": 4,
-    "theorems": 19,
+    "supplemental_results": 6,
+    "theorems": 24,
     "title": "Efficient quantum state tomography",
     "year": "2010"
   },
@@ -2390,11 +2392,15 @@
     "claims": 3,
     "file": "metadata/papers/HeraldedQST10.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.HeraldedQST10.CertificateFailure",
       "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+      "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalProjectors",
+      "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalWork",
+      "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
       "QatlibQuantumMeasurement.Papers.HeraldedQST10.ParentHamiltonianGap"
     ],
-    "supplemental_results": 0,
-    "theorems": 33,
+    "supplemental_results": 18,
+    "theorems": 46,
     "title": "Heralded Polynomial-Time Quantum State Tomography",
     "year": "2010"
   },
@@ -3609,14 +3615,15 @@
       "Shaul Mukamel"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 3,
     "file": "metadata/papers/NanoEmitter12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse",
+      "QatlibQuantumMeasurement.Papers.NanoEmitter12.Pathways",
       "QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter"
     ],
     "supplemental_results": 0,
-    "theorems": 6,
+    "theorems": 8,
     "title": "Quantum state tomography with nanooptical fields",
     "year": "2012"
   },

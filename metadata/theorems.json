@@ -24190,6 +24190,22 @@
     "statement": "theorem local_gap_lower_bound_eq23_eq24 : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {M : ℕ} (P : Fin M → Matrix I I ℂ)\n  (hP : ∀ (n : Fin M), IsStarProjection (P n)) (adj : Fin M → Fin M → Prop) [inst_2 : DecidableRel adj],\n  (∀ (n m : Fin M), adj n m → adj m n) →\n    (∀ (n : Fin M), ¬adj n n) →\n      (∀ (n m : Fin M), n ≠ m → ¬adj n m → P n * P m = P m * P n) →\n        ∀ (γ : Fin M → Fin M → ℝ),\n          (∀ (n m : Fin M), γ n m = γ m n) →\n            (∀ (n m : Fin M), adj n m → (P n * P m + P m * P n + ↑(γ n m) • (P n + P m)).PosSemidef) →\n              ∀ (γ_max : ℝ),\n                (∀ (n : Fin M), (∑ m, if adj n m then γ n m else 0) ≤ γ_max) →\n                  let H := ∑ n, P n;\n                  have hH := ⋯;\n                  (H * (H - ↑(1 - γ_max) • 1)).PosSemidef ∧ ∀ (i : I), ⋯.eigenvalues i ≠ 0 → 1 - γ_max ≤ ⋯.eigenvalues i",
     "statement_sha256": "577b66f7beb9fc619778870ffbdb2b188119136525959bbd7dafc70e8084f002"
   },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.local_iterates_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/LocalIterates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalIterates",
+    "note": "Coordinates of the actual iterates for a zero initial matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem local_iterates_eq6 : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype J] (P : J → Matrix I I ℂ) (N : ℕ) (p : J → ℂ) (δ eigen : ℕ → ℂ)\n  (predicted : ℕ → J → ℂ) (Y : ℕ → Matrix I I ℂ),\n  Y 0 = 0 →\n    (∀ (t : ℕ),\n        Y (t + 1) =\n          Y t +\n            δ t •\n              (QatlibQuantumMeasurement.Papers.CramerMPS10.localExpansion P N p -\n                QatlibQuantumMeasurement.Papers.CramerMPS10.localExpansion P N fun j => eigen t * predicted t j)) →\n      ∀ (t : ℕ),\n        Y t =\n          QatlibQuantumMeasurement.Papers.CramerMPS10.localExpansion P N fun j =>\n            ∑ k ∈ Finset.range t, δ k * (p j - eigen k * predicted k j)",
+    "statement_sha256": "e2e71ab5d5debb37f10f579b463351d5ab0d2ad35f51a96f09d2b37aa6a40fb1"
+  },
   "QatlibQuantumMeasurement.Papers.CramerMPS10.local_projector_sq_ge_eq21": {
     "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/SequentialAndGap.lean",
     "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.SequentialAndGap",
@@ -24205,6 +24221,38 @@
     ],
     "statement": "theorem local_projector_sq_ge_eq21 : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {M : ℕ} (P : Fin M → Matrix I I ℂ),\n  (∀ (n : Fin M), IsStarProjection (P n)) →\n    ∀ (adj : Fin M → Fin M → Prop) [inst_2 : DecidableRel adj],\n      (∀ (n m : Fin M), adj n m → adj m n) →\n        (∀ (n : Fin M), ¬adj n n) →\n          (∀ (n m : Fin M), n ≠ m → ¬adj n m → P n * P m = P m * P n) →\n            have H := ∑ n, P n;\n            have A := ∑ n, ∑ m, if adj n m then ↑(1 / 2) • (P n * P m + P m * P n) else 0;\n            (H * H - (H + A)).PosSemidef",
     "statement_sha256": "c00e76b96c464c0622c5cccf1bb575809ff9086c9a14c27699dbbc028a1dd0fe"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.local_record_count": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/LocalIterates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalIterates",
+    "note": "Number of translated Pauli slots for fixed-size local records.\nThis counts expectation coordinates, not independent copies or sweeps.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem local_record_count : ∀ (N k : ℕ),\n  1 ≤ k →\n    Fintype.card (Fin (N + 1 - k) × Fin (4 ^ k)) = (N + 1 - k) * 4 ^ k ∧\n      Fintype.card (Fin (N + 1 - k) × Fin (4 ^ k)) ≤ N * 4 ^ k",
+    "statement_sha256": "66cc5c677cc3b4fb32f1752a09f8ebaa0f2185dfacf9fe29ce12b3bf9bd8c6e0"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.middle_of_matrix_units": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/OpenChain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.OpenChain",
+    "note": "Sufficient form of (17) in the actual blocked coordinates. Writing\nevery matrix unit as a linear combination gives the dual separation used\nin the overlap argument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem middle_of_matrix_units : ∀ {X : Type u_1} {B : ℕ → Type u_2} [inst : (i : ℕ) → Fintype (B i)] [inst_1 : Fintype X]\n  [inst_2 : (i : ℕ) → DecidableEq (B i)] {n : ℕ} {A : (i : ℕ) → X → Matrix (B i) (B (i + 1)) ℂ},\n  (∀ (k : ℕ), 0 < k → k + 2 ≤ n → ∀ (i : B k) (j : B (k + 1)), ∃ w, ∑ x, w x • A k x = Matrix.single i j 1) →\n    QatlibQuantumMeasurement.Papers.CramerMPS10.SpansMiddle A n",
+    "statement_sha256": "5e6f3f2d3361300caa053f5b6920dccdd32936b6bf5da1473f542814fca7c969"
   },
   "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks": {
     "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/SequentialAndGap.lean",
@@ -24222,6 +24270,38 @@
     ],
     "statement": "theorem mixed_mps_block_length_and_linear_blocks : ∀ {d M D N k : ℕ},\n  2 ≤ d →\n    1 ≤ k →\n      have κ := Nat.clog d (M * D) + 1;\n      M * D ≤ d ^ (κ - 1) ∧ (1 ≤ N → N - k + 1 ≤ N)",
     "statement_sha256": "fa9573ca5733863f8eaaa7c774d12ed59098e766924d0c5e204672ace7847030"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_in_support": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/OpenChain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.OpenChain",
+    "note": "The open-boundary product belongs to every adjacent support. This\ngives existence along with the uniqueness statement above.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem open_chain_in_support : ∀ {X : Type u_1} {B : ℕ → Type u_2} [inst : (i : ℕ) → Fintype (B i)] {n : ℕ} [inst_1 : Unique (B n)]\n  (A : (i : ℕ) → X → Matrix (B i) (B (i + 1)) ℂ),\n  QatlibQuantumMeasurement.Papers.CramerMPS10.InLocalSupport A n fun s =>\n    QatlibQuantumMeasurement.Papers.CramerMPS10.partialRow A s n default",
+    "statement_sha256": "a8f01513428081a74226ebb34cc4d85ad6813ad82ee1ffdc957adfd833668e7f"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/OpenChain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.OpenChain",
+    "note": "Uniqueness in the open-chain support of (18)–(19). The amplitude\ndepends only on the n physical labels. All the tested pairs are strictly\ninside the open chain, and both end dimensions are one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem open_chain_unique : ∀ {X : Type u_1} {B : ℕ → Type u_2} [inst : (i : ℕ) → Fintype (B i)] [Nonempty X] [Unique (B 0)] {n : ℕ}\n  [inst_3 : Unique (B n)],\n  2 ≤ n →\n    ∀ {A : (i : ℕ) → X → Matrix (B i) (B (i + 1)) ℂ},\n      QatlibQuantumMeasurement.Papers.CramerMPS10.SpansMiddle A n →\n        ∀ {F : (ℕ → X) → ℂ},\n          QatlibQuantumMeasurement.Papers.CramerMPS10.InLocalSupport A n F →\n            (∀ (s t : ℕ → X), (∀ i < n, s i = t i) → F s = F t) →\n              ∃ c, ∀ (s : ℕ → X), F s = c * QatlibQuantumMeasurement.Papers.CramerMPS10.partialRow A s n default",
+    "statement_sha256": "68b88c71b4c1435139fc89013ec5cbdc408ebac3399d59e55bd00f7a2c35e13d"
   },
   "QatlibQuantumMeasurement.Papers.CramerMPS10.posSemidef_finset_sum": {
     "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/SequentialAndGap.lean",
@@ -24262,10 +24342,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "CramerMPS10"
+        "claims": [],
+        "paper_id": "CramerMPS10",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem schemeA_repaired_linear_fidelity_bound : ∀ {m : ℕ} (ε : Fin m → ℝ),\n  (∀ (i : Fin m), 0 ≤ ε i) →\n    have δ := fun i => ε i / (1 + ε i);\n    have F := ∏ i, (1 - δ i);\n    (∀ (i : Fin m), 0 ≤ δ i ∧ δ i < 1) ∧ F = (∏ i, (1 + ε i))⁻¹ ∧ 1 - ∑ i, δ i ≤ F ∧ 2 * (1 - √F) ≤ 2 * ∑ i, δ i",
@@ -24278,10 +24357,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "CramerMPS10"
+        "claims": [],
+        "paper_id": "CramerMPS10",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem sequential_normalized_recursion : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (U : Matrix I I ℂ),\n  U.conjTranspose * U = 1 →\n    ∀ (g₀ e₀ g₁ r₁ : I → ℂ),\n      ∑ k, Complex.normSq (g₀ k) = 1 →\n        star g₀ ⬝ᵥ e₀ = 0 →\n          ∑ k, Complex.normSq (g₁ k) = 1 →\n            star g₁ ⬝ᵥ r₁ = 0 →\n              U.mulVec g₀ = (↑√(1 + ∑ k, Complex.normSq (r₁ k)))⁻¹ • (g₁ + r₁) →\n                star g₁ ⬝ᵥ U.mulVec e₀ = 0 →\n                  star r₁ ⬝ᵥ U.mulVec e₀ = 0 →\n                    have eps₀ := ∑ k, Complex.normSq (e₀ k);\n                    have rho₁ := ∑ k, Complex.normSq (r₁ k);\n                    have e₁ := r₁ + ↑√(1 + rho₁) • U.mulVec e₀;\n                    have eps₁ := ∑ k, Complex.normSq (e₁ k);\n                    1 + eps₁ = (1 + rho₁) * (1 + eps₀) ∧\n                      star g₁ ⬝ᵥ e₁ = 0 ∧ U.mulVec ((↑√(1 + eps₀))⁻¹ • (g₀ + e₀)) = (↑√(1 + eps₁))⁻¹ • (g₁ + e₁)",
@@ -46420,6 +46498,156 @@
     "statement": "theorem sum_indicator : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (v : W), (∑ w, if v = w then 1 else 0) = 1",
     "statement_sha256": "dd328e151c5517f9fe6531a18bf34d07ff79b52c7a90b2b34fe2c6a572296aa1"
   },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.canonical_injective": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/OpenBond.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
+    "note": "The gauge required before Eq. (4) and the injectivity test at\nboth measured bonds hold already for a single physical site per block.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem canonical_injective : ∑ s,\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.tensor s *\n        (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.tensor s).conjTranspose =\n    1 ∧\n  Function.Injective fun X u v =>\n    (X * QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.tensor u *\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.tensor v).trace",
+    "statement_sha256": "e7e61543a0d91877de8296708f226ca4bc7ea53a5569b2bcf1d871e9950996b4"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.certificate_failure": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/CertificateFailure.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.CertificateFailure",
+    "note": "The zero-error, zero-overlap-parameter bound for the candidate\nvector fails even with exact agreement on the two measured blocks.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem certificate_failure : have τ := QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau 0 (fun x => 0) fun x => 0;\n(QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed =\n      0 ∧\n    QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed =\n      0) ∧\n  (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n          QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed =\n        0 ∧\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n          QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed =\n        0) ∧\n    Complex.normSq\n        (∑ a,\n          ∑ b,\n            ∑ c,\n              QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a b c *\n                star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c)) <\n      1 - τ",
+    "statement_sha256": "cebacc382bac98c3436e18d98061b210a768820db9941e91ab14a72dde953d12"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/OpenBond.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
+    "note": "theorem closed_eq : ∀ (a b c : Fin 2 × Fin 2),\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c =\n    if a.2 = b.1 ∧ b.2 = c.1 ∧ c.2 = a.1 then QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r ^ 3 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem closed_eq : ∀ (a b c : Fin 2 × Fin 2),\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c =\n    if a.2 = b.1 ∧ b.2 = c.1 ∧ c.2 = a.1 then QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r ^ 3 else 0",
+    "statement_sha256": "42aa640632c1b8596036a44888fda025e6efa4e74b88f0f22d5d5d484a157a45"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.equal_reductions": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/OpenBond.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
+    "note": "Equality of the two full reduced density matrices on blocks 12 and\n23, not just equality of the diagonal distributions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s015"
+      }
+    ],
+    "statement": "theorem equal_reductions : (∀ (a b u v : Fin 2 × Fin 2),\n    ∑ c,\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a b c *\n          star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed u v c) =\n      ∑ c,\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c *\n          star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed u v c)) ∧\n  ∀ (b c u v : Fin 2 × Fin 2),\n    ∑ a,\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a b c *\n          star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a u v) =\n      ∑ a,\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c *\n          star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a u v)",
+    "statement_sha256": "f92181489324127db547fd517081de17f4c4049a29dd3c4a70a5d0b4d4298b05"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.local_tests": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/LocalProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalProjectors",
+    "note": "The open-chain local kernels commute and kill both states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s017"
+      }
+    ],
+    "statement": "theorem local_tests : (∀ (f : Fin 2 × Fin 2 → Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℂ),\n    QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n          (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first f) =\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first f ∧\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n            (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second f) =\n          QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second f ∧\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n            (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second f) =\n          QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n            (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first f)) ∧\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed =\n      0 ∧\n    QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n          QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed =\n        0 ∧\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n            QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed =\n          0 ∧\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n            QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed =\n          0",
+    "statement_sha256": "63259f74c8d699ecbfc3ec5439e41bd2637de31b1d3229424e78038ab5a6d98e"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.orthogonal_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/OpenBond.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
+    "note": "Both states have unit norm and their inner product vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s014"
+      }
+    ],
+    "statement": "theorem orthogonal_pair : ∑ a,\n      ∑ b,\n        ∑ c,\n          QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c *\n            star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c) =\n    1 ∧\n  ∑ a,\n        ∑ b,\n          ∑ c,\n            QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a b c *\n              star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a b c) =\n      1 ∧\n    ∑ a,\n        ∑ b,\n          ∑ c,\n            QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.changed a b c *\n              star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c) =\n      0",
+    "statement_sha256": "60ec782793bae245f23d411641ca300b47202c0734fc78382c824b152bdf8b78"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.overlap_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/CertificateFailure.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.CertificateFailure",
+    "note": "All non-unit eigenvalues of the sandwich vanish. In particular the\nγ=0 test has a strictly positive gap lower bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s018"
+      }
+    ],
+    "statement": "theorem overlap_zero : ∀ (f : Fin 2 × Fin 2 → Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℂ),\n  f ≠ 0 →\n    ∀ (z : ℂ),\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first\n            (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.second\n              (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.first f)) =\n          z • f →\n        z ≠ 1 → z = 0",
+    "statement_sha256": "ff94433dfb3d2da0dcf9de9aae7112f68e6fe315c4c4268d8c8a3e3fc2335997"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.rr": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/OpenBond.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
+    "note": "theorem rr : QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r * QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r =\n  1 / 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem rr : QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r * QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r =\n  1 / 2",
+    "statement_sha256": "9c1bb74712658a9ddc05f06e6c8826af7ca7594576d262bc9b85f94134e1b2b5"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.rs": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/OpenBond.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.OpenBond",
+    "note": "theorem rs : star QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r = QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s011"
+      }
+    ],
+    "statement": "theorem rs : star QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r = QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.r",
+    "statement_sha256": "5f19bd7d2c81690dcf06a08744b455963f9754139045b956d1286d2091f3fa71"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.support_projector": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/LocalProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalProjectors",
+    "note": "The two tested reductions agree as matrices. Their common support\nprojector is exactly four times the density, as certified by idempotence.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s016"
+      }
+    ],
+    "statement": "theorem support_projector : QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.keep.IsHermitian ∧\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.keep *\n        QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.keep =\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.keep ∧\n    ∀ (b c u v : Fin 2 × Fin 2),\n      QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.keep (b, c) (u, v) =\n        4 *\n          ∑ a,\n            QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a b c *\n              star (QatlibQuantumMeasurement.Papers.HeraldedQST10.EndBond.closed a u v)",
+    "statement_sha256": "6f599ba35d55e3237794da71c1e95640761db4caad6297bc1b04681671466445"
+  },
   "QatlibQuantumMeasurement.Papers.HeraldedQST10.anticommutator_posSemidef_of_projection_spectrum": {
     "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/ParentHamiltonianGap.lean",
     "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.ParentHamiltonianGap",
@@ -46435,6 +46663,22 @@
     ],
     "statement": "theorem anticommutator_posSemidef_of_projection_spectrum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {P Q : Matrix ι ι ℂ},\n  P.conjTranspose = P →\n    P * P = P →\n      Q.conjTranspose = Q →\n        Q * Q = Q →\n          ∀ (hPQP : (P * Q * P).IsHermitian) {γ : ℝ},\n            0 ≤ γ →\n              (∀ (i : ι), hPQP.eigenvalues i ≠ 1 → hPQP.eigenvalues i ≤ γ ^ 2) →\n                (P * Q + Q * P + ↑γ • (P + Q)).PosSemidef",
     "statement_sha256": "1d4847752159b6c7e3f5f743a0674327a1f31c9493d1d7b14ac87cf6654cb243"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.certification_budget": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/LocalWork.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalWork",
+    "note": "Local processing of the given candidate, with fixed decompositions\ncharged at their supplied local costs. The two-site computations are done\nn−1 times and the three-site overlap spectrum n−2 times.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem certification_budget : ∀ (n : ℕ) (pairCost : Fin (n - 1) → ℕ) (tripleCost : Fin (n - 2) → ℕ) {C₂ C₃ : ℕ},\n  (∀ (i : Fin (n - 1)), pairCost i ≤ C₂) →\n    (∀ (i : Fin (n - 2)), tripleCost i ≤ C₃) → ∑ i, pairCost i + ∑ j, tripleCost j ≤ n * (C₂ + C₃)",
+    "statement_sha256": "db990b29769a02405a3c89b74d7f35453853f499d028466c26514b8b91466af8"
   },
   "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma": {
     "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
@@ -46475,10 +46719,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem fcs_operator_space_dim_le_sq : ∀ {L : Type u_1} {R : Type u_2} [Fintype L] [inst : Fintype R] {D : ℕ} (u : Fin D → L → ℂ) (v : Fin D → R → ℂ),\n  let ψ := fun p => ∑ a, u a p.1 * v a p.2;\n  have condMap :=\n    { toFun := fun AR => Matrix.of fun l₁ l₂ => ∑ r₁, ∑ r₂, ψ (l₁, r₁) * star (ψ (l₂, r₂)) * AR r₂ r₁, map_add' := ⋯,\n      map_smul' := ⋯ };\n  Module.finrank ℂ ↥condMap.range ≤ D ^ 2",
@@ -46499,6 +46742,22 @@
     ],
     "statement": "theorem fidelity_ge_one_sub_tau : ∀ {gamma F N tau : ℝ}, 2 * gamma < 1 → (1 - 2 * gamma) * (1 - F) ≤ N → tau = N / (1 - 2 * gamma) → 1 - tau ≤ F",
     "statement_sha256": "a42fdf2548db551af89ce6234761e1c180c8390e54530ce01e576e591e2fa331"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.gamma_matrix_unit": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/LocalWork.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalWork",
+    "note": "Matrix elements of Γ in the matrix-unit basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem gamma_matrix_unit : ∀ {d D : ℕ} (A B : Fin d → Matrix (Fin D) (Fin D) ℂ) (u v : Fin D) (x y : Fin d),\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.twoSiteMap A B (Matrix.single u v 1) (x, y) = ∑ k, A x v k * B y k u",
+    "statement_sha256": "339275939ac1d30bfcab8c5a1b18f626bc759f786f9fdaf413df64b39088bf75"
   },
   "QatlibQuantumMeasurement.Papers.HeraldedQST10.gap_inequality_of_anticommutator": {
     "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
@@ -46539,10 +46798,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem heralded_probability_le_one : ∀ {p joint : ℝ}, 0 < p → joint ≤ p → QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability p joint ≤ 1",
@@ -46555,10 +46813,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem heralded_probability_nonneg : ∀ {p joint : ℝ}, 0 < p → 0 ≤ joint → 0 ≤ QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability p joint",
@@ -46620,7 +46877,7 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c001"
         ],
         "paper_id": "HeraldedQST10"
       }
@@ -46635,10 +46892,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem hmps_poly_sample_complexity : ∀ {m d_loc M : ℕ},\n  0 < m →\n    0 < d_loc →\n      0 < M →\n        ∀ (B : Fin (d_loc ^ 2) → Matrix (Fin d_loc) (Fin d_loc) ℂ),\n          (∀ (α : Fin (d_loc ^ 2)), (B α).IsHermitian) →\n            (∀ (α β : Fin (d_loc ^ 2)), (B α * B β).trace = if α = β then 1 else 0) →\n              ∀ (p : Fin m → Fin (d_loc ^ 2) → ℝ),\n                (∀ (j : Fin m) (α : Fin (d_loc ^ 2)), 0 ≤ p j α) →\n                  (∀ (j : Fin m) (α : Fin (d_loc ^ 2)), p j α ≤ 1) →\n                    ∀ {ε_loc η : ℝ},\n                      0 < ε_loc →\n                        0 < η →\n                          have δ₀ := ε_loc / (2 * ↑d_loc * √↑d_loc);\n                          (∀ (j : Fin m) (p_hat : Fin (d_loc ^ 2) → ℝ),\n                              (∀ (α : Fin (d_loc ^ 2)), |p_hat α - p j α| ≤ δ₀) →\n                                have ρ_j := ∑ α, ↑(2 * p j α - 1) • B α;\n                                have σ_j := ∑ α, ↑(2 * p_hat α - 1) • B α;\n                                (ρ_j - σ_j).traceNorm ≤ ε_loc) ∧\n                            (2 * ↑d_loc ^ 3 / ε_loc ^ 2 * Real.log (2 * ↑m * ↑d_loc ^ 2 / η) ≤ ↑M →\n                              (∑ j,\n                                  ∑ α,\n                                    ∑ ω,\n                                      if δ₀ ≤ |QatlibQuantumMeasurement.Papers.SingleCopy09.empFreq ω - p j α| then\n                                        QatlibQuantumMeasurement.Papers.SingleCopy09.iidBernoulliProb (p j α) ω\n                                      else 0) ≤\n                                η)",
@@ -46667,10 +46923,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s008"
       }
     ],
     "statement": "theorem injective_mps_unique_ground_state : ∀ {n d D : ℕ} (hn : 2 ≤ n),\n  0 < D →\n    ∀ (A : Fin n → Fin d → Matrix (Fin D) (Fin D) ℂ),\n      (∀ (j : Fin n) (a b : Fin D), ∃ c, ∑ s, c s • A j s = Matrix.single a b 1) →\n        ∀ (Φ : (Fin n → Fin d) → ℂ),\n          (∀ (j : Fin n) (s : Fin n → Fin d),\n              have hn0 := ⋯;\n              have j' := QatlibQuantumMeasurement.Papers.HeraldedQST10.cycNext hn0 j;\n              ∃ X,\n                ∀ (x y : Fin d),\n                  Φ (QatlibQuantumMeasurement.Papers.HeraldedQST10.updTwoSites s j j' x y) =\n                    QatlibQuantumMeasurement.Papers.HeraldedQST10.twoSiteMap (A j) (A j') X (x, y)) →\n            ∃ α, Φ = α • QatlibQuantumMeasurement.Papers.HeraldedQST10.mpsAmplitude A",
@@ -46691,6 +46946,22 @@
     ],
     "statement": "theorem le_add_of_trace_norm_error_bound : ∀ {rho sigma eps : ℝ},\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_norm_error_bound rho sigma eps → rho ≤ sigma + eps",
     "statement_sha256": "00dacaa11d83b3556c165dd2cc9fe630d7e9c8ab07e9c66ba1c6cdaf5af57274"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.local_work": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/LocalWork.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.LocalWork",
+    "note": "Forming the Γ matrices by the displayed sums uses one multiplication\nper tuple. Each nearest-neighbor test acts on two sites and each overlap\non three. At fixed block dimension d, the number of entries and the\ncost of filling the Γ matrices are linear in n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem local_work : ∀ {d D : ℕ} (n : ℕ),\n  D ≤ d →\n    let Γ := Fin (n - 1) × (Fin d × Fin d) × Fin D × Fin D;\n    let H := Fin (n - 1) × Fin (d ^ 2) × Fin (d ^ 2);\n    let W := Fin (n - 2) × Fin (d ^ 3) × Fin (d ^ 3);\n    Fintype.card (Γ × Fin D) = (n - 1) * d ^ 2 * D ^ 3 ∧\n      Fintype.card Γ + Fintype.card H + Fintype.card W ≤ n * (2 * d ^ 4 + d ^ 6)",
+    "statement_sha256": "f77d2a78fdad5e42a982e5e0900b9a9257592129f529f44060df6944bcd9e530"
   },
   "QatlibQuantumMeasurement.Papers.HeraldedQST10.mpsAmplitude_eq_bond_sum": {
     "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/ParentHamiltonianGap.lean",
@@ -46732,7 +47003,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "HeraldedQST10"
       }
@@ -46827,10 +47098,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem statistical_error_sq_mul_copies : ∀ {C N eps : ℝ}, 0 < N → 0 ≤ C → eps = √(C / N) → eps ^ 2 * N = C",
@@ -46859,10 +47129,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem trace_distance_le_sqrt_two_tau : ∀ {F tau : ℝ}, 0 ≤ F → F ≤ 1 → 1 - tau ≤ F → √(1 - F ^ 2) ≤ √(2 * tau)",
@@ -46891,10 +47160,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "HeraldedQST10"
+        "claims": [],
+        "paper_id": "HeraldedQST10",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem trace_post_selected_state : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ℂ} {rho : Matrix ι ι ℂ},\n  p ≠ 0 → rho.trace = p → (QatlibQuantumMeasurement.Papers.HeraldedQST10.post_selected_state p rho).trace = 1",
@@ -66036,6 +66304,22 @@
     "statement": "theorem filteredSpectrum_eq : ∀ {Site : Type u_1} {Mode : Type u_2} [inst : Fintype Site] [inst_1 : Fintype Mode] [inst_2 : DecidableEq Mode]\n  (c : Mode → Site → ℂ) (μ : Site → ℂ) (lines : Mode → ℂ),\n  (∀ (e a : Mode), ∑ i, star (c e i) * c a i = if e = a then 1 else 0) →\n    (∀ (i : Site), μ i ≠ 0) →\n      ∀ (a : Mode),\n        QatlibQuantumMeasurement.Papers.NanoEmitter12.filteredSpectrum c μ\n            (QatlibQuantumMeasurement.Papers.NanoEmitter12.siteSpectrum c μ lines) a =\n          ∑ e ∈ Finset.univ.erase a, ∑ i, star (c e i) * star (μ i) * lines e",
     "statement_sha256": "b82495338f3c248e4af432118f50a86b86bc8033dfeecdf6221042e91a8b5cfd"
   },
+  "QatlibQuantumMeasurement.Papers.NanoEmitter12.first_transition": {
+    "file": "QatlibQuantumMeasurement/Papers/NanoEmitter12/Pathways.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NanoEmitter12.Pathways",
+    "note": "Endnote [33]. Excitation from the ground state with a field\ndepending on the site, expressed in the exciton bra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NanoEmitter12"
+      }
+    ],
+    "statement": "theorem first_transition : ∀ {Site : Type u_1} {Mode : Type u_2} [inst : Fintype Site] (c : Mode → Site → ℂ) (μ E : Site → ℂ) (e : Mode),\n  star (∑ j, c e j * (μ j * star (E j))) = ∑ j, star (c e j) * star (μ j) * E j",
+    "statement_sha256": "8c6427332c51d586d9093ec5962ede3880175dd8274421dd3f4e668e165a1f02"
+  },
   "QatlibQuantumMeasurement.Papers.NanoEmitter12.isolated_proportional": {
     "file": "QatlibQuantumMeasurement/Papers/NanoEmitter12/LocalizedResponse.lean",
     "module": "QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse",
@@ -66083,6 +66367,22 @@
     ],
     "statement": "theorem localized_coefficient : ∀ {Site : Type u_1} {Mode : Type u_2} {Double : Type u_3} [inst : Fintype Site] [inst_1 : Fintype Mode]\n  [inst_2 : Fintype Double] [inst_3 : DecidableEq Site] [DecidableEq Mode] (c : Mode → Site → ℂ) (μ : Site → ℂ)\n  (data : QatlibQuantumMeasurement.Papers.NanoEmitter12.PathwayData Mode Double) (hbar Ω₁ Ω₂ delay : ℂ)\n  (amplitude : Mode → ℂ) (e : Mode) (i : Site),\n  (∀ (a : Mode),\n      a ≠ e →\n        QatlibQuantumMeasurement.Papers.NanoEmitter12.lineAmplitude amplitude\n            (QatlibQuantumMeasurement.Papers.NanoEmitter12.pathwayKernel data hbar Ω₁ Ω₂ delay) a =\n          0) →\n    μ i ≠ 0 →\n      QatlibQuantumMeasurement.Papers.NanoEmitter12.lineAmplitude amplitude\n            (QatlibQuantumMeasurement.Papers.NanoEmitter12.pathwayKernel data hbar Ω₁ Ω₂ delay) e ≠\n          0 →\n        QatlibQuantumMeasurement.Papers.NanoEmitter12.localizedSignal c μ\n                (QatlibQuantumMeasurement.Papers.NanoEmitter12.idealPulse amplitude)\n                (QatlibQuantumMeasurement.Papers.NanoEmitter12.pathwayKernel data hbar Ω₁ Ω₂ delay) i /\n              star (μ i) /\n            QatlibQuantumMeasurement.Papers.NanoEmitter12.lineAmplitude amplitude\n              (QatlibQuantumMeasurement.Papers.NanoEmitter12.pathwayKernel data hbar Ω₁ Ω₂ delay) e =\n          star (c e i)",
     "statement_sha256": "3ebd0782dc7775ccd384b67bc508029aff3f9124adfdb2997f63433b0b9ef88e"
+  },
+  "QatlibQuantumMeasurement.Papers.NanoEmitter12.paths_eq5": {
+    "file": "QatlibQuantumMeasurement/Papers/NanoEmitter12/Pathways.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NanoEmitter12.Pathways",
+    "note": "The two signed pathways give the localized kernel used by both\nreconstruction and filtering, still with the complete sum over sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NanoEmitter12"
+      }
+    ],
+    "statement": "theorem paths_eq5 : ∀ {Site : Type u_1} {Mode : Type u_2} {Double : Type u_3} [inst : Fintype Site] [inst_1 : Fintype Mode]\n  [inst_2 : Fintype Double] (c : Mode → Site → ℂ) (μ : Site → ℂ) (field : Site → Mode → Site → ℂ)\n  (data : QatlibQuantumMeasurement.Papers.NanoEmitter12.PathwayData Mode Double) (ħ Ω₁ Ω₂ delay : ℂ) (i : Site),\n  QatlibQuantumMeasurement.Papers.NanoEmitter12.pathSum c μ field data data.toDoubleFourth data.toGroundThird\n        data.doubleToSingleFrequency ħ Ω₁ Ω₂ delay i -\n      QatlibQuantumMeasurement.Papers.NanoEmitter12.pathSum c μ field data data.toDoubleThird data.toGroundFourth\n        (fun x => data.singleFrequency) ħ Ω₁ Ω₂ delay i =\n    QatlibQuantumMeasurement.Papers.NanoEmitter12.localizedSignal c μ field\n      (QatlibQuantumMeasurement.Papers.NanoEmitter12.pathwayKernel data ħ Ω₁ Ω₂ delay) i",
+    "statement_sha256": "5ca927b1b3512215fc0fac0625da02e4720d7df023db3ebe2d47edf95c1bc48f"
   },
   "QatlibQuantumMeasurement.Papers.NanoEmitter12.recover_isolated": {
     "file": "QatlibQuantumMeasurement/Papers/NanoEmitter12/LocalizedResponse.lean",

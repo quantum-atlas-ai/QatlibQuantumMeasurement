@@ -1,0 +1,133 @@
+{
+  "paper_id": "HeraldedQST10",
+  "source_sha256": "2baa9bb7180ddce897c4aa54cb073a2d7370aee953a2f070578a35ddd4cbc313",
+  "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9",
+  "dimensions": {
+    "math": {
+      "target": "The gap lower bound, local-error certificate, the proposed identification of a vector, and the degenerate case.",
+      "boundary": "The spectral and fidelity estimates hold for ground-space weight with 2γ<1. A single-vector conclusion needs independent uniqueness. A trace MPS can satisfy the local injectivity and gap tests while an orthogonal vector has exactly the same n−1 adjacent reductions. The GHZ ambiguity is a separate example.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_matrix_fidelity_certificate": {
+              "coverage": "restricted",
+              "note": "With compatible local traces and 2γ<1 the ground-space weight is at least 1−τ. The root fidelity is bounded accordingly."
+            },
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_certificate_from_local": {
+              "coverage": "restricted",
+              "note": "The error in each estimated energy contributes at most its local budget under the gap hypothesis."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.anticommutator_posSemidef_of_projection_spectrum": {
+              "coverage": "full",
+              "note": "The overlap spectrum yields the local anticommutator inequality."
+            },
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.parentHamiltonian_gap_and_ground_bound": {
+              "coverage": "full",
+              "note": "Summing the local estimates controls every nonzero eigenvalue and the out-of-ground-space mass."
+            },
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.ghz_local_indistinguishable_and_string_witness": {
+              "coverage": "full",
+              "note": "Proper GHZ marginals and the X-string cosine are evaluated directly."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Note [22] concerns the resource cost as a function of n. The Fig. 1 data and remark following it do not give a separate convergence guarantee for the choice of estimator in the first stage."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The discussion of DMRG and quantum 2-SAT concerns candidate preparation or search. No circuit synthesis result is asserted for the certificate."
+    },
+    "resource": {
+      "target": "The polynomial-effort claim for H-MPS and the local spectral checks in the second stage.",
+      "boundary": "For a supplied candidate the Γ entries, multiplication count and local matrix sizes are explicit. Given bounded local decomposition costs, the indicated checks cost at most n times their sum. Producing the candidate in the ideal support regime, achieving the input accuracy and precision-dependent SVD complexity remain unverified.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.gamma_matrix_unit": {
+              "coverage": "restricted",
+              "note": "The entry of the actual Γ matrix is an explicit D-term contraction."
+            },
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.local_work": {
+              "coverage": "restricted",
+              "note": "There are (n−1)d²D³ multiplication slots in the displayed construction. The two- and three-site spectral inputs together with Γ have at most n(2d⁴+d⁶) entries at D≤d, for blocked d."
+            },
+            "QatlibQuantumMeasurement.Papers.HeraldedQST10.certification_budget": {
+              "coverage": "restricted",
+              "note": "Given upper bounds on the actual pair and triple costs, linear many such checks suffice."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Use d=4, D=2 and three sites with normalized matrix units as tensors. The two tested reductions agree for two orthogonal vectors. The kernel tests commute, both vectors have zero energy, and γ=τ=0. This leaves the ground-space result intact.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "At γ=0 commuting kernels give a unit lower bound on nonzero energies. The GHZ string expectation is unchanged under reversal of the sign of the phase, so this one real number does not specify both quadratures.",
+        "errata": []
+      },
+      "c003": {
+        "test": "At two sites there is one two-site map and no triple. At three sites the two Γ tests and a single overlap computation are present. The exhibited counts do not impose a search procedure on the first stage.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 2–4, Eqs. (1)–(6), second stage of H-MPS": [
+        "c001"
+      ],
+      "pp. 3–4, Eqs. (4)–(6), Fig. 1 and the degeneracy discussion": [
+        "c002"
+      ],
+      "pp. 1–3, Eqs. (1)–(4), pp. 4–5 and note [22]": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–4, Eqs. (1)–(6), second stage of H-MPS — The authors propagate local error bounds to the ground-space weight, and assert that the local Γ condition makes the target vector the unique ground state."
+      },
+      "c002": {
+        "math": "pp. 3–4, Eqs. (4)–(6), Fig. 1 and the degeneracy discussion — The anticommutator estimate gives the stated lower bound on positive energies. The GHZ example needs a global measurement for the missing coherence."
+      },
+      "c003": {
+        "resource": "pp. 1–3, Eqs. (1)–(4), pp. 4–5 and note [22] — The source claims polynomial measurement and classical effort, with one adjacent pair test at each of n−1 positions and an overlap calculation for neighboring tests."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch6-HeraldedQST10-score.json",
+    "previous_ids": [
+      "c003"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–4, the two stages of H-MPS and note [22] p. 5",
+    "disposition": "separated the cost of checking a candidate from finding one and tested the asserted unique ground state with the actual boundary conditions",
+    "reason": "Heralding means returning a certificate or a failure flag. The paper does not condition a density matrix on a physical herald event. Page 2 allows several candidate-generation methods and even an educated guess. The SVD on p. 3 takes an MPS as input. Measurement and processing costs are explicitly claimed. The one-sentence block-size remark refers to [2] without supplying a separate uniform rate result for this algorithm."
+  }
+}

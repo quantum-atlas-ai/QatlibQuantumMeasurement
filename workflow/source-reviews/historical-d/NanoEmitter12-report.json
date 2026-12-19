@@ -1,0 +1,37 @@
+{
+  "paper_id": "NanoEmitter12",
+  "source_sha256": "99de9eab22d1e705bd6917fc6f58007bced9ac475f6ed7f5d0dce9137086822e",
+  "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c004"
+  ],
+  "passed": true
+}

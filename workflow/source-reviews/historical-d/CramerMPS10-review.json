@@ -1,0 +1,239 @@
+{
+  "paper_id": "CramerMPS10",
+  "source_sha256": "2919e7365a27797cae47550bc7aba79375164f0a208d32532b69f6fa178177e0",
+  "library_commit": "cdec2cff930785d78713868f4d1a92ada0be59a9",
+  "dimensions": {
+    "math": {
+      "target": "Reconstruction by local unitaries, local Hamiltonian updates, open-chain parent support, and trace-error certificates.",
+      "boundary": "The ideal unitary action, local SVT form for the zero seed, and uniqueness of the product vector under all adjacent support constraints are proved. The support condition is given in coordinates on the blocked chain. Constructing numerical ground-state solvers is not part of these proofs. The linear error formulas in e001 and cluster equality in e002 remain separate from the valid bounds.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.fidelity_ge_of_local_estimates": {
+              "coverage": "partial_support",
+              "note": "The global estimate uses a positive gap and a local trace budget at every measured block."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.degenerate_ground_space_certification": {
+              "coverage": "partial_support",
+              "note": "In the degenerate case the certified quantity is the weight in the ground space."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.energy_ge_gap_mul_infidelity": {
+              "coverage": "full",
+              "note": "The spectral lower bound controls the component outside the ground space."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.disentangleUnitary_eq1": {
+              "coverage": "restricted",
+              "note": "The change of orthonormal coordinates is unitary and clears the leading site under the exact support condition."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.gap_iff_hamiltonian_sq_ge_eq20": {
+              "coverage": "full",
+              "note": "Quadratic spectral characterization of the gap."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.projector_pair_overlap_iff_eq22": {
+              "coverage": "full",
+              "note": "Two-projector overlap inequality."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.local_gap_lower_bound_eq23_eq24": {
+              "coverage": "full",
+              "note": "The summed correction is bounded by the largest local sum."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.stabilizer_hamiltonian_gap_one": {
+              "coverage": "full",
+              "note": "Commuting stabilizer Hamiltonian benchmark."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.ghz_family_complete_benchmark": {
+              "coverage": "full",
+              "note": "The GHZ basis, proper marginals and X-string cosine."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_unique": {
+              "coverage": "partial_support",
+              "note": "All amplitudes on the finite open chain satisfying each two-block support condition are proportional to the stated MPS."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.open_chain_in_support": {
+              "coverage": "partial_support",
+              "note": "The matrix product itself satisfies every required support condition."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.middle_of_matrix_units": {
+              "coverage": "partial_support",
+              "note": "Expansion of all matrix units as in (17) gives the separation property used in the proof."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.local_iterates_eq6": {
+              "coverage": "partial_support",
+              "note": "The coefficients of each update stay in the span of the fixed local observables for the explicit zero seed."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Growth of the number of local operations and records in the two schemes for fixed block size.",
+      "boundary": "The number of windows is at most linear. The ideal first step and local-record count support this scaling. The printed accumulation of the squared errors in Scheme A does not follow, and polynomial time for the entire postprocessing is not established.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks": {
+              "coverage": "restricted",
+              "note": "The stated mixed support dimension fits the window and the number of windows does not exceed the length."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.local_record_count": {
+              "coverage": "full",
+              "note": "For positive k the number of translated Pauli slots is (N+1−k)4^k, at most N4^k."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The local unitaries in Scheme A are the reconstruction operations. The paper gives no gate synthesis, circuit depth or fault-tolerance theorem."
+    },
+    "resource": {
+      "target": "Local window size, number of settings and claimed polynomial processing.",
+      "boundary": "The direct protocol has a bounded window at fixed local dimension, mixture size and bond dimension. A complete local Pauli record has at most N4^k coordinates. The count does not bound repeat measurements for noise or the classical complexity of approximate energy maximization.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.mixed_mps_block_length_and_linear_blocks": {
+              "coverage": "restricted",
+              "note": "The stated mixed support dimension fits the window and the number of windows does not exceed the length."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.local_iterates_eq6": {
+              "coverage": "restricted",
+              "note": "The coefficients of each update stay in the span of the fixed local observables for the explicit zero seed."
+            },
+            "QatlibQuantumMeasurement.Papers.CramerMPS10.local_record_count": {
+              "coverage": "restricted",
+              "note": "For positive k the number of translated Pauli slots is (N+1−k)4^k, at most N4^k."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The fully supported ground state gives zero witness. Mixing in an excited component tests the inequality direction. An exact equality for the cluster benchmark is already excluded in e002.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "On a superposition of a ground vector and an eigenvector at the gap the statement is tight.",
+        "errata": []
+      },
+      "c003": {
+        "test": "At two sequential steps the normalizations multiply. The earlier e001 witness distinguishes conditional failure probabilities from the squared norms in (15). The support-based ideal action remains valid.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "At commuting projections the anticommutator correction can be taken zero. In the GHZ model distinct phases give the same proper marginals and the X string detects the cosine.",
+        "errata": []
+      },
+      "c005": {
+        "test": "The two-block chain starts from the unique pair support. Joining consecutive overlapping representations uses the spanning interior tensor, with both end dimensions one. The update is local for Y₀=0. An arbitrary initial matrix need not be a sum of local terms.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      }
+    },
+    "contributions": {
+      "§II.B–C, p. 3, Eqs. (2)–(4), and p. 4, Eq. (7)": [
+        "c001"
+      ],
+      "Certification of estimated state, Eq. (3)": [
+        "c002"
+      ],
+      "§II.A, pp. 2–3, Eq. (1), §III, pp. 5–6, and §IV.A, pp. 6–7, Eqs. (10)–(16)": [
+        "c003"
+      ],
+      "§II.C p. 3, §IV.B p. 8, Eqs. (20)–(24)": [
+        "c004"
+      ],
+      "§II.B–D, pp. 3–4, Eqs. (5)–(7), §IV.B, pp. 7–8, Eqs. (17)–(19) and summary pp. 1–2": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II.B–C, p. 3, Eqs. (2)–(4), and p. 4, Eq. (7) — The candidate certificate converts local trace errors to a global lower bound, with a ground-space version for degeneracy."
+      },
+      "c002": {
+        "math": "Certification of estimated state, Eq. (3) — The energy in (3) dominates the positive gap times the out-of-ground-space population."
+      },
+      "c003": {
+        "math": "§II.A, pp. 2–3, Eq. (1), §III, pp. 5–6, and §IV.A, pp. 6–7, Eqs. (10)–(16) — The first scheme constructs a unitary on a window and claims the error bound in (16).",
+        "asymptotic": "§II.A, pp. 2–3, Eq. (1), §III, pp. 5–6, and §IV.A, pp. 6–7, Eqs. (10)–(16) — The authors count a linear number of windows and claim at most linear accumulation of the errors.",
+        "resource": "§II.A, pp. 2–3, Eq. (1), §III, pp. 5–6, and §IV.A, pp. 6–7, Eqs. (10)–(16) — The support dimension specifies κ and the chain is traversed by bounded windows."
+      },
+      "c004": {
+        "math": "§II.C p. 3, §IV.B p. 8, Eqs. (20)–(24) — The gap lower bound uses overlapping projector pairs and their minimum nonzero spectral values. The paper illustrates degeneracy on GHZ states."
+      },
+      "c005": {
+        "math": "§II.B–D, pp. 3–4, Eqs. (5)–(7), §IV.B, pp. 7–8, Eqs. (17)–(19) and summary pp. 1–2 — The authors use the local expansion (6) and the adjacent-block parent images (17)–(19) to certify an injective open-boundary MPS.",
+        "asymptotic": "§II.B–D, pp. 3–4, Eqs. (5)–(7), §IV.B, pp. 7–8, Eqs. (17)–(19) and summary pp. 1–2 — The number of translated local observables is linear at fixed k.",
+        "resource": "§II.B–D, pp. 3–4, Eqs. (5)–(7), §IV.B, pp. 7–8, Eqs. (17)–(19) and summary pp. 1–2 — The authors describe local data collection and polynomial postprocessing of the data."
+      }
+    }
+  },
+  "verify_findings": [
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch8-CramerMPS10-score.json",
+    "previous_ids": [
+      "c005"
+    ],
+    "new_proof": true,
+    "locator": "Abstract and overview pp. 1–2, §§II.B–D pp. 3–4, §IV.B pp. 7–8",
+    "disposition": "proved uniqueness from the open-boundary support constraints and the local form of the zero-seeded update. Removed an inferred noisy convergence theorem and a specific copy budget",
+    "reason": "Section II.D explicitly says that the efficient modification lacks the standard SVT convergence proof. The plots on pp. 4–6 supply numerical evidence. The specific O(N poly(D)/ε²) copy formula in the old review is absent. The authors do claim linear local data and polynomial classical processing. The count, the local update and the certification argument are separate from the unverified full runtime claim."
+  }
+}
