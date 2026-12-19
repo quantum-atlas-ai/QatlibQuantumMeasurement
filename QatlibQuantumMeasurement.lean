@@ -603,7 +603,11 @@ public import QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem
 public import QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty
 public import QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction
 public import QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography
+public import QatlibQuantumMeasurement.Papers.SchattenConv07.CountableCorners
+public import QatlibQuantumMeasurement.Papers.SchattenConv07.HilbertSections
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates
+public import QatlibQuantumMeasurement.Papers.SchattenConv07.NoncommutingLimit
+public import QatlibQuantumMeasurement.Papers.SchattenConv07.OperatorLimit
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates
 public import QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias
 public import QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence
@@ -701,6 +705,8 @@ public import QatlibQuantumMeasurement.Papers.TMatForm14.MainResults.ChartDiscre
 public import QatlibQuantumMeasurement.Papers.TMatForm14.TMatrixForms
 public import QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross
 public import QatlibQuantumMeasurement.Papers.TasksPrem13.TasksAndPremises
+public import QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily
+public import QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments
 public import QatlibQuantumMeasurement.Papers.TelepBench10.TeleportationBenchmark

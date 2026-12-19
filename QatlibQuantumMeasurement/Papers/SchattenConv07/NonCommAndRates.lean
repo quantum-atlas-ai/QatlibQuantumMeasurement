@@ -406,17 +406,12 @@ public theorem traceNorm_sum_orthogonalProj_le {ι : Type*} [DecidableEq ι]
             linarith
       _ ≤ A.traceNorm := traceNorm_block_diag_le A (P a) hPa_h hPa_i
 
-/-- **Theorem 1 of `0711.0721v1`, Eq. (1), general non-commuting matrix form** (pp. 4, 8–9):
-for `1 < p`, any unit-trace-norm matrices `A₀, A` (without assuming `A` commutes with `A₀`,
-is normal, or is positive), and any orthogonal projection `P` commuting with `A₀` (`Q = 1 - P`),
-`‖A₀ - A‖₁ ≤ 3 (Re Tr P)^{(p-1)/p} ‖A₀ - A‖_p + 2 ‖Q A₀ Q‖₁`. -/
-public theorem matrix_theorem1_proj {p : ℝ} (hp : 1 < p)
+private theorem projection_error {p : ℝ} (hp : 1 < p)
     (A₀ A P : Matrix d d ℂ)
-    (hA₀ : A₀.traceNorm = 1) (hA : A.traceNorm = 1)
     (hPh : P.IsHermitian) (hPi : P * P = P) (hcomm : P * A₀ = A₀ * P) :
     (A₀ - A).traceNorm ≤
       3 * (Complex.re P.trace) ^ ((p - 1) / p) * schattenNorm (A₀ - A) p +
-        2 * ((1 - P) * A₀ * (1 - P)).traceNorm := by
+        2 * ((1 - P) * A₀ * (1 - P)).traceNorm + A.traceNorm - A₀.traceNorm := by
   open scoped Matrix.Norms.L2Operator in
   set Q : Matrix d d ℂ := 1 - P
   have hQh : Q.IsHermitian := compl_isHermitian hPh
@@ -449,10 +444,10 @@ public theorem matrix_theorem1_proj {p : ℝ} (hp : 1 < p)
       _ ≤ (P * D).traceNorm + (Q * D * P).traceNorm + (Q * A₀ * Q).traceNorm +
             (Q * A * Q).traceNorm := by
             linarith [Matrix.traceNorm_add_le (P * D) (Q * D * P)]
-  have hQAQ : (Q * A * Q).traceNorm ≤ 1 - (P * A * P).traceNorm := by
+  have hQAQ : (Q * A * Q).traceNorm ≤ A.traceNorm - (P * A * P).traceNorm := by
     have := traceNorm_block_diag_le A P hPh hPi
     linarith
-  have hPA₀P : (P * A₀ * P).traceNorm = 1 - (Q * A₀ * Q).traceNorm := by
+  have hPA₀P : (P * A₀ * P).traceNorm = A₀.traceNorm - (Q * A₀ * Q).traceNorm := by
     have := traceNorm_block_diag_eq_of_comm A₀ P hPh hPi hcomm
     linarith
   have hPA₀_tri : (P * A₀ * P).traceNorm ≤ (P * D * P).traceNorm + (P * A * P).traceNorm := by
@@ -462,7 +457,7 @@ public theorem matrix_theorem1_proj {p : ℝ} (hp : 1 < p)
     exact Matrix.traceNorm_add_le _ _
   have hstep1 : D.traceNorm ≤
       (P * D).traceNorm + (Q * D * P).traceNorm + (P * D * P).traceNorm +
-        2 * (Q * A₀ * Q).traceNorm := by
+        2 * (Q * A₀ * Q).traceNorm + A.traceNorm - A₀.traceNorm := by
     linarith
   have hp0 : (0 : ℝ) < p := by linarith
   have hp1 : (0 : ℝ) < p - 1 := by linarith
@@ -501,18 +496,60 @@ public theorem matrix_theorem1_proj {p : ℝ} (hp : 1 < p)
       _ ≤ (Complex.re P.trace) ^ ((p - 1) / p) * schattenNorm D p := hPD
   linarith
 
-/-- **Theorem 1 of `0711.0721v1`, Eq. (1), normal-matrix spectral form** (p. 4):
-for any unit-trace-norm normal matrix `A₀ = U diag(μ) Uᴴ`, any (possibly non-commuting,
-non-normal, non-positive) unit-trace-norm matrix `A`, any `p > 1`, and any subset `S` of `N = |S|`
-eigenvalues, `‖A₀ - A‖₁ ≤ 3 N^{(p-1)/p} ‖A₀ - A‖_p + 2 ∑_{i ∉ S} ‖μ i‖`. -/
-public theorem matrix_theorem1_normal {p : ℝ} (hp : 1 < p)
-    (U : Matrix.unitaryGroup d ℂ) (μ : d → ℂ) (A : Matrix d d ℂ) (S : Finset d)
-    (hA₀ : (U.val * Matrix.diagonal μ * U.valᴴ).traceNorm = 1)
-    (hA : A.traceNorm = 1) :
+
+/-- **Theorem 1 of `0711.0721v1`, Eq. (1), general non-commuting matrix form** (pp. 4, 8–9):
+for `1 < p`, any unit-trace-norm matrices `A₀, A` (without assuming `A` commutes with `A₀`,
+is normal, or is positive), and any orthogonal projection `P` commuting with `A₀` (`Q = 1 - P`),
+`‖A₀ - A‖₁ ≤ 3 (Re Tr P)^{(p-1)/p} ‖A₀ - A‖_p + 2 ‖Q A₀ Q‖₁`. -/
+public theorem matrix_theorem1_proj {p : ℝ} (hp : 1 < p)
+    (A₀ A P : Matrix d d ℂ)
+    (hA₀ : A₀.traceNorm = 1) (hA : A.traceNorm = 1)
+    (hPh : P.IsHermitian) (hPi : P * P = P) (hcomm : P * A₀ = A₀ * P) :
+    (A₀ - A).traceNorm ≤
+      3 * (Complex.re P.trace) ^ ((p - 1) / p) * schattenNorm (A₀ - A) p +
+        2 * ((1 - P) * A₀ * (1 - P)).traceNorm := by
+  simpa only [hA,hA₀,add_sub_cancel_right] using
+    projection_error hp A₀ A P hPh hPi hcomm
+
+/-- Trace norm of a diagonal spectral compression, used in passing to the limit. -/
+public theorem diagonal_trace_norm : ∀ f : d → ℂ, (Matrix.diagonal f).traceNorm = ∑ i : d, ‖f i‖ := by
+    open scoped ComplexOrder MatrixOrder in
+    intro f
+    rw [Matrix.traceNorm]
+    have hsq : (Matrix.diagonal f)ᴴ * Matrix.diagonal f =
+        Matrix.diagonal (fun i => ((‖f i‖ ^ 2 : ℝ) : ℂ)) := by
+      rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+      ext i j
+      simp only [Matrix.diagonal_apply, Pi.star_apply, RCLike.star_def]
+      split_ifs with h
+      · subst h
+        have hc := Complex.mul_conj (f i)
+        rw [mul_comm, Complex.normSq_eq_norm_sq] at hc
+        simpa [sq] using hc
+      · rfl
+    have hsqrt : CFC.sqrt ((Matrix.diagonal f)ᴴ * Matrix.diagonal f) =
+        Matrix.diagonal (fun i => (‖f i‖ : ℂ)) := by
+      rw [hsq]
+      apply CFC.sqrt_unique
+      · rw [Matrix.diagonal_mul_diagonal]
+        ext i j
+        simp only [Matrix.diagonal_apply]
+        split_ifs <;> simp [sq]
+      · rw [Matrix.nonneg_iff_posSemidef, Matrix.posSemidef_diagonal_iff]
+        intro i
+        exact RCLike.nonneg_iff.mpr ⟨norm_nonneg (f i), rfl⟩
+    rw [hsqrt, Matrix.trace_diagonal]
+    simp
+
+/-- The finite estimate before imposing equal trace norms. The correction
+term is needed because compression loses different amounts of mass from
+the reference and the approximation. -/
+public theorem spectral_compression_estimate {p : ℝ} (hp : 1 < p)
+    (U : Matrix.unitaryGroup d ℂ) (μ : d → ℂ) (A : Matrix d d ℂ) (S : Finset d) :
     (U.val * Matrix.diagonal μ * U.valᴴ - A).traceNorm ≤
       3 * (S.card : ℝ) ^ ((p - 1) / p) *
         schattenNorm (U.val * Matrix.diagonal μ * U.valᴴ - A) p +
-        2 * ∑ i ∈ Sᶜ, ‖μ i‖ := by
+        2 * (∑ i ∈ Sᶜ, ‖μ i‖) + A.traceNorm - (∑ i, ‖μ i‖) := by
   have hU_l : U.valᴴ * U.val = 1 := (Matrix.mem_unitaryGroup_iff_isometry U.val).mp U.prop |>.1
   have hU_r : U.val * U.valᴴ = 1 := Matrix.mem_unitaryGroup_iff.mp U.prop
   let eS : d → ℂ := fun i => if i ∈ S then 1 else 0
@@ -581,44 +618,37 @@ public theorem matrix_theorem1_normal {p : ℝ} (hp : 1 < p)
     ext i j
     simp only [Matrix.diagonal_apply, eSc]
     split_ifs <;> simp
-  have hdiag_norm : ∀ f : d → ℂ, (Matrix.diagonal f).traceNorm = ∑ i : d, ‖f i‖ := by
-    open scoped ComplexOrder MatrixOrder in
-    intro f
-    rw [Matrix.traceNorm]
-    have hsq : (Matrix.diagonal f)ᴴ * Matrix.diagonal f =
-        Matrix.diagonal (fun i => ((‖f i‖ ^ 2 : ℝ) : ℂ)) := by
-      rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
-      ext i j
-      simp only [Matrix.diagonal_apply, Pi.star_apply, RCLike.star_def]
-      split_ifs with h
-      · subst h
-        have hc := Complex.mul_conj (f i)
-        rw [mul_comm, Complex.normSq_eq_norm_sq] at hc
-        simpa [sq] using hc
-      · rfl
-    have hsqrt : CFC.sqrt ((Matrix.diagonal f)ᴴ * Matrix.diagonal f) =
-        Matrix.diagonal (fun i => (‖f i‖ : ℂ)) := by
-      rw [hsq]
-      apply CFC.sqrt_unique
-      · rw [Matrix.diagonal_mul_diagonal]
-        ext i j
-        simp only [Matrix.diagonal_apply]
-        split_ifs <;> simp [sq]
-      · rw [Matrix.nonneg_iff_posSemidef, Matrix.posSemidef_diagonal_iff]
-        intro i
-        exact RCLike.nonneg_iff.mpr ⟨norm_nonneg (f i), rfl⟩
-    rw [hsqrt, Matrix.trace_diagonal]
-    simp
   have htail : ((1 - P) * A₀ * (1 - P)).traceNorm = ∑ i ∈ Sᶜ, ‖μ i‖ := by
-    rw [hQA₀Q, traceNorm_conj_of_unitary _ U.val hU_l, hdiag_norm]
+    rw [hQA₀Q, traceNorm_conj_of_unitary _ U.val hU_l, diagonal_trace_norm]
     rw [← Finset.sum_subset (Finset.subset_univ Sᶜ) (fun i _ hi => by
       simp only [Finset.mem_compl, not_not] at hi
       simp [hi])]
     exact Finset.sum_congr rfl fun i hi => by
       simp only [Finset.mem_compl] at hi
       simp [hi]
-  have hmain := matrix_theorem1_proj hp A₀ A P hA₀ hA hPh hPi hcomm
-  rwa [hPtr, htail] at hmain
+  have hmain := projection_error hp A₀ A P hPh hPi hcomm
+  have htotal : A₀.traceNorm = ∑ i, ‖μ i‖ := by
+    rw [show A₀ = U.val * Matrix.diagonal μ * U.valᴴ from rfl,
+      traceNorm_conj_of_unitary _ U.val hU_l,diagonal_trace_norm]
+  rwa [hPtr, htail, htotal] at hmain
+
+/-- **Theorem 1 of `0711.0721v1`, Eq. (1), normal-matrix spectral form** (p. 4):
+for any unit-trace-norm normal matrix `A₀ = U diag(μ) Uᴴ`, any (possibly non-commuting,
+non-normal, non-positive) unit-trace-norm matrix `A`, any `p > 1`, and any subset `S` of `N = |S|`
+eigenvalues, `‖A₀ - A‖₁ ≤ 3 N^{(p-1)/p} ‖A₀ - A‖_p + 2 ∑_{i ∉ S} ‖μ i‖`. -/
+public theorem matrix_theorem1_normal {p : ℝ} (hp : 1 < p)
+    (U : Matrix.unitaryGroup d ℂ) (μ : d → ℂ) (A : Matrix d d ℂ) (S : Finset d)
+    (hA₀ : (U.val * Matrix.diagonal μ * U.valᴴ).traceNorm = 1)
+    (hA : A.traceNorm = 1) :
+    (U.val * Matrix.diagonal μ * U.valᴴ - A).traceNorm ≤
+      3 * (S.card : ℝ) ^ ((p - 1) / p) *
+        schattenNorm (U.val * Matrix.diagonal μ * U.valᴴ - A) p +
+        2 * ∑ i ∈ Sᶜ, ‖μ i‖ := by
+  have ht : ∑ i, ‖μ i‖ = 1 := by
+    rw [← diagonal_trace_norm]
+    have hU : U.valᴴ * U.val = 1 := (Matrix.mem_unitaryGroup_iff_isometry U.val).mp U.prop |>.1
+    rwa [traceNorm_conj_of_unitary _ U.val hU] at hA₀
+  simpa only [ht,hA,add_sub_cancel_right] using spectral_compression_estimate hp U μ A S
 
 /-- **Theorem 1 of `0711.0721v1`, Hermitian specialization** (p. 4):
 for any unit-trace-norm Hermitian matrix `A₀`, any unit-trace-norm matrix `A` (not necessarily
