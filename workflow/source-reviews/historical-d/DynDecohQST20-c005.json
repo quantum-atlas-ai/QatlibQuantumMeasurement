@@ -1,0 +1,59 @@
+{
+  "paper_id": "DynDecohQST20",
+  "source_sha256": "716e34236f3025cfcfbc2df134ebceb171ffe8e8b1b51493232923c0d0404223",
+  "library_commit": "54fb4d7c5687493e05e206cc9707e209d4c45b6a",
+  "scope": "c005",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e003"
+      ]
+    }
+  },
+  "open_claims": [
+    "c003"
+  ],
+  "verified_scope": [
+    "c005"
+  ],
+  "passed": true
+}

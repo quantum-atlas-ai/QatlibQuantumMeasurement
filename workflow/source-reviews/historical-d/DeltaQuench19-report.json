@@ -1,0 +1,44 @@
+{
+  "paper_id": "DeltaQuench19",
+  "source_sha256": "96c3c3b361e884b4c55cfe09bb98706b4ff47254f569be347bfab22223787b56",
+  "library_commit": "54fb4d7c5687493e05e206cc9707e209d4c45b6a",
+  "scope": "paper",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "resource": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [
+    "c003"
+  ],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": false
+}

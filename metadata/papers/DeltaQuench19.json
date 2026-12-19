@@ -25,27 +25,28 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF p. 2, Eq. (2), and Methods A, Eqs. (S1)–(S2) on pp. 4–5",
-      "statement": "In the finite orthonormal-basis case, a phase quench on coordinate a gives postselection amplitude A+(exp(iθ)−1)s, with A=⟨b₀|ψ⟩ and s=⟨b₀|a⟩⟨a|ψ⟩. Its squared modulus splits into the reference, selected, and real cross terms. When A≠0 it equals |A|² times |1+(exp(iθ)−1)s/A|² as in Eq. (2).",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§II.A, p. 2, Eq. (2), Methods A, pp. 4–5, Eqs. (S1)–(S2)",
+      "statement": "The discrete phase quench changes the postselection amplitude by (exp(iθ)−1) times the selected component. The normalized probability for nonzero reference is the squared modulus of this amplitude divided by the reference probability."
     },
     {
       "id": "c002",
-      "locator": "PDF p. 3, Eq. (3), and Methods A, Eqs. (S2)–(S3)",
-      "statement": "Recover the two coordinates of the selected wavefunction from the ±π/2 response factors, with the required normalization and choice of square-root branch.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "§II.A, pp. 2–3, Eq. (3), Methods A, pp. 4–5, Eqs. (S2)–(S3)",
+      "statement": "The two normalized response factors at ±π/2, obtained with a single fixed unbiased postselection state, are claimed to give the real and imaginary components via the displayed negative square root, up to normalization and global phase. The authors claim recovery with two different nonzero quench phases."
     },
     {
       "id": "c003",
-      "locator": "PDF p. 2, Eq. (1), and Sections II.B–II.C",
-      "statement": "Interpret the continuous delta-like phase quench and relate the calibrated optical readout to the modeled postselection probabilities.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§II.A, p. 2, Eqs. (1)–(2) and p. 3, Eq. (3)",
+      "statement": "The paper applies the same quench and response rule in a continuous basis, using an ideal delta at the selected time to access the local amplitude."
     }
   ],
   "supplemental_results": [
@@ -55,6 +56,28 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s002",
+      "statement": "Normalization and nonzero reference do not select the displayed square-root branch.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 2–3, Eq. (3) and p. 5, Eq. (S3)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Changing the phase only at a singleton does not change any ordinary Lebesgue overlap.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Eq. (1), pointwise interpretation",
+        "note": "Boundary check on pointwise modulation. It does not implement the distribution in (1) and supplies no coverage of the claimed continuous access."
+      }
     }
   ],
   "theorem_bindings": [
@@ -63,83 +86,187 @@
       "claims": [
         "c001"
       ],
-      "note": "Applying the postselection bra to the actual discrete quench adds the\nphase-weighted contribution of the selected basis vector."
+      "note": "The discrete quench adds (exp(iθ)−1) times the selected contribution."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_eq",
       "claims": [
         "c001"
       ],
-      "note": "The normalized expression in Eq. (2) is valid when the unquenched\npostselection amplitude is nonzero."
+      "note": "With nonzero reference the weight has the normalized form in (2)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.interference",
       "claims": [
         "c001"
       ],
-      "note": "The squared amplitude splits into the reference, selected, and cross terms\nof Eq. (2). The unnormalized identity also holds at zero reference amplitude."
+      "note": "The squared modulus expands into the three interference terms."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_zero",
       "claims": [
         "c001"
       ],
-      "note": "With no phase quench, the weight is the reference weight `P₀`."
+      "note": "Turning off the quench gives the reference probability."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.contrast_pi",
       "claims": [],
       "supplemental": "s001",
       "note": "At phase π the quench subtracts twice the selected component. The contrast\nfrom the unquenched reference is the real interference contribution minus the\nselected-component weight, both multiplied by four."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.response_pair",
+      "claims": [
+        "c002"
+      ],
+      "note": "The data difference gives 4 Im z and the radicand is the square of 2−4 Re z."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.lower_branch_iff",
+      "claims": [
+        "c002"
+      ],
+      "note": "The chosen sign works exactly for Re z ≤ 1/2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.one_postselection",
+      "claims": [
+        "c002"
+      ],
+      "note": "Restoring the omitted reference factor gives all coordinates on the lower branch from the same postselection and the specified phases."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.basis_ambiguity",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.singleton_quench",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Boundary check on pointwise modulation. It does not implement the distribution in (1) and supplies no coverage of the claimed continuous access."
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Normalization and nonzero reference do not select the displayed square-root branch.",
+      "source": {
+        "locator": "pp. 2–3, Eq. (3) and p. 5, Eq. (S3)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1906.00474v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take the two normalized orthogonal coordinate states in dimension two and fix b=(1,1)/√2. Both give reference probability 1/2 and the same postselection weight for every selected coordinate and every phase. Their local contributions divided by the reference are 0 or 1. Eq. (S3) returns zero in both cases. This refutes unrestricted recovery without changing (S2)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.basis_ambiguity",
+          "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Identifiability.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "summary": "The Dirac expression needs an operator interpretation distinct from changing one value of an ordinary temporal wavefunction.",
+      "source": {
+        "locator": "p. 2, Eqs. (1)–(2), Fig. 2 and p. 3, §II.B",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1906.00474v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A pointwise modification leaves the L² class unchanged. Formal evaluation at a single point is not well-defined on this class. Adding a nonzero Dirac mass instead does not generally give a normalized L² vector. A finite temporal bin has nonzero measure, so this check does not invalidate the reported finite-window measurements."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "PDF p. 2, Eq. (2), and Methods A, Eqs. (S1)–(S2) on pp. 4–5",
-      "boundary": "The phase-contrast identity does not determine the branch in the reconstruction formula or prove the stated inversion. The continuous distributional model, experimental calibration and uncertainty propagation require separate arguments.",
+      "target": "Discrete response and inversion in (S1)–(S3) and the proposed continuum counterpart in (1)–(3).",
+      "boundary": "The discrete Born weights and the two response combinations are exact. The printed square root recovers the selected real component only on the lower branch. Even normalized discrete states can have identical data. A continuum theorem for the Dirac operator in (1) remains unproved. An ordinary pointwise phase multiplier has zero effect on atomless overlaps.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.amp_quench",
-          "coverage": "partial_support",
-          "note": "Applying the postselection bra to the actual discrete quench adds the\nphase-weighted contribution of the selected basis vector."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_eq",
-          "coverage": "partial_support",
-          "note": "The normalized expression in Eq. (2) is valid when the unquenched\npostselection amplitude is nonzero."
+          "coverage": "full",
+          "note": "The discrete quench adds (exp(iθ)−1) times the selected contribution."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.interference",
+          "coverage": "full",
+          "note": "The squared modulus expands into the three interference terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.lower_branch_iff",
           "coverage": "partial_support",
-          "note": "The squared amplitude splits into the reference, selected, and cross terms\nof Eq. (2). The unnormalized identity also holds at zero reference amplitude."
+          "note": "The chosen sign works exactly for Re z ≤ 1/2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.one_postselection",
+          "coverage": "restricted",
+          "note": "Restoring the omitted reference factor gives all coordinates on the lower branch from the same postselection and the specified phases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.response_pair",
+          "coverage": "partial_support",
+          "note": "The data difference gives 4 Im z and the radicand is the square of 2−4 Re z."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_eq",
+          "coverage": "full",
+          "note": "With nonzero reference the weight has the normalized form in (2)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_zero",
-          "coverage": "partial_support",
-          "note": "With no phase quench, the weight is the reference weight `P₀`."
+          "coverage": "full",
+          "note": "Turning off the quench gives the reference probability."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The mathematical target is a finite identity, with no limiting estimate in the formal scope."
+      "reason": "The depth and noise dependence in Fig. 4 are finite experimental results. No sample limit or uniform error rate is stated."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The target is a finite measurement identity with no gate synthesis claim."
+      "reason": "The optical diagram specifies a modulation and filter implementation, without a gate synthesis claim."
     },
     "resource": {
-      "rank": "D",
-      "target": "Calibration and experimental measurement cost",
-      "boundary": "The phase-contrast identity does not determine the branch in the reconstruction formula or prove the stated inversion. The continuous distributional model, experimental calibration and uncertainty propagation require separate arguments."
+      "rank": "C",
+      "target": "One common unbiased postselection with a reference and two opposite phase quenches per selected component.",
+      "boundary": "The stated readings recover the discrete amplitudes up to reference phase on the identified branch, with nonzero reference and known uniform postselection. They do not in general determine a state. The two basis inputs in e001 agree even for arbitrary phases.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeltaQuench19.one_postselection",
+          "coverage": "restricted",
+          "note": "Restoring the omitted reference factor gives all coordinates on the lower branch from the same postselection and the specified phases."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
-    "note": "The phase-contrast identity does not determine the branch in the reconstruction formula or prove the stated inversion. The continuous distributional model, experimental calibration and uncertainty propagation require separate arguments."
-  }
+    "library_commit": "54fb4d7c5687493e05e206cc9707e209d4c45b6a",
+    "status": "reviewed"
+  },
+  "summary": "For discrete phase quenches the response difference gives the imaginary component relative to a fixed postselection. The real component has a branch ambiguity. An additional inequality makes the printed sign valid. The continuum idealization requires a separate operator model."
 }

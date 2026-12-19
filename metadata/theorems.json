@@ -26367,6 +26367,21 @@
     "statement": "theorem amp_quench : ∀ {n : ℕ} (b ψ : Fin n → ℂ) (a : Fin n) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b (QatlibQuantumMeasurement.Papers.DeltaQuench19.quench ψ a θ) =\n    QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ +\n      QatlibQuantumMeasurement.Papers.DeltaQuench19.phase θ *\n        QatlibQuantumMeasurement.Papers.DeltaQuench19.component b ψ a",
     "statement_sha256": "e8557a854a54866c4954afead856a49c7096d37defe8b3ebe8407a47a20cb6f3"
   },
+  "QatlibQuantumMeasurement.Papers.DeltaQuench19.basis_ambiguity": {
+    "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Identifiability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeltaQuench19.Identifiability",
+    "note": "The two possible locations of a single occupied coordinate cannot be\ndistinguished by a uniform postselection. Both reference weights are 1/2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DeltaQuench19",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem basis_ambiguity : ∃ b x y,\n  ∑ i, Complex.normSq (b i) = 1 ∧\n    (∀ (i : Fin 2), b i = ↑√2 / 2) ∧\n      QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp x x = 1 ∧\n        QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp y y = 1 ∧\n          QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp x y = 0 ∧\n            Complex.normSq (QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b x) = 1 / 2 ∧\n              Complex.normSq (QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b y) = 1 / 2 ∧\n                ∀ (i : Fin 2) (t : ℝ),\n                  QatlibQuantumMeasurement.Papers.DeltaQuench19.postWeight b x i t =\n                    QatlibQuantumMeasurement.Papers.DeltaQuench19.postWeight b y i t",
+    "statement_sha256": "c394ac46505f5946a2781b0298027ed65eecce116405b7604f17e9931083c623"
+  },
   "QatlibQuantumMeasurement.Papers.DeltaQuench19.contrast_pi": {
     "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Postselection.lean",
     "module": "QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection",
@@ -26397,6 +26412,69 @@
     ],
     "statement": "theorem interference : ∀ {n : ℕ} (b ψ : Fin n → ℂ) (a : Fin n) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.DeltaQuench19.postWeight b ψ a θ =\n    Complex.normSq (QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ) +\n        Complex.normSq\n          (QatlibQuantumMeasurement.Papers.DeltaQuench19.phase θ *\n            QatlibQuantumMeasurement.Papers.DeltaQuench19.component b ψ a) +\n      2 *\n        (QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ *\n            (starRingEnd ℂ)\n              (QatlibQuantumMeasurement.Papers.DeltaQuench19.phase θ *\n                QatlibQuantumMeasurement.Papers.DeltaQuench19.component b ψ a)).re",
     "statement_sha256": "0f71b6108a4b536c9e41c87524bb4274cc6f15b75878e5db8c9ad06e937686c9"
+  },
+  "QatlibQuantumMeasurement.Papers.DeltaQuench19.lower_branch_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Responses.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeltaQuench19.Responses",
+    "note": "Sharp branch condition for the square root in Eq. (S3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DeltaQuench19"
+      }
+    ],
+    "statement": "theorem lower_branch_iff : ∀ {n : ℕ} (b ψ : Fin n → ℂ) (a : Fin n),\n  QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ ≠ 0 →\n    have p := QatlibQuantumMeasurement.Papers.DeltaQuench19.response b ψ a (Real.pi / 2);\n    have q := QatlibQuantumMeasurement.Papers.DeltaQuench19.response b ψ a (-(Real.pi / 2));\n    have z :=\n      QatlibQuantumMeasurement.Papers.DeltaQuench19.component b ψ a /\n        QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ;\n    2 - √(4 * (1 - p - q) - (p - q) ^ 2) = 4 * z.re ↔ z.re ≤ 1 / 2",
+    "statement_sha256": "1d726da44b9ced9eee59ef58a81cb9b70d6e63ce340031ca1a1b902b71137a46"
+  },
+  "QatlibQuantumMeasurement.Papers.DeltaQuench19.one_postselection": {
+    "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Responses.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeltaQuench19.Responses",
+    "note": "The same fixed postselection, two phase settings and the reference\nweight give the wavefunction on the lower branch after restoring the\ncommon scale and phase described before (S3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DeltaQuench19"
+      }
+    ],
+    "statement": "theorem one_postselection : ∀ {n : ℕ} (b ψ : Fin n → ℂ),\n  QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ ≠ 0 →\n    ∀ (u : ℝ),\n      u ≠ 0 →\n        (∀ (a : Fin n), b a = ↑u) →\n          (∀ (a : Fin n),\n              (QatlibQuantumMeasurement.Papers.DeltaQuench19.component b ψ a /\n                    QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ).re ≤\n                1 / 2) →\n            ∀ (a : Fin n),\n              have p := QatlibQuantumMeasurement.Papers.DeltaQuench19.response b ψ a (Real.pi / 2);\n              have q := QatlibQuantumMeasurement.Papers.DeltaQuench19.response b ψ a (-(Real.pi / 2));\n              ψ a =\n                QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ / (4 * ↑u) *\n                  (↑(2 - √(4 * (1 - p - q) - (p - q) ^ 2)) + ↑(p - q) * Complex.I)",
+    "statement_sha256": "6759f63c50a35dd854bd6a1b5d394dec045235f464d05f2d104e22cbd8a66125"
+  },
+  "QatlibQuantumMeasurement.Papers.DeltaQuench19.response_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Responses.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeltaQuench19.Responses",
+    "note": "The imaginary component is determined. The real component enters as a\ndistance to 1/2, even after accounting for the common reference factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DeltaQuench19"
+      }
+    ],
+    "statement": "theorem response_pair : ∀ {n : ℕ} (b ψ : Fin n → ℂ) (a : Fin n),\n  QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ ≠ 0 →\n    have p := QatlibQuantumMeasurement.Papers.DeltaQuench19.response b ψ a (Real.pi / 2);\n    have q := QatlibQuantumMeasurement.Papers.DeltaQuench19.response b ψ a (-(Real.pi / 2));\n    have z :=\n      QatlibQuantumMeasurement.Papers.DeltaQuench19.component b ψ a /\n        QatlibQuantumMeasurement.Papers.DeltaQuench19.postAmp b ψ;\n    p - q = 4 * z.im ∧ 4 * (1 - p - q) - (p - q) ^ 2 = (2 - 4 * z.re) ^ 2",
+    "statement_sha256": "7eabaa0c96a1de399a4efcb0c35a6610f64aca0e39765e1d8e5702168bd62a42"
+  },
+  "QatlibQuantumMeasurement.Papers.DeltaQuench19.singleton_quench": {
+    "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Identifiability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeltaQuench19.Identifiability",
+    "note": "In the atomless temporal model, multiplying by a phase only at a\nsingle point leaves every ordinary overlap integral unchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DeltaQuench19",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem singleton_quench : ∀ (ψ b : ℝ → ℂ) (a θ : ℝ),\n  (∫ (t : ℝ), star (b t) * if t = a then Complex.exp (↑θ * Complex.I) * ψ t else ψ t) = ∫ (t : ℝ), star (b t) * ψ t",
+    "statement_sha256": "794a48c6b9076a9f248ae563e142b7e66602a058fb79df5efdc1f0f7033ce505"
   },
   "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_eq": {
     "file": "QatlibQuantumMeasurement/Papers/DeltaQuench19/Postselection.lean",
@@ -28246,6 +28324,22 @@
     "statement": "theorem normalizedEffects_sum : ∀ {d : Type u_1} {X : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype X] (S T : Matrix d d ℂ)\n  (P : X → Matrix d d ℂ),\n  S * T = 1 →\n    T * S = 1 → ∑ i, P i = T * T → ∑ i, QatlibQuantumMeasurement.Papers.DynChannel24.normalizedEffects S P i = 1",
     "statement_sha256": "91d8956744961f53885e45ccc64aec487fe74f867c30179c1ed395b312bf93c5"
   },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.bell_signal": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/BellReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.BellReadout",
+    "note": "Eq. (42) with the Bell probabilities substituted directly.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem bell_signal : ∀ (a : Fin 6 → ℝ) (t p q r : ℝ),\n  QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a t)\n      QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell (QatlibQuantumMeasurement.Papers.DynDecohQST20.bell p q r) =\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.reading ![0, a 2, a 3]\n      (QatlibQuantumMeasurement.Papers.DynDecohQST20.bellModes p q r) t",
+    "statement_sha256": "ed7c8f41ef330776292d5847a2621d20d0469a899c8bb5e500aa1b7f7d8270b4"
+  },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.condFactor_pos": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography",
@@ -28381,6 +28475,22 @@
     "statement": "theorem decayFactor_zero : ∀ (γ : ℝ), QatlibQuantumMeasurement.Papers.DynDecohQST20.decayFactor γ 0 = 1",
     "statement_sha256": "00c695b9560b81e9e24a8661ed64e07dcf0e9bdffbd7656cc3640270a045199a"
   },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.distinct_samples": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DistinctTimes.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DistinctTimes",
+    "note": "Invertibility of the sampling step in (22), (36) and (44), for\ndistinct rates and any distinct measurement times, in any order.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem distinct_samples : ∀ {n : ℕ} {t : Fin n → ℝ},\n  Function.Injective t →\n    ∀ {a : Fin n → ℝ},\n      Function.Injective a →\n        ∀ {x y : Fin n → ℂ},\n          (∀ (k : Fin n),\n              QatlibQuantumMeasurement.Papers.DynDecohQST20.reading a x (t k) =\n                QatlibQuantumMeasurement.Papers.DynDecohQST20.reading a y (t k)) →\n            x = y",
+    "statement_sha256": "cd4a044ad22fd217fc44f6a3c6567697adf7d037b2e85ab10514f14f415f5da3"
+  },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3_diag": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography",
@@ -28503,6 +28613,21 @@
     "statement": "theorem fourLevel_grid_card : Fintype.card (Fin 2 × Fin 7) + 1 = 15",
     "statement_sha256": "04427cfc784cbf22af61dd0dafef89e8757921e06167532a8b7d6b0237def27d"
   },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.four_level_not_positive": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/ChannelValidity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.ChannelValidity",
+    "note": "The leading principal submatrix of (24) gives the same obstruction\neven when all six rates are pairwise distinct and positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DynDecohQST20",
+        "supplemental": "s035"
+      }
+    ],
+    "statement": "theorem four_level_not_positive : ∃ a,\n  (∀ (i : Fin 6), 0 < a i) ∧\n    Function.Injective a ∧ ¬(QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a 1).PosSemidef",
+    "statement_sha256": "7fe8ec1f1820ff54bcda31245321b35d7b6a71cdc99d1d00539360f6e7541d21"
+  },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.hadamard_at_zero": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography",
@@ -28547,6 +28672,70 @@
     ],
     "statement": "theorem meanValue_zero : ∀ (γ : Fin 3 → ℝ) (x : Fin 4 → ℝ), QatlibQuantumMeasurement.Papers.DynDecohQST20.meanValue γ x 0 = x 0 + x 1 + x 2 + x 3",
     "statement_sha256": "40b7f0be04156681ed4d2acdadd5df91d951959c375d9e9c5b8dfe6adcb57ce9"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.mean_eq15": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/Observables.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.Observables",
+    "note": "Eq. (15) for arbitrary qutrit observables.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem mean_eq15 : ∀ (a : Fin 3 → ℝ) (t : ℝ) (Q A : Matrix (Fin 3) (Fin 3) ℂ),\n  QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier3 a t) Q A =\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.reading (Fin.cons 0 a)\n      (QatlibQuantumMeasurement.Papers.DynDecohQST20.modes3 Q A) t",
+    "statement_sha256": "9fda905ce8c4ab54b98bdb372a36af1b4651e91b85a166a140d3a6762432c914"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.mean_eq29": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/Observables.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.Observables",
+    "note": "Eq. (29) for arbitrary four-level observables.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem mean_eq29 : ∀ (a : Fin 6 → ℝ) (t : ℝ) (Q A : Matrix (Fin 4) (Fin 4) ℂ),\n  QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a t) Q A =\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.reading (Fin.cons 0 a)\n      (QatlibQuantumMeasurement.Papers.DynDecohQST20.modes4 Q A) t",
+    "statement_sha256": "07d8d3c04ada4b67a314ff6abaefaa0e5b5113098f98048358a8d2aef19e708f"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.mixture_eq38": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/BellReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.BellReadout",
+    "note": "theorem mixture_eq38 : ∀ (p q r : ℝ),\n  QatlibQuantumMeasurement.Papers.DynDecohQST20.bell p q r =\n    ↑p • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 0 3 1 +\n          ↑q • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 0 3 (-1) +\n        ↑r • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 1 2 1 +\n      (1 - ↑p - ↑q - ↑r) • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 1 2 (-1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem mixture_eq38 : ∀ (p q r : ℝ),\n  QatlibQuantumMeasurement.Papers.DynDecohQST20.bell p q r =\n    ↑p • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 0 3 1 +\n          ↑q • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 0 3 (-1) +\n        ↑r • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 1 2 1 +\n      (1 - ↑p - ↑q - ↑r) • QatlibQuantumMeasurement.Papers.DynDecohQST20.bellProj 1 2 (-1)",
+    "statement_sha256": "24227eaecabcc48b8fa5e32e176f5236ce246347c379c0a57d8b12b2f4cb4ef8"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell_hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/BellReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.BellReadout",
+    "note": "theorem obsBell_hermitian : QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell.IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem obsBell_hermitian : QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell.IsHermitian",
+    "statement_sha256": "0d99a939760bb96979b60d22eece99ac73858504ada5c695eebce58780ed6f37"
   },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.obsMat_bijective_of_inverse": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
@@ -28638,6 +28827,22 @@
     "statement": "theorem obsPair_surjective : ∀ (ξ₀ ξ₁ : ℝ), ξ₀ ≠ ξ₁ → Function.Surjective fun p => (p.1 + p.2 * ξ₀, p.1 + p.2 * ξ₁)",
     "statement_sha256": "42378a04da155d6f3e4484d12835bc3d27abc9392ddcb82c4f52944fc5b179bc"
   },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.observables_hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/Observables.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.Observables",
+    "note": "The numerical arrays in the statement of Theorems 1 and 2 are Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem observables_hermitian : QatlibQuantumMeasurement.Papers.DynDecohQST20.obs3a.IsHermitian ∧\n  QatlibQuantumMeasurement.Papers.DynDecohQST20.obs3b.IsHermitian ∧\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4a.IsHermitian ∧\n      QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4b.IsHermitian ∧\n        QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4c.IsHermitian",
+    "statement_sha256": "afaf4eb85c24851daba5fabbc3bd88560f3e7f3217f5538da0f8e38c270763c5"
+  },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.qutrit_channel_at_zero": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography",
@@ -28682,6 +28887,21 @@
     ],
     "statement": "theorem qutrit_grid_card : Fintype.card (Fin 2 × Fin 4) = 8",
     "statement_sha256": "a70ab7e3519a1853578d056e9b56d668fc42ec70cf07a6be7755ed89ee154012"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.qutrit_not_positive": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/ChannelValidity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.ChannelValidity",
+    "note": "The qutrit matrix in (11) can violate condition (2.1) at time 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DynDecohQST20",
+        "supplemental": "s034"
+      }
+    ],
+    "statement": "theorem qutrit_not_positive : ∃ a,\n  (∀ (i : Fin 3), 0 < a i) ∧\n    Function.Injective a ∧ ¬(QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier3 a 1).PosSemidef",
+    "statement_sha256": "24a0637e09a84e98546a05c5d18f078bdf6e03547552c7ebb29529d02ad74085"
   },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.qutrit_trace_preserved": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
@@ -28728,6 +28948,54 @@
     "statement": "theorem recon_spec : ∀ (ξ₀ ξ₁ m₀ m₁ : ℝ),\n  ξ₀ ≠ ξ₁ →\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.reconId ξ₀ ξ₁ m₀ m₁ +\n          QatlibQuantumMeasurement.Papers.DynDecohQST20.reconDecay ξ₀ ξ₁ m₀ m₁ * ξ₀ =\n        m₀ ∧\n      QatlibQuantumMeasurement.Papers.DynDecohQST20.reconId ξ₀ ξ₁ m₀ m₁ +\n          QatlibQuantumMeasurement.Papers.DynDecohQST20.reconDecay ξ₀ ξ₁ m₀ m₁ * ξ₁ =\n        m₁",
     "statement_sha256": "5c5a20b070663c83b66866bc626b69f10960b8c2c4920eaa4fa1c28f3bf64deb"
   },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem1_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/Reconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.Reconstruction",
+    "note": "Theorem 1. The actual 3-level settings at 4 distinct instants\nidentify any trace-one input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem theorem1_unique : ∀ {a : Fin 3 → ℝ},\n  Function.Injective a →\n    (∀ (i : Fin 3), 0 < a i) →\n      ∀ {t : Fin 4 → ℝ},\n        Function.Injective t →\n          ∀ {A B : Matrix (Fin 3) (Fin 3) ℂ},\n            A.trace = B.trace →\n              (∀ (k : Fin 4),\n                  QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier3 a (t k))\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.obs3a A =\n                    QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier3 a (t k))\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.obs3a B) →\n                (∀ (k : Fin 4),\n                    QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                        (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier3 a (t k))\n                        QatlibQuantumMeasurement.Papers.DynDecohQST20.obs3b A =\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                        (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier3 a (t k))\n                        QatlibQuantumMeasurement.Papers.DynDecohQST20.obs3b B) →\n                  A = B",
+    "statement_sha256": "1acfd59c875c12645baa28279287c1ee79c86324356dd3be9c508fddf77b2590"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem2_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/Reconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.Reconstruction",
+    "note": "Theorem 2. The actual 4-level settings at 7 distinct instants, plus the last diagonal measurement,\nidentify any trace-one input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem theorem2_unique : ∀ {a : Fin 6 → ℝ},\n  Function.Injective a →\n    (∀ (i : Fin 6), 0 < a i) →\n      ∀ {t : Fin 7 → ℝ},\n        Function.Injective t →\n          ∀ {A B : Matrix (Fin 4) (Fin 4) ℂ},\n            A.trace = B.trace →\n              (∀ (k : Fin 7),\n                  QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a (t k))\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4a A =\n                    QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a (t k))\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4a B) →\n                (∀ (k : Fin 7),\n                    QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                        (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a (t k))\n                        QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4b A =\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                        (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a (t k))\n                        QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4b B) →\n                  (QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4c * A).trace =\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.obs4c * B).trace →\n                    A = B",
+    "statement_sha256": "fd96aa5d68796885d71a7477cc9dee79ac62c33c2dee5956631202865025afdd"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem3_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/BellReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.BellReadout",
+    "note": "Theorem 3 at three distinct times. No restrictions on rates other\nthan γ₃ and γ₄ enter the inversion of these data.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem theorem3_unique : ∀ {a : Fin 6 → ℝ},\n  0 < a 2 →\n    0 < a 3 →\n      a 2 ≠ a 3 →\n        ∀ {t : Fin 3 → ℝ},\n          Function.Injective t →\n            ∀ {p q r u v w : ℝ},\n              (∀ (k : Fin 3),\n                  QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a (t k))\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.bell p q r) =\n                    QatlibQuantumMeasurement.Papers.DynDecohQST20.measureAt\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.multiplier4 a (t k))\n                      QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell\n                      (QatlibQuantumMeasurement.Papers.DynDecohQST20.bell u v w)) →\n                p = u ∧ q = v ∧ r = w",
+    "statement_sha256": "1038110f8cef7b8c6d34e489a1ba8e0179cd0cb4bcc571b7f131b031124cfcf6"
+  },
   "QatlibQuantumMeasurement.Papers.DynDecohQST20.trace_hadamard_of_diag_one": {
     "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DynamicTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography",
@@ -28772,6 +29040,22 @@
     ],
     "statement": "theorem vandermonde2_det_ne_zero : ∀ (ξ : Fin 2 → ℝ), ξ 0 ≠ ξ 1 → (QatlibQuantumMeasurement.Papers.DynDecohQST20.vandermonde2 ξ).det ≠ 0",
     "statement_sha256": "08b584eb7814a96b3aedb58bfa0fbae8831cd0b429728df871a650da8c84f3bb"
+  },
+  "QatlibQuantumMeasurement.Papers.DynDecohQST20.with_constant": {
+    "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/DistinctTimes.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DynDecohQST20.DistinctTimes",
+    "note": "The time-independent mode is distinct from every decaying mode.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DynDecohQST20"
+      }
+    ],
+    "statement": "theorem with_constant : ∀ {n : ℕ} {a : Fin n → ℝ}, Function.Injective a → (∀ (i : Fin n), 0 < a i) → Function.Injective (Fin.cons 0 a)",
+    "statement_sha256": "0e3155d4f505f1bba4fd1d75533916c444664adb9ac1d69e175756ec3ef9444a"
   },
   "QatlibQuantumMeasurement.Papers.EdgeBlock08.joint_eq_reduced": {
     "file": "QatlibQuantumMeasurement/Papers/EdgeBlock08/RepeatedMeasurement.lean",
@@ -48616,6 +48900,22 @@
     "statement": "theorem cos_theta_eq_eight_mul : ∀ (theta : ℝ), Real.cos theta = 8 * QatlibQuantumMeasurement.Papers.InterferoQST20.phaseAveragedIntensity theta - 3",
     "statement_sha256": "f51f9ea45608dda0e7b83f91cd93a0669494f1a35943fbb0506228e6b5765bef"
   },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.detector_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Interferogram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Interferogram",
+    "note": "Eq. (6) follows from the matrix in (1) and the two optical arms.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "InterferoQST20"
+      }
+    ],
+    "statement": "theorem detector_eq6 : ∀ (θ μ φ t : ℝ),\n  QatlibQuantumMeasurement.Papers.InterferoQST20.fringe\n      (QatlibQuantumMeasurement.Papers.InterferoQST20.blochDensityMatrix θ μ (Complex.exp (↑(-φ) * Complex.I))) t =\n    ↑(QatlibQuantumMeasurement.Papers.InterferoQST20.intensity θ μ φ t)",
+    "statement_sha256": "f6f76676a0a8659c70a8e4ba8dd8761ab035f13ffff876683563b0534d448470"
+  },
   "QatlibQuantumMeasurement.Papers.InterferoQST20.fringeOscillation_contrast": {
     "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/InterferometricRecovery.lean",
     "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricRecovery",
@@ -48707,6 +49007,37 @@
     "statement": "theorem intensity_trough : ∀ (theta mu phi : ℝ),\n  QatlibQuantumMeasurement.Papers.InterferoQST20.intensity theta mu phi (phi + Real.pi) =\n    QatlibQuantumMeasurement.Papers.InterferoQST20.phaseAveragedIntensity theta - mu * Real.sin theta / 4",
     "statement_sha256": "ba9fcfb5f31a0b872b3853374a514626f09775ee58ff535ff86777541e64c2a4"
   },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.last_visibility": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Subspaces.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Subspaces",
+    "note": "Even for interior angles, Eq. (23) alone does not determine θ.\nBoth visibilities are 2/3. The phase averages distinguish the angles.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "InterferoQST20",
+        "supplemental": "s021"
+      }
+    ],
+    "statement": "theorem last_visibility : ∃ a b,\n  0 < a ∧\n    a < Real.pi ∧\n      0 < b ∧\n        b < Real.pi ∧\n          QatlibQuantumMeasurement.Papers.InterferoQST20.visibility a 1 =\n              QatlibQuantumMeasurement.Papers.InterferoQST20.visibility b 1 ∧\n            QatlibQuantumMeasurement.Papers.InterferoQST20.phaseAveragedIntensity a ≠\n              QatlibQuantumMeasurement.Papers.InterferoQST20.phaseAveragedIntensity b",
+    "statement_sha256": "31ec3802ca8a77e65f56f7766c9c73e728a984900fcad598c7520ca365e09830"
+  },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.mean_eq7": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Interferogram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Interferogram",
+    "note": "Phase averaging over a full period, Eq. (7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "InterferoQST20"
+      }
+    ],
+    "statement": "theorem mean_eq7 : ∀ (θ μ φ : ℝ),\n  (∫ (t : ℝ) in 0..2 * Real.pi, QatlibQuantumMeasurement.Papers.InterferoQST20.intensity θ μ φ t) / (2 * Real.pi) =\n    QatlibQuantumMeasurement.Papers.InterferoQST20.phaseAveragedIntensity θ",
+    "statement_sha256": "29e73722d5491c10f11283a6de49b05b83e25b7b6ed2450fb57544fdb13ac9af"
+  },
   "QatlibQuantumMeasurement.Papers.InterferoQST20.mu_reconstruction": {
     "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/InterferometricRecovery.lean",
     "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricRecovery",
@@ -48722,6 +49053,22 @@
     ],
     "statement": "theorem mu_reconstruction : ∀ (theta mu : ℝ),\n  Real.sin theta ≠ 0 →\n    QatlibQuantumMeasurement.Papers.InterferoQST20.visibility theta mu * (3 + Real.cos theta) / (2 * Real.sin theta) =\n      mu",
     "statement_sha256": "b0b72f8ea1f224aa6905ad924af5a8e56c3653d5c79f5bee580237611022d0e2"
+  },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.one_fringe": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Interferogram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Interferogram",
+    "note": "A single fixed-configuration fringe determines the whole normalized\nqubit matrix, including when the phase or purity parameter is unobservable.\nOnly equality of the trace is used.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "InterferoQST20"
+      }
+    ],
+    "statement": "theorem one_fringe : ∀ {A B : Matrix (Fin 2) (Fin 2) ℂ},\n  A.trace = B.trace →\n    (∀ (t : ℝ),\n        QatlibQuantumMeasurement.Papers.InterferoQST20.fringe A t =\n          QatlibQuantumMeasurement.Papers.InterferoQST20.fringe B t) →\n      A = B",
+    "statement_sha256": "075d361226d858b1174cdb0962205015948664584bf211c2a51c844a0c8b1322"
   },
   "QatlibQuantumMeasurement.Papers.InterferoQST20.phaseAverage_eq_pair_mean": {
     "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/InterferometricRecovery.lean",
@@ -48752,6 +49099,53 @@
     ],
     "statement": "theorem qudit_normalization : ∀ (theta : ℕ → ℝ) (d : ℕ),\n  ∑ k ∈ Finset.range d, QatlibQuantumMeasurement.Papers.InterferoQST20.xi theta k * Real.cos (theta k / 2) ^ 2 +\n      QatlibQuantumMeasurement.Papers.InterferoQST20.xi theta d =\n    1",
     "statement_sha256": "119621fffe0dc5cdcb9ed5d1b7f0737225853852a77a0a625510980264be6f7c"
+  },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.qudit_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Subspaces.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Subspaces",
+    "note": "The d−1 normalized interferograms determine the pure state when\nthe coordinates along the chain are occupied.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "InterferoQST20"
+      }
+    ],
+    "statement": "theorem qudit_unique : ∀ {n : ℕ} {x y : Fin (n + 1) → ℂ},\n  (∀ (i : Fin (n + 1)), x i ≠ 0) →\n    (∀ (i : Fin (n + 1)), y i ≠ 0) →\n      (QatlibQuantumMeasurement.Papers.InterferoQST20.density x).trace = 1 →\n        (QatlibQuantumMeasurement.Papers.InterferoQST20.density y).trace = 1 →\n          QatlibQuantumMeasurement.Papers.InterferoQST20.patterns x =\n              QatlibQuantumMeasurement.Papers.InterferoQST20.patterns y →\n            QatlibQuantumMeasurement.Papers.InterferoQST20.density x =\n              QatlibQuantumMeasurement.Papers.InterferoQST20.density y",
+    "statement_sha256": "57076554a030a8d92b4104803aadce245d3c42b51ed89c642a79818592fc5114"
+  },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.qutrit_gap": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Subspaces.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Subspaces",
+    "note": "Two normalized qutrits of opposite relative sign on labels 0 and 2\ngive identical adjacent interferograms. Both subspace weights are positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "InterferoQST20",
+        "supplemental": "s020"
+      }
+    ],
+    "statement": "theorem qutrit_gap : ∃ x y,\n  (QatlibQuantumMeasurement.Papers.InterferoQST20.density x).trace = 1 ∧\n    (QatlibQuantumMeasurement.Papers.InterferoQST20.density y).trace = 1 ∧\n      QatlibQuantumMeasurement.Papers.InterferoQST20.density x 0 2 ≠\n          QatlibQuantumMeasurement.Papers.InterferoQST20.density y 0 2 ∧\n        QatlibQuantumMeasurement.Papers.InterferoQST20.patterns x =\n          QatlibQuantumMeasurement.Papers.InterferoQST20.patterns y",
+    "statement_sha256": "d2cb6de4569f190fd74b5bede167a3265b3b1aeb08e28db49bcb8658dc4f3b09"
+  },
+  "QatlibQuantumMeasurement.Papers.InterferoQST20.subspace_visibility": {
+    "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/Subspaces.lean",
+    "module": "QatlibQuantumMeasurement.Papers.InterferoQST20.Subspaces",
+    "note": "Visibility (22) as the contrast of the fringe in Eq. (18).\nThe common subspace weight cancels for an occupied pair.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "InterferoQST20"
+      }
+    ],
+    "statement": "theorem subspace_visibility : ∀ (ξ θ η φ : ℝ),\n  0 < ξ →\n    0 ≤ Real.sin θ →\n      0 ≤ Real.cos (η / 2) →\n        ∀ (t : ℝ),\n          have C := 5 + Real.cos θ * (3 - Real.cos η) + Real.cos η;\n          have S := 4 * Real.sin θ * Real.cos (η / 2);\n          have J := fun u => ξ / 16 * (C + S * Real.cos (φ - u));\n          J (φ + Real.pi) ≤ J t ∧ J t ≤ J φ ∧ (J φ - J (φ + Real.pi)) / (J φ + J (φ + Real.pi)) = S / C",
+    "statement_sha256": "eed9d35150e33ecf8cb8073f1da097f46e18ef7610a9b95f2e327ccf59f9185d"
   },
   "QatlibQuantumMeasurement.Papers.InterferoQST20.theta_k_reconstruction": {
     "file": "QatlibQuantumMeasurement/Papers/InterferoQST20/InterferometricRecovery.lean",

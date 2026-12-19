@@ -1,0 +1,145 @@
+{
+  "paper_id": "DeltaQuench19",
+  "source_sha256": "96c3c3b361e884b4c55cfe09bb98706b4ff47254f569be347bfab22223787b56",
+  "dimensions": {
+    "math": {
+      "target": "Discrete response and inversion in (S1)–(S3) and the proposed continuum counterpart in (1)–(3).",
+      "boundary": "The discrete Born weights and the two response combinations are exact. The printed square root recovers the selected real component only on the lower branch. Even normalized discrete states can have identical data. A continuum theorem for the Dirac operator in (1) remains unproved. An ordinary pointwise phase multiplier has zero effect on atomless overlaps.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.amp_quench": {
+              "coverage": "full",
+              "note": "The discrete quench adds (exp(iθ)−1) times the selected contribution."
+            },
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_eq": {
+              "coverage": "full",
+              "note": "With nonzero reference the weight has the normalized form in (2)."
+            },
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.interference": {
+              "coverage": "full",
+              "note": "The squared modulus expands into the three interference terms."
+            },
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.weight_zero": {
+              "coverage": "full",
+              "note": "Turning off the quench gives the reference probability."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.response_pair": {
+              "coverage": "partial_support",
+              "note": "The data difference gives 4 Im z and the radicand is the square of 2−4 Re z."
+            },
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.lower_branch_iff": {
+              "coverage": "partial_support",
+              "note": "The chosen sign works exactly for Re z ≤ 1/2."
+            },
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.one_postselection": {
+              "coverage": "restricted",
+              "note": "Restoring the omitted reference factor gives all coordinates on the lower branch from the same postselection and the specified phases."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The depth and noise dependence in Fig. 4 are finite experimental results. No sample limit or uniform error rate is stated."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The optical diagram specifies a modulation and filter implementation, without a gate synthesis claim."
+    },
+    "resource": {
+      "target": "One common unbiased postselection with a reference and two opposite phase quenches per selected component.",
+      "boundary": "The stated readings recover the discrete amplitudes up to reference phase on the identified branch, with nonzero reference and known uniform postselection. They do not in general determine a state. The two basis inputs in e001 agree even for arbitrary phases.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeltaQuench19.one_postselection": {
+              "coverage": "restricted",
+              "note": "Restoring the omitted reference factor gives all coordinates on the lower branch from the same postselection and the specified phases."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Zero phase returns the reference weight exactly. If the reference vanishes the unnormalized expansion still holds, while the displayed ratio is undefined.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Write z for the selected contribution divided by the reference amplitude. The radicand is (2−4 Re z)². With equal postselection on a two-level basis the two orthogonal basis inputs have identical weights for every phase. Normalization does not choose between them.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "A singleton in the ordinary time model has zero measure. Altering only that value preserves every overlap integral. A distributional update would require an operator domain and normalization, and the physical pulse occupies a time bin.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "§II.A, p. 2, Eq. (2), Methods A, pp. 4–5, Eqs. (S1)–(S2)": [
+        "c001"
+      ],
+      "§II.A, pp. 2–3, Eq. (3), Methods A, pp. 4–5, Eqs. (S2)–(S3)": [
+        "c002"
+      ],
+      "§II.A, p. 2, Eqs. (1)–(2) and p. 3, Eq. (3)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II.A, p. 2, Eq. (2), Methods A, pp. 4–5, Eqs. (S1)–(S2) — The paper derives the reference-weight factorization by expanding the postselection amplitude after a one-coordinate phase quench."
+      },
+      "c002": {
+        "math": "§II.A, pp. 2–3, Eq. (3), Methods A, pp. 4–5, Eqs. (S2)–(S3) — Equation (S3) uses normalization and a fixed reference to recover the selected amplitude from the two responses.",
+        "resource": "§II.A, pp. 2–3, Eq. (3), Methods A, pp. 4–5, Eqs. (S2)–(S3) — The authors emphasize two distinct nonzero phases and one fixed unbiased postselection for direct access to every component."
+      },
+      "c003": {
+        "math": "§II.A, p. 2, Eqs. (1)–(2) and p. 3, Eq. (3) — The authors first propose the Dirac quench in a continuous basis and later give the discrete variant as another instance of the inversion."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§II.A, pp. 2–3, and Methods A, pp. 4–5, in contrast to the setup and data of §§II.B–C",
+    "disposition": "replaced an inferred cost of calibration by the explicitly claimed use of one postselection and two phases. Proved the branch condition and the discrete recovery with that condition",
+    "reason": "The experiment describes apparatus, calibration, finite bins and numerical fidelities. Its data provide no calibration complexity theorem. The fixed postselection and two-phase recipe are explicitly claimed, including the continuum idealization. That idealization does not specify a mathematical regularization of the Dirac expression."
+  },
+  "library_commit": "54fb4d7c5687493e05e206cc9707e209d4c45b6a"
+}

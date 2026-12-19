@@ -16,19 +16,46 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 3–4, Theorem 1, Eqs. (10), (12), (16)–(22)",
-      "statement": "Four equally spaced positive measurement times give a Vandermonde system in the constant and the three independently decaying modes, so the two stated observables recover the qutrit parameters.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "§3.3, pp. 3–4, Theorem 1, Eqs. (10), (12)–(23)",
+      "statement": "For the phase-damping model (10) with known distinct positive rates, the two observables (12) at four distinct times determine any initial qutrit density. The proof chooses equally spaced times to verify invertibility."
     },
     {
       "id": "c002",
-      "locator": "PDF p. 3, Eq. (11)",
-      "statement": "The formalized qutrit dynamic matrix has diagonal entries equal to one and its off-diagonal entries equal the corresponding exponential decay factors.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§§3.2–3.3, p. 3, Eqs. (10)–(15)",
+      "statement": "In (11) the diagonal multiplier is one and the three pairs carry separate exponential factors. The mean in (15) is consequently the sum of a constant diagonal contribution and the three exponential modes."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§§3.2 and 4.2, pp. 3–4 after (11) and (24), Definition 1, p. 2",
+      "statement": "The authors assert that positive pairwise distinct decoherence rates in (10) and (24) give legitimate phase-damping channels, in particular that the two dynamic matrices are positive semidefinite for every nonnegative time."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§4.3, pp. 4–5, Theorem 2, Eqs. (24)–(37)",
+      "statement": "For the four-level phase-damping model (24) with known distinct positive rates, the two observables (25) at seven distinct times and one measurement of Λ₃ at zero determine the initial density matrix."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§4.4, pp. 5–6, Theorem 3, Eqs. (38)–(45)",
+      "statement": "For the Bell mixtures (38), only the two rates of pairs 14 and 23 affect the time data. If these are positive and distinct, the single observable (40) at three distinct times determines the three independent probabilities."
     }
   ],
   "theorem_bindings": [
@@ -37,14 +64,14 @@
       "claims": [
         "c002"
       ],
-      "note": "theorem dynMat3_diag : ∀ (f : Fin 3 → Fin 3 → ℝ) (t : ℝ) (i : Fin 3), QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3 f t i i = 1"
+      "note": "The diagonal multiplier in (11) is one."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3_offdiag",
       "claims": [
         "c002"
       ],
-      "note": "theorem dynMat3_offdiag : ∀ (f : Fin 3 → Fin 3 → ℝ) (t : ℝ) {i j : Fin 3},\n  i ≠ j →\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3 f t i j =\n      QatlibQuantumMeasurement.Papers.DynDecohQST20.decayFactor (f i j) t"
+      "note": "Every off-diagonal entry carries the prescribed decay."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.condFactor_pos",
@@ -243,6 +270,95 @@
       "claims": [],
       "supplemental": "s033",
       "note": "theorem vandermonde2_det_ne_zero : ∀ (ξ : Fin 2 → ℝ), ξ 0 ≠ ξ 1 → (QatlibQuantumMeasurement.Papers.DynDecohQST20.vandermonde2 ξ).det ≠ 0"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.distinct_samples",
+      "claims": [
+        "c001"
+      ],
+      "note": "The evaluation map on the distinct real exponentials is injective at any equally numerous set of distinct real instants."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.with_constant",
+      "claims": [
+        "c001"
+      ],
+      "note": "The extra constant mode is different from each of the positive rates."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.observables_hermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Both Hermitian arrays (12), both in (25) and the diagonal one in (26) are checked entrywise."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem1_unique",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equal measured traces for the two fixed observables and the four distinct times force equal inputs, using only the known common trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.mean_eq15",
+      "claims": [
+        "c002"
+      ],
+      "note": "Direct evaluation of the trace against the three-level multiplier gives Eq. (15) for arbitrary complex matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.mean_eq29",
+      "claims": [
+        "c004"
+      ],
+      "note": "All six decaying terms and the constant term are obtained by expanding the actual four-level trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem2_unique",
+      "claims": [
+        "c004"
+      ],
+      "note": "The hypotheses are exactly the two records in (25) and the one measurement in (26), with a common trace. The result is equality of all input entries."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.mixture_eq38",
+      "claims": [
+        "c005"
+      ],
+      "note": "The computational matrix is the explicit sum of the four normalized Bell projectors with the weights of (38)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell_hermitian",
+      "claims": [
+        "c005"
+      ],
+      "note": "Q in (40) is Hermitian."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.bell_signal",
+      "claims": [
+        "c005"
+      ],
+      "note": "The other four rates drop out of the trace and only a constant and the two indicated modes remain."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem3_unique",
+      "claims": [
+        "c005"
+      ],
+      "note": "Equality of the three samples of (40) recovers the three free probabilities with no additional data."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.qutrit_not_positive",
+      "claims": [],
+      "supplemental": "s034",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.four_level_not_positive",
+      "claims": [],
+      "supplemental": "s035",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -476,45 +592,230 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s034",
+      "statement": "The 3-level matrix can fail positivity with pairwise distinct positive decoherence rates.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§3.2 after (11) and condition 1 of (2)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s035",
+      "statement": "The 4-level matrix can fail positivity with pairwise distinct positive decoherence rates.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§4.2 after (24) and condition 1 of (2)",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The 3-level matrix can fail positivity with pairwise distinct positive decoherence rates.",
+      "source": {
+        "locator": "§3.2 after (11) and condition 1 of (2)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2001.08167v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take natural logarithms of (10/9,5/4,10) as the ordered rates. At time one the leading 3×3 block has determinant −79/250. The entry bounds and unit diagonal hold, but this principal minor rules out positivity. The Schur product on the uniform superposition gives the matrix divided by 3. This affects the channel assertion and leaves conditional identification from the trace data valid."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.qutrit_not_positive",
+          "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/ChannelValidity.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The 4-level matrix can fail positivity with pairwise distinct positive decoherence rates.",
+      "source": {
+        "locator": "§4.2 after (24) and condition 1 of (2)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2001.08167v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take natural logarithms of (10/9,5/4,2,10,3,4) as the ordered rates. At time one the leading 3×3 block has determinant −79/250. The entry bounds and unit diagonal hold, but this principal minor rules out positivity. The Schur product on the uniform superposition gives the matrix divided by 4. This affects the channel assertion and leaves conditional identification from the trace data valid."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.four_level_not_positive",
+          "file": "QatlibQuantumMeasurement/Papers/DynDecohQST20/ChannelValidity.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c005"
+      ],
+      "classification": "typo",
+      "summary": "With the usual Bell signs the coefficient of the symmetric 23 generator is reversed in (39).",
+      "source": {
+        "locator": "§4.4, p. 6, Eqs. (38)–(39)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2001.08167v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The choices p₁=p₂=0 and p₃=1 give Ψ+ and hence positive 23 entry 1/2, whereas (39) gives −1/2. Use (p₁+p₂+2p₃−1)/2 with Ψ±=(|01⟩±|10⟩)/√2, or explicitly exchange the Ψ labels. The three mean values still identify the weights."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Four equally spaced positive measurement times give a Vandermonde system in the constant and the three independently decaying modes, so the two stated observables recover the qutrit parameters.",
-      "boundary": "The individual qutrit dynamic matrix entries and a two-node Vandermonde lemma are proved. The four-node Vandermonde system for the two specified qutrit observables, including extraction of all initial state parameters, remains open.",
+      "target": "Time-sampled trace reconstruction of qutrits, four-level systems and Bell mixtures, and the claimed physical validity of the multipliers.",
+      "boundary": "All three identification results hold for arbitrary distinct measurement instants whenever the stated data are available. The separate inference that the multipliers are positive semidefinite for arbitrary positive distinct rates fails in both dimensions. Physical use requires an admissible phase-damping channel.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.bell_signal",
+          "coverage": "partial_support",
+          "note": "The other four rates drop out of the trace and only a constant and the two indicated modes remain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.distinct_samples",
+          "coverage": "partial_support",
+          "note": "The evaluation map on the distinct real exponentials is injective at any equally numerous set of distinct real instants."
+        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3_diag",
           "coverage": "partial_support",
-          "note": "theorem dynMat3_diag : ∀ (f : Fin 3 → Fin 3 → ℝ) (t : ℝ) (i : Fin 3), QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3 f t i i = 1"
+          "note": "The diagonal multiplier in (11) is one."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3_offdiag",
           "coverage": "partial_support",
-          "note": "theorem dynMat3_offdiag : ∀ (f : Fin 3 → Fin 3 → ℝ) (t : ℝ) {i j : Fin 3},\n  i ≠ j →\n    QatlibQuantumMeasurement.Papers.DynDecohQST20.dynMat3 f t i j =\n      QatlibQuantumMeasurement.Papers.DynDecohQST20.decayFactor (f i j) t"
+          "note": "Every off-diagonal entry carries the prescribed decay."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.mean_eq15",
+          "coverage": "full",
+          "note": "Direct evaluation of the trace against the three-level multiplier gives Eq. (15) for arbitrary complex matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.mean_eq29",
+          "coverage": "partial_support",
+          "note": "All six decaying terms and the constant term are obtained by expanding the actual four-level trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.mixture_eq38",
+          "coverage": "partial_support",
+          "note": "The computational matrix is the explicit sum of the four normalized Bell projectors with the weights of (38)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.observables_hermitian",
+          "coverage": "partial_support",
+          "note": "Both Hermitian arrays (12), both in (25) and the diagonal one in (26) are checked entrywise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem1_unique",
+          "coverage": "full",
+          "note": "Equal measured traces for the two fixed observables and the four distinct times force equal inputs, using only the known common trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem2_unique",
+          "coverage": "full",
+          "note": "The hypotheses are exactly the two records in (25) and the one measurement in (26), with a common trace. The result is equality of all input entries."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem3_unique",
+          "coverage": "full",
+          "note": "Equality of the three samples of (40) recovers the three free probabilities with no additional data."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.with_constant",
+          "coverage": "partial_support",
+          "note": "The extra constant mode is different from each of the positive rates."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected obligation concerns a finite algebraic, probabilistic, or measure-theoretic relation at fixed inputs."
+      "reason": "The three theorems specify finite sets of data. The study does not claim a statistical error rate or a dimension limit."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected obligation concerns a mathematical measurement model without a gate-level circuit assertion."
+      "reason": "The models specify time-dependent channels and observables. No synthesis cost or gate construction is claimed."
     },
     "resource": {
-      "rank": "D",
-      "target": "Sufficiency of two physical observables measured at four times for qutrit reconstruction.",
-      "boundary": "The registered statements establish the finite model properties described in the mathematical assessment. The corresponding guarantee in this dimension remains open."
+      "rank": "A",
+      "target": "Exact observables and numbers of time instants in Theorems 1–3.",
+      "boundary": "Theorem 1 uses two observables at four times. Theorem 2 uses two at seven times plus Λ₃ at time zero. Theorem 3 uses only the observable in (40) at three instants. These are exact expectation values with known rates, without any stability assumption on a numerical inverse.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.bell_signal",
+          "coverage": "partial_support",
+          "note": "The other four rates drop out of the trace and only a constant and the two indicated modes remain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.distinct_samples",
+          "coverage": "partial_support",
+          "note": "The evaluation map on the distinct real exponentials is injective at any equally numerous set of distinct real instants."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.obsBell_hermitian",
+          "coverage": "partial_support",
+          "note": "Q in (40) is Hermitian."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.observables_hermitian",
+          "coverage": "partial_support",
+          "note": "Both Hermitian arrays (12), both in (25) and the diagonal one in (26) are checked entrywise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem1_unique",
+          "coverage": "full",
+          "note": "Equal measured traces for the two fixed observables and the four distinct times force equal inputs, using only the known common trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem2_unique",
+          "coverage": "full",
+          "note": "The hypotheses are exactly the two records in (25) and the one measurement in (26), with a common trace. The result is equality of all input entries."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DynDecohQST20.theorem3_unique",
+          "coverage": "full",
+          "note": "Equality of the three samples of (40) recovers the three free probabilities with no additional data."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
-    "note": "The individual qutrit dynamic matrix entries and a two-node Vandermonde lemma are proved. The four-node Vandermonde system for the two specified qutrit observables, including extraction of all initial state parameters, remains open."
-  }
+    "library_commit": "54fb4d7c5687493e05e206cc9707e209d4c45b6a",
+    "status": "reviewed"
+  },
+  "summary": "For admissible dephasing the specified observables at arbitrary distinct instants identify qutrits, four-level states and Bell mixtures. The required sampling systems are injective. Positive distinct rates alone do not guarantee admissibility."
 }

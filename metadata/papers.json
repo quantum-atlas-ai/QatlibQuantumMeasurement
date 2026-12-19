@@ -1136,10 +1136,12 @@
     "claims": 3,
     "file": "metadata/papers/DeltaQuench19.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection"
+      "QatlibQuantumMeasurement.Papers.DeltaQuench19.Identifiability",
+      "QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection",
+      "QatlibQuantumMeasurement.Papers.DeltaQuench19.Responses"
     ],
-    "supplemental_results": 1,
-    "theorems": 5,
+    "supplemental_results": 3,
+    "theorems": 10,
     "title": "$\\delta$-Quench measurement of quantum wavefunction",
     "year": "2019"
   },
@@ -1331,13 +1333,18 @@
       "Artur Czerwinski"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 5,
     "file": "metadata/papers/DynDecohQST20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography"
+      "QatlibQuantumMeasurement.Papers.DynDecohQST20.BellReadout",
+      "QatlibQuantumMeasurement.Papers.DynDecohQST20.ChannelValidity",
+      "QatlibQuantumMeasurement.Papers.DynDecohQST20.DistinctTimes",
+      "QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography",
+      "QatlibQuantumMeasurement.Papers.DynDecohQST20.Observables",
+      "QatlibQuantumMeasurement.Papers.DynDecohQST20.Reconstruction"
     ],
-    "supplemental_results": 33,
-    "theorems": 35,
+    "supplemental_results": 35,
+    "theorems": 48,
     "title": "Dynamic state reconstruction of quantum systems subject to pure decoherence",
     "year": "2020"
   },
@@ -2530,13 +2537,15 @@
       "Urbasi Sinha"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "file": "metadata/papers/InterferoQST20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricRecovery"
+      "QatlibQuantumMeasurement.Papers.InterferoQST20.Interferogram",
+      "QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricRecovery",
+      "QatlibQuantumMeasurement.Papers.InterferoQST20.Subspaces"
     ],
-    "supplemental_results": 19,
-    "theorems": 22,
+    "supplemental_results": 21,
+    "theorems": 29,
     "title": "Quantum State Interferography",
     "year": "2020"
   },

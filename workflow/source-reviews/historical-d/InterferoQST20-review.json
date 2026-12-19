@@ -1,0 +1,179 @@
+{
+  "paper_id": "InterferoQST20",
+  "source_sha256": "733d76c32e68eb007eb2a84c91751a23d704e67387e5f032c1623e1f4aa54f89",
+  "dimensions": {
+    "math": {
+      "target": "Derivation of the qubit curve and recovery from full interferograms, including adjacent two-dimensional subspaces for pure qudits.",
+      "boundary": "The qubit matrix is unique even for a flat fringe. Coordinates are identifiable only when their denominators are nonzero. Full-support pure qudits are identified by the normalized adjacent patterns. A zero gap and the ambiguity of the last visibility limit the two unrestricted statements.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.detector_eq6": {
+              "coverage": "full",
+              "note": "Expansion of the two optical arms on the input in (1) gives (6), including the factor 1/4 for the balanced splitters."
+            },
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.mean_eq7": {
+              "coverage": "full",
+              "note": "Integrating over a full period gives the average in (7)."
+            },
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.one_fringe": {
+              "coverage": "full",
+              "note": "Equality of the entire pattern and trace implies equality of the matrices. This covers pure, mixed and zero-contrast inputs."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.theta_reconstruction": {
+              "coverage": "full",
+              "note": "The normalized phase mean inverts through arccos on [0,π]."
+            },
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.mu_reconstruction": {
+              "coverage": "full",
+              "note": "Nonzero sine permits division in Eq. (8)."
+            },
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.intensity_eq_peak_iff": {
+              "coverage": "full",
+              "note": "The maximum for positive modulation is attained exactly at cos(phase−φ)=1."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.qudit_unique": {
+              "coverage": "restricted",
+              "note": "The full d−1 normalized patterns identify the density for a pure state with all coordinates occupied. The proof uses proportionality along the support and trace normalization."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.subspace_visibility": {
+              "coverage": "restricted",
+              "note": "The peak and trough and the Michelson contrast of the curve in (18) give (22) at positive weight and nonnegative modulation."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The finite count d−1 is the stated result. The dimension comparison on p. 8 refers to other protocols and the discussion of large ensembles asserts no statistical rate."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The interferometers and mode selection specify measurement operators. No gate complexity guarantee is inferred from Figs. 1–2 or 7."
+    },
+    "resource": {
+      "target": "One fixed configuration for a qubit and d−1 adjacent interferograms for a pure qudit.",
+      "boundary": "The count concerns normalized intensity curves as functions of phase, with no change of apparatus settings. It is proved for every qubit and for the pure qudit chain with occupied coordinates. A separated support can give the same complete patterns for different qudits.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.one_fringe": {
+              "coverage": "full",
+              "note": "Equality of the entire pattern and trace implies equality of the matrices. This covers pure, mixed and zero-contrast inputs."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.InterferoQST20.qudit_unique": {
+              "coverage": "restricted",
+              "note": "The full d−1 normalized patterns identify the density for a pure state with all coordinates occupied. The proof uses proportionality along the support and trace normalization."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "When the oscillatory part vanishes the phase is unobservable. The proof identifies the entries directly from the trace and intensities at phases 0, π and π/2 of the same curve. No nonzero contrast is assumed for matrix recovery.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Visibility is zero for μ=0 or at the poles. The angle μ inversion requires sin θ ≠ 0 and the peak criterion needs strictly positive modulation.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c003": {
+        "test": "For nonzero adjacent amplitudes the first column gives their ratio. With a zero in the middle of a three-level state the two normalized pairs cannot transmit the relative sign across the gap.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "A last polar angle of π/2 and another with cosine −3/5 both give visibility 2/3. Their means differ. This checks the inversion in the interior, independently of the coordinate singularities.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "p. 2, Eqs. (1)–(8), Fig. 1, conclusion p. 8 and note [38], p. 9": [
+        "c001"
+      ],
+      "p. 2, Eqs. (4), (6)–(8)": [
+        "c002"
+      ],
+      "pp. 6–8, Eqs. (10)–(21), conclusion, supplement pp. 18–21, Eqs. (42)–(52)": [
+        "c003"
+      ],
+      "pp. 7–8, Eqs. (22)–(23), supplement p. 20, Eqs. (47)–(48)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 2, Eqs. (1)–(8), Fig. 1, conclusion p. 8 and note [38], p. 9 — Combining the two arms gives (6). The mean, visibility and phase of the pattern determine the qubit density.",
+        "resource": "p. 2, Eqs. (1)–(8), Fig. 1, conclusion p. 8 and note [38], p. 9 — The complete qubit state is claimed from one pattern with fixed settings during acquisition, as specified by note [38]."
+      },
+      "c002": {
+        "math": "p. 2, Eqs. (4), (6)–(8) — The mean gives the polar angle, then the visibility gives the coherence factor, and a nonzero modulation fixes the azimuth modulo a period."
+      },
+      "c003": {
+        "math": "pp. 6–8, Eqs. (10)–(21), conclusion, supplement pp. 18–21, Eqs. (42)–(52) — The subspace ladder of (11)–(21) is asserted to recover a pure state from its adjacent interferograms.",
+        "resource": "pp. 6–8, Eqs. (10)–(21), conclusion, supplement pp. 18–21, Eqs. (42)–(52) — The conclusion counts exactly one normalized pattern per adjacent pair in dimension d."
+      },
+      "c004": {
+        "math": "pp. 7–8, Eqs. (22)–(23), supplement p. 20, Eqs. (47)–(48) — The contrast formula is evaluated in (22) and specialized to the last angle in (23), which is then supposed to be recoverable from that value."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "p. 2 and pp. 6–8, note [38] on p. 9, supplement pp. 18–21",
+    "disposition": "proved the complete qubit readout and the d−1 setting protocol on full support. Retained the gap and visibility counterexamples separately",
+    "reason": "Note [38] defines single-shot by fixed settings during acquisition. The Gaussian detector fit on p. 3 and the comparison of error bars are empirical procedures, without a universal fitting, sample-size or estimation guarantee. The qudit extension and recursive inversion are explicit paper results."
+  },
+  "library_commit": "54fb4d7c5687493e05e206cc9707e209d4c45b6a"
+}
