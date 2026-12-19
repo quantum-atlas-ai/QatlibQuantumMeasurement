@@ -362,6 +362,11 @@ public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary
 public import QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency
 public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation
+public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.MissingBasis
+public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.Projection
+public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.Shannon
+public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.TwoBases
+public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.VonNeumann
 public import QatlibQuantumMeasurement.Papers.LeastSqQST97.HarmonicDual
 public import QatlibQuantumMeasurement.Papers.Li23.Purification
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
@@ -555,7 +560,11 @@ public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.Coherency
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.CoherentPole
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SpinLimit
+public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.Comparison
 public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers
+public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.Gates
+public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.Projectors
+public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.Readout
 public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
 public import QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout
 public import QatlibQuantumMeasurement.Papers.OrensBoson24.ExcitationCounting
