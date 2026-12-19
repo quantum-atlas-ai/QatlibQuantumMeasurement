@@ -1,0 +1,104 @@
+{
+  "paper_id": "FidSuscQFI14",
+  "source_sha256": "31d709facf23e77606239325733bde0337af5e654b6bcdb58b297f6ebed21de7",
+  "library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc",
+  "scope": "c007",
+  "paper_rank": "D",
+  "claims": {
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c006": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c007": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e005"
+      ]
+    },
+    "c008": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c009": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c010": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c011": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c012": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [
+    "c005",
+    "c006"
+  ],
+  "verified_scope": [
+    "c007"
+  ],
+  "passed": true
+}

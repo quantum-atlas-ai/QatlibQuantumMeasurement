@@ -17,21 +17,29 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II, Eq. (5), and Sec. IV, Eq. (22)",
-      "statement": "A depolarizing mixture shifts each real Born weight by the stated trace contribution. For a nonnegative ideal weight the noisy weight is bounded below by depolarizing strength divided by dimension times the effect trace.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§II C, (5), §IV, (21)–(22), Appendix B, (B25)–(B30)",
+      "statement": "The calibrated depolarizing channel may be moved from the state to each effect. The probability of an effect of trace τ is at least pτ/d."
     },
     {
       "id": "c002",
-      "locator": "Remaining main results of the fixed edition",
-      "statement": "Noisy adaptive Fisher optimization, changes in mean-infidelity scaling and numerical validation.",
       "aspects": [
         "math",
-        "asymptotic",
-        "resource"
-      ]
+        "asymptotic"
+      ],
+      "locator": "§§III C–IV, pp. 6–7, Eqs. (16)–(22) and Appendix B, pp. 11–13, Eqs. (B12)–(B30)",
+      "statement": "For fixed p>0 the noise floor prevents adaptive choices of rank-one effects from restoring the suppressed rows of the Fisher matrix. Shrinking effect weights does not help. The paper infers loss of the inverse-copy advantage for mixed-state estimation of pure targets."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "locator": "Appendix A, p. 10, Eqs. (A2)–(A9)",
+      "statement": "For coaxial qubits the paper gives the quadratic expansion (A6) in the mixed interior and the first-order loss ξ/2 at the pure boundary. Under radial deviations of inverse-square-root size these give the two scales in (A9)."
     }
   ],
   "theorem_bindings": [
@@ -46,7 +54,7 @@
       "claims": [
         "c001"
       ],
-      "note": "Applying depolarization to the effect gives the same Born weight as applying it to the normalized state."
+      "note": "Moves depolarization through the Born trace for a normalized input."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower",
@@ -65,7 +73,47 @@
       "claims": [
         "c001"
       ],
-      "note": "The detector's depolarized POVM effect obeys the probability floor in Eq. (22) on a normalized n-qubit state."
+      "note": "The measured probability is at least τp/2ⁿ."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.suppression",
+      "claims": [
+        "c002"
+      ],
+      "note": "Derives the uniform bound on every component of the normalized Fisher blocks from the calibrated rank-one model."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.no_amplification",
+      "claims": [
+        "c002"
+      ],
+      "note": "Establishes the limit along arbitrary sequences of measurement designs when a participating eigenvalue tends to zero."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.pure_loss",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves (A8) exactly for pure targets."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.boundary_limit",
+      "claims": [
+        "c003"
+      ],
+      "note": "The scaled loss converges to half the displacement coefficient even if the target itself approaches purity at a faster rate."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.printed_limit_fails",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.mixed_limit",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Independent computation from (A2), kept separate from the printed coefficient."
     }
   ],
   "supplemental_results": [
@@ -89,61 +137,128 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s004",
+      "statement": "The mixed-state quadratic coefficient in (A6) has a square root left in its denominator.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix A, p. 10, Eqs. (A2), (A5)–(A6)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "The corrected limit of N times the coaxial loss for a/√N displacement is a²/(4(1−t²)) at every interior t.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "Appendix A, p. 10, Eqs. (A2)–(A6)",
+        "note": "Independent computation from (A2), kept separate from the printed coefficient."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The mixed-state quadratic coefficient in (A6) has a square root left in its denominator.",
+      "source": {
+        "locator": "Appendix A, p. 10, Eqs. (A2), (A5)–(A6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2601.04020v1#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For t=3/5 and radial perturbation 1/√N, multiplying the loss by N gives limit 25/64. The displayed coefficient gives 5/16. A cubic remainder cannot change the limit. The mixed inverse-copy order is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.printed_limit_fails",
+          "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/RadialRisk.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "A depolarizing mixture shifts each real Born weight by the stated trace contribution. For a nonnegative ideal weight the noisy weight is bounded below by depolarizing strength divided by dimension times the effect trace.",
-      "boundary": "A depolarizing mixture shifts each real Born weight by the stated trace contribution. For a nonnegative ideal weight the noisy weight is bounded below by depolarizing strength divided by dimension times the effect trace. Open scope: Noisy adaptive Fisher optimization, changes in mean-infidelity scaling and numerical validation.",
+      "target": "Depolarizing readout, the suppressed information blocks and radial infidelity in the qubit comparison.",
+      "boundary": "The Born identity is for a normalized state, including singular inputs. The rank-one calculation permits arbitrary finite lists of directions, traces and ideal weights with the stated normalization. The diagonal qubit comparison concerns coaxial states. The printed mixed coefficient fails. A statement about all mixed-state estimators requires additional control of the estimation loss at a boundary.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol",
-          "coverage": "partial_support",
-          "note": "Exact depolarized Born weight. For arbitrary complex `d × d` matrices `ρ` and `E`, `Re tr (E ((1 - p) ρ + (p / d) 1)) = (1 - p) Re tr (E ρ) + (p / d) Re tr E`. No positivity of `ρ` or `E` is used."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depolEffect",
-          "coverage": "partial_support",
-          "note": "Applying depolarization to the effect gives the same Born weight as applying it to the normalized state."
+          "coverage": "full",
+          "note": "Moves depolarization through the Born trace for a normalized input."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower",
-          "coverage": "partial_support",
-          "note": "Outcome floor. If `p ≤ 1` and the Born weight `Re tr (E ρ)` is nonnegative, then the depolarized Born weight is at least `(p / d) Re tr E`. This is the finite-dimensional content of Sec. IV, Eq. (22), with `Re tr E` in the role of `τ_γ`."
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.boundary_limit",
+          "coverage": "restricted",
+          "note": "The scaled loss converges to half the displacement coefficient even if the target itself approaches purity at a faster rate."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower_qubit",
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.no_amplification",
           "coverage": "partial_support",
-          "note": "Qubit specialization of the outcome floor: for `d = 2^n`, `(p / 2^n) Re tr E ≤ Re tr (E (Edepol ρ))`, the `τ_γ p / 2^n` form of Sec. IV, Eq. (22)."
+          "note": "Establishes the limit along arbitrary sequences of measurement designs when a participating eigenvalue tends to zero."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.noisyEffect_floor",
+          "coverage": "full",
+          "note": "The measured probability is at least τp/2ⁿ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.pure_loss",
+          "coverage": "restricted",
+          "note": "Proves (A8) exactly for pure targets."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.suppression",
           "coverage": "partial_support",
-          "note": "The detector's depolarized POVM effect obeys the probability floor in Eq. (22) on a normalized n-qubit state."
+          "note": "Derives the uniform bound on every component of the normalized Fisher blocks from the calibrated rank-one model."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The paper’s broader statistical or analytical guarantees.",
-      "boundary": "The statistical asymptotic guarantee remains open."
+      "rank": "C",
+      "target": "Failure of Fisher amplification under fixed nonzero noise, and comparison of the local mixed and boundary orders.",
+      "boundary": "The information per copy has a uniform entry bound proportional to √(λᵢλⱼ). It tends to zero when a corresponding eigenvalue vanishes, independently of the changing setting. The coaxial loss has the stated orders at inverse-square-root displacements. These are pathwise limits. The Haar-averaged loss of a general adaptive mixed-state estimator does not follow from entrywise convergence alone.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.boundary_limit",
+          "coverage": "partial_support",
+          "note": "The scaled loss converges to half the displacement coefficient even if the target itself approaches purity at a faster rate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.no_amplification",
+          "coverage": "restricted",
+          "note": "Establishes the limit along arbitrary sequences of measurement designs when a participating eigenvalue tends to zero."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result concerns measurement statistics and does not give a gate-level circuit."
+      "reason": "The detector channel is a map on states or effects. The choice of adaptive setting does not include a gate-count or compilation theorem."
     },
     "resource": {
-      "rank": "D",
-      "target": "The paper’s operational scope and efficiency claims.",
-      "boundary": "The operational sample or implementation guarantee remains open."
+      "rank": "not_applicable",
+      "reason": "The readout estimates are asymptotic and indexed by the copy count. No copy budget guaranteeing a specified accuracy is given. The ideal operator count on p. 13 is from [9]."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "7e4947100d5af260d437e11dcca7158cd60c0d27",
-    "note": "A depolarizing mixture shifts each real Born weight by the stated trace contribution. For a nonnegative ideal weight the noisy weight is bounded below by depolarizing strength divided by dimension times the effect trace. Open scope: Noisy adaptive Fisher optimization, changes in mean-infidelity scaling and numerical validation."
-  }
+    "library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc"
+  },
+  "summary": "Fixed depolarizing readout noise prevents amplification of vanishing-eigenvalue blocks in the normalized Fisher matrix. The radial calculation recovers the two local orders, with a corrected mixed coefficient. A uniform estimator-risk theorem is still missing."
 }

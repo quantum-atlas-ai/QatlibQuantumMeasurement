@@ -1,0 +1,41 @@
+{
+  "paper_id": "DetectorNoise26",
+  "source_sha256": "3a3863b22f5c154f820a966028e9a61e9714b43b1bc1eaa4e523e9192284b255",
+  "library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "C"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

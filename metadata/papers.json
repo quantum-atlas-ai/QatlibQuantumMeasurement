@@ -1216,13 +1216,15 @@
       "Martin Gärttner"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "file": "metadata/papers/DetectorNoise26.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability"
+      "QatlibQuantumMeasurement.Papers.DetectorNoise26.NoisyFisher",
+      "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+      "QatlibQuantumMeasurement.Papers.DetectorNoise26.RadialRisk"
     ],
-    "supplemental_results": 3,
-    "theorems": 5,
+    "supplemental_results": 5,
+    "theorems": 11,
     "title": "Limitations for adaptive quantum state tomography in the presence of detector noise",
     "year": "2026"
   },
@@ -1783,14 +1785,19 @@
       "Xiaoguang Wang"
     ],
     "cited_by": [],
-    "claims": 12,
+    "claims": 11,
     "doi": "10.1016/j.physa.2014.05.028",
     "file": "metadata/papers/FidSuscQFI14.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.DensityDerivative"
+      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.DensityDerivative",
+      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.RootLimit",
+      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.SpectralSLD",
+      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Susceptibility",
+      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XSpectrum",
+      "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState"
     ],
-    "supplemental_results": 0,
-    "theorems": 16,
+    "supplemental_results": 18,
+    "theorems": 36,
     "title": "Fidelity susceptibility and quantum Fisher information for density operators with arbitrary ranks",
     "year": "2014"
   },

@@ -1,0 +1,331 @@
+{
+  "paper_id": "FidSuscQFI14",
+  "source_sha256": "31d709facf23e77606239325733bde0337af5e654b6bcdb58b297f6ebed21de7",
+  "dimensions": {
+    "math": {
+      "target": "The compressed positive square root, its susceptibility, the spectral SLD Fisher matrix and the local phase information of the X states.",
+      "boundary": "For a differentiable spectral frame in the base eigenbasis, the first derivative of the compressed root and the scalar second-order trace limit are derived by inverting nonsingular shifted matrices. The fixed-rank conclusion uses locally vanishing kernel populations. Rank changes can add a term. Multiparameter formulas assume the spectral tangent coordinates and their skew-Hermitian connection. The normalized X-state eigenvectors use the nonzero denominators of (25). Three printed intermediate claims and the universal rank-three statement fail as recorded.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.sqrt_base": {
+              "coverage": "partial_support",
+              "note": "Computes the positive CFC square root in an arbitrary finite base eigenbasis."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.root_entry": {
+              "coverage": "partial_support",
+              "note": "Proves the first difference-quotient limit on every positive row of the actual compressed root."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.trace_limit": {
+              "coverage": "partial_support",
+              "note": "Computes the second-order trace loss assuming the specified limits of the kernel weights."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.base_density_sqrt": {
+              "coverage": "restricted",
+              "note": "The concrete rank-two qutrit base has the expected positive square root."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fixed_rank": {
+              "coverage": "partial_support",
+              "note": "Proves the two trace limits from a fixed-rank spectral frame with the given first variation and an SLD. The kernel may rotate."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.trace_eq": {
+              "coverage": "full",
+              "note": "The symmetrized trace of any two actual SLD solutions equals the full spectral information sum."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.decomposition": {
+              "coverage": "full",
+              "note": "Splits the spectral sum into the classical term (38) and the two contributions in (39)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.spectrum": {
+              "coverage": "partial_support",
+              "note": "Proves the eigenvalue factorizations of both blocks, including repeated roots."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.outer_vectors": {
+              "coverage": "partial_support",
+              "note": "Both signs of the discriminant yield the specified eigenvectors with their normalization when w≠0."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.inner_vector": {
+              "coverage": "partial_support",
+              "note": "Checks the eigenvector for b+c and its normalization when c>0."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.solves": {
+              "coverage": "full",
+              "note": "Solves the exact SLD equation in each two-dimensional parity block."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.two_phases": {
+              "coverage": "full",
+              "note": "Computes the two diagonal and mixed SLD traces, in particular the single-parameter information (28)."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.upper": {
+              "coverage": "full",
+              "note": "Derives (29) and the absolute upper bound using the positive minors and unit trace."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.maximum": {
+              "coverage": "full",
+              "note": "Shows saturation along the stated equality family, including the Bell endpoint."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.entries": {
+              "coverage": "partial_support",
+              "note": "Proves the exact entrywise equivalence for all solutions of (32)."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.canonical": {
+              "coverage": "partial_support",
+              "note": "Exhibits a solution with zero entries on the kernel–kernel block when the tangent vanishes there."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.two_phases": {
+              "coverage": "full",
+              "note": "Computes the two diagonal and mixed SLD traces, in particular the single-parameter information (28)."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.diagonal_term": {
+              "coverage": "full",
+              "note": "The expression reduces to the scalar sum in (40)."
+            },
+            "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.pure_term": {
+              "coverage": "full",
+              "note": "The single occupied label gives the phase-subtracted real inner product of (41)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The susceptibility is a local derivative, not an estimator rate. The classical estimation bound is cited background on pp. 1–2."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The commuting Z generators in (26) and (42) specify parameter imprinting. No gate construction theorem is asserted."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper evaluates Fisher information, including a local generator maximum, without a new measurement budget or sample-complexity theorem."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c002": {
+        "test": "The exact equation for the square of the root allows division by R+pᵢI on every positive row. On zero rows the sandwich vanishes. The diagonal identity gives the second-order trace directly, without requiring a Taylor series of the entire square-root matrix on the kernel.",
+        "errata": []
+      },
+      "c003": {
+        "test": "If all initially zero populations remain zero, the first-order trace coefficient vanishes and the exact susceptibility limit is the SLD trace divided by four. If a previously zero population opens like t², it can contribute to the loss despite a zero density derivative.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c004": {
+        "test": "The contributions from opposite ordered pairs can be averaged because the SLDs are Hermitian. A skew-Hermitian frame velocity then gives the two sums in (39). Mixed support–kernel terms are retained.",
+        "errata": []
+      },
+      "c005": {
+        "test": "For diag(1/2+t,1/2−t,0) the raw entry is one but the sandwiched entry is one half. The old witness in e001 is retained without proof credit.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c006": {
+        "test": "A fixed-rank qutrit path can rotate into the original kernel, giving a mixed derivative of one half. Only the compressed derivative automatically has the vanishing block.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c007": {
+        "test": "The characteristic polynomials split into the even and odd factors. The ratios need w≠0 and c>0. With all entries equal to one quarter in each parity block the two blocks both have rank one.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c008": {
+        "test": "The commutator and anticommutator equations hold for a singular block as well. When the trace of a positive block is zero its off-diagonal entry is zero.",
+        "errata": []
+      },
+      "c009": {
+        "test": "The two separate inequalities use |w|²≤ad and 2√(bc)≤b+c. When u=1/2 and b=0 the Bell endpoint has a zero second block and reaches four.",
+        "errata": []
+      },
+      "c010": {
+        "test": "For a positive eigenvalue sum the SLD entry is twice the tangent entry divided by that sum. In particular a mixed pair is determined. The kernel–kernel equations impose only a zero tangent there.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c011": {
+        "test": "On the even parity block the two generators agree. On the odd block they are negatives. The two diagonal contractions add and the cross contraction subtracts the odd contribution.",
+        "errata": []
+      },
+      "c012": {
+        "test": "For equal directions the conjugate products are squared moduli. With one occupied level only the phase component of the corresponding velocity is subtracted.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 3–6, Eqs. (4)–(11) and (14)–(21)": [
+        "c002"
+      ],
+      "p. 6, Eqs. (21)–(22) and conclusion on p. 9": [
+        "c003"
+      ],
+      "pp. 7–8, Eqs. (31) and (34)–(39)": [
+        "c004"
+      ],
+      "p. 4, Eqs. (11)–(12)": [
+        "c005"
+      ],
+      "pp. 4–5, after (13) and in (14)–(15)": [
+        "c006"
+      ],
+      "p. 6, Eqs. (23)–(25)": [
+        "c007"
+      ],
+      "pp. 6–7, Eqs. (26)–(28)": [
+        "c008"
+      ],
+      "p. 7, Eqs. (29)–(30)": [
+        "c009"
+      ],
+      "pp. 7–8, Eqs. (32)–(36)": [
+        "c010"
+      ],
+      "p. 9, Eqs. (42)–(44)": [
+        "c011"
+      ],
+      "p. 9, Eqs. (40)–(41)": [
+        "c012"
+      ]
+    },
+    "assertions": {
+      "c002": {
+        "math": "pp. 3–6, Eqs. (4)–(11) and (14)–(21) — The authors expand the compressed square root in (5)–(8) to obtain the first and second trace coefficients and the vanishing of the first."
+      },
+      "c003": {
+        "math": "p. 6, Eqs. (21)–(22) and conclusion on p. 9 — Equation (21) extends proportionality to non-full-rank density operators. The proof differentiates a fixed list of support terms."
+      },
+      "c004": {
+        "math": "pp. 7–8, Eqs. (31) and (34)–(39) — Equations (34)–(39) express the SLD trace as the sum of real eigenvalue and eigenvector terms."
+      },
+      "c005": {
+        "math": "p. 4, Eqs. (11)–(12) — The left side of (12) labels the weighted expression as a raw derivative."
+      },
+      "c006": {
+        "math": "pp. 4–5, after (13) and in (14)–(15) — The text following (13) suppresses mixed blocks in raw derivatives."
+      },
+      "c007": {
+        "math": "p. 6, Eqs. (23)–(25) — The authors give the X-state spectrum and eigenvectors in (24)–(25) and infer support dimension three."
+      },
+      "c008": {
+        "math": "pp. 6–7, Eqs. (26)–(28) — The single local Z phase gives the sum of the two block contributions in (28)."
+      },
+      "c009": {
+        "math": "p. 7, Eqs. (29)–(30) — Equations (29)–(30) bound the phase information by 8 times the sum of the two coherence magnitudes, then give maximum four."
+      },
+      "c010": {
+        "math": "pp. 7–8, Eqs. (32)–(36) — The spectral equation (32) fixes each entry on the support. Equation (33) extends its freedom to every other block."
+      },
+      "c011": {
+        "math": "p. 9, Eqs. (42)–(44) — For the two commuting local Z generators, (44) has equal diagonal entries and a signed difference off the diagonal."
+      },
+      "c012": {
+        "math": "p. 9, Eqs. (40)–(41) — Equations (40) and (41) give the diagonal and the pure-state specialization."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004",
+    "e005"
+  ],
+  "scope_revision": {
+    "previous_commit": "6fbb4b58efa55337ae7a74ac532ac6f2e47cf967",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c006",
+      "c007",
+      "c008",
+      "c009",
+      "c010",
+      "c011",
+      "c012"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C06-FidSuscQFI14-score.json",
+    "withdrawn_claims": {
+      "c001": {
+        "kind": "prior_result",
+        "locator": "pp. 1–2, Eqs. (1)–(3)",
+        "reason": "Equation (1) is the background Cramér–Rao bound, and the definitions of root fidelity and susceptibility are used by the paper. The new scalar relation is in (21)."
+      }
+    },
+    "locator": "pp. 2–9, Eqs. (4)–(44)",
+    "disposition": "checked the actual square-root limit, separated the fixed-rank conclusion from rank changes, proved the spectral SLD formula and X-state results, and retained all earlier findings",
+    "reason": "The first section introduces classical estimation background. The new scalar proof starts with (4) and the multiparameter result starts at (31). The support expansion in (10) assumes a spectral frame of fixed size in differentiating. The broad conclusion about arbitrary density matrices needs this qualification. The old X-state and multiparameter obligations have source equations. The three historical counterexamples stay recorded independently of the positive proofs."
+  },
+  "library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc"
+}

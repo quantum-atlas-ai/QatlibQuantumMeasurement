@@ -9,100 +9,92 @@
   "cite_key": "FidSuscQFI14",
   "claims": [
     {
-      "aspects": [
-        "math"
-      ],
-      "id": "c001",
-      "locator": "PDF p. 2, Eqs. (1)–(3)",
-      "statement": "Define root fidelity and its quadratic susceptibility along the scalar family. Relate the SLD Fisher information to the locally unbiased Cramér–Rao bound under the applicable statistical hypotheses."
-    },
-    {
-      "aspects": [
-        "math"
-      ],
       "id": "c002",
-      "locator": "PDF pp. 3–6, Eqs. (4)–(21)",
-      "statement": "For the expansion around a trace-one base density operator, determine the linear and quadratic coefficients of the root fidelity through the compressed positive square root and its Sylvester equations."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "pp. 3–6, Eqs. (4)–(11) and (14)–(21)",
+      "statement": "Expanding the positive square root of the compressed matrix determines the first- and second-order coefficients through two Sylvester equations. The first trace coefficient of root fidelity vanishes."
+    },
+    {
       "id": "c003",
-      "locator": "PDF p. 6, Eqs. (21)–(22)",
-      "statement": "Identify the resulting fixed-rank scalar fidelity susceptibility with one quarter of the SLD quantum Fisher information under the density-family regularity used in the derivation."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "p. 6, Eqs. (21)–(22) and conclusion on p. 9",
+      "statement": "Root-fidelity susceptibility is claimed to equal one quarter of the SLD Fisher information also for non-full-rank density operators."
+    },
+    {
       "id": "c004",
-      "locator": "PDF pp. 7–8, Eqs. (31), (34)–(39)",
-      "statement": "Derive the classical eigenvalue term and quantum eigenvector terms of the symmetric real multiparameter SLD Fisher matrix, including the terms from changes of support coordinates."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "pp. 7–8, Eqs. (31) and (34)–(39)",
+      "statement": "In a differentiable spectral frame the real symmetric Fisher matrix is the sum of a classical eigenvalue term and a quantum term involving the eigenvector derivatives on the support."
+    },
+    {
       "id": "c005",
-      "locator": "PDF p. 4, Eqs. (11)–(12)",
-      "statement": "Identify the matrix entries printed in Eq. (12) using the base eigenbasis and distinguish the derivative entries from the entries of the base-square-root sandwich."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "p. 4, Eqs. (11)–(12)",
+      "statement": "The printed equation (12) gives the unsandwiched first derivative with the square-root weights of the compressed matrix."
+    },
+    {
       "id": "c006",
-      "locator": "PDF pp. 4–5, Eq. (13) and the subsequent text, Eqs. (14)–(15)",
-      "statement": "Determine which support blocks can be nonzero for the raw first and second derivatives and their sandwiched versions in the fidelity expansion."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "pp. 4–5, after (13) and in (14)–(15)",
+      "statement": "The text says the raw derivatives have vanishing mixed support and kernel blocks."
+    },
+    {
       "id": "c007",
-      "locator": "PDF p. 6, Eqs. (23)–(25)",
-      "statement": "Verify the eigenvalues and indicated eigenvectors for the trace-one nonnegative two-qubit X-state subfamily used in the rank-three example."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "p. 6, Eqs. (23)–(25)",
+      "statement": "For the X-state with z=√(bc) the four eigenvalues are b+c, zero and the two roots in (24), with eigenvectors as in (25) when the displayed ratios exist. The authors state that the support has dimension three."
+    },
+    {
       "id": "c008",
-      "locator": "PDF pp. 6–7, Eqs. (26)–(28)",
-      "statement": "For the source X-state subfamily and the indicated local Z generator, compute the SLD Fisher information and infer the corresponding fidelity susceptibility."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "pp. 6–7, Eqs. (26)–(28)",
+      "statement": "For the first local Z generator, the X-state Fisher information is 16(|w|²/(a+d)+bc/(b+c))."
+    },
+    {
       "id": "c009",
-      "locator": "PDF p. 7, Eqs. (29)–(30), and p. 6, Eq. (21)",
-      "statement": "Check the printed quantum Fisher information bound F ≤ 8(|w| + √(bc)) for X states, its stated equality conditions and the Bell-state endpoint. A susceptibility bound also requires the hypotheses of Eq. (21)."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "p. 7, Eqs. (29)–(30)",
+      "statement": "The Fisher information of the X-state is at most 8(|w|+√(bc)), attained for a=d=|w| and b=c. Its global maximum is four, achieved by a Bell state."
+    },
+    {
       "id": "c010",
-      "locator": "PDF p. 7, Eq. (32), and p. 8, Eqs. (33)–(36)",
-      "statement": "Solve the spectral SLD equation on each entry with positive sum of the two eigenvalues, and identify the unconstrained kernel–kernel block."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "pp. 7–8, Eqs. (32)–(36)",
+      "statement": "Equation (33) fixes the support entries of the SLD and declares the other entries arbitrary, without changing the Fisher matrix."
+    },
+    {
       "id": "c011",
-      "locator": "PDF p. 9, Eqs. (42)–(44)",
-      "statement": "Compute the displayed two-parameter X-state Fisher matrix for the stated pair of local phase generators."
-    },
-    {
       "aspects": [
         "math"
       ],
+      "locator": "p. 9, Eqs. (42)–(44)",
+      "statement": "With two local Z phases the diagonal entries have the value in (28) and the off-diagonal entries have a minus sign on bc/(b+c)."
+    },
+    {
       "id": "c012",
-      "locator": "PDF p. 9, Eqs. (40)–(41)",
-      "statement": "Recover the scalar diagonal Fisher term and the pure-state multiparameter Fisher form as the named specializations of the Fisher matrix."
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 9, Eqs. (40)–(41)",
+      "statement": "The diagonal of the matrix formula recovers scalar information. The rank-one specialization yields four times the real derivative inner product with the phase contribution subtracted."
     }
   ],
   "doi": "10.1016/j.physa.2014.05.028",
@@ -215,6 +207,61 @@
         "locator": "PDF p. 7, Eq. (32), and p. 8, Eq. (33) compared with Eqs. (34)–(36)"
       },
       "summary": "The sentence after Eq. (33) permits arbitrary mixed support–kernel SLD entries, which Eq. (32) already determines."
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The general proportionality in (21) needs a restriction at a change of rank. The calculation differentiates a fixed list of support populations in (10).",
+      "source": {
+        "locator": "p. 6 after Eq. (22), and the conclusion on p. 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1401.3154v1#page=6",
+          "https://arxiv.org/pdf/1612.04581v2#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The smooth family diag(sin²t,cos²t) has a zero tangent and zero pointwise SLD information at t=0, while 2(1−root fidelity)/t² tends to one. This is the example in arXiv:1612.04581v2. A fixed-rank path retains the proportionality."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.rank_change_exception",
+          "file": "QatlibQuantumMeasurement/Papers/FidSuscQFI14/Susceptibility.lean"
+        }
+      ]
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "The X-state family need not have rank three even if all four diagonal entries are strictly positive.",
+      "source": {
+        "locator": "p. 6, sentence after (24)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1401.3154v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Set a=b=c=d=w=z=1/4. The normalized matrix is a Gram product of a four by two matrix and its adjoint, so its rank is at most two. The eigenvalue formulas remain valid."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.rank_drop",
+          "file": "QatlibQuantumMeasurement/Papers/FidSuscQFI14/XState.lean"
+        }
+      ]
     }
   ],
   "id": "FidSuscQFI14",
@@ -421,104 +468,442 @@
     "url": "https://arxiv.org/pdf/1401.3154v1",
     "version": "v1"
   },
-  "summary": "This paper studies how the fidelity susceptibility of a finite-dimensional density operator relates to the symmetric-logarithmic-derivative quantum Fisher information when the density operator may be rank deficient. Expanding the Uhlmann fidelity to second order in the parameter shift, the authors solve the square-root equation on the support of the base state, show that the linear term vanishes, and prove chi_f = F/4 for arbitrary rank, including the full-rank case. They then derive the multiparameter quantum Fisher information matrix as a sum of a classical eigenvalue term and a quantum eigenvector term supported on the density operator's support, note its real symmetry, and recover the single-parameter QFI and the pure-state formula as special cases. Applications to rank-three two-qubit X states give closed-form QFI, the bound F <= 8(|w| + sqrt(bc)) with Bell-state equality, and a two-parameter QFIM.",
-  "supplemental_results": [],
+  "summary": "The positive square-root limit gives susceptibility equal to one quarter of SLD information for a smooth fixed-rank spectral frame. Opening eigenvalues can change that limit. The X-state spectra, phase information and its maximum are checked separately from the rank assertion and three earlier derivative findings.",
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The printed weighted derivative disagrees with the derivative of a rank-two qutrit family.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The rotating example has the specified trigonometric entries.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "The derivative of the rotating qutrit includes a mixed block.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "The rotated density is physical and of rank two.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "The rotating family has the diagonal rank-two base state at zero.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "The derivative at the singular state has a nonzero support–kernel entry.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "A Hermitian SLD exists for the rotating example.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "The mixed SLD entry in the example is forced to be two.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s009",
+      "statement": "Both square-root factors annihilate the zero-population column and row.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s010",
+      "statement": "The support rotation in the qutrit example is unitary.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s011",
+      "statement": "The first unweighted derivative entry at the origin equals one.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s012",
+      "statement": "The diagonal example has constant density derivative.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s013",
+      "statement": "The diagonal family is positive with trace one in its domain.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s014",
+      "statement": "The diagonal family has rank two in the open interval.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s015",
+      "statement": "The sandwiched derivative entry equals one half.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5 and 8, (12)–(15) and (33)",
+        "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+      }
+    },
+    {
+      "id": "s016",
+      "statement": "The general proportionality in (21) needs a restriction at a change of rank. The calculation differentiates a fixed list of support populations in (10).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 6 after Eq. (22), and the conclusion on p. 9",
+        "note": "Counterexample e004 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s017",
+      "statement": "When initially zero eigenvalues have second-order coefficients qᵢ, their sum must be added to one quarter of the spectral information.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 6, (21) and arXiv:1612.04581v2, Theorem 1",
+        "note": "Separate correction in a differentiable spectral frame. It is not proof of the unrestricted claim."
+      }
+    },
+    {
+      "id": "s018",
+      "statement": "The X-state family need not have rank three even if all four diagonal entries are strictly positive.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 6, sentence after (24)",
+        "note": "Counterexample e005 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
   "theorem_bindings": [
     {
       "claims": [
         "c002"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.base_density_sqrt"
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.base_density_sqrt",
+      "note": "The concrete rank-two qutrit base has the expected positive square root."
     },
     {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.printed_derivative_counterexample",
+      "supplemental": "s001",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_entries",
+      "supplemental": "s002",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_hasDerivAt",
+      "supplemental": "s003",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_physical",
+      "supplemental": "s004",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_zero",
+      "supplemental": "s005",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_derivative_crosses_support",
+      "supplemental": "s006",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_sld_exists",
+      "supplemental": "s007",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_sld_support_entry",
+      "supplemental": "s008",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.sqrt_sandwich_supported",
+      "supplemental": "s009",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.support_rotation_adjoint_mul",
+      "supplemental": "s010",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_deriv_zero_zero",
+      "supplemental": "s011",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_hasDerivAt",
+      "supplemental": "s012",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_physical",
+      "supplemental": "s013",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_rank",
+      "supplemental": "s014",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.weighted_diagonal_entry",
+      "supplemental": "s015",
+      "note": "Part of the historical witnesses for the derivative and SLD findings. Excluded from the positive grades."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.sqrt_base",
       "claims": [
-        "c005"
+        "c002"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.printed_derivative_counterexample"
+      "note": "Computes the positive CFC square root in an arbitrary finite base eigenbasis."
     },
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.root_entry",
       "claims": [
-        "c006"
+        "c002"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_entries"
+      "note": "Proves the first difference-quotient limit on every positive row of the actual compressed root."
     },
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.trace_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Computes the second-order trace loss assuming the specified limits of the kernel weights."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fixed_rank",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the two trace limits from a fixed-rank spectral frame with the given first variation and an SLD. The kernel may rotate."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.trace_eq",
+      "claims": [
+        "c004"
+      ],
+      "note": "The symmetrized trace of any two actual SLD solutions equals the full spectral information sum."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.decomposition",
+      "claims": [
+        "c004"
+      ],
+      "note": "Splits the spectral sum into the classical term (38) and the two contributions in (39)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.spectrum",
+      "claims": [
+        "c007"
+      ],
+      "note": "Proves the eigenvalue factorizations of both blocks, including repeated roots."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.outer_vectors",
+      "claims": [
+        "c007"
+      ],
+      "note": "Both signs of the discriminant yield the specified eigenvectors with their normalization when w≠0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.inner_vector",
+      "claims": [
+        "c007"
+      ],
+      "note": "Checks the eigenvector for b+c and its normalization when c>0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.solves",
+      "claims": [
+        "c008"
+      ],
+      "note": "Solves the exact SLD equation in each two-dimensional parity block."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.upper",
+      "claims": [
+        "c009"
+      ],
+      "note": "Derives (29) and the absolute upper bound using the positive minors and unit trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.maximum",
+      "claims": [
+        "c009"
+      ],
+      "note": "Shows saturation along the stated equality family, including the Bell endpoint."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.entries",
       "claims": [
         "c010"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_hasDerivAt"
+      "note": "Proves the exact entrywise equivalence for all solutions of (32)."
     },
     {
-      "claims": [
-        "c006"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_physical"
-    },
-    {
-      "claims": [
-        "c006"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_zero"
-    },
-    {
-      "claims": [
-        "c006"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_derivative_crosses_support"
-    },
-    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.canonical",
       "claims": [
         "c010"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_sld_exists"
+      "note": "Exhibits a solution with zero entries on the kernel–kernel block when the tangent vanishes there."
     },
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.two_phases",
       "claims": [
-        "c010"
+        "c008",
+        "c011"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_sld_support_entry"
+      "note": "Computes the two diagonal and mixed SLD traces, in particular the single-parameter information (28)."
     },
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.diagonal_term",
       "claims": [
-        "c006"
+        "c012"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.sqrt_sandwich_supported"
+      "note": "The expression reduces to the scalar sum in (40)."
     },
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.pure_term",
       "claims": [
-        "c006"
+        "c012"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.support_rotation_adjoint_mul"
+      "note": "The single occupied label gives the phase-subtracted real inner product of (41)."
     },
     {
-      "claims": [
-        "c005"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_deriv_zero_zero"
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.rank_change_exception",
+      "claims": [],
+      "supplemental": "s016",
+      "note": "Counterexample e004 to the printed assertion. It supplies no positive proof coverage."
     },
     {
-      "claims": [
-        "c005"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_hasDerivAt"
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.spectral_loss",
+      "claims": [],
+      "supplemental": "s017",
+      "note": "Separate correction in a differentiable spectral frame. It is not proof of the unrestricted claim."
     },
     {
-      "claims": [
-        "c005"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_physical"
-    },
-    {
-      "claims": [
-        "c005"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_rank"
-    },
-    {
-      "claims": [
-        "c005"
-      ],
-      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.weighted_diagonal_entry"
+      "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.rank_drop",
+      "claims": [],
+      "supplemental": "s018",
+      "note": "Counterexample e005 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "title": "Fidelity susceptibility and quantum Fisher information for density operators with arbitrary ranks",
@@ -526,106 +911,116 @@
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Formalize the fixed-rank fidelity-susceptibility/QFI proportionality and the support-restricted multiparameter QFI matrix decomposition.",
-      "boundary": "Counterexamples concern two rank-two qutrits, the positive base root and a forced SLD entry. Fixed-rank χ=F/4, X states and the general matrix decomposition remain open.",
+      "target": "The compressed positive square root, its susceptibility, the spectral SLD Fisher matrix and the local phase information of the X states.",
+      "boundary": "For a differentiable spectral frame in the base eigenbasis, the first derivative of the compressed root and the scalar second-order trace limit are derived by inverting nonsingular shifted matrices. The fixed-rank conclusion uses locally vanishing kernel populations. Rank changes can add a term. Multiparameter formulas assume the spectral tangent coordinates and their skew-Hermitian connection. The normalized X-state eigenvectors use the nonzero denominators of (25). Three printed intermediate claims and the universal rank-three statement fail as recorded.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.base_density_sqrt",
-          "coverage": "partial_support",
-          "note": "The positive matrix square root of the rank-two base state, computed in its fixed basis. F03.25–47 (4–7), F04.03–11 (8–9), F05.23–60 (16–20), F06.03–06 (21). Prove both Sylvester equations on the compressed support, control the remainder and trace terms. Equation 21 is on p. 6, outside the registered pp. 3–5."
+          "coverage": "restricted",
+          "note": "The concrete rank-two qutrit base has the expected positive square root."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.printed_derivative_counterexample",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.canonical",
           "coverage": "partial_support",
-          "note": "At that same point the printed expression gives one half, so Eq. (12) fails. F04.39–45 (11–12). Preserve e001. Only the diagonal witness and its sandwich are proved. A repaired general matrix identity remains open."
+          "note": "Exhibits a solution with zero entries on the kernel–kernel block when the tangent vanishes there."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_entries",
-          "coverage": "partial_support",
-          "note": "Entry expansion of the conjugated density matrix. F04.46–50 (13), F05.03–18 (14–15). Preserve e002. The example falsifies the raw first-derivative assertion. It supplies no general second-derivative classification."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.decomposition",
+          "coverage": "full",
+          "note": "Splits the spectral sum into the classical term (38) and the two contributions in (39)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_hasDerivAt",
-          "coverage": "partial_support",
-          "note": "Differentiating the full complex matrix path along a real parameter gives the tangent. F07.47–52 (31–32), F08.03–33 (33–36). Preserve e003. Prove the general positive-sum entry formula, then separate kernel–kernel freedom from constrained mixed entries. Equation 32 starts on p. 7."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.diagonal_term",
+          "coverage": "full",
+          "note": "The expression reduces to the scalar sum in (40)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_physical",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.entries",
           "coverage": "partial_support",
-          "note": "The moving-support family is a rank-two density matrix at every parameter. F04.46–50 (13), F05.03–18 (14–15). Preserve e002. The example falsifies the raw first-derivative assertion. It supplies no general second-derivative classification."
+          "note": "Proves the exact entrywise equivalence for all solutions of (32)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_density_zero",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fixed_rank",
           "coverage": "partial_support",
-          "note": "The rotating and varying families share the same base state. F04.46–50 (13), F05.03–18 (14–15). Preserve e002. The example falsifies the raw first-derivative assertion. It supplies no general second-derivative classification."
+          "note": "Proves the two trace limits from a fixed-rank spectral frame with the given first variation and an SLD. The kernel may rotate."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_derivative_crosses_support",
-          "coverage": "partial_support",
-          "note": "The derivative connects the base support to its kernel, whose basis index is two. F04.46–50 (13), F05.03–18 (14–15). Preserve e002. The example falsifies the raw first-derivative assertion. It supplies no general second-derivative classification."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.pure_term",
+          "coverage": "full",
+          "note": "The single occupied label gives the phase-subtracted real inner product of (41)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_sld_exists",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.root_entry",
           "coverage": "partial_support",
-          "note": "The rotating tangent admits an actual Hermitian symmetric logarithmic derivative. F07.47–52 (31–32), F08.03–33 (33–36). Preserve e003. Prove the general positive-sum entry formula, then separate kernel–kernel freedom from constrained mixed entries. Equation 32 starts on p. 7."
+          "note": "Proves the first difference-quotient limit on every positive row of the actual compressed root."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.rotating_sld_support_entry",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.sqrt_base",
           "coverage": "partial_support",
-          "note": "The symmetric logarithmic derivative on the rotating support has a fixed mixed entry. F07.47–52 (31–32), F08.03–33 (33–36). Preserve e003. Prove the general positive-sum entry formula, then separate kernel–kernel freedom from constrained mixed entries. Equation 32 starts on p. 7."
+          "note": "Computes the positive CFC square root in an arbitrary finite base eigenbasis."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.sqrt_sandwich_supported",
-          "coverage": "partial_support",
-          "note": "Both matrix factors in the square-root sandwich remove entries involving the base kernel. F04.46–50 (13), F05.03–18 (14–15). Preserve e002. The example falsifies the raw first-derivative assertion. It supplies no general second-derivative classification."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.trace_eq",
+          "coverage": "full",
+          "note": "The symmetrized trace of any two actual SLD solutions equals the full spectral information sum."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.support_rotation_adjoint_mul",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.trace_limit",
           "coverage": "partial_support",
-          "note": "The rotation columns are orthonormal. F04.46–50 (13), F05.03–18 (14–15). Preserve e002. The example falsifies the raw first-derivative assertion. It supplies no general second-derivative classification."
+          "note": "Computes the second-order trace loss assuming the specified limits of the kernel weights."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_deriv_zero_zero",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.inner_vector",
           "coverage": "partial_support",
-          "note": "The true derivative of the first diagonal entry is one at the base point. F04.39–45 (11–12). Preserve e001. Only the diagonal witness and its sandwich are proved. A repaired general matrix identity remains open."
+          "note": "Checks the eigenvector for b+c and its normalization when c>0."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_hasDerivAt",
-          "coverage": "partial_support",
-          "note": "The actual matrix derivative along the diagonal density path. F04.39–45 (11–12). Preserve e001. Only the diagonal witness and its sandwich are proved. A repaired general matrix identity remains open."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.maximum",
+          "coverage": "full",
+          "note": "Shows saturation along the stated equality family, including the Bell endpoint."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_physical",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.outer_vectors",
           "coverage": "partial_support",
-          "note": "The diagonal path consists of trace-one positive matrices in an open neighborhood. F04.39–45 (11–12). Preserve e001. Only the diagonal witness and its sandwich are proved. A repaired general matrix identity remains open."
+          "note": "Both signs of the discriminant yield the specified eigenvectors with their normalization when w≠0."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.varying_density_rank",
-          "coverage": "partial_support",
-          "note": "The two positive weights of the diagonal example give rank two. F04.39–45 (11–12). Preserve e001. Only the diagonal witness and its sandwich are proved. A repaired general matrix identity remains open."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.solves",
+          "coverage": "full",
+          "note": "Solves the exact SLD equation in each two-dimensional parity block."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.weighted_diagonal_entry",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.spectrum",
           "coverage": "partial_support",
-          "note": "The entry from Eq. (12) is the weighted entry of the true square-root sandwich in this example. F04.39–45 (11–12). Preserve e001. Only the diagonal witness and its sandwich are proved. A repaired general matrix identity remains open."
+          "note": "Proves the eigenvalue factorizations of both blocks, including repeated roots."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.two_phases",
+          "coverage": "full",
+          "note": "Computes the two diagonal and mixed SLD traces, in particular the single-parameter information (28)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState.upper",
+          "coverage": "full",
+          "note": "Derives (29) and the absolute upper bound using the positive minors and unit trace."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "Taylor coefficients in displacement and the metrological variance inequality give no asymptotic algorithmic or estimator rate (pp. 2–6)."
+      "reason": "The susceptibility is a local derivative, not an estimator rate. The classical estimation bound is cited background on pp. 1–2."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "Local Z phase generators parametrize states. No circuit implementation or synthesis theorem is stated (pp. 6–9)."
+      "reason": "The commuting Z generators in (26) and (42) specify parameter imprinting. No gate construction theorem is asserted."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The example bounds Fisher information. It supplies no query, sample or gate-count theorem (pp. 2, 7)."
+      "reason": "The paper evaluates Fisher information, including a local generator maximum, without a new measurement budget or sample-complexity theorem."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "6fbb4b58efa55337ae7a74ac532ac6f2e47cf967"
+    "library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc",
+    "status": "reviewed"
   }
 }

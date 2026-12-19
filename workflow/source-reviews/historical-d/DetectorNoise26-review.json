@@ -1,0 +1,153 @@
+{
+  "paper_id": "DetectorNoise26",
+  "source_sha256": "3a3863b22f5c154f820a966028e9a61e9714b43b1bc1eaa4e523e9192284b255",
+  "dimensions": {
+    "math": {
+      "target": "Depolarizing readout, the suppressed information blocks and radial infidelity in the qubit comparison.",
+      "boundary": "The Born identity is for a normalized state, including singular inputs. The rank-one calculation permits arbitrary finite lists of directions, traces and ideal weights with the stated normalization. The diagonal qubit comparison concerns coaxial states. The printed mixed coefficient fails. A statement about all mixed-state estimators requires additional control of the estimation loss at a boundary.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depolEffect": {
+              "coverage": "full",
+              "note": "Moves depolarization through the Born trace for a normalized input."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.noisyEffect_floor": {
+              "coverage": "full",
+              "note": "The measured probability is at least τp/2ⁿ."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.suppression": {
+              "coverage": "partial_support",
+              "note": "Derives the uniform bound on every component of the normalized Fisher blocks from the calibrated rank-one model."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.no_amplification": {
+              "coverage": "partial_support",
+              "note": "Establishes the limit along arbitrary sequences of measurement designs when a participating eigenvalue tends to zero."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.pure_loss": {
+              "coverage": "restricted",
+              "note": "Proves (A8) exactly for pure targets."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.boundary_limit": {
+              "coverage": "restricted",
+              "note": "The scaled loss converges to half the displacement coefficient even if the target itself approaches purity at a faster rate."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Failure of Fisher amplification under fixed nonzero noise, and comparison of the local mixed and boundary orders.",
+      "boundary": "The information per copy has a uniform entry bound proportional to √(λᵢλⱼ). It tends to zero when a corresponding eigenvalue vanishes, independently of the changing setting. The coaxial loss has the stated orders at inverse-square-root displacements. These are pathwise limits. The Haar-averaged loss of a general adaptive mixed-state estimator does not follow from entrywise convergence alone.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.no_amplification": {
+              "coverage": "restricted",
+              "note": "Establishes the limit along arbitrary sequences of measurement designs when a participating eigenvalue tends to zero."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorNoise26.boundary_limit": {
+              "coverage": "partial_support",
+              "note": "The scaled loss converges to half the displacement coefficient even if the target itself approaches purity at a faster rate."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The detector channel is a map on states or effects. The choice of adaptive setting does not include a gate-count or compilation theorem."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The readout estimates are asymptotic and indexed by the copy count. No copy budget guaranteeing a specified accuracy is given. The ideal operator count on p. 13 is from [9]."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For a unit-trace state and effect of trace τ the noisy weight is the ideal weight times 1−p plus pτ/d. At zero ideal overlap the floor is attained. For a zero effect both terms vanish.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Each term has a factor τ² divided by a probability at least pτ/d. Summing with total trace d bounds each normalized entry by 4d²√(λᵢλⱼ)/p. This proof is uniform in the directions. On p. 12 the authors explicitly exclude the small singular values from the inverse-information loss formula (B1). A separate risk argument is therefore needed.",
+        "errata": []
+      },
+      "c003": {
+        "test": "For a fixed mixed radius t, rationalizing (A2) gives the quadratic coefficient 1/(4(1−t²)). At t=3/5 it is 25/64. On the pure boundary the loss is exactly half the inward displacement. The mixed coefficient error leaves the power of N unchanged.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§II C, (5), §IV, (21)–(22), Appendix B, (B25)–(B30)": [
+        "c001"
+      ],
+      "§§III C–IV, pp. 6–7, Eqs. (16)–(22) and Appendix B, pp. 11–13, Eqs. (B12)–(B30)": [
+        "c002"
+      ],
+      "Appendix A, p. 10, Eqs. (A2)–(A9)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II C, (5), §IV, (21)–(22), Appendix B, (B25)–(B30) — Equations (21)–(22) and (B25)–(B30) use the trace contribution in the outcome probability as a uniform floor."
+      },
+      "c002": {
+        "math": "§§III C–IV, pp. 6–7, Eqs. (16)–(22) and Appendix B, pp. 11–13, Eqs. (B12)–(B30) — Section IV states that the reciprocal probability cannot restore the suppressed blocks in (B28), even with small effect weights.",
+        "asymptotic": "§§III C–IV, pp. 6–7, Eqs. (16)–(22) and Appendix B, pp. 11–13, Eqs. (B12)–(B30) — The authors infer loss of the 1/N mean-infidelity scaling under calibrated nonzero readout noise, even for changing adaptive settings."
+      },
+      "c003": {
+        "math": "Appendix A, p. 10, Eqs. (A2)–(A9) — Appendix A claims the explicit mixed coefficient in (A6) and the pure loss in (A8).",
+        "asymptotic": "Appendix A, p. 10, Eqs. (A2)–(A9) — For radial errors of order 1/√N the authors obtain the two decay orders in (A9)."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "7e4947100d5af260d437e11dcca7158cd60c0d27",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 3–7 §§II C–IV, pp. 10–13 Appendices A–B, §§V–VI and Appendices C–D",
+    "disposition": "proved uniform suppression in the stated normalized Fisher blocks and both local radial scales, separated the inferred estimator risk from the numerical validation",
+    "reason": "The authors explicitly assert loss of the asymptotic advantage at fixed nonzero noise. They derive a probability floor and an argument using the entries in (B28). The fitted exponents and transient effects are empirical. The ideal count (B24) is credited to [9]. A fixed risk-to-sample threshold is not asserted. Appendix A gives its own analytical radial calculation.",
+    "added_from_source": {
+      "c003": "The asymptotic calculation in Appendix A."
+    }
+  },
+  "library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc"
+}
