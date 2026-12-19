@@ -87,7 +87,11 @@ public import QatlibQuantumMeasurement.Papers.CSQST10.OffTangent
 public import QatlibQuantumMeasurement.Papers.CSQST10.ProjectedSampling
 public import QatlibQuantumMeasurement.Papers.CSQST10.SupportProbability
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing
+public import QatlibQuantumMeasurement.Papers.CVCompSens11.Certificate
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CertificationAndTruncation
+public import QatlibQuantumMeasurement.Papers.CVCompSens11.Deviations
+public import QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere
+public import QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum
 public import QatlibQuantumMeasurement.Papers.CVShadow22.CVClassicalShadow
 public import QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries
 public import QatlibQuantumMeasurement.Papers.CavityWeak17.AdjacentRecovery
