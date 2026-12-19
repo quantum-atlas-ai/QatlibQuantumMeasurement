@@ -1279,14 +1279,19 @@
       "Jussi Schultz"
     ],
     "cited_by": [],
-    "claims": 3,
+    "claims": 8,
     "file": "metadata/papers/DispPhoton09.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.DispPhoton09.Angular",
       "QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton",
-      "QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction"
+      "QatlibQuantumMeasurement.Papers.DispPhoton09.Generating",
+      "QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction",
+      "QatlibQuantumMeasurement.Papers.DispPhoton09.Origin",
+      "QatlibQuantumMeasurement.Papers.DispPhoton09.PhaseSpace",
+      "QatlibQuantumMeasurement.Papers.DispPhoton09.SingleDistribution"
     ],
-    "supplemental_results": 0,
-    "theorems": 33,
+    "supplemental_results": 7,
+    "theorems": 46,
     "title": "Density matrix reconstruction from displaced photon number distributions",
     "year": "2009"
   },

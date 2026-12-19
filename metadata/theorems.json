@@ -28285,7 +28285,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "DispPhoton09"
       }
@@ -28301,7 +28301,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c007"
         ],
         "paper_id": "DispPhoton09"
       }
@@ -28325,6 +28325,69 @@
     "statement": "theorem binom_toeplitz_formal_inverse : ∀ {l : ℕ},\n  1 ≤ l →\n    QatlibQuantumMeasurement.Papers.DispPhoton09.infMul\n          (QatlibQuantumMeasurement.Papers.DispPhoton09.infToeplitz\n            (QatlibQuantumMeasurement.Papers.DispPhoton09.aBinom l))\n          (QatlibQuantumMeasurement.Papers.DispPhoton09.infToeplitz\n            (QatlibQuantumMeasurement.Papers.DispPhoton09.bBinom l)) =\n        QatlibQuantumMeasurement.Papers.DispPhoton09.infId ∧\n      QatlibQuantumMeasurement.Papers.DispPhoton09.infMul\n          (QatlibQuantumMeasurement.Papers.DispPhoton09.infToeplitz\n            (QatlibQuantumMeasurement.Papers.DispPhoton09.bBinom l))\n          (QatlibQuantumMeasurement.Papers.DispPhoton09.infToeplitz\n            (QatlibQuantumMeasurement.Papers.DispPhoton09.aBinom l)) =\n        QatlibQuantumMeasurement.Papers.DispPhoton09.infId",
     "statement_sha256": "8f979e66ea90baab98d7c17e9479bce386f6eeffbb4ac2712db5f7b58d0009e1"
   },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.characteristic_nonzero": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/PhaseSpace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.PhaseSpace",
+    "note": "The finite trace is nonzero almost everywhere for every generator\nof trace one. The almost-everywhere criterion [2] then applies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem characteristic_nonzero : ∀ {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ),\n  K.trace = 1 → ∀ᵐ (z : ℂ), QatlibQuantumMeasurement.Papers.DispPhoton09.characteristic K z ≠ 0",
+    "statement_sha256": "8ee210cc776d3f5ff70846f3a66a751093e2076e63918accbeab0865cb502c97"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.circle_zeros": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/PhaseSpace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.PhaseSpace",
+    "note": "The zero set of the first excited diagonal entry contains the\nwhole unit circle, contrary to the finite-point argument on page 3.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem circle_zeros : ∀ (z : ℂ), Complex.normSq z = 1 → QatlibQuantumMeasurement.Papers.DispPhoton09.factor 1 1 z = 0",
+    "statement_sha256": "e0301bbb8022045fcaff208598a4fe0a85de847673d5788906ab06926c9e4837"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.diagonal_integral": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/Angular.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.Angular",
+    "note": "The actual Haar integral selects precisely the l-th diagonal.\nThe period can in particular be taken to be 2π.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem diagonal_integral : ∀ {T : ℝ} [inst : Fact (0 < T)] (c : ℕ × ℕ → ℂ),\n  (Summable fun a => ‖c a‖) →\n    ∀ (l : ℕ), fourierCoeff (QatlibQuantumMeasurement.Papers.DispPhoton09.angular c) (-↑l) = ∑' (n : ℕ), c (n, n + l)",
+    "statement_sha256": "d5f981a302072d08f0c6bf161e698ab303ddddfbfd4a96d8f79f88a29d786ae6"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.event_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/PhaseSpace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.PhaseSpace",
+    "note": "Pointwise approximation on events on page 3. T is the trace-class\nnormed space. The dual event effect is a bounded trace functional.\nTrace-norm convergence is the input cited in the paper.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem event_limit : ∀ {T : Type u_1} [inst : NormedAddCommGroup T] [inst_1 : NormedSpace ℂ T] (K : T) (P : ℕ → T),\n  Filter.Tendsto P Filter.atTop (nhds K) →\n    ∀ (E : T →L[ℂ] ℂ),\n      ‖E‖ ≤ 1 →\n        ∀ (p : ℕ → ℂ) (q : ℂ),\n          (∀ (n : ℕ), p n = E (P n)) →\n            q = E K → (∀ (n : ℕ), ‖p n - q‖ ≤ ‖P n - K‖) ∧ Filter.Tendsto p Filter.atTop (nhds q)",
+    "statement_sha256": "8aa5c579a101408d9a6a622adf8c3abe4080c6d39442234d98da4d82d0db253c"
+  },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.example1_exact_reconstruction_eq13": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/InfiniteToeplitzAndReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction",
@@ -28333,13 +28396,45 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "DispPhoton09"
       }
     ],
     "statement": "theorem example1_exact_reconstruction_eq13 : ∀ (α₀ α₁ α₂ : ℝ),\n  have A := !![1, -2, 2; 0, 2, -4; 0, 0, 3];\n  have B := !![1, 1, 2 / 3; 0, 1 / 2, 2 / 3; 0, 0, 1 / 3];\n  have d := ![α₀ - 2 * α₁ + 2 * α₂, 2 * α₁ - 4 * α₂, 3 * α₂];\n  A * B = 1 ∧ B * A = 1 ∧ B.mulVec d = ![α₀, α₁, α₂]",
     "statement_sha256": "3d976b86d93dbf4bab6fd203b6e3bbae954bd004164877c8f578d8fd53b2e41f"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.exponential_term": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/Generating.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.Generating",
+    "note": "Lemma 4(b), with the zero terms outside q ≤ k ≤ p+q retained\ninside the finite range.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem exponential_term : ∀ (s p q : ℕ) (x : ℝ),\n  iteratedDeriv s (fun t => (1 - t) ^ p * t ^ q * Real.exp (x * t)) 0 / ↑s.factorial =\n    ∑ k ∈ Finset.range (s + 1),\n      if q ≤ k ∧ k ≤ p + q then (-1) ^ (k - q) * ↑(p.choose (k - q)) * x ^ (s - k) / ↑(s - k).factorial else 0",
+    "statement_sha256": "ec75a21535d43ebee3c1662f01bfacf8a430a9f0f8b237f9cbca58b353f71569"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.extraction": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/Generating.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.Generating",
+    "note": "The bounded generating series converges absolutely for |λ|<1 and\nrecovers the original number distribution by differentiation at zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem extraction : ∀ (G : ℕ → ℂ),\n  (∀ (k : ℕ), ‖G k‖ ≤ 1) →\n    ∀ (s : ℕ),\n      (∀ (z : ℂ), ‖z‖ < 1 → Summable fun k => ‖G k * z ^ k‖) ∧\n        iteratedDeriv s (fun z => (1 - z)⁻¹ * QatlibQuantumMeasurement.Papers.DispPhoton09.generating G z) 0 /\n            ↑s.factorial =\n          G s",
+    "statement_sha256": "99b2aeb7640e7683573b8965f1427c5aa7a3c2d9c20e2a853e97bc4da1bc3da5"
   },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.fockParity_eq_one_or_neg_one": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/DisplacedPhoton.lean",
@@ -28348,10 +28443,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "DispPhoton09"
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem fockParity_eq_one_or_neg_one : ∀ (n : ℕ),\n  QatlibQuantumMeasurement.Papers.DispPhoton09.fockParity n = 1 ∨\n    QatlibQuantumMeasurement.Papers.DispPhoton09.fockParity n = -1",
@@ -28364,10 +28458,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "DispPhoton09"
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem fockParity_mul_self : ∀ (n : ℕ),\n  QatlibQuantumMeasurement.Papers.DispPhoton09.fockParity n *\n      QatlibQuantumMeasurement.Papers.DispPhoton09.fockParity n =\n    1",
@@ -28460,10 +28553,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "DispPhoton09"
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem informationalComplete_single : ∀ {N : ℕ} (E : Matrix (Fin N) (Fin N) ℂ),\n  (∀ (ρ ρ' : Matrix (Fin N) (Fin N) ℂ),\n      QatlibQuantumMeasurement.Papers.DispPhoton09.IsDensityMatrix ρ →\n        QatlibQuantumMeasurement.Papers.DispPhoton09.IsDensityMatrix ρ' → (ρ * E).trace = (ρ' * E).trace → ρ = ρ') →\n    QatlibQuantumMeasurement.Papers.DispPhoton09.InformationalComplete fun x => E",
@@ -28509,13 +28601,45 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c008"
         ],
         "paper_id": "DispPhoton09"
       }
     ],
     "statement": "theorem lemma4a_maclaurin_coeff : ∀ (p q k : ℕ),\n  ((1 - Polynomial.X) ^ p * Polynomial.X ^ q).coeff k =\n    if q ≤ k ∧ k ≤ p + q then (-1) ^ (k - q) * ↑(p.choose (k - q)) else 0",
     "statement_sha256": "839e4e0f1d01f62f3722e0cb9c5b688469ba714d9fd02bdcd62eba5095a09c15"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.mode_data": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/Origin.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.Origin",
+    "note": "Equality of the measured limit in (5) and its Toeplitz\nrepresentation, with the precise shift by l and sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem mode_data : ∀ (l s : ℕ),\n  l ≤ s →\n    ∀ (ρ : ℕ → ℕ → ℂ),\n      (Summable fun n => ‖ρ (n + l) n‖) →\n        have c := fun m =>\n          if l ≤ m then (-1) ^ l / ↑l.factorial * ↑√(↑m.factorial / ↑(m - l).factorial) * ρ m (m - l) else 0;\n        Filter.Tendsto\n          (fun r =>\n            ↑(Real.exp (r ^ 2) / r ^ l) *\n              QatlibQuantumMeasurement.Papers.DispPhoton09.mode s l (fun n => ρ (n + l) n) r)\n          (nhdsWithin 0 (Set.Ioi 0))\n          (nhds (∑ j ∈ Finset.range (l + 1), QatlibQuantumMeasurement.Papers.DispPhoton09.aBinom l j * c (s + j)))",
+    "statement_sha256": "f2d0fe5146e162ac45ef505718c22612cf97f17a67823e00e6401f8f01460486"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.mode_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/Origin.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.Origin",
+    "note": "Formula (5), first line. The uniform summable bound is derived\nfrom the factorials and the fixed number of Laguerre terms.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem mode_limit : ∀ (s l : ℕ) (c : ℕ → ℂ),\n  (Summable fun n => ‖c n‖) →\n    Filter.Tendsto (fun r => ↑(Real.exp (r ^ 2) / r ^ l) * QatlibQuantumMeasurement.Papers.DispPhoton09.mode s l c r)\n      (nhdsWithin 0 (Set.Ioi 0))\n      (nhds\n        (∑ n ∈ Finset.Icc (s - l) s,\n          c n *\n            ↑((-1) ^ (s - n) * √(↑(n + l).factorial / ↑n.factorial) / (↑(s - n).factorial * ↑(n + l - s).factorial))))",
+    "statement_sha256": "58dae4222696ccf1b8a640017e344885e995d9ff1d40cc31d4e2a26a37025063"
   },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.mul_diagRescale_apply": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/DisplacedPhoton.lean",
@@ -28572,10 +28696,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "DispPhoton09"
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem parityOp_mul_self : ∀ (N : ℕ),\n  QatlibQuantumMeasurement.Papers.DispPhoton09.parityOp N * QatlibQuantumMeasurement.Papers.DispPhoton09.parityOp N = 1",
@@ -28588,14 +28711,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "DispPhoton09"
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem parity_geometric_sum : ∀ (N : ℕ), (1 - -1) * ∑ n ∈ Finset.range N, (-1) ^ n = 1 - (-1) ^ N",
     "statement_sha256": "7b41348d36aec35f7dde1178a5652a4b296a3c97528e9b591fd7ec6bd8fc3d20"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.polynomial_derivative": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/Generating.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.Generating",
+    "note": "The derivative form of a polynomial coefficient, used for the\nscaled variable x in both parities of Section 4.3.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem polynomial_derivative : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (P : Polynomial 𝕜) (k : ℕ),\n  iteratedDeriv k (fun t => Polynomial.eval t P) 0 = ↑k.factorial * P.coeff k",
+    "statement_sha256": "7c35c18cfc068aea1b1c3d3a95c2f7330e8ac95c2afbb7413559de570da33c1e"
   },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.pow_apply_eq_zero_of_strictlyUpper": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/DisplacedPhoton.lean",
@@ -28628,6 +28766,22 @@
     ],
     "statement": "theorem pow_eq_zero_of_strictlyUpper : ∀ {N : ℕ} {C : Matrix (Fin N) (Fin N) ℂ},\n  QatlibQuantumMeasurement.Papers.DispPhoton09.IsStrictlyUpperTriangular C → C ^ N = 0",
     "statement_sha256": "fa8404aa8457401457960c132aea75db579e9b4b07fbd5c0ea162d8d0de492c0"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.radial_profile": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/SingleDistribution.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.SingleDistribution",
+    "note": "The simple rescaling x=r² in both cases of Section 4.3.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem radial_profile : ∀ (s l n : ℕ) (r : ℝ),\n  QatlibQuantumMeasurement.Papers.DispPhoton09.radial s l n r =\n    Real.exp (-r ^ 2) * r ^ (l % 2) *\n      Polynomial.eval (r ^ 2) (QatlibQuantumMeasurement.Papers.DispPhoton09.profile s l n)",
+    "statement_sha256": "709d59dd9e5e6381da30e5ee92090d058e6c7f5f7797a6b8ad346b29d10d543d"
   },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.reconstruction_formula_eq7": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/InfiniteToeplitzAndReconstruction.lean",
@@ -28693,6 +28847,22 @@
     "statement": "theorem remark2_harmonic_state_fails_eq6 : ∀ {l : ℕ},\n  2 ≤ l →\n    (∀ (m : ℕ), l < m → 1 ≤ ↑m ^ (3 * ↑l / 2 - 1) / (↑m * (↑m - ↑l))) ∧\n      ¬Filter.Tendsto (fun m => ↑m ^ (3 * ↑l / 2 - 1) / (↑m * (↑m - ↑l))) Filter.atTop (nhds 0)",
     "statement_sha256": "f6091791350dc7c1010ae52b3345b6d068ef8a840a6b41f6cbdb448dcf07bd28"
   },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.scaled_eval": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/SingleDistribution.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.SingleDistribution",
+    "note": "Link to the measured radial Fourier mode, valid also at r=0\nwithout dividing by the odd factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem scaled_eval : ∀ (s l N : ℕ) (c : ℕ → ℂ) (r : ℝ),\n  ∑ n ∈ Finset.range N, c n * ↑(QatlibQuantumMeasurement.Papers.DispPhoton09.radial s l n r) =\n    ↑(Real.exp (-r ^ 2) * r ^ (l % 2)) *\n      Polynomial.eval (↑(r ^ 2)) (QatlibQuantumMeasurement.Papers.DispPhoton09.scaled s l N c)",
+    "statement_sha256": "f5c67da82e0d74e3400e74f699a9a1a9edbc5ea8b888057c3aca0fc1bc7ce84a"
+  },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.sec42_growth_bound": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/InfiniteToeplitzAndReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction",
@@ -28708,6 +28878,38 @@
     ],
     "statement": "theorem sec42_growth_bound : ∀ {l k m : ℕ},\n  1 ≤ l →\n    1 ≤ k →\n      k ≤ l →\n        l ≤ m →\n          √(↑m.factorial / ↑(m - l).factorial) / ↑l.factorial * ↑((m + l - k - 1).choose (l - 1)) ≤\n            2 ^ (l - 1) * ↑m ^ (3 * ↑l / 2 - 1)",
     "statement_sha256": "f5ecfbd9cdfd931ebd82227341f047e8b2bef0ad9431e9e40be7c7d5569779f9"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.single_pivots": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/SingleDistribution.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.SingleDistribution",
+    "note": "Upper triangularity and the nonvanishing of every pivot follow\nfrom the leading coefficient, even for s>0.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem single_pivots : ∀ (s l : ℕ),\n  QatlibQuantumMeasurement.Papers.DispPhoton09.InfUpper\n      (QatlibQuantumMeasurement.Papers.DispPhoton09.singleSystem s l) ∧\n    ∀ (n : ℕ), QatlibQuantumMeasurement.Papers.DispPhoton09.singleSystem s l n n ≠ 0",
+    "statement_sha256": "e7d9d6c827dfc955101e31f926359c9aa89e728f34b375a31bad4418793ac3e0"
+  },
+  "QatlibQuantumMeasurement.Papers.DispPhoton09.single_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/SingleDistribution.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.SingleDistribution",
+    "note": "Equations (10) and (12) on finite support, for arbitrary s and l.\nThe sum truncates because the derivatives above the last degree vanish.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DispPhoton09"
+      }
+    ],
+    "statement": "theorem single_reconstruction : ∀ (s l N : ℕ) (c : ℕ → ℂ),\n  ∀ j < N,\n    ∑ p ∈ Finset.range N,\n        QatlibQuantumMeasurement.Papers.DispPhoton09.infInv\n            (QatlibQuantumMeasurement.Papers.DispPhoton09.singleSystem s l) j p *\n          iteratedDeriv (p + s + l / 2)\n            (fun x => Polynomial.eval x (QatlibQuantumMeasurement.Papers.DispPhoton09.scaled s l N c)) 0 =\n      c j",
+    "statement_sha256": "c8e102ed4cc39f772a52e6e1bcf152f2c53660e9881cb82c853c13ab74a72068"
   },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.toeplitzSymbolMul_comm": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/DisplacedPhoton.lean",
@@ -28780,10 +28982,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "DispPhoton09"
+        "claims": [],
+        "paper_id": "DispPhoton09",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem trace_mul_cyclic : ∀ {N : ℕ} (X Y : Matrix (Fin N) (Fin N) ℂ), (X * Y).trace = (Y * X).trace",

@@ -1,0 +1,313 @@
+{
+  "paper_id": "DispPhoton09",
+  "source_sha256": "4bde43164abd03f583b0001c053de002381a4da1c4557917d3a6a9b01832b0d9",
+  "dimensions": {
+    "math": {
+      "target": "Finite-generator identifiability, formal and convergent triangular inversion, angular mode extraction and the two reconstruction procedures.",
+      "boundary": "The displacement elements in (1) and the identifiability criterion of [2] are input facts. The proof treats the finite trace as one real-analytic function. Absolute summability is explicit for the angular expansion and the density diagonal. The trace norm approximation uses the dual event functional. The finite-support single-distribution result derives the triangular system directly from the Laguerre profile in (3), bypassing the intermediate expansion of (8).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.infInv_two_sided_inverse": {
+              "coverage": "full",
+              "note": "Proves existence, both product identities and uniqueness."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.lemma3a_toeplitz_inverse": {
+              "coverage": "full",
+              "note": "Constructs the inverse for a Toeplitz symbol with nonzero first term."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.remark1a_partial_sum_remainder": {
+              "coverage": "full",
+              "note": "Calculates the exact boundary sum."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.binom_toeplitz_formal_inverse": {
+              "coverage": "full",
+              "note": "Proves the binomial convolution used in (7)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.lemma3b_infinite_toeplitz_inversion": {
+              "coverage": "full",
+              "note": "The specified boundary limits imply convergence."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.remark1b_iff_l_eq_one": {
+              "coverage": "full",
+              "note": "Proves necessity as well for bandwidth one."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.sec42_growth_bound": {
+              "coverage": "full",
+              "note": "Bounds the factorial and binomial factors by the printed envelope."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.reconstruction_formula_eq7": {
+              "coverage": "full",
+              "note": "The scaled inverse partial sums converge to the requested matrix entry under (6)."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.remark2_harmonic_state_fails_eq6": {
+              "coverage": "full",
+              "note": "The indicated harmonic coefficients violate the sufficient condition for l≥2."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.radial_profile": {
+              "coverage": "full",
+              "note": "Factors the actual radial product (3) into the Gaussian, parity power and polynomial."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.single_pivots": {
+              "coverage": "full",
+              "note": "Proves triangularity and nonvanishing of every diagonal entry for arbitrary s,l."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.scaled_eval": {
+              "coverage": "full",
+              "note": "Identifies the finite radial data with the scaled polynomial on the nonnegative axis."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.single_reconstruction": {
+              "coverage": "full",
+              "note": "Recovers each entry from the derivatives of that polynomial by the inverse system of (10) and (12)."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.example1_exact_reconstruction_eq13": {
+              "coverage": "full",
+              "note": "Checks the leading three-by-three inverse and all three populations in (13)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.characteristic_nonzero": {
+              "coverage": "partial_support",
+              "note": "Proves almost-everywhere nonvanishing for the Cartesian trace formula of every finite generator with trace one."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.event_limit": {
+              "coverage": "partial_support",
+              "note": "Proves the norm estimate and the pointwise limit for all dual event effects of norm at most one given the dual representation."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.extraction": {
+              "coverage": "full",
+              "note": "Proves absolute convergence and computes the complex iterated derivative in (4)."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.diagonal_integral": {
+              "coverage": "partial_support",
+              "note": "Uses normalized Haar integration on the circle to select the exact diagonal of an absolutely summable angular expansion."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.mode_limit": {
+              "coverage": "partial_support",
+              "note": "Proves the infinite radial limit and the finite surviving band from the polynomial product."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.mode_data": {
+              "coverage": "partial_support",
+              "note": "Converts the band exactly to the signed Toeplitz symbol and scaled density diagonal of (5)."
+            }
+          }
+        },
+        "c008": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.polynomial_derivative": {
+              "coverage": "full",
+              "note": "Proves the exact relation between the derivative at zero and the coefficient."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.exponential_term": {
+              "coverage": "full",
+              "note": "Proves the convolution formula for the normalized derivative in Lemma 4(b)."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.lemma4a_maclaurin_coeff": {
+              "coverage": "full",
+              "note": "Gives the signed binomial in the stated range and zero elsewhere."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The convergence conditions for infinite Toeplitz inversion, the growth estimate in (6)–(7) and approximation of phase-space outcome probabilities by finite generators.",
+      "boundary": "The infinite inversion uses the printed decay condition. Pointwise convergence of probabilities is derived in the trace-dual representation given trace-norm convergence. No convergence of the single-distribution inversion outside finite support is claimed.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.lemma3b_infinite_toeplitz_inversion": {
+              "coverage": "full",
+              "note": "The specified boundary limits imply convergence."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.remark1b_iff_l_eq_one": {
+              "coverage": "full",
+              "note": "Proves necessity as well for bandwidth one."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.sec42_growth_bound": {
+              "coverage": "full",
+              "note": "Bounds the factorial and binomial factors by the printed envelope."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.reconstruction_formula_eq7": {
+              "coverage": "full",
+              "note": "The scaled inverse partial sums converge to the requested matrix entry under (6)."
+            },
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.remark2_harmonic_state_fails_eq6": {
+              "coverage": "full",
+              "note": "The indicated harmonic coefficients violate the sufficient condition for l≥2."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DispPhoton09.event_limit": {
+              "coverage": "partial_support",
+              "note": "Proves the norm estimate and the pointwise limit for all dual event effects of norm at most one given the dual representation."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The article develops inversion from observable distributions. The description of homodyne measurement supplies no new gate-level assertion."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The opening of §4.3 fixes finite support for the second reconstruction and §5 discusses data availability. The paper makes no independent sample-complexity or implementation-cost guarantee."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Each component of the product is finite. The recursive inverse gives both identities, and the Toeplitz recurrence recovers the inverse symbol and the boundary terms left by truncation.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Apply the remainder test under the polynomial envelope on the factorial and binomial factors. The l=1 case has a single error term. Failure of (6) alone does not prove divergence of (7).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Remove the Gaussian and the parity factor r^(l mod 2). The remaining polynomial in x=r² has exact degree n+s+⌊l/2⌋. The derivative of index p+s+⌊l/2⌋ vanishes for p>n and is nonzero for p=n. The finite-support identity follows by interchanging two finite sums and applying the two-sided formal inverse.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Removing the strictly positive Gaussian leaves a real-analytic sum in two real coordinates. At zero its value is tr K=1. Isolated zeros along one axis and almost all transverse lines suffice by Fubini. This supplies the full nonvanishing hypothesis of [2]. The operator-valued measurement and [2] are external to this proof.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "The dual event effect has norm at most one. Its evaluation on the generator difference is controlled by the trace norm. The trace-class realization of the reflected event and the convergence of the normalized truncations are premises.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Bounded coefficients give an absolutely convergent power series on the open unit disk. The order-s derivative at zero is s! times its coefficient, and the factor 1−λ is nonzero near zero.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Orthogonality selects m=n+l. For each fixed s the factorial in (3) bounds the polynomial terms uniformly at |r|≤1. Summability of the density diagonal permits a dominated limit. The constant terms of the Laguerre factors leave only s−l≤n≤s. The final index shift matches the data of the previous (7) theorem. Absolute summability of the angular weights is an explicit hypothesis.",
+        "errata": []
+      },
+      "c008": {
+        "test": "For a polynomial the kth derivative at zero is k! times the kth coefficient. Apply the product derivative rule to the exponential and cancel the factorials.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§3, pp. 4–8, Lemmas 2, 3(a), Corollary 1, Remark 1(a), and §4.2 before (6)": [
+        "c001"
+      ],
+      "§3, pp. 6–8, Lemma 3(b) and Remark 1(b), §4.2, pp. 11–13, (5)–(7) and Remark 2": [
+        "c002"
+      ],
+      "§4.3, pp. 13–17, Lemma 4, (9)–(13) and Example 1": [
+        "c003"
+      ],
+      "§2, p. 3, Lemma 1 and the criterion from [2]": [
+        "c004"
+      ],
+      "§2, pp. 3–4, paragraph after Lemma 1": [
+        "c005"
+      ],
+      "§4.1, pp. 9–10, Eq. (4) and §4.3, (8)": [
+        "c006"
+      ],
+      "§4, pp. 8–9, Eq. (3) and §4.2, pp. 11–12, Eq. (5)": [
+        "c007"
+      ],
+      "pp. 13–14, Lemma 4": [
+        "c008"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§3, pp. 4–8, Lemmas 2, 3(a), Corollary 1, Remark 1(a), and §4.2 before (6) — Section 3 proves the formal upper triangular and Toeplitz inversion results and the finite partial-sum identity."
+      },
+      "c002": {
+        "math": "§3, pp. 6–8, Lemma 3(b) and Remark 1(b), §4.2, pp. 11–13, (5)–(7) and Remark 2 — Section 4.2 applies the Toeplitz formula to recover the density coefficients in (7).",
+        "asymptotic": "§3, pp. 6–8, Lemma 3(b) and Remark 1(b), §4.2, pp. 11–13, (5)–(7) and Remark 2 — Lemma 3(b), Remark 1(b) and (6)–(7) state the tail condition and the resulting series convergence. Remark 2 gives a state outside (6)."
+      },
+      "c003": {
+        "math": "§4.3, pp. 13–17, Lemma 4, (9)–(13) and Example 1 — Section 4.3 states both derivative inversions on finite support, with Example 1 in (13)."
+      },
+      "c004": {
+        "math": "§2, p. 3, Lemma 1 and the criterion from [2] — Lemma 1 derives informational completeness of every finite matrix generator by the criterion in [2]."
+      },
+      "c005": {
+        "math": "§2, pp. 3–4, paragraph after Lemma 1 — After Lemma 1 the paper compares event probabilities by trace duality.",
+        "asymptotic": "§2, pp. 3–4, paragraph after Lemma 1 — The probability of each fixed event converges as the normalized truncations approach K in trace norm."
+      },
+      "c006": {
+        "math": "§4.1, pp. 9–10, Eq. (4) and §4.3, (8) — Equation (4) recovers the displaced number probabilities by derivatives of the generating distribution."
+      },
+      "c007": {
+        "math": "§4, pp. 8–9, Eq. (3) and §4.2, pp. 11–12, Eq. (5) — Equation (3), the angular integral and (5) give the data for the binomial inversion."
+      },
+      "c008": {
+        "math": "pp. 13–14, Lemma 4 — Lemma 4 computes both normalized derivatives at the origin."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "7cec06897e58e778887d8a0c9ea425c8d63cb257",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C01-Batch4-DispPhoton09-score.json",
+    "locator": "§2, pp. 2–4, §3, pp. 4–8, §4, pp. 8–17, (3)–(13) and §5, pp. 17–18",
+    "disposition": "Replace the old catch-all with specific finite-generator, generating-function, radial, and finite-support statements. Remove the erroneous reference to Example 2.",
+    "reason": "Equation (1) is the displacement matrix supplied in the preliminaries. Constructing the unbounded creation and annihilation operators is not claimed here. The nonvanishing argument using (1) belongs to the authors. Equation (4), Lemma 4(b) and both parities of the single-distribution reconstruction are explicit. The first paragraph of §4.3 assumes finite support and leaves the infinite-matrix convergence question unresolved. There is only Example 1 in this version. The discussion of experimental difficulties supplies no quantitative estimation theorem."
+  },
+  "library_commit": "f9e4252c1baf43ea501d78192cd08db1cdb35e31"
+}
