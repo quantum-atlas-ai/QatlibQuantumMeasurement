@@ -1,0 +1,324 @@
+{
+  "paper_id": "PauliLowRank11",
+  "source_sha256": "81b58c4a34060b603f5a4ccd6d8301c9940b96a07f389b5c324e20575ebea130",
+  "dimensions": {
+    "math": {
+      "target": "Restricted isometry from iid sampling, comparison with Rademacher sums and independent copies, tail estimates and the two low-rank recovery claims.",
+      "boundary": "The finite-ensemble proofs cover symmetrization and the probability transfer through (34) using an explicit bound on each fixed-record sign average and the quoted concentration inequality. The entropy bound on all matrix records is incomplete. Repetitions invalidate the unqualified quotient property. The printed uniform density bound with denominator r fails.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.sampling_unbiased_expectation_eq2": {
+              "coverage": "full",
+              "note": "Calculates entrywise unbiasedness of the sampling operator."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.parseval_pauli": {
+              "coverage": "full",
+              "note": "Gives the Pauli energy identity under the matrix resolution."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.rip_of_quadratic_bound": {
+              "coverage": "full",
+              "note": "Derives both restricted-isometry inequalities from the quadratic test."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.eq_zero_of_rip_nullspace": {
+              "coverage": "full",
+              "note": "The lower restricted bound precludes a nonzero cone element in the kernel."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.density_tail_trace_norm_and_eq8": {
+              "coverage": "full",
+              "note": "Bounds the tail and derives (8) conditionally on (7)."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.prop2_3_eq9_implies_eq10": {
+              "coverage": "full",
+              "note": "Derives the aggregate bound (10) under (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.footnote3_flat_spectrum": {
+              "coverage": "full",
+              "note": "Computes both norms for the equal nonzero singular values of footnote 3."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.symmetrize": {
+              "coverage": "partial_support",
+              "note": "Proves (18)–(19) on arbitrary finite iid laws for the seminorm of a sum."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.mean_rip": {
+              "coverage": "partial_support",
+              "note": "From the per-record signed estimate derives (22) and the mean bound (26) at the sample threshold."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.gaussianMetric_le_two_R_maxInnerNorm_eq42_eq43": {
+              "coverage": "partial_support",
+              "note": "Bounds the Gaussian process metric by the maximum inner product."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.pauli_sampling_nnq_property_eq60": {
+              "coverage": "restricted",
+              "note": "Proves the quotient property for orthonormal, hence distinct, rows."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.thm4_1_implies_prop2_3_eq62_eq63": {
+              "coverage": "restricted",
+              "note": "Substitutes the sample budget into the assumed recovery and fixed-input bounds."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.independent_copy": {
+              "coverage": "partial_support",
+              "note": "Derives the expectation and event comparisons to a second independent sample, including equality at the threshold."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.deviation": {
+              "coverage": "partial_support",
+              "note": "Derives (33) from iid symmetrization, the fixed-record sign estimate and the stated difference concentration bound."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.exponential": {
+              "coverage": "partial_support",
+              "note": "Chooses the integer parameter to prove (34) with an explicit constant in the exponent."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Exponential decay of the restricted-isometry failure probability and the tail rates for approximate recovery.",
+      "boundary": "The integer choice s=⌊√λ/B⌋ gives the exponential in (34) conditionally. No v1 inverse-rank Frobenius guarantee follows. The deterministic tail comparisons remain valid when their stated recovery inequalities hold.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.density_tail_trace_norm_and_eq8": {
+              "coverage": "full",
+              "note": "Bounds the tail and derives (8) conditionally on (7)."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.prop2_3_eq9_implies_eq10": {
+              "coverage": "full",
+              "note": "Derives the aggregate bound (10) under (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.footnote3_flat_spectrum": {
+              "coverage": "full",
+              "note": "Computes both norms for the equal nonzero singular values of footnote 3."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.mean_rip": {
+              "coverage": "partial_support",
+              "note": "From the per-record signed estimate derives (22) and the mean bound (26) at the sample threshold."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.thm4_1_implies_prop2_3_eq62_eq63": {
+              "coverage": "restricted",
+              "note": "Substitutes the sample budget into the assumed recovery and fixed-input bounds."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.deviation": {
+              "coverage": "partial_support",
+              "note": "Derives (33) from iid symmetrization, the fixed-record sign estimate and the stated difference concentration bound."
+            },
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.exponential": {
+              "coverage": "partial_support",
+              "note": "Chooses the integer parameter to prove (34) with an explicit constant in the exponent."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The source counts sampled observables and makes no independent quantum circuit synthesis claim."
+    },
+    "resource": {
+      "target": "The dependence on m, the incoherence bound K and the rd log⁶d sampling budget.",
+      "boundary": "The mean estimate and deviation bound use the indicated sampling threshold, conditional on the fixed-record inequality. The missing-word argument includes all m up to the rounded v1 count at d=2^(4k) and r=2^(3k).",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.mean_rip": {
+              "coverage": "partial_support",
+              "note": "From the per-record signed estimate derives (22) and the mean bound (26) at the sample threshold."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.thm4_1_implies_prop2_3_eq62_eq63": {
+              "coverage": "restricted",
+              "note": "Substitutes the sample budget into the assumed recovery and fixed-input bounds."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.deviation": {
+              "coverage": "partial_support",
+              "note": "Derives (33) from iid symmetrization, the fixed-record sign estimate and the stated difference concentration bound."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Expected sampling weights cancel the normalization over a complete orthonormal basis. The quadratic bound gives the two norm inequalities, which exclude a nonzero kernel member on the cone.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For decreasing nonnegative populations summing to one, the largest r have sum at least r/d. The tail algebra of the two displayed recovery bounds is conditional. This gives no independent justification of the v1 premise (7).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Two independent records are exchanged in the coordinates selected by each sign vector. Their iid weights are preserved. The triangle inequality followed by the square-root mean inequality gives the quadratic relation under the fixed-record estimate. The covering argument establishing that estimate in the general matrix cone remains incomplete.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "For distinct samples the normalized synthesis gives a preimage of the target vector with controlled nuclear norm. For repeated rows a positive-radius quotient ball is impossible. The conditional comparison also needs (61) and the stability inputs. This does not settle the full oracle estimate.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "The independent-copy comparison controls a norm tail by twice the difference tail. Apply the stated Ledoux–Talagrand input at the chosen integer parameters, using the derived mean. The floor of √λ/B has square at least λ/(4B²) above a fixed threshold. This establishes the probability argument conditional on the Rademacher and concentration inputs.",
+        "errata": []
+      },
+      "c006": {
+        "test": "At d=2^(4k) and r=2^(3k), even rounding the proposed count up leaves a traceless word unsampled for all large k. Both signs give physical states with equal data and distance 2/√d. No common estimate can be within D/r of both. The noiseless regime is used explicitly in footnote 3.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "§§2–3.1, pp. 3–4, 6–7, (1)–(2), (6), (14)–(16)": [
+        "c001"
+      ],
+      "§2.2, pp. 5–6, Propositions 2.2–2.3, (7)–(10)": [
+        "c002"
+      ],
+      "§§3.1–3.3, pp. 7–12, (17)–(59), Lemma 3.1": [
+        "c003"
+      ],
+      "§2.2, pp. 5–6, Proposition 2.3 and §4, pp. 12–13, (60)–(63), Theorem 4.1": [
+        "c004"
+      ],
+      "§2.1, p. 4, Theorem 2.1 and §3.1, pp. 7–9, (20)–(34)": [
+        "c005"
+      ],
+      "pp. 5–6, Proposition 2.2, (7)–(8) and footnote 3": [
+        "c006"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§2–3.1, pp. 3–4, 6–7, (1)–(2), (6), (14)–(16) — Equations (2), (13)–(16) state isotropy and a sufficient condition on the restricted quadratic form."
+      },
+      "c002": {
+        "math": "§2.2, pp. 5–6, Propositions 2.2–2.3, (7)–(10) — The authors infer (8) from (7) and (10) from (9), and compare the flat-spectrum tails.",
+        "asymptotic": "§2.2, pp. 5–6, Propositions 2.2–2.3, (7)–(10) — The trace and Frobenius tails give the printed conditional estimates as r grows."
+      },
+      "c003": {
+        "math": "§§3.1–3.3, pp. 7–12, (17)–(59), Lemma 3.1 — Section 3 bounds the restricted mean through symmetrization and the sign supremum estimate of Lemma 3.1.",
+        "asymptotic": "§§3.1–3.3, pp. 7–12, (17)–(59), Lemma 3.1 — The threshold of (25) yields the mean decay in (26).",
+        "resource": "§§3.1–3.3, pp. 7–12, (17)–(59), Lemma 3.1 — Equation (25) gives a sufficient multiple of K²rd log⁶d for the prescribed mean."
+      },
+      "c004": {
+        "math": "§2.2, pp. 5–6, Proposition 2.3 and §4, pp. 12–13, (60)–(63), Theorem 4.1 — Section 4 claims a quotient ball and uses it for the oracle estimate in Proposition 2.3.",
+        "asymptotic": "§2.2, pp. 5–6, Proposition 2.3 and §4, pp. 12–13, (60)–(63), Theorem 4.1 — The contribution of the Frobenius tail is multiplied by log⁶d in (9).",
+        "resource": "§2.2, pp. 5–6, Proposition 2.3 and §4, pp. 12–13, (60)–(63), Theorem 4.1 — The sample count m=Crd log⁶d is inserted into (62) for Proposition 2.3."
+      },
+      "c005": {
+        "math": "§2.1, p. 4, Theorem 2.1 and §3.1, pp. 7–9, (20)–(34) — Theorem 2.1 claims uniform restricted isometry from the stated iid operator sampling.",
+        "asymptotic": "§2.1, p. 4, Theorem 2.1 and §3.1, pp. 7–9, (20)–(34) — Equations (33)–(34) give exponential decay in the oversampling parameter.",
+        "resource": "§2.1, p. 4, Theorem 2.1 and §3.1, pp. 7–9, (20)–(34) — The rank and dimension dependence follow from m proportional to K²rd log⁶d."
+      },
+      "c006": {
+        "math": "pp. 5–6, Proposition 2.2, (7)–(8) and footnote 3 — Proposition 2.2 in v1 explicitly claims (7) simultaneously for all inputs, including density matrices.",
+        "asymptotic": "pp. 5–6, Proposition 2.2, (7)–(8) and footnote 3 — The text after (8) claims Frobenius error O(1/r) at zero noise.",
+        "resource": "pp. 5–6, Proposition 2.2, (7)–(8) and footnote 3 — This is claimed for the m=Crd log⁶d Pauli sample budget."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C01-Batch8-PauliLowRank11-score.json",
+    "locator": "§§2–4, pp. 3–13, (2), (6)–(10), (13)–(34), (36)–(63)",
+    "disposition": "Separate the actual uniform density claim from the conditional algebra of its corollaries. Prove the finite probability comparisons and test the quotient and measurement-count assertions.",
+    "reason": "The Ledoux–Talagrand inequality is explicitly imported in Theorem 3.2. Dudley and Lemma 3.3 are cited inputs. Equations (18)–(26) and (28)–(34) are the authors’ own application. The estimate at denominator r is printed in this version and used to claim the uniform density bound in (8). The later v2 puts √r in the denominator. The v1 counterexample does not address that changed result.",
+    "added_from_source": {
+      "c006": "The universal v1 first-power rank denominator, as distinguished from its conditional algebra in c002."
+    }
+  },
+  "library_commit": "648f55e549f3c0e91aa29c68f02fffa9f6f05923"
+}

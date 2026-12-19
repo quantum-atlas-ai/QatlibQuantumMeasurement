@@ -4406,14 +4406,19 @@
       "Yi-Kai Liu"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 6,
     "file": "metadata/papers/PauliLowRank11.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.PauliLowRank11.Collisions",
+      "QatlibQuantumMeasurement.Papers.PauliLowRank11.DensityTail",
+      "QatlibQuantumMeasurement.Papers.PauliLowRank11.Exponential",
       "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
-      "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ"
+      "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+      "QatlibQuantumMeasurement.Papers.PauliLowRank11.Symmetrization",
+      "QatlibQuantumMeasurement.Papers.PauliLowRank11.Tails"
     ],
-    "supplemental_results": 0,
-    "theorems": 30,
+    "supplemental_results": 3,
+    "theorems": 38,
     "title": "Universal low-rank matrix recovery from Pauli measurements",
     "year": "2011"
   },

@@ -80064,6 +80064,116 @@
     "statement": "theorem sum_kraus_adjoint_mul : ∀ {κ : ℝ},\n  0 ≤ κ →\n    κ ≤ 1 →\n      ∀ {a : Fin 3 → ℝ},\n        (∀ (i : Fin 3), 0 ≤ a i) →\n          a 0 + a 1 + a 2 ≤ 1 →\n            ∑ j,\n                Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.PauliEvol16.kraus κ a j) *\n                  QatlibQuantumMeasurement.Papers.PauliEvol16.kraus κ a j =\n              1",
     "statement_sha256": "38fdbc8ce87a45980c18dcb74585886f3074b8e53336a6ce2ed0c87dceb660c0"
   },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Obstruction.density_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/DensityTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.DensityTail",
+    "note": "Any ordered list, with or without replacement, misses a traceless\nword if m+1<d². Every estimate from the common data makes error at\nleast 1/√d on one of the two density matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PauliLowRank11",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem density_pair : ∀ {n m : ℕ} (S : Fin m → Fin n → Fin 4),\n  m + 1 < 4 ^ n →\n    ∃ A B,\n      A.PosSemidef ∧\n        A.trace = 1 ∧\n          B.PosSemidef ∧\n            B.trace = 1 ∧\n              (∀ (i : Fin m),\n                  (A * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat (S i)).trace =\n                    (B * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat (S i)).trace) ∧\n                ∀ (Y : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ), 1 / √(2 ^ n) ≤ ‖Y - A‖ ∨ 1 / √(2 ^ n) ≤ ‖Y - B‖",
+    "statement_sha256": "a22d600c791cc3348354908ed098af3d6b157958eed078f4afdb4fa9d2f43ad4"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Obstruction.uniform_bound_fails": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/DensityTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.DensityTail",
+    "note": "At the sample count of Proposition 2.2, for every pair of absolute\nconstants C,D, two valid density matrices defeat the claimed noiseless\nuniform error bound D/r. This includes rounding up the sample count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PauliLowRank11",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem uniform_bound_fails : ∀ (C D : ℝ),\n  ∀ᶠ (k : ℕ) in Filter.atTop,\n    ∀ (m : ℕ),\n      ↑m ≤ C * 2 ^ (3 * k) * 2 ^ (4 * k) * Real.log (2 ^ (4 * k)) ^ 6 + 1 →\n        ∀ (S : Fin m → Fin (4 * k) → Fin 4),\n          ∃ A B,\n            A.PosSemidef ∧\n              A.trace = 1 ∧\n                B.PosSemidef ∧\n                  B.trace = 1 ∧\n                    (∀ (i : Fin m),\n                        (A * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat (S i)).trace =\n                          (B * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat (S i)).trace) ∧\n                      ∀ (Y : Matrix (Fin (4 * k) → Fin 2) (Fin (4 * k) → Fin 2) ℂ),\n                        D / 2 ^ (3 * k) < ‖Y - A‖ ∨ D / 2 ^ (3 * k) < ‖Y - B‖",
+    "statement_sha256": "0fbf2764dc801829f574b693ca3ba4a4f1fcfebdd699821b5e5838cf5b8946de"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.deviation": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/Tails.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.Tails",
+    "note": "The threshold and probability in (33) for the actual centered sum.\nThe Rademacher input is the scaled fixed-record hypothesis from (20).\nThe second input is the cited concentration theorem (31) at the chosen\nq, s and with R bounding one symmetrized summand.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PauliLowRank11"
+      }
+    ],
+    "statement": "theorem deviation : ∀ {α : Type u_1} {E : Type u_2} [inst : Fintype α] [inst_1 : SeminormedAddCommGroup E] [inst_2 : NormedSpace ℝ E]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) (X : α → E) {d r m : ℕ},\n  2 ≤ d →\n    1 ≤ r →\n      ∀ {C K lam : ℝ},\n        0 < C →\n          0 < K →\n            1 ≤ lam →\n              lam * (4 * C ^ 2 * ↑d * ↑r * K ^ 2 * Real.log ↑d ^ 6) ≤ ↑m →\n                ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.center p X m‖ ≤ 1 →\n                  (∀ (z : Fin m → α),\n                      (∑ s, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.signed X s z‖) / 2 ^ m ≤\n                        √‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.total X z‖ *\n                            (√↑r * C * K * Real.log ↑d ^ 3) *\n                          √(↑d / ↑m)) →\n                    ∀ {C7 : ℝ},\n                      0 ≤ C7 →\n                        ∀ {q s : ℕ},\n                          Real.exp 1 * C7 ≤ ↑q →\n                            1 ≤ q →\n                              have P := QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.records p m;\n                              have Z := fun z =>\n                                QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.total X z -\n                                  QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.center p X m;\n                              have Y := fun z => Z z.1 - Z z.2;\n                              have t := 16 * √↑q * ↑s;\n                              have R := 1 / (lam * 2 * C ^ 2);\n                              have a := 1 / lam + 1 / √lam;\n                              QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.tail\n                                    (QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.double P) Y\n                                    ((8 * ↑q + t) *\n                                        ∑ z,\n                                          (QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.double P).prob z *\n                                            ‖Y z‖ +\n                                      2 * R * (↑q + ↑s ^ 2)) ≤\n                                  (C7 / ↑q) ^ (q + s ^ 2) + 2 * Real.exp (-t ^ 2 / (256 * ↑q)) →\n                                QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.tail P Z\n                                    ((1 + 8 * ↑q + t) * 2 * a + (↑q + ↑s ^ 2) / (lam * C ^ 2)) ≤\n                                  2 * (2 + Real.exp (-↑q)) * Real.exp (-↑s ^ 2)",
+    "statement_sha256": "56d41c7bc8e18113ca6c81122b92af139a3dc7dc015c9f6da263351622569d5a"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.exponential": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/Exponential.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.Exponential",
+    "note": "Equation (34) from the integer-parameter family (33). The\nconstant in the exponent is explicit and uniform in λ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PauliLowRank11"
+      }
+    ],
+    "statement": "theorem exponential : ∀ {f : ℝ → ℝ} {q C : ℝ},\n  0 ≤ q →\n    0 < C →\n      Antitone f →\n        ∀ {B l : ℝ},\n          1 ≤ B →\n            10 * (4 * (1 + 8 * q + 16 * √q) + (q + 1) / C ^ 2) ≤ B →\n              B ^ 2 ≤ l →\n                (∀ (s : ℕ),\n                    1 ≤ s →\n                      f ((1 + 8 * q + 16 * √q * ↑s) * 2 * (1 / l + 1 / √l) + (q + ↑s ^ 2) / (l * C ^ 2)) ≤\n                        2 * (2 + Real.exp (-q)) * Real.exp (-↑s ^ 2)) →\n                  f (1 / 10) ≤ 2 * (2 + Real.exp (-q)) * Real.exp (-l / (4 * B ^ 2))",
+    "statement_sha256": "e0385830c31712ba57f9b059f01b8ac150cea0a472e0c8d787eadce7c03aca6c"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.independent_copy": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/Tails.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.Tails",
+    "note": "The mean bound (28) and a version of (30) including equality at\nthe threshold. The proof averages over an independent record.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PauliLowRank11"
+      }
+    ],
+    "statement": "theorem independent_copy : ∀ {α : Type u_1} {E : Type u_2} [inst : Fintype α] [inst_1 : SeminormedAddCommGroup E]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) (Z : α → E) {a : ℝ},\n  0 < a →\n    ∑ i, p.prob i * ‖Z i‖ ≤ a →\n      ∑ x, (QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.double p).prob x * ‖Z x.1 - Z x.2‖ ≤ 2 * a ∧\n        ∀ (u : ℝ),\n          QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.tail p Z (2 * a + u) ≤\n            2 *\n              QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.tail\n                (QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.double p) (fun x => Z x.1 - Z x.2) u",
+    "statement_sha256": "8bc8d1465322246846da3fd2bc65e2feefa8a220c088399a3a0ab87108a39acd"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.mean_rip": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/Symmetrization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.Symmetrization",
+    "note": "Equation (26) from the per-record Rademacher estimate of Lemma 3.1.\nThis includes the quadratic estimate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PauliLowRank11"
+      }
+    ],
+    "statement": "theorem mean_rip : ∀ {α : Type u_1} {E : Type u_2} [inst : Fintype α] [inst_1 : SeminormedAddCommGroup E] [inst_2 : NormedSpace ℝ E]\n  {m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) (X : α → E) {d r : ℕ},\n  2 ≤ d →\n    1 ≤ r →\n      ∀ {C K lam : ℝ},\n        0 < C →\n          0 < K →\n            1 ≤ lam →\n              lam * (4 * C ^ 2 * ↑d * ↑r * K ^ 2 * Real.log ↑d ^ 6) ≤ ↑m →\n                ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.center p X m‖ ≤ 1 →\n                  (∀ (z : Fin m → α),\n                      (∑ s, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.signed X s z‖) / 2 ^ m ≤\n                        √‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.total X z‖ *\n                            (√↑r * C * K * Real.log ↑d ^ 3) *\n                          √(↑d / ↑m)) →\n                    QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.meanError p X m ≤ 1 / lam + 1 / √lam",
+    "statement_sha256": "811d8f81938ebf2a3862ba71a72379de5bee0bdb8ebfc01d0bb06e989a7fbff6"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.symmetrize": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/Symmetrization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.Symmetrization",
+    "note": "Equation (19) for the uniform sign distribution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PauliLowRank11"
+      }
+    ],
+    "statement": "theorem symmetrize : ∀ {α : Type u_1} {E : Type u_2} [inst : Fintype α] [inst_1 : SeminormedAddCommGroup E] [inst_2 : NormedSpace ℝ E]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) (X : α → E) (m : ℕ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.meanError p X m ≤\n    2 * ∑ z, p.probOf z * ((∑ s, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.Sampling.signed X s z‖) / 2 ^ m)",
+    "statement_sha256": "201bda7e6a4b78ff92de3af9e86561d0e12d7c4ad30a6271a02e96c5de95b601"
+  },
   "QatlibQuantumMeasurement.Papers.PauliLowRank11.basis_element_energy": {
     "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/PauliParseval.lean",
     "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
@@ -80424,7 +80534,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "PauliLowRank11"
       }
@@ -80447,6 +80557,21 @@
     ],
     "statement": "theorem recovery_unique_of_rip : ∀ {ι : Type u_1} {σ : Type u_2} (A : Matrix ι ι ℂ → σ → ℂ) (nrm : Matrix ι ι ℂ → ℝ) (nrmY : (σ → ℂ) → ℝ)\n  (U : Matrix ι ι ℂ → Prop),\n  ∀ δ < 1,\n    nrmY 0 = 0 →\n      (∀ (H : Matrix ι ι ℂ), nrm H = 0 → H = 0) →\n        (∀ (H : Matrix ι ι ℂ), 0 ≤ nrm H) →\n          (∀ (X Y : Matrix ι ι ℂ), A (X - Y) = A X - A Y) →\n            (∀ (H : Matrix ι ι ℂ), U H → (1 - δ) * nrm H ≤ nrmY (A H) ∧ nrmY (A H) ≤ (1 + δ) * nrm H) →\n              ∀ (M X : Matrix ι ι ℂ), A X = A M → U (X - M) → X = M",
     "statement_sha256": "bae67bf68e82dd7fa40631f25e5e9691079b4f5e94d4da46dbd77fd0b027f519"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliLowRank11.repeated_setting": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/Collisions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.Collisions",
+    "note": "The distinctness hypothesis cannot be dropped in the quotient\nargument for sampling with replacement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PauliLowRank11",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem repeated_setting : ∀ {d m : ℕ} (S : Fin m → Matrix (Fin d) (Fin d) ℂ) (i j : Fin m),\n  i ≠ j →\n    S i = S j →\n      ∀ (r : ℝ),\n        0 < r →\n          ∃ y,\n            ∑ k, ‖y k‖ ^ 2 ≤ r ^ 2 ∧\n              ∀ (X : Matrix (Fin d) (Fin d) ℂ),\n                QatlibQuantumMeasurement.Papers.PauliLowRank11.scaledSamplingOp d S X ≠ y",
+    "statement_sha256": "a19353b9b248b1eae09e47cf8c367cff87685c810df2800091df377bc46546cf"
   },
   "QatlibQuantumMeasurement.Papers.PauliLowRank11.rip_of_quadratic_bound": {
     "file": "QatlibQuantumMeasurement/Papers/PauliLowRank11/PauliParseval.lean",
@@ -80488,7 +80613,7 @@
     "paper_links": [
       {
         "claims": [
-          "c003"
+          "c001"
         ],
         "paper_id": "PauliLowRank11"
       }

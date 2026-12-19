@@ -1,0 +1,8 @@
+{
+  "paper_id": "PauliLowRank11",
+  "source_sha256": "81b58c4a34060b603f5a4ccd6d8301c9940b96a07f389b5c324e20575ebea130",
+  "library_commit": "648f55e549f3c0e91aa29c68f02fffa9f6f05923",
+  "scope": "e003",
+  "passed": true,
+  "assessment": "confirmed"
+}
