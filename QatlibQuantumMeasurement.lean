@@ -116,6 +116,7 @@ public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate
+public import QatlibQuantumMeasurement.Papers.DetectorMitig19.TensorDistance
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher

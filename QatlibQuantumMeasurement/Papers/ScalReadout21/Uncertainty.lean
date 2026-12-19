@@ -5,6 +5,8 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 /-!
 # Fixed-matrix readout uncertainty, §IV of arXiv:2108.12518v1
@@ -91,5 +93,37 @@ public theorem corrected_standard_deviation
       change _ = C ^ 2 / (s : ℝ)
       have hs' : (s : ℝ) ≠ 0 := (Nat.cast_pos.mpr hs).ne'
       field_simp
+
+/-- Counterexample to the necessity claim after (1). A symmetric error rate
+1/4 and two equally frequent outcomes give a strictly positive solution.
+Two identical outcomes for the same readout instead give a negative entry. -/
+public theorem erratum_e001_two_shots :
+    let A : Matrix (Fin 2) (Fin 2) ℝ := !![3 / 4, 1 / 4; 1 / 4, 3 / 4]
+    let balanced : Fin 2 → ℝ := ![1 / 2, 1 / 2]
+    A ∈ colStochastic ℝ (Fin 2) ∧ IsUnit A.det ∧
+    A⁻¹ *ᵥ balanced = balanced ∧ (∀ i, 0 < (A⁻¹ *ᵥ balanced) i) ∧
+    A⁻¹ *ᵥ ![1, 0] = ![3 / 2, -(1 / 2 : ℝ)] := by
+  intro A balanced
+  have hd : A.det = 1 / 2 := by norm_num [A, Matrix.det_fin_two_of]
+  have hi : IsUnit A.det := by rw [hd, isUnit_iff_ne_zero]; norm_num
+  have he (x y : Fin 2 → ℝ) (hxy : A *ᵥ y = x) : A⁻¹ *ᵥ x = y := by
+    rw [← hxy, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul A hi, Matrix.one_mulVec]
+  have hbal : A⁻¹ *ᵥ balanced = balanced := by
+    apply he
+    ext i
+    fin_cases i <;> norm_num [balanced, A, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  refine ⟨?_, hi, hbal, ?_, ?_⟩
+  · rw [mem_colStochastic_iff_sum]
+    constructor
+    · intro i j
+      fin_cases i <;> fin_cases j <;> norm_num [A]
+    · intro j
+      fin_cases j <;> norm_num [A, Fin.sum_univ_two]
+  · rw [hbal]
+    intro i
+    fin_cases i <;> norm_num [balanced]
+  · apply he
+    ext i
+    fin_cases i <;> norm_num [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 end QatlibQuantumMeasurement.Papers.ScalReadout21
