@@ -17,11 +17,12 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2–4, Eqs. (2), (7), (8) and (10)",
-      "statement": "Under the isotropic Fisher approximation, characterize the trace-one PSD metric projection by truncating shifted eigenvalues and compare the predicted likelihood-ratio contributions from the support and kernel.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "asymptotic"
+      ],
+      "locator": "pp. 2–4, Eqs. (2), (7)–(10) and Appendix I, pp. 7–8, Eqs. (14)–(16)",
+      "statement": "Under the isotropic and continuum approximations the paper predicts the likelihood-ratio mean by summing the L and kite terms in (10). It gives the first and second shifted semicircle tails and the low-rank threshold expansion (8) for the approximate trace equation (15)."
     }
   ],
   "theorem_bindings": [
@@ -84,6 +85,41 @@
       "claims": [],
       "supplemental": "s010",
       "note": "KKT dual feasibility for Eq. (2): the multiplier\n`Λ = (a − q)₊ − (a − q)` is nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.trace_tail_eq14",
+      "claims": [
+        "c001"
+      ],
+      "note": "First shifted semicircle tail after choosing the noise unit, including the endpoint."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.kite_tail_eq9",
+      "claims": [
+        "c001"
+      ],
+      "note": "Second shifted semicircle tail with its arcsine and square-root terms."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.penalty_eq10",
+      "claims": [
+        "c001"
+      ],
+      "note": "Integrating the modeled kernel part and adding the two support terms yields the expression in (10)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.edge_root",
+      "claims": [
+        "c001"
+      ],
+      "note": "For positive rank and kernel size the approximate trace equation has a solution in [0,2√N]."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.threshold_expansion",
+      "claims": [
+        "c001"
+      ],
+      "note": "The normalized difference after the first correction tends to the second coefficient (240rπ)^(4/5)/80 for any such choice of roots."
     }
   ],
   "supplemental_results": [
@@ -175,34 +211,56 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Under the isotropic Fisher approximation, characterize the trace-one PSD metric projection by truncating shifted eigenvalues and compare the predicted likelihood-ratio contributions from the support and kernel.",
-      "boundary": "The unit-trace PSD matrix projection and support/kernel likelihood-ratio expectations remain open. The finite scalar optimization treats supplied eigenvalue data and a threshold assumed to meet the trace constraint.",
+      "rank": "B",
+      "target": "The predicted likelihood-ratio penalty and the two shifted semicircle integrals in the stated isotropic model.",
+      "boundary": "Both integrals and the assembly of (10) hold with unit noise scale for a positive kernel size and threshold inside the semicircle. The L term and the local support contribution are inputs. The statistical replacements leading to the model and the edge reduction of (14) to (15) are not derived here.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.truncation_minimizes",
-          "note": "If a clipped real vector has total weight one, it minimizes squared error to the supplied real vector among nonnegative unit-sum vectors.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.kite_tail_eq9",
+          "coverage": "partial_support",
+          "note": "Second shifted semicircle tail with its arcsine and square-root terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.penalty_eq10",
+          "coverage": "partial_support",
+          "note": "Integrating the modeled kernel part and adding the two support terms yields the expression in (10)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.trace_tail_eq14",
+          "coverage": "partial_support",
+          "note": "First shifted semicircle tail after choosing the noise unit, including the endpoint."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Expected likelihood-ratio values in the asymptotic Fisher approximation.",
-      "boundary": "The registered results do not establish a bound or limit in the stated asymptotic model."
+      "rank": "A",
+      "target": "The threshold expansion (8) and (16) for fixed positive rank as the kernel dimension grows.",
+      "boundary": "Every eventual solution of the approximate equation (15) in its real domain has the displayed expansion, with an error little-o of N^(−3/10). A root exists for each positive kernel size. This limit concerns N=d−r. The sample-size convergence of a measured likelihood statistic is not the assertion.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.edge_root",
+          "coverage": "partial_support",
+          "note": "For positive rank and kernel size the approximate trace equation has a solution in [0,2√N]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BehavMLE16.threshold_expansion",
+          "coverage": "full",
+          "note": "The normalized difference after the first correction tends to the second coefficient (240rπ)^(4/5)/80 for any such choice of roots."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The model concerns likelihood geometry and random matrices. No gate count or circuit synthesis guarantee is given."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation gives a mathematical identity or algebraic implication without a resource guarantee."
+      "reason": "The empirical sample sizes in the heterodyne study and figures are examples. The paper asserts no uniform number of copies for an accuracy target or computation budget."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The unit-trace PSD matrix projection and support/kernel likelihood-ratio expectations remain open. The finite scalar optimization treats supplied eigenvalue data and a threshold assumed to meet the trace constraint."
-  }
+    "library_commit": "fb14e913682333de68ae90db45e27746b34e922e"
+  },
+  "summary": "In the paper’s isotropic semicircle model the shifted tail integrals give the proposed likelihood penalty. The approximate threshold equation has a physical root and its two advertised large-kernel correction terms."
 }

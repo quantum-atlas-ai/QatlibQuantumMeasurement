@@ -1,0 +1,42 @@
+{
+  "paper_id": "AdaptPurity18",
+  "source_sha256": "54df27d42a66d60a2084431783a098a8b0125ddf43432090d9106834beb7226d",
+  "library_commit": "fb14e913682333de68ae90db45e27746b34e922e",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "B"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "C",
+        "resource": "B"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

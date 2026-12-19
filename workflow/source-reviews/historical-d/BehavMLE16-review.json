@@ -1,0 +1,92 @@
+{
+  "paper_id": "BehavMLE16",
+  "source_sha256": "46451c1db500f9c9a14ff0c1e60d91e62e6ad16f15efa1abda2b8a62db8bfdb7",
+  "dimensions": {
+    "math": {
+      "target": "The predicted likelihood-ratio penalty and the two shifted semicircle integrals in the stated isotropic model.",
+      "boundary": "Both integrals and the assembly of (10) hold with unit noise scale for a positive kernel size and threshold inside the semicircle. The L term and the local support contribution are inputs. The statistical replacements leading to the model and the edge reduction of (14) to (15) are not derived here.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BehavMLE16.trace_tail_eq14": {
+              "coverage": "partial_support",
+              "note": "First shifted semicircle tail after choosing the noise unit, including the endpoint."
+            },
+            "QatlibQuantumMeasurement.Papers.BehavMLE16.kite_tail_eq9": {
+              "coverage": "partial_support",
+              "note": "Second shifted semicircle tail with its arcsine and square-root terms."
+            },
+            "QatlibQuantumMeasurement.Papers.BehavMLE16.penalty_eq10": {
+              "coverage": "partial_support",
+              "note": "Integrating the modeled kernel part and adding the two support terms yields the expression in (10)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The threshold expansion (8) and (16) for fixed positive rank as the kernel dimension grows.",
+      "boundary": "Every eventual solution of the approximate equation (15) in its real domain has the displayed expansion, with an error little-o of N^(−3/10). A root exists for each positive kernel size. This limit concerns N=d−r. The sample-size convergence of a measured likelihood statistic is not the assertion.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BehavMLE16.edge_root": {
+              "coverage": "partial_support",
+              "note": "For positive rank and kernel size the approximate trace equation has a solution in [0,2√N]."
+            },
+            "QatlibQuantumMeasurement.Papers.BehavMLE16.threshold_expansion": {
+              "coverage": "full",
+              "note": "The normalized difference after the first correction tends to the second coefficient (240rπ)^(4/5)/80 for any such choice of roots."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The model concerns likelihood geometry and random matrices. No gate count or circuit synthesis guarantee is given."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The empirical sample sizes in the heterodyne study and figures are examples. The paper asserts no uniform number of copies for an accuracy target or computation budget."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At the upper edge 2√N both tails vanish. At q=0 the second tail is N²/2. For the threshold, scaling by the square root of the edge deficit reduces (15) to a difference of fifth powers and gives both coefficients independently of any numerical fitted curve.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 2–4, Eqs. (2), (7)–(10) and Appendix I, pp. 7–8, Eqs. (14)–(16)": [
+        "c001"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–4, Eqs. (2), (7)–(10) and Appendix I, pp. 7–8, Eqs. (14)–(16) — The authors evaluate the continuous shifted tails in (9) and (14) to obtain the penalty (10) with the support and kernel contributions.",
+        "asymptotic": "pp. 2–4, Eqs. (2), (7)–(10) and Appendix I, pp. 7–8, Eqs. (14)–(16) — Appendix I gives the two successive terms after 2√N for the threshold solving (15) in the large-kernel, fixed-rank regime."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "asymptotic"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–4, Eqs. (7)–(10), Appendix I pp. 7–8, Eqs. (11)–(16)",
+    "disposition": "integrated the semicircle tails and proved both threshold coefficients and the residual limit in the actual low-rank approximation.",
+    "reason": "Page 4 explicitly identifies (10) as the main result. Page 7 disclaims universal accuracy of the typical-spectrum ansatz. The truncation procedure is attributed to [24] and the semicircle law to [28]. Their general proofs and a finite-sample calibration of the experimental fit are not source objectives."
+  },
+  "library_commit": "fb14e913682333de68ae90db45e27746b34e922e"
+}

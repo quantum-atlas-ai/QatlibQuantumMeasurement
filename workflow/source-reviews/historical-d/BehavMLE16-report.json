@@ -1,0 +1,22 @@
+{
+  "paper_id": "BehavMLE16",
+  "source_sha256": "46451c1db500f9c9a14ff0c1e60d91e62e6ad16f15efa1abda2b8a62db8bfdb7",
+  "library_commit": "fb14e913682333de68ae90db45e27746b34e922e",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}

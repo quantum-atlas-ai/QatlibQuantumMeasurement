@@ -20,12 +20,22 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2–3, Eqs. (8)–(9) and continuum polar decomposition",
-      "statement": "For growing log-amplitude at a fixed direction, the normalized exponential spin effect converges to the highest-weight projector associated with the selected sign.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "locator": "pp. 2–3, Eqs. (8)–(10), (14)–(17)",
+      "statement": "In the ideal isotropic weak-measurement model the paper argues that the accumulated effect concentrates on the extremal spin projector, with an asymptotically constant direction, giving the spin-coherent POVM."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "pp. 3–4, Eqs. (18)–(19), paragraph before Fig. 2",
+      "statement": "The normalized squared mean spin is at most one, attained by spin coherent projectors. The paper gives its finite exponential-spectrum sum and leading large-amplitude correction, and relates convergence to copy count and diffusion time."
     }
   ],
   "theorem_bindings": [
@@ -172,6 +182,67 @@
       "claims": [],
       "supplemental": "s024",
       "note": "Eq. (3): the post-measurement variance is positive."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.spin_fraction",
+      "claims": [
+        "c001"
+      ],
+      "note": "The exact normalized exponential weights are a finite geometric distribution."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.partition_at_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "At zero ratio the extreme level is the only surviving term."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.partition_positive",
+      "claims": [
+        "c001"
+      ],
+      "note": "The trace denominator is positive for every nonnegative ratio."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.exp_gap_limit",
+      "claims": [
+        "c001"
+      ],
+      "note": "The neighboring level ratio tends to zero as the magnitude tends to infinity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.spin_extremal_limit",
+      "claims": [
+        "c001"
+      ],
+      "note": "The normalized matrix converges to the selected extremal projector whenever the amplitude diverges and the spectral projectors converge."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.coherent_pole_eq18",
+      "claims": [
+        "c002"
+      ],
+      "note": "In the frame aligned with the mean spin, a positive trace-normalized effect reaches coherency one precisely for the pole projector."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.finite_coherency_eq19",
+      "claims": [
+        "c002"
+      ],
+      "note": "The exact first line of (19) follows by finite geometric summation for any positive copy count and ratio in [0,1)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.eq19_coefficient_disagreement",
+      "claims": [],
+      "supplemental": "s025",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.coherency_first_order",
+      "claims": [],
+      "supplemental": "s026",
+      "note": "Corrected coefficient for e001. It is not a time-to-accuracy guarantee."
     }
   ],
   "supplemental_results": [
@@ -369,41 +440,162 @@
         "math"
       ],
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
+    },
+    {
+      "id": "s025",
+      "statement": "The first-order deficit of coherency is 4 exp(−2α)/N, whereas the printed large-amplitude expression uses 2 exp(−2α)/(N+1).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 4, Eq. (19), second line",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s026",
+      "statement": "For each N>0 the normalized deficit tends to 4/N as α tends to infinity.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "p. 4, Eq. (19)",
+        "note": "Corrected coefficient for e001. It is not a time-to-accuracy guarantee."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "The first-order deficit of coherency is 4 exp(−2α)/N, whereas the printed large-amplitude expression uses 2 exp(−2α)/(N+1).",
+      "source": {
+        "locator": "p. 4, Eq. (19), second line",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1805.01012v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For z=exp(−2α), the mean level index equals z times a polynomial with constant one divided by 1+z+⋯+z^N. Squaring the normalized mean spin gives a deficit whose ratio to z tends to 4/N. The two coefficients disagree for every N≥1. The limiting value one is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.eq19_coefficient_disagreement",
+          "file": "QatlibQuantumMeasurement/Papers/OptSeqWeak18/Coherency.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001"
+      ],
+      "classification": "boundary",
+      "summary": "A growing second moment and a derivative tending to zero do not by themselves prove the asserted pathwise limits.",
+      "source": {
+        "locator": "p. 3, inference after (16)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1805.01012v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A growing second moment allows fixed positive mass at zero. Even a deterministic rotation by angle log(1+t) has vanishing angular speed without a limiting direction. These checks isolate the missing implication, without disproving the stated measurement dynamics."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "For growing log-amplitude at a fixed direction, the normalized exponential spin effect converges to the highest-weight projector associated with the selected sign.",
-      "boundary": "The spectral limit of the normalized exponential spin effect and the highest-weight projector identification remain open. The Lean calculation concerns the two pure-state Bloch vectors.",
+      "rank": "B",
+      "target": "Spectral concentration in the polar model and the coherency test for a spin-coherent effect.",
+      "boundary": "The normalized spectrum and the positive-operator equality test in the mean-spin frame are verified. The first-order deficit in (19) fails. The continuous stochastic dynamics yielding the polar form and a limiting direction remain assumptions.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.bloch_fidelity_le_one",
-          "note": "For two real unit Bloch vectors, the scalar Bloch fidelity expression is at most one.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.coherent_pole_eq18",
+          "coverage": "partial_support",
+          "note": "In the frame aligned with the mean spin, a positive trace-normalized effect reaches coherency one precisely for the pole projector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.finite_coherency_eq19",
+          "coverage": "partial_support",
+          "note": "The exact first line of (19) follows by finite geometric summation for any positive copy count and ratio in [0,1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.partition_at_zero",
+          "coverage": "partial_support",
+          "note": "At zero ratio the extreme level is the only surviving term."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.partition_positive",
+          "coverage": "partial_support",
+          "note": "The trace denominator is positive for every nonnegative ratio."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.spin_extremal_limit",
+          "coverage": "partial_support",
+          "note": "The normalized matrix converges to the selected extremal projector whenever the amplitude diverges and the spectral projectors converge."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.spin_fraction",
+          "coverage": "partial_support",
+          "note": "The exact normalized exponential weights are a finite geometric distribution."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Convergence of the spin effect and its relation to optimal pure-state tomography.",
-      "boundary": "The registered results do not establish a bound or limit in the stated asymptotic model."
+      "rank": "C",
+      "target": "The long-time rank-one limit and the large-amplitude coherency estimate.",
+      "boundary": "The spectral limit allows moving projectors when the frame converges and the field magnitude tends to infinity. The finite sum gives a different first-order coefficient from the printed line. The Wiener-record claims are not derived from a growing second moment alone.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.exp_gap_limit",
+          "coverage": "restricted",
+          "note": "The neighboring level ratio tends to zero as the magnitude tends to infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.finite_coherency_eq19",
+          "coverage": "partial_support",
+          "note": "The exact first line of (19) follows by finite geometric summation for any positive copy count and ratio in [0,1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.spin_extremal_limit",
+          "coverage": "restricted",
+          "note": "The normalized matrix converges to the selected extremal projector whenever the amplitude diverges and the spectral projectors converge."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The rotations and physical control are described as a measurement protocol, without a separate gate-set realization or depth theorem."
     },
     "resource": {
-      "rank": "D",
-      "target": "Number of copies and sequential weak measurements required by the protocol.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "C",
+      "target": "The dependence on the number of copies in Eq. (19) and its proposed connection with diffusion time.",
+      "boundary": "The exact finite sum has N spin gaps. Its leading copy-dependent correction needs revision. No bound on record duration follows here without a stochastic growth argument.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptSeqWeak18.finite_coherency_eq19",
+          "coverage": "partial_support",
+          "note": "The exact first line of (19) follows by finite geometric summation for any positive copy count and ratio in [0,1)."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The spectral limit of the normalized exponential spin effect and the highest-weight projector identification remain open. The Lean calculation concerns the two pure-state Bloch vectors."
-  }
+    "library_commit": "fb14e913682333de68ae90db45e27746b34e922e"
+  },
+  "summary": "The normalized spin spectrum concentrates at the extremal level under the stated growth and frame limits. The exact coherency sum and pole criterion hold. The leading large-amplitude deficit in (19) needs a different coefficient."
 }

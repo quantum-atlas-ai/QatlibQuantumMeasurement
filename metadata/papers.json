@@ -134,13 +134,15 @@
       "Lijian Zhang"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 3,
     "file": "metadata/papers/AdaptPurity18.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.AdaptPurity18.AdaptiveBudget",
+      "QatlibQuantumMeasurement.Papers.AdaptPurity18.LocalRisk",
       "QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography"
     ],
     "supplemental_results": 33,
-    "theorems": 33,
+    "theorems": 41,
     "title": "Adaptive tomography of qubits: Purity versus statistical fluctuations",
     "year": "2018"
   },
@@ -483,10 +485,12 @@
     "claims": 1,
     "file": "metadata/papers/BehavMLE16.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood"
+      "QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood",
+      "QatlibQuantumMeasurement.Papers.BehavMLE16.SemicircleTail",
+      "QatlibQuantumMeasurement.Papers.BehavMLE16.ThresholdExpansion"
     ],
     "supplemental_results": 10,
-    "theorems": 10,
+    "theorems": 15,
     "title": "Behavior of the Maximum Likelihood in Quantum State Tomography",
     "year": "2016"
   },
@@ -4015,13 +4019,16 @@
       "Ivan H. Deutsch"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 2,
     "file": "metadata/papers/OptSeqWeak18.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement"
+      "QatlibQuantumMeasurement.Papers.OptSeqWeak18.Coherency",
+      "QatlibQuantumMeasurement.Papers.OptSeqWeak18.CoherentPole",
+      "QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement",
+      "QatlibQuantumMeasurement.Papers.OptSeqWeak18.SpinLimit"
     ],
-    "supplemental_results": 24,
-    "theorems": 24,
+    "supplemental_results": 26,
+    "theorems": 33,
     "title": "Optimal Pure-State Qubit Tomography via Sequential Weak Measurements",
     "year": "2018"
   },

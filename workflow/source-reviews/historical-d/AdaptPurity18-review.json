@@ -1,0 +1,195 @@
+{
+  "paper_id": "AdaptPurity18",
+  "source_sha256": "54df27d42a66d60a2084431783a098a8b0125ddf43432090d9106834beb7226d",
+  "dimensions": {
+    "math": {
+      "target": "Known-axis local infidelity, effective length and the two nearly pure regimes, including the SIC rare-cell threshold.",
+      "boundary": "Independent sample sums and the two local compression factors give the displayed pure-state constants. The effective-radius and cell thresholds are distinct and verified in their respective models. The full likelihood expansion and the stochastic pilot-to-impurity replacement are not proved.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.sic_frequency_slope": {
+              "coverage": "partial_support",
+              "note": "Differentiation of (17) gives exactly one half at the ideal nonzero frequency."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.mub_local_optimum": {
+              "coverage": "partial_support",
+              "note": "The quadratic loss with the extra aligned-outcome curvature is minimized at two thirds of the raw transverse estimate."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.aligned_sic_eq22": {
+              "coverage": "partial_support",
+              "note": "Exact independent-string sum for the linearized SIC loss over the three exchangeable cells."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.aligned_mub_eq23": {
+              "coverage": "partial_support",
+              "note": "For m trials per basis the two independent marginal contributions have sum 2/(9m) with total N=3m."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.effective_turn": {
+              "coverage": "restricted",
+              "note": "The effective squared length gives the exact criterion preceding the leading approximation in (27)–(28)."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.half_budget": {
+              "coverage": "restricted",
+              "note": "The branch substitutions for the two equal budgets give the four adaptive coefficients conditional on the model."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.rare_cell_eq35": {
+              "coverage": "full",
+              "note": "For 0<λ≤1/2 and positive N, the exact strict comparison at probability λ/2 gives λ<2/(N+1)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Inverse-copy risk at aligned pure states and the predicted adaptive regime dependence.",
+      "boundary": "The scaled local risks tend to 1/2 and 2/3. The two-stage coefficients follow from the stated substitutions. This does not control the approximation error of a nonlinear maximum likelihood estimate or derive the empirical exponents.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.aligned_risk_limits": {
+              "coverage": "full",
+              "note": "The scaled risks of the approximating estimators converge to their two stated constants."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.half_budget": {
+              "coverage": "restricted",
+              "note": "The branch substitutions for the two equal budgets give the four adaptive coefficients conditional on the model."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The optical realization and rotations are settings. No circuit synthesis or gate-count result is stated."
+    },
+    "resource": {
+      "target": "Total copy budgets, equal MUB allocation, two half-budget stages and the rare-outcome criterion.",
+      "boundary": "The idealized expected errors are computed over independent outcome strings for each positive sample count. MUB uses three equally sized groups. The half-budget risk expressions are conditional on the preliminary error model. The rare outcome threshold uses strict inequality and a positive smaller eigenvalue.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.aligned_sic_eq22": {
+              "coverage": "partial_support",
+              "note": "Exact independent-string sum for the linearized SIC loss over the three exchangeable cells."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.aligned_mub_eq23": {
+              "coverage": "partial_support",
+              "note": "For m trials per basis the two independent marginal contributions have sum 2/(9m) with total N=3m."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.effective_turn": {
+              "coverage": "partial_support",
+              "note": "The effective squared length gives the exact criterion preceding the leading approximation in (27)–(28)."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.half_budget": {
+              "coverage": "partial_support",
+              "note": "The branch substitutions for the two equal budgets give the four adaptive coefficients conditional on the model."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptPurity18.rare_cell_eq35": {
+              "coverage": "full",
+              "note": "For 0<λ≤1/2 and positive N, the exact strict comparison at probability λ/2 gives λ<2/(N+1)."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At SIC probability 1/3 the square-root map has slope 1/2. Three equal marginals give 1/(2N) after the metric factor. In the MUB model both transverse axes are fair and the aligned basis has no fluctuation. The quadratic log-likelihood has slope factor 2/3 on the fluctuating axes.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At zero intrinsic impurity the small-impurity substitutions give (2β+1)/N and (2γ+4/3)/N. For positive λ the effective SIC threshold is exactly 1+2/(λ(1−λ)), with leading term 2/λ. This is a heuristic regime boundary, separate from a probability guarantee.",
+        "errata": []
+      },
+      "c003": {
+        "test": "At λ=2/(N+1) equality holds. At λ=0 the standard deviation and the rare probability both vanish, outside the strictly mixed case.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 3–4, Eqs. (9), (13) and (15)–(23)": [
+        "c001"
+      ],
+      "pp. 6–8, Eqs. (26)–(34) and the two-stage prescription on p. 4": [
+        "c002"
+      ],
+      "p. 8, Eq. (35), SIC optimal configuration": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 3–4, Eqs. (9), (13) and (15)–(23) — The SIC likelihood calculation halves the nonzero-cell fluctuations and gives a local mean infidelity 1/(2N). The MUB expression is 2/(3N).",
+        "asymptotic": "pp. 3–4, Eqs. (9), (13) and (15)–(23) — The authors derive inverse-copy behavior in the aligned, large-sample calculation.",
+        "resource": "pp. 3–4, Eqs. (9), (13) and (15)–(23) — The stated error predictions use the total copy count N and the corresponding allocation across measurement bases."
+      },
+      "c002": {
+        "math": "pp. 6–8, Eqs. (26)–(34) and the two-stage prescription on p. 4 — The model switches regime when the effective length falls below one and uses a pilot-dependent impurity for adaptation.",
+        "asymptotic": "pp. 6–8, Eqs. (26)–(34) and the two-stage prescription on p. 4 — The pure adaptive formula has inverse-copy scaling after the stated pilot-error approximation.",
+        "resource": "pp. 6–8, Eqs. (26)–(34) and the two-stage prescription on p. 4 — Both stages have budget N/2 and the model predicts the four coefficients in (31)–(34)."
+      },
+      "c003": {
+        "math": "p. 8, Eq. (35), SIC optimal configuration — The rare-cell inequality in (35) is equivalent to the stated eigenvalue threshold for mixed inputs.",
+        "resource": "p. 8, Eq. (35), SIC optimal configuration — The threshold is an explicit function of copy count N."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 3–5, Eqs. (13)–(23), pp. 6–8, Eqs. (26)–(35)",
+    "disposition": "computed the two local mean infidelities under independent finite sampling and separated the pilot model and rare-cell criterion from the fitted slopes.",
+    "reason": "The authors derive local approximations (17)–(23), use a phenomenological impurity shift on p. 8 and compare curves in Figs. 3–8. They do not assert that the exact finite-sample MLE risk equals the local expressions. The earlier demand for exact nonlinear risk at every N overstates this derivation.",
+    "added_from_source": {
+      "c002": "The explicit two-regime and half-budget calculations.",
+      "c003": "The strict rare-cell criterion (35)."
+    }
+  },
+  "library_commit": "fb14e913682333de68ae90db45e27746b34e922e"
+}

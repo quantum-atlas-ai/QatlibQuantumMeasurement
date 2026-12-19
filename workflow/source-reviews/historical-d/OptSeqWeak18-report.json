@@ -1,0 +1,36 @@
+{
+  "paper_id": "OptSeqWeak18",
+  "source_sha256": "aee1169b623bbf4bbc6a17e45f3249a147baa1119b79b1183576d5ea244fca2c",
+  "library_commit": "fb14e913682333de68ae90db45e27746b34e922e",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "C",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "C"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "C",
+        "resource": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}
