@@ -268,6 +268,8 @@ public import QatlibQuantumMeasurement.Papers.HamProtocol21.FiniteQubitChannel
 public import QatlibQuantumMeasurement.Papers.HamProtocol21.QubitEvolution
 public import QatlibQuantumMeasurement.Papers.HamProtocol21.TwoRateChannel
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
+public import QatlibQuantumMeasurement.Papers.HanGuoWang22.LocalMaps
+public import QatlibQuantumMeasurement.Papers.HanGuoWang22.SiteUpdate
 public import QatlibQuantumMeasurement.Papers.HeisenbergEst25.MainResults.Facts.PaperFact52
 public import QatlibQuantumMeasurement.Papers.HeisenbergEst25.MainResults.Facts.PaperFact53
 public import QatlibQuantumMeasurement.Papers.HeisenbergEst25.MainResults.InfidelitySum
@@ -761,7 +763,12 @@ public import QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndChol
 public import QatlibQuantumMeasurement.Papers.TMatForm14.Coordinates
 public import QatlibQuantumMeasurement.Papers.TMatForm14.MainResults.ChartDiscrepancies
 public import QatlibQuantumMeasurement.Papers.TMatForm14.TMatrixForms
+public import QatlibQuantumMeasurement.Papers.TTCrossQST22.CopyBudget
 public import QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross
+public import QatlibQuantumMeasurement.Papers.TTCrossQST22.MissingPivot
+public import QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliReadout
+public import QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliTransfer
+public import QatlibQuantumMeasurement.Papers.TTCrossQST22.SampledTrain
 public import QatlibQuantumMeasurement.Papers.TasksPrem13.TasksAndPremises
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.CovariantFamily
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.Likelihood
@@ -797,6 +804,9 @@ public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VectorSqpt12.MainResults.KronDetSource
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture
+public import QatlibQuantumMeasurement.Papers.WangScholz19.Confidence
+public import QatlibQuantumMeasurement.Papers.WangScholz19.Cutoff
+public import QatlibQuantumMeasurement.Papers.WangScholz19.FiniteTail
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
 public import QatlibQuantumMeasurement.Papers.WavePrec19.WavefunctionPrecision
 public import QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk
