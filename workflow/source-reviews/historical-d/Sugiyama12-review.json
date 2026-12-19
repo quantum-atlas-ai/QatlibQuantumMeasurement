@@ -1,0 +1,211 @@
+{
+  "paper_id": "Sugiyama12",
+  "source_sha256": "0e2ac0d49b1f2c8f6c7fb135ffe80d8387fbc7fd54659c1f6a5a703635cc4747",
+  "library_commit": "8e4868a8f3f28bf8bfc18a5f71f0ef2fb4416d53",
+  "dimensions": {
+    "math": {
+      "target": "Finite-sample CRB, boundary projection, Gaussian expected losses and XYZ formulas.",
+      "boundary": "The Gaussian model and tangent-plane constraint give the projected estimator and expected losses. Eq. (25) has the separate counterexample e001. The XYZ specialization and Table I are checked within this model.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.affineEffect_born": {
+              "coverage": "full",
+              "note": "Eqs. (3)–(4) identify the trace pairing with the affine Bloch-coordinate response. The identity applies in particular when the matrix is a POVM effect."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.approxMLE_unique_minimizer_eq23_24": {
+              "coverage": "full",
+              "note": "Existence, uniqueness and explicit form of the linearized-boundary approximation."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.bloch_losses_and_taylor_sec2": {
+              "coverage": "full",
+              "note": "Bloch HS/IF losses, Hessians and exact finite Taylor expansions."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.cramer_rao_finite_sample_eq14": {
+              "coverage": "full",
+              "note": "Finite-sample multiparameter Cramér–Rao inequality for the affine measurement model."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.schur_moore_penrose_eq32": {
+              "coverage": "full",
+              "note": "Schur-complement and Moore–Penrose pseudoinverse identity Eq. (32)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.erfc_and_gaussian_tail_moments": {
+              "coverage": "partial_support",
+              "note": "Exact complementary-error and Gaussian tail moments used in the expected-loss derivations."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.expectedHS_gaussian_derivation_and_pure_eq30": {
+              "coverage": "partial_support",
+              "note": "Expected HS Gaussian derivation, repaired Eq. (25), and pure-state Eq. (30)."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.expectedIF_gaussian_derivation_eq31_33": {
+              "coverage": "full",
+              "note": "Expected IF Gaussian derivation Eqs. (31)–(33), including pure-state O(1/√N) behavior."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.xyz_fisher_nStar_tableI_and_crb_eq34_38": {
+              "coverage": "full",
+              "note": "XYZ Fisher matrices, exact N*, Table I values and Eqs. (37)–(38)."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.expectedIF_gaussian_derivation_eq31_33": {
+              "coverage": "full",
+              "note": "Expected IF Gaussian derivation Eqs. (31)–(33), including pure-state O(1/√N) behavior."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Pure-state rate and large-sample terms in the approximated expected losses.",
+      "boundary": "The formulas concern the Gaussian and linearized-boundary model of §III. Eq. (33) has order 1/√N. Section IV compares the formulas with Monte Carlo data.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.erfc_and_gaussian_tail_moments": {
+              "coverage": "partial_support",
+              "note": "Exact complementary-error and Gaussian tail moments used in the expected-loss derivations."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.expectedHS_gaussian_derivation_and_pure_eq30": {
+              "coverage": "partial_support",
+              "note": "Expected HS Gaussian derivation, repaired Eq. (25), and pure-state Eq. (30)."
+            },
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.expectedIF_gaussian_derivation_eq31_33": {
+              "coverage": "full",
+              "note": "Expected IF Gaussian derivation Eqs. (31)–(33), including pure-state O(1/√N) behavior."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.expectedIF_gaussian_derivation_eq31_33": {
+              "coverage": "full",
+              "note": "Expected IF Gaussian derivation Eqs. (31)–(33), including pure-state O(1/√N) behavior."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "The characteristic sample scale N* and its XYZ specialization.",
+      "boundary": "Eqs. (27)–(28) define a benchmark. The XYZ expressions and Table I values are exact evaluations of that benchmark.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Sugiyama12.xyz_fisher_nStar_tableI_and_crb_eq34_38": {
+              "coverage": "full",
+              "note": "XYZ Fisher matrices, exact N*, Table I values and Eqs. (37)–(38)."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Sec. II, Eqs. (1)–(4)": [
+        "c001"
+      ],
+      "Secs. II–III, Eqs. (14), (23)–(24), (32)": [
+        "c003"
+      ],
+      "§III.C–D, Eqs. (25), (30)–(31)": [
+        "c004"
+      ],
+      "§III.C, Eqs. (27)–(28), §IV, Eqs. (34)–(38) and Table I": [
+        "c005"
+      ],
+      "§III.D, Eq. (33) and §IV.B": [
+        "c006"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "For zero Bloch vector the trace gives the scalar coefficient. For a pure state aligned with a rank-one effect it gives one.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked the nonzero-radius and positive-definite assumptions and the Moore–Penrose orientation.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Recomputed the Gaussian third factor; Eq. (25) is refuted as e001 and the repaired expected-loss formulas compile. Eq. (36) was also checked and correctly contains factor 6, so it is not an erratum.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "Recomputed axis N*=114,1194 and off-axis constants 15/4,417.75,37947.75 against Table I.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Checked the printed O(√N) prose against Eq. (33); the exact coefficient proves O(1/√N) and e002.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "assertions": {
+      "c001": {
+        "math": "Sec. II, Eqs. (1)–(4) — The paper expresses each outcome probability as an affine function of the Bloch vector."
+      },
+      "c003": {
+        "math": "Secs. II–III, Eqs. (14), (23)–(24), (32) — The authors give the linearized constrained estimate and the pseudoinverse used to evaluate losses."
+      },
+      "c004": {
+        "math": "§III.C–D, Eqs. (25), (30)–(31) — The approximated distribution yields explicit Hilbert–Schmidt and infidelity expectations.",
+        "asymptotic": "§III.C–D, Eqs. (25), (30)–(31) — The formulas specify the dependence on N, including the terms suppressed by the Gaussian tail."
+      },
+      "c005": {
+        "math": "§III.C, Eqs. (27)–(28), §IV, Eqs. (34)–(38) and Table I — The XYZ Fisher matrix gives the axis and off-axis scales and traces.",
+        "resource": "§III.C, Eqs. (27)–(28), §IV, Eqs. (34)–(38) and Table I — The stated scale N* measures when boundary effects should become small under the approximation."
+      },
+      "c006": {
+        "math": "§III.D, Eq. (33) and §IV.B — Eq. (33) gives the pure-state expected infidelity within the approximation.",
+        "asymptotic": "§III.D, Eq. (33) and §IV.B — The pure-state term is proportional to N^(-1/2)."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_report": "C01-Batch10-Sugiyama12-paper-report.json",
+    "previous_id": "c002",
+    "disposition": "excluded",
+    "new_proof": false,
+    "locator": "§III.C, p. 4, Eqs. (27)–(28), §IV and §V, p. 8",
+    "reason": "The authors give the scale N* under Gaussian and linearized-boundary approximations. They compare it to simulations and describe its use as a benchmark. They give neither an exact non-Gaussian constrained-MLE loss formula nor a uniform approximation-error bound or certification threshold. The explicit N* calculation remains in c005."
+  }
+}

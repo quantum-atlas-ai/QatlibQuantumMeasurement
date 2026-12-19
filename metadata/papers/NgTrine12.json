@@ -25,22 +25,11 @@
       ]
     },
     {
-      "id": "c002",
-      "locator": "Sec. 3, quantitative minimax optimality and risk comparison beyond the proved analytical formulas",
-      "statement": "The exact minimax optimality and finite-sample risk comparisons for the quantum trine mean estimator, beyond the proved classical-die theorem, physicality, moment formulas and asymptotic interpolation.",
-      "aspects": [
-        "math",
-        "resource"
-      ]
-    },
-    {
       "id": "c003",
-      "locator": "Sec. 2, Eqs. (1)–(18)",
-      "statement": "Within the add-β estimator family, the classical K-sided die has exact multinomial MSE and a unique constant-risk minimax choice β=√N/K, including the corrected Dirichlet moment denominator Γ(N+Kβ).",
+      "locator": "§2.2–2.3, Eqs. (12), (16)–(18), used in §3.2",
+      "statement": "The classical comparison used in the trine calculation gives the Dirichlet moment in Eq. (12) and the risk of the add-β estimator in Eq. (16), with constant risk for β=√N/K. The printed denominator in Eq. (12) is disputed in e001.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ]
     },
     {
@@ -53,8 +42,8 @@
     },
     {
       "id": "c005",
-      "locator": "Sec. 3.2, Eqs. (28)–(41)",
-      "statement": "Polar trine moments obey the stated symmetry, radial and angular recurrences, all five closed forms Eq. (40), and the analytic Eq. (41) integral.",
+      "locator": "§3.2, Eqs. (28)–(41)",
+      "statement": "The trine moments have the polar representation (29), the symmetry and recurrence relations, the five closed forms (40) and the integral (41). The prefactor in (29) is disputed in e002.",
       "aspects": [
         "math"
       ]
@@ -70,8 +59,8 @@
     },
     {
       "id": "c007",
-      "locator": "Sec. 3.2, mean-estimator physicality",
-      "statement": "The trine mean estimator is a physical density estimator under the proved positivity, normalization and Bloch-disk conditions.",
+      "locator": "§3.2, p. 10, text after Eq. (26) and Eqs. (27)–(28)",
+      "statement": "A normalized exact mean estimator with an integrable nonnegative weight on the physical disk and positive total weight lies in the disk.",
       "aspects": [
         "math"
       ]
@@ -230,9 +219,9 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Classical minimax estimation, trine physicality, exact moments and closed forms.",
-      "boundary": "Proves the classical K-sided die minimax theorem, trine frame physicality, moment recurrences, all listed closed forms and estimator physicality. Full quantum-trine minimax risk comparison remains in c002.",
+      "rank": "C",
+      "target": "Trine geometry, moment identities and physicality of the exact mean estimator.",
+      "boundary": "The frame, recurrences and closed forms are verified. Physicality is proved for nonnegative exponents. The classical die is a comparison model. Corrections to the two printed normalizations are separate from the original statements.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NgTrine12.classicalDie_frame_and_minimax_sec2",
@@ -266,8 +255,8 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NgTrine12.trine_mean_estimator_physical_sec32",
-          "coverage": "full",
-          "note": "Physicality of the trine mean estimator: positivity, normalization and Bloch-disk constraints."
+          "coverage": "restricted",
+          "note": "The exact power-weight estimator is physical when nᵢ+β−1 ≥ 0 for every i. General integrable weights and negative exponents are outside this proof."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NgTrine12.trine_moments_symmetry_and_recurrences_sec32",
@@ -277,15 +266,10 @@
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Large-N classical and quantum moment interpolation.",
-      "boundary": "Proves exact classical MSE and Eq. (43) exponential interpolation for positive frequencies inside the trine disk.",
+      "rank": "A",
+      "target": "Large-count trine moment interpolation in Eq. (43).",
+      "boundary": "The limit is proved for positive limiting frequencies strictly inside the physical disk. The numerical interpolation at small counts is outside this assertion.",
       "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NgTrine12.classicalDie_frame_and_minimax_sec2",
-          "coverage": "partial_support",
-          "note": "Classical K-sided die dual frame, corrected Dirichlet moments, exact MSE and unique minimax estimator."
-        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.NgTrine12.eq43_largeN_exponential_interpolation",
           "coverage": "full",
@@ -298,22 +282,13 @@
       "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target."
     },
     "resource": {
-      "rank": "B",
-      "target": "Finite-N estimation risk and copy-dependent minimax performance.",
-      "boundary": "Proves the finite-N classical minimax estimator and risk; the full quantum-trine minimax resource comparison remains open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NgTrine12.classicalDie_frame_and_minimax_sec2",
-          "coverage": "partial_support",
-          "note": "Classical K-sided die dual frame, corrected Dirichlet moments, exact MSE and unique minimax estimator."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "§3.3, pp. 13–16, optimizes β and compares risks numerically. The classical risk formula in §2 is recalled background. No separate quantum copy bound is asserted."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves the classical K-sided die minimax theorem, trine frame physicality, moment recurrences, all listed closed forms and estimator physicality. Full quantum-trine minimax risk comparison remains in c002."
+    "library_commit": "8e4868a8f3f28bf8bfc18a5f71f0ef2fb4416d53"
   },
-  "summary": "Proves the classical K-sided die minimax theorem, trine frame physicality, moment recurrences, all listed closed forms and estimator physicality. Full quantum-trine minimax risk comparison remains in c002."
+  "summary": "The trine frame, moment recursion and large-count interpolation have analytic proofs. The exact mean estimator is physical in the proved exponent range. The quantum risk comparison in §3.3 is numerical."
 }

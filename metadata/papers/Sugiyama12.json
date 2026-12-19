@@ -25,16 +25,6 @@
       ]
     },
     {
-      "id": "c002",
-      "locator": "Gaussian and linearized-boundary approximations in the finite-data analysis",
-      "statement": "The non-Gaussian constrained-MLE expected losses, approximation error and general sample threshold at which the asymptotic analysis is accurate remain open.",
-      "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
-      ]
-    },
-    {
       "id": "c003",
       "locator": "Secs. II–III, Eqs. (14), (23)–(24), (32)",
       "statement": "The finite-sample Cramér–Rao bound, unique linearized-boundary approximation and Schur/Moore–Penrose identities hold under the stated nonzero-radius and positive-definite hypotheses.",
@@ -44,8 +34,8 @@
     },
     {
       "id": "c004",
-      "locator": "Sec. III, Eqs. (25), (30)–(31)",
-      "statement": "Gaussian tail moments yield the expected HS and IF formulas, including the repaired Eq. (25) third factor (1-‖s‖)² and the pure-state HS formula.",
+      "locator": "§III.C–D, Eqs. (25), (30)–(31)",
+      "statement": "In the Gaussian and linearized-boundary approximations the expected squared Hilbert–Schmidt loss and expected infidelity are given by Eqs. (25), (30) and (31). The third term in Eq. (25) is disputed in e001.",
       "aspects": [
         "math",
         "asymptotic"
@@ -53,8 +43,8 @@
     },
     {
       "id": "c005",
-      "locator": "Sec. IV, Eqs. (34)–(38), Table I",
-      "statement": "The XYZ Fisher matrices, exact N* formula, axis/off-axis thresholds and CRB traces have the stated closed forms and numerical specializations.",
+      "locator": "§III.C, Eqs. (27)–(28), §IV, Eqs. (34)–(38) and Table I",
+      "statement": "The characteristic scale N* from the radial variance and distance to the boundary specializes to the stated XYZ formulas and the tabulated axis and off-axis values.",
       "aspects": [
         "math",
         "resource"
@@ -62,8 +52,8 @@
     },
     {
       "id": "c006",
-      "locator": "Sec. III, Eq. (33) and Sec. IV.B",
-      "statement": "Pure-state expected infidelity decreases as O(1/√N), with exact positive √N-normalized coefficient.",
+      "locator": "§III.D, Eq. (33) and §IV.B",
+      "statement": "For a pure state the approximate expected infidelity in Eq. (33) has a positive coefficient times 1/√N in the specified finite-Fisher regime.",
       "aspects": [
         "math",
         "asymptotic"
@@ -235,7 +225,7 @@
     "math": {
       "rank": "B",
       "target": "Finite-sample CRB, boundary projection, Gaussian expected losses and XYZ formulas.",
-      "boundary": "Proves the affine law, finite-sample CRB, LBA/Schur algebra, Gaussian expected-loss formulas and XYZ/Table I values. The printed Eq. (25) is refuted and its repair is proved; the fully constrained non-Gaussian MLE analysis remains open.",
+      "boundary": "The Gaussian model and tangent-plane constraint give the projected estimator and expected losses. Eq. (25) has the separate counterexample e001. The XYZ specialization and Table I are checked within this model.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama12.affineEffect_born",
@@ -286,8 +276,8 @@
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Large-N expected-loss behavior and pure-state rates.",
-      "boundary": "Proves the Gaussian-limit expected losses and exact pure-state O(1/√N) rate; approximation errors for the true constrained MLE remain open.",
+      "target": "Pure-state rate and large-sample terms in the approximated expected losses.",
+      "boundary": "The formulas concern the Gaussian and linearized-boundary model of §III. Eq. (33) has order 1/√N. Section IV compares the formulas with Monte Carlo data.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama12.erfc_and_gaussian_tail_moments",
@@ -311,9 +301,9 @@
       "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target."
     },
     "resource": {
-      "rank": "B",
-      "target": "Sample thresholds N* and measurement budgets for the XYZ scheme.",
-      "boundary": "Proves exact N* and XYZ sample-threshold formulas; no general optimal copy-complexity claim is made.",
+      "rank": "A",
+      "target": "The characteristic sample scale N* and its XYZ specialization.",
+      "boundary": "Eqs. (27)–(28) define a benchmark. The XYZ expressions and Table I values are exact evaluations of that benchmark.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama12.xyz_fisher_nStar_tableI_and_crb_eq34_38",
@@ -325,8 +315,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves the affine law, finite-sample CRB, LBA/Schur algebra, Gaussian expected-loss formulas and XYZ/Table I values. The printed Eq. (25) is refuted and its repair is proved; the fully constrained non-Gaussian MLE analysis remains open."
+    "library_commit": "8e4868a8f3f28bf8bfc18a5f71f0ef2fb4416d53"
   },
-  "summary": "Proves the affine law, finite-sample CRB, LBA/Schur algebra, Gaussian expected-loss formulas and XYZ/Table I values. The printed Eq. (25) is refuted and its repair is proved; the fully constrained non-Gaussian MLE analysis remains open."
+  "summary": "Gaussian and linearized-boundary approximations yield the finite-data loss formulas and the XYZ sample scale N*. The pure-state rate is 1/√N. The scale is a benchmark evaluated against simulations."
 }

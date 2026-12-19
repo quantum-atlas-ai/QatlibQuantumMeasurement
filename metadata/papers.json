@@ -3616,7 +3616,7 @@
       "Berthold-Georg Englert"
     ],
     "cited_by": [],
-    "claims": 7,
+    "claims": 6,
     "file": "metadata/papers/NgTrine12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.NgTrine12.MinimaxMeanTrine",
@@ -6139,7 +6139,7 @@
       "Mio Murao"
     ],
     "cited_by": [],
-    "claims": 6,
+    "claims": 5,
     "doi": "10.1088/1367-2630/14/8/085005",
     "file": "metadata/papers/Sugiyama12.json",
     "modules": [
