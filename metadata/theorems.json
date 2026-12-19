@@ -66813,10 +66813,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem localRotation_flip : QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation (0, 0, Real.pi / 2) = !![0, -Complex.I; -Complex.I, 0]",
@@ -66829,10 +66828,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem localRotation_unitary : ∀ (θ : QatlibQuantumMeasurement.Papers.NoisyFour21.Angles),\n  (QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation θ).conjTranspose *\n      QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation θ =\n    1",
@@ -66845,10 +66843,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem localRotation_zero : QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation (0, 0, 0) = 1",
@@ -66861,10 +66858,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem mubEffect_positive : ∀ (k : Fin 20), (QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect k).PosSemidef",
@@ -66877,10 +66873,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem mubEffect_trace : ∀ (k : Fin 20), (QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect k).trace = 1",
@@ -66893,10 +66888,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s008"
       }
     ],
     "statement": "theorem mub_basis_sum : ∀ (b : Fin 5),\n  ∑ o,\n      QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect\n        (QatlibQuantumMeasurement.Papers.NoisyFour21.groupedOutcome b o) =\n    1",
@@ -66909,10 +66903,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s009"
       }
     ],
     "statement": "theorem mub_overlap : ∀ (k l : Fin 20),\n  (QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect k *\n        QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect l).trace =\n    if k = l then 1 else if ↑k / 4 = ↑l / 4 then 0 else 1 / 4",
@@ -66925,10 +66918,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s011"
       }
     ],
     "statement": "theorem mub_readout_injective : Function.Injective QatlibQuantumMeasurement.Papers.NoisyFour21.mubReadout",
@@ -66941,10 +66933,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s010"
       }
     ],
     "statement": "theorem mub_synthesis : ∀ (X : Matrix (Fin 4) (Fin 4) ℂ),\n  ∑ k,\n      QatlibQuantumMeasurement.Papers.NoisyFour21.mubReadout X k •\n        QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect k =\n    X + X.trace • 1",
@@ -66957,10 +66948,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem noisyIntensity_eq_trace : ∀ (θ φ : QatlibQuantumMeasurement.Papers.NoisyFour21.Angles)\n  (ξ ψ : QatlibQuantumMeasurement.Papers.NoisyFour21.PairIndex → ℂ),\n  ↑(QatlibQuantumMeasurement.Papers.NoisyFour21.noisyIntensity θ φ ξ ψ) =\n    (QatlibQuantumMeasurement.Papers.NoisyFour21.ketEffect\n          ((QatlibQuantumMeasurement.Papers.NoisyFour21.perturbation θ φ).mulVec ξ) *\n        QatlibQuantumMeasurement.Papers.NoisyFour21.ketEffect ψ).trace",
@@ -66973,10 +66963,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NoisyFour21"
+        "claims": [],
+        "paper_id": "NoisyFour21",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem perturbation_unitary : ∀ (θ φ : QatlibQuantumMeasurement.Papers.NoisyFour21.Angles),\n  (QatlibQuantumMeasurement.Papers.NoisyFour21.perturbation θ φ).conjTranspose *\n      QatlibQuantumMeasurement.Papers.NoisyFour21.perturbation θ φ =\n    1",
@@ -67401,10 +67390,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "Nunn09"
+        "claims": [],
+        "paper_id": "Nunn09",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem binary_avg_fisher_corrected_eq50 : ∀ {d_γ g₁ g₂ : ℝ},\n  0 < g₁ →\n    0 < g₂ →\n      have f := (g₁⁻¹ + g₂⁻¹)⁻¹;\n      f = g₁ * g₂ / (g₁ + g₂) ∧ g₁⁻¹ * (d_γ - f * (d_γ * g₁⁻¹)) = d_γ / (g₁ + g₂)",
@@ -67458,6 +67446,37 @@
     "statement": "theorem bloch_hypersphere_radii_eq42 : ∀ {N : ℕ},\n  2 ≤ N →\n    have Rmin := 1 / √(↑N * (↑N - 1));\n    have Rmax := √((↑N - 1) / ↑N);\n    Rmin ≤ Rmax ∧ (N = 2 → Rmin = 1 / √2 ∧ Rmax = 1 / √2)",
     "statement_sha256": "b0d3c7724789fa02f51f15864c94c375ab631b4c274e4ad9996e2b734718ee16"
   },
+  "QatlibQuantumMeasurement.Papers.Nunn09.design_gradient_eq26": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/DesignDerivatives.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.DesignDerivatives",
+    "note": "Equation (26). The other settings and the Lagrange multiplier are\nheld fixed when differentiating.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Nunn09"
+      }
+    ],
+    "statement": "theorem design_gradient_eq26 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (F G : Matrix ι ι ℝ) (η c : ℝ),\n  IsUnit F.det →\n    HasDerivAt (fun t => (F + t • G)⁻¹.trace + η * (c + t))\n      (QatlibQuantumMeasurement.Papers.Nunn09.designGradient F G η) 0",
+    "statement_sha256": "763a0f4083399b4e5e35b143095385d68e424dc39733710404fb4f0dd5c3c81a"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.design_hessian_corrected": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/DesignDerivatives.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.DesignDerivatives",
+    "note": "Derivative of the gradient in (26). This identifies the corrected\nanticommutator in (27)–(28) for arbitrary pairs of setting blocks.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Nunn09",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem design_hessian_corrected : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (F G H : Matrix ι ι ℝ) (η : ℝ),\n  IsUnit F.det →\n    have V := F⁻¹ * H * F⁻¹;\n    HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.Nunn09.designGradient (F + t • H) G η)\n      (G * (F⁻¹ * V + V * F⁻¹)).trace 0",
+    "statement_sha256": "2a5552a993f7da51481449c03dccd4ff28e07b7258b8dc91f52dda7ec69eee88"
+  },
   "QatlibQuantumMeasurement.Papers.Nunn09.direct_crb_isotropic_avg_eq55_eq58": {
     "file": "QatlibQuantumMeasurement/Papers/Nunn09/MinimalOEDAndAveraging.lean",
     "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
@@ -67488,6 +67507,52 @@
     ],
     "statement": "theorem eq53_binary_avg_fisher_erratum_witness : have f₀ := (2⁻¹ + 6⁻¹)⁻¹;\nhave b₀ := 2⁻¹ * (1 - f₀ * (1 * 2⁻¹));\nhave b₁ := 2⁻¹ * (1 - (2⁻¹ + 2⁻¹)⁻¹ * (1 * 2⁻¹));\nf₀ = 3 / 2 ∧ f₀ ≠ 2 ∧ b₀ = 1 / 8 ∧ b₁ = 1 / 4 ∧ √b₀ / √b₁ ≠ √(1 / 2) / √(1 / 2)",
     "statement_sha256": "43046a315c61a6177d3dfc6fe414ad21f962a97e31154845f48ebb2cde6ac94f"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.erratum_e002_hessian": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/DesignDerivatives.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.DesignDerivatives",
+    "note": "Eq. (28) as printed fails on a symmetric Pauli design. In normalized\nPauli coordinates each setting contributes twice a coordinate projector.\nThe equal design has F = (2/3)I. Its first diagonal Hessian entry is 27,\nwhereas the anticommutator with F gives 12.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Nunn09",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e002_hessian : have F := (2 / 3) • 1;\nhave G := Matrix.diagonal ![2, 0, 0];\nhave V := F⁻¹ * G * F⁻¹;\nHasDerivAt (fun t => QatlibQuantumMeasurement.Papers.Nunn09.designGradient (F + t • G) G 0) 27 0 ∧\n  (G * (F * V + V * F)).trace = 12 ∧ 27 ≠ 12",
+    "statement_sha256": "faee20fd35b610d324babf79dfda82006ef0adcd951a3cc769bfd373ee2d5c1a"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.erratum_e003_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/RoundedDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.RoundedDesign",
+    "note": "One trial in each of two independent fair binary configurations.\nFor distinct configurations (15) sets this quantity to zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Nunn09",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem erratum_e003_counts : have count := fun i => if i = 0 then 1 else 0;\nhave raw := ∑ i, ∑ j, 1 / 4 * count i * count j;\nraw = 1 / 4 ∧ raw ≠ 0",
+    "statement_sha256": "c53b3f4af09fe6994e225d583af804acdd6b0996e871d4c3f3bc27298a18235d"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.fisher_independent_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/RoundedDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.RoundedDesign",
+    "note": "Equation (16) starting with the *raw* second moments of independent\nmultinomial blocks, including the nonzero cross-configuration means.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Nunn09"
+      }
+    ],
+    "statement": "theorem fisher_independent_eq16 : ∀ {Α : Type u_1} {Γ : Type u_2} [inst : Fintype Α] [inst_1 : Fintype Γ] [inst_2 : DecidableEq Α]\n  [inst_3 : DecidableEq Γ] {d : ℕ} (Ntot : ℝ) (N : Γ → ℝ) (p : Α → Γ → ℝ) (a : Α → Γ → Fin d → ℝ),\n  (∀ (α : Α) (γ : Γ), p α γ ≠ 0) →\n    (∀ (γ : Γ) (i : Fin d), ∑ α, a α γ i = 0) →\n      ∀ (i j : Fin d),\n        1 / Ntot *\n            ∑ γ,\n              ∑ δ,\n                ∑ α,\n                  ∑ β,\n                    (if γ = δ then N γ * (N γ - 1) * p α γ * p β δ + if α = β then N γ * p α γ else 0\n                        else N γ * p α γ * (N δ * p β δ)) /\n                        (p α γ * p β δ) *\n                      (a α γ i * a β δ j) =\n          1 / Ntot * ∑ γ, ∑ α, N γ / p α γ * (a α γ i * a α γ j)",
+    "statement_sha256": "7000973f4419143375f7c6c341c142dce49b56002bf668afe0f1730adcebf500"
   },
   "QatlibQuantumMeasurement.Papers.Nunn09.fisher_matrix_factorization_eq24": {
     "file": "QatlibQuantumMeasurement/Papers/Nunn09/MinimalOEDAndAveraging.lean",
@@ -67560,10 +67625,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "Nunn09"
+        "claims": [],
+        "paper_id": "Nunn09",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem minimal_oed_sample_complexity : ∀ {Γ : Type u_1} [inst : Fintype Γ] (B : Γ → ℝ),\n  have Bopt := (∑ γ, √(B γ)) ^ 2;\n  Filter.Tendsto (fun Ntot => Bopt / ↑Ntot) Filter.atTop (nhds 0) ∧\n    ∀ {ε Ntot : ℝ}, 0 < ε → Bopt / ε ≤ Ntot → Bopt / Ntot ≤ ε",
@@ -67600,6 +67664,54 @@
     ],
     "statement": "theorem oed_global_optimum_eq40 : ∀ {Γ : Type u_1} [inst : Fintype Γ] [Nonempty Γ] (B : Γ → ℝ),\n  (∀ (γ : Γ), 0 < B γ) →\n    have S := ∑ γ, √(B γ);\n    have lamStar := fun γ => √(B γ) / S;\n    (∀ (γ : Γ), 0 < lamStar γ) ∧\n      ∑ γ, lamStar γ = 1 ∧\n        ∑ γ, B γ / lamStar γ = S ^ 2 ∧\n          ∀ (lam : Γ → ℝ),\n            (∀ (γ : Γ), 0 < lam γ) →\n              ∑ γ, lam γ = 1 → S ^ 2 ≤ ∑ γ, B γ / lam γ ∧ (∑ γ, B γ / lam γ = S ^ 2 ↔ lam = lamStar)",
     "statement_sha256": "e456ae2b1046055f552756cb5e1fa05915979fcadbe2b070628af5675f9b582c"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.rounded_fisher_eq21": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/RoundedDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.RoundedDesign",
+    "note": "Substitution into (16) yields exactly the relaxed Fisher entry (21)\nin the limit, for each pair of coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Nunn09"
+      }
+    ],
+    "statement": "theorem rounded_fisher_eq21 : ∀ {Α : Type u_1} {Γ : Type u_2} [inst : Fintype Α] [inst_1 : Fintype Γ] {d : ℕ} (w : Γ → ℝ) (p : Α → Γ → ℝ)\n  (a : Α → Γ → Fin d → ℝ) (i j : Fin d),\n  Filter.Tendsto (fun N => ∑ γ, ∑ α, ↑(round (↑N * w γ)) / ↑N / p α γ * (a α γ i * a α γ j)) Filter.atTop\n    (nhds (∑ γ, ∑ α, w γ / p α γ * (a α γ i * a α γ j)))",
+    "statement_sha256": "a9aa654a3334fb9b62bb67278ec1212ecc541064e3df69e41357d1319ae3625f"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.rounded_weight_eq20": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/RoundedDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.RoundedDesign",
+    "note": "The nearest integer design (20) recovers each prescribed fraction\nin the large-sample limit. The error is at most 1/(2N) for N > 0.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Nunn09"
+      }
+    ],
+    "statement": "theorem rounded_weight_eq20 : ∀ (w : ℝ),\n  (∀ (N : ℕ), 0 < N → |↑(round (↑N * w)) / ↑N - w| ≤ 1 / 2 / ↑N) ∧\n    Filter.Tendsto (fun N => ↑(round (↑N * w)) / ↑N) Filter.atTop (nhds w)",
+    "statement_sha256": "e3dfc388aff03da73719bbf6b825d0f8581be381ec6196b76ae5a2d4407dabd2"
+  },
+  "QatlibQuantumMeasurement.Papers.Nunn09.setting_trace_eq26": {
+    "file": "QatlibQuantumMeasurement/Papers/Nunn09/DesignDerivatives.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Nunn09.DesignDerivatives",
+    "note": "Taking the outcome block trace recovers the diagonal entry in (26).\nHere W is the inverse probability diagonal, and the selected settings\ndiagonal is ∂γΛ in (24)–(25).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Nunn09"
+      }
+    ],
+    "statement": "theorem setting_trace_eq26 : ∀ {ι : Type u_1} [inst : Fintype ι] {α : Type u_2} {γ : Type u_3} [inst_1 : Fintype α] [inst_2 : Fintype γ]\n  [inst_3 : DecidableEq α] [inst_4 : DecidableEq γ] (A : Matrix (α × γ) ι ℝ) (W : Matrix (α × γ) (α × γ) ℝ) (g : γ)\n  (X : Matrix ι ι ℝ),\n  have S := Matrix.diagonal fun i => if i.2 = g then 1 else 0;\n  (A.transpose * S * W * A * X).trace = ∑ a, (W * A * X * A.transpose) (a, g) (a, g)",
+    "statement_sha256": "95c4ec3549020009622418fe95e88406d296835821bf5ebc6169319db9a0cadd"
   },
   "QatlibQuantumMeasurement.Papers.Nunn09.sherman_morrison_prob_block_inv": {
     "file": "QatlibQuantumMeasurement/Papers/Nunn09/MinimalOEDAndAveraging.lean",
@@ -74614,6 +74726,38 @@
     "statement": "theorem vecL2Norm_zero : ∀ {I : Type u_1} [inst : Fintype I], QatlibQuantumMeasurement.Papers.ParamQST24.vecL2Norm 0 = 0",
     "statement_sha256": "22e88d018f7b64e1592aba27ab159e7c694a4d7622d72ca02f425263d7061466"
   },
+  "QatlibQuantumMeasurement.Papers.PartialMUB08.chirp_eigenvalue": {
+    "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/ContinuousProjection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection",
+    "note": "Single-particle eigenvalue equation (3.2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PartialMUB08"
+      }
+    ],
+    "statement": "theorem chirp_eigenvalue : ∀ (b c t : ℝ),\n  -Complex.I * deriv (QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c) t -\n      ↑(b * t) * QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t =\n    ↑c * QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t",
+    "statement_sha256": "f92fbb875d00c1cf5633986f4ebc0dab43570197800d0ae636dbf4452113cc3f"
+  },
+  "QatlibQuantumMeasurement.Papers.PartialMUB08.common_eigenstate_eq36": {
+    "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/ContinuousProjection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection",
+    "note": "Equation (3.6). The common generalized eigenstate acts on g, the\ndiagonal restriction of any compactly supported C¹ test function.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PartialMUB08"
+      }
+    ],
+    "statement": "theorem common_eigenstate_eq36 : ∀ (a d b c : ℝ),\n  a + d = b →\n    ∀ (g : ℝ → ℂ),\n      ContDiff ℝ 1 g →\n        HasCompactSupport g →\n          ∫ (t : ℝ),\n              QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t *\n                (Complex.I * deriv g t - ↑(a * t + d * t) * g t) =\n            ↑c * ∫ (t : ℝ), QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t * g t",
+    "statement_sha256": "7ba33a0a86bfb257106fc59fdc45c3590401e6f08bc1448bb01adc8f1d373ae6"
+  },
   "QatlibQuantumMeasurement.Papers.PartialMUB08.common_eigenstate_not_product_of_weyl": {
     "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/GaloisFieldMUB.lean",
     "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.GaloisFieldMUB",
@@ -74629,6 +74773,38 @@
     ],
     "statement": "theorem common_eigenstate_not_product_of_weyl : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (A B : Matrix α α ℂ) (U V : Matrix β β ℂ)\n  {a lam μ : ℂ},\n  A * B = a • (B * A) →\n    a ≠ 1 →\n      lam ≠ 0 →\n        μ ≠ 0 →\n          ∀ (x : α → ℂ) (y : β → ℂ),\n            x ≠ 0 →\n              y ≠ 0 →\n                ((A * Matrix.of fun i j => x i * y j) * U.transpose = lam • Matrix.of fun i j => x i * y j) →\n                  ((B * Matrix.of fun i j => x i * y j) * V.transpose = μ • Matrix.of fun i j => x i * y j) → False",
     "statement_sha256": "c49fd704b9a80503eb59f97a5f19cbc2feaaf3c02c41668859bda4d4587010a1"
+  },
+  "QatlibQuantumMeasurement.Papers.PartialMUB08.continuous_projection_eqB6": {
+    "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/ContinuousProjection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection",
+    "note": "Equations (3.7), (B6) as a weak integral identity. The test function\nbelongs to the remaining particle. Both integrands are integrable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PartialMUB08"
+      }
+    ],
+    "statement": "theorem continuous_projection_eqB6 : ∀ (b c a d : ℝ) (g : ℝ → ℂ),\n  Continuous g →\n    HasCompactSupport g →\n      MeasureTheory.Integrable\n          (fun t =>\n            (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.PartialMUB08.chirp a d t) *\n                QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t *\n              g t)\n          MeasureTheory.volume ∧\n        MeasureTheory.Integrable (fun t => QatlibQuantumMeasurement.Papers.PartialMUB08.chirp (b - a) (c - d) t * g t)\n            MeasureTheory.volume ∧\n          ∫ (t : ℝ),\n              (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.PartialMUB08.chirp a d t) *\n                  QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t *\n                g t =\n            (↑√(2 * Real.pi))⁻¹ * ∫ (t : ℝ), QatlibQuantumMeasurement.Papers.PartialMUB08.chirp (b - a) (c - d) t * g t",
+    "statement_sha256": "e8788cf61451746bd6add8bb997871bbfd9ea8b16bd7db7093c47422cf7f5d57"
+  },
+  "QatlibQuantumMeasurement.Papers.PartialMUB08.diagonal_projection": {
+    "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/ContinuousProjection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection",
+    "note": "Reproducing the two-particle phase on the diagonal after a bra is\ninserted gives the correct two labels and both normalization factors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PartialMUB08"
+      }
+    ],
+    "statement": "theorem diagonal_projection : ∀ (b c a d t : ℝ),\n  (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.PartialMUB08.chirp a d t) *\n      QatlibQuantumMeasurement.Papers.PartialMUB08.chirp b c t =\n    (↑√(2 * Real.pi))⁻¹ * QatlibQuantumMeasurement.Papers.PartialMUB08.chirp (b - a) (c - d) t",
+    "statement_sha256": "2be655e342a436c3139c48cfcb987f277fba6c35991a0be32048a1e7b9223250"
   },
   "QatlibQuantumMeasurement.Papers.PartialMUB08.fieldChar_add": {
     "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/GaloisFieldMUB.lean",
@@ -74741,6 +74917,22 @@
     ],
     "statement": "theorem hsInner_twoPart : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  (M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G) (b c s b' c' s' : G),\n  QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s)\n      (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b' c' s') =\n    if s = s' then ∑ n, star (M.amp b c n) * M.amp b' c' n else 0",
     "statement_sha256": "b9be7e79524a707b601888191da1b93e01249b43abd030a6f9b22d1f702c1602"
+  },
+  "QatlibQuantumMeasurement.Papers.PartialMUB08.joint_commute_eq36": {
+    "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/ContinuousProjection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection",
+    "note": "Commutation in (3.6), on all lines and at all points where the\nfirst and second directional derivatives exist.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PartialMUB08"
+      }
+    ],
+    "statement": "theorem joint_commute_eq36 : ∀ (a d a' d' x y : ℝ),\n  a + d = a' + d' →\n    ∀ (g : ℝ → ℂ) (t : ℝ),\n      DifferentiableAt ℝ g t →\n        DifferentiableAt ℝ (deriv g) t →\n          QatlibQuantumMeasurement.Papers.PartialMUB08.joint a d x y\n              (QatlibQuantumMeasurement.Papers.PartialMUB08.joint a' d' x y g) t =\n            QatlibQuantumMeasurement.Papers.PartialMUB08.joint a' d' x y\n              (QatlibQuantumMeasurement.Papers.PartialMUB08.joint a d x y g) t",
+    "statement_sha256": "f06ccb5b2c677b86dbb997fa522413e5eb12cf75bb53750f0146a95c91be29e6"
   },
   "QatlibQuantumMeasurement.Papers.PartialMUB08.kronecker_commute_of_weyl": {
     "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/GaloisFieldMUB.lean",
@@ -85633,6 +85825,22 @@
     "statement": "theorem averagedPhase_delta : ∀ {M : ℕ} (phase : Fin M → ℤ → ℂ),\n  QatlibQuantumMeasurement.Papers.SDistRecon09.phaseDelta phase →\n    ∀ (k m n : ℕ),\n      QatlibQuantumMeasurement.Papers.SDistRecon09.averagedPhase phase (↑k + ↑n - ↑m) = if m = n + k then 1 else 0",
     "statement_sha256": "2ed87d1b1589d791610f602788a48f0680afdb915d9ff149cf4fa748abc0487c"
   },
+  "QatlibQuantumMeasurement.Papers.SDistRecon09.binomial_inverse_eq26": {
+    "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/DerivativeInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.DerivativeInverse",
+    "note": "Inversion of (26) at every offset, including z=0. The geometric\ndomination controls the entire double sum for any bounded density entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SDistRecon09"
+      }
+    ],
+    "statement": "theorem binomial_inverse_eq26 : ∀ (k n : ℕ) (z : ℂ),\n  ‖z‖ < 1 / 2 →\n    ∀ (a : ℕ → ℂ),\n      (∀ (m : ℕ), ‖a m‖ ≤ 1) →\n        HasSum\n          (fun p => ↑(p.choose n) * (-z) ^ (p - n) * QatlibQuantumMeasurement.Papers.SDistRecon09.binomialMode k z a p)\n          (a n * ↑(QatlibQuantumMeasurement.Papers.SDistRecon09.fockWeight k n))",
+    "statement_sha256": "4bec5eccc7fd23289457cc8b5f23536c870f89d3121b6c4a2c8fedcc207c5e4c"
+  },
   "QatlibQuantumMeasurement.Papers.SDistRecon09.conjBy_conjTranspose": {
     "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/SDistReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction",
@@ -85723,6 +85931,22 @@
     "statement": "theorem delta_index : ∀ {k m n : ℕ}, ↑k + ↑n - ↑m = 0 ↔ m = n + k",
     "statement_sha256": "fb406b27b3d688e2016cb9598bfe88f7e9cf2401d3ffcb47cc11fa486bad2f1e"
   },
+  "QatlibQuantumMeasurement.Papers.SDistRecon09.derivative_inverse_eq27": {
+    "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/DerivativeInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.DerivativeInverse",
+    "note": "The actual infinite reconstruction series in (27). Its factorial\nprefactor is 1/fockWeight, i.e. √(n!/(n+k)!). The binomial coefficient\nkills the indices p<n. No derivative or series interchange is a premise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SDistRecon09"
+      }
+    ],
+    "statement": "theorem derivative_inverse_eq27 : ∀ (k n : ℕ) (z : ℂ),\n  ‖z‖ < 1 / 2 →\n    ∀ (a : ℕ → ℂ),\n      (∀ (m : ℕ), ‖a m‖ ≤ 1) →\n        HasSum\n          (fun p =>\n            (↑(QatlibQuantumMeasurement.Papers.SDistRecon09.fockWeight k n))⁻¹ * ↑(p.choose n) *\n                  (↑(p + k).factorial / ↑(2 * p + k).factorial) *\n                ((-z) ^ (p - n) / (1 - z) ^ (2 * p + k + 1)) *\n              iteratedDeriv (2 * p + k) (QatlibQuantumMeasurement.Papers.SDistRecon09.dampedMode k z a) 0)\n          (a n)",
+    "statement_sha256": "b6b71959b9d84d45def3fc02a39736de03f401272af977025fa364e95531e2e5"
+  },
   "QatlibQuantumMeasurement.Papers.SDistRecon09.inverse_condition_iff": {
     "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/SDistReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction",
@@ -85798,6 +86022,54 @@
     "statement": "theorem linearData_eq_mulVec : ∀ {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) (x : Fin N → ℂ),\n  QatlibQuantumMeasurement.Papers.SDistRecon09.linearData A x = A.mulVec x",
     "statement_sha256": "da280698569ccb98f54161173f703f13a5120eece6910c6c597f42b323c5cd3d"
   },
+  "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq21": {
+    "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/AngularMode.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode",
+    "note": "Equation (21) directly from angular traces. The only special-function\npremises are the kernel entries (14) and the cited Laguerre orthogonality.\nThe density entries are bounded by one and both Fock arrays are square\nsummable, with no finite cutoff.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SDistRecon09"
+      }
+    ],
+    "statement": "theorem measured_inverse_eq21 : ∀ (ρ : ℕ → ℕ → ℂ) (K : ℝ → ℕ → ℕ → ℂ),\n  QatlibQuantumMeasurement.Papers.SDistRecon09.SquareSummableEntries ρ →\n    (∀ (r : ℝ), QatlibQuantumMeasurement.Papers.SDistRecon09.SquareSummableEntries (K r)) →\n      ∀ (k n : ℕ),\n        ∀ z ∈ Set.Ioo (-1) 0,\n          (∀ (m : ℕ), ‖ρ (m + k) m‖ ≤ 1) →\n            QatlibQuantumMeasurement.Papers.SDistRecon09.LaguerreOrthogonal k →\n              (∀ (r : ℝ) (m : ℕ),\n                  K r m (m + k) = ↑(QatlibQuantumMeasurement.Papers.SDistRecon09.radialKernel z k m r)) →\n                2 *\n                    ∫ (r : ℝ) in Set.Ioi 0,\n                      QatlibQuantumMeasurement.Papers.SDistRecon09.measuredMode ρ K k r *\n                          ↑(QatlibQuantumMeasurement.Papers.SDistRecon09.radialKernel z⁻¹ k n r) *\n                        ↑r =\n                  ρ (n + k) n",
+    "statement_sha256": "becd0cb16eeed9bad58dbe3b20458b3a9485a84b8f1faaa3a91c5f23a879fcf1"
+  },
+  "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq27": {
+    "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/AngularMode.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode",
+    "note": "Equation (27) with the k-th mode taken by angular integration, and\nthe inverse series proved to converge to the density matrix entry.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SDistRecon09"
+      }
+    ],
+    "statement": "theorem measured_inverse_eq27 : ∀ (ρ : ℕ → ℕ → ℂ) (K : ℝ → ℕ → ℕ → ℂ),\n  QatlibQuantumMeasurement.Papers.SDistRecon09.SquareSummableEntries ρ →\n    (∀ (r : ℝ), QatlibQuantumMeasurement.Papers.SDistRecon09.SquareSummableEntries (K r)) →\n      ∀ (k n : ℕ) (z : ℂ),\n        ‖z‖ < 1 / 2 →\n          (∀ (m : ℕ), ‖ρ (m + k) m‖ ≤ 1) →\n            (∀ (r : ℝ) (m : ℕ), K r m (m + k) = QatlibQuantumMeasurement.Papers.SDistRecon09.polynomialKernel k m z r) →\n              HasSum\n                (fun p =>\n                  (↑(QatlibQuantumMeasurement.Papers.SDistRecon09.fockWeight k n))⁻¹ * ↑(p.choose n) *\n                        (↑(p + k).factorial / ↑(2 * p + k).factorial) *\n                      ((-z) ^ (p - n) / (1 - z) ^ (2 * p + k + 1)) *\n                    iteratedDeriv (2 * p + k)\n                      (fun r =>\n                        Complex.exp ((1 - z) * ↑r ^ 2) *\n                          QatlibQuantumMeasurement.Papers.SDistRecon09.measuredMode ρ K k r)\n                      0)\n                (ρ (n + k) n)",
+    "statement_sha256": "6137c5c1ddae593be87531ad56b281a8140aba09c0dd4880ff34624fb6a306de"
+  },
+  "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_mode_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/AngularMode.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode",
+    "note": "Formula (16) for infinite arrays of Fock entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SDistRecon09"
+      }
+    ],
+    "statement": "theorem measured_mode_eq16 : ∀ (ρ : ℕ → ℕ → ℂ) (K : ℝ → ℕ → ℕ → ℂ) (k : ℕ),\n  QatlibQuantumMeasurement.Papers.SDistRecon09.SquareSummableEntries ρ →\n    (∀ (r : ℝ), QatlibQuantumMeasurement.Papers.SDistRecon09.SquareSummableEntries (K r)) →\n      QatlibQuantumMeasurement.Papers.SDistRecon09.measuredMode ρ K k = fun r => ∑' (n : ℕ), ρ (n + k) n * K r n (n + k)",
+    "statement_sha256": "75a66dc0adf8b90cdb25f365f90d1be6c1aa456a0cad7eac4821e7b12911a57e"
+  },
   "QatlibQuantumMeasurement.Papers.SDistRecon09.one_le_sOrderKernel": {
     "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/SDistReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction",
@@ -85812,6 +86084,22 @@
     ],
     "statement": "theorem one_le_sOrderKernel : ∀ (t : ℝ), 0 ≤ t → ∀ {s : ℝ}, 0 ≤ s → 1 ≤ QatlibQuantumMeasurement.Papers.SDistRecon09.sOrderKernel s t",
     "statement_sha256": "ecca569e4b90efe4d68f09c58ee97382b527c1125416c0333b28af05f2139339"
+  },
+  "QatlibQuantumMeasurement.Papers.SDistRecon09.radial_inverse_eq21": {
+    "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/RadialInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SDistRecon09.RadialInverse",
+    "note": "The integral inverse (21) for the mode expansion in (16). The theorem\nuses the Laguerre identity cited on p. 14 and an arbitrary bounded sequence\nof density entries. In particular there is no extra decay assumption.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SDistRecon09"
+      }
+    ],
+    "statement": "theorem radial_inverse_eq21 : ∀ (k m : ℕ),\n  QatlibQuantumMeasurement.Papers.SDistRecon09.LaguerreOrthogonal k →\n    ∀ z ∈ Set.Ioo (-1) 0,\n      ∀ (a : ℕ → ℂ),\n        (∀ (n : ℕ), ‖a n‖ ≤ 1) →\n          2 *\n              ∫ (r : ℝ) in Set.Ioi 0,\n                QatlibQuantumMeasurement.Papers.SDistRecon09.radialMode z k a r *\n                    ↑(QatlibQuantumMeasurement.Papers.SDistRecon09.radialKernel z⁻¹ k m r) *\n                  ↑r =\n            a m",
+    "statement_sha256": "feacaa4ad7d75c1b008356d93a0cf7b5a3a24214777136f0068a82ea82ae5084"
   },
   "QatlibQuantumMeasurement.Papers.SDistRecon09.reconstruction_formula": {
     "file": "QatlibQuantumMeasurement/Papers/SDistRecon09/SDistReconstruction.lean",
@@ -91725,6 +92013,38 @@
     "statement": "theorem vSystem_n2_h1_zero : ∀ (r00 r11 r22 r01 r02 r12 g01 g02 g12 h2 phi1 phi2 : ℝ),\n  h2 ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 r12 g01 g02 g12 *\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU 0 h2 phi1 phi2 *\n                QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 2 *\n              (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU 0 h2 phi1 phi2).conjTranspose)).trace.re =\n      Real.sin (h2 / 2) ^ 2 * r00 + Real.cos (h2 / 2) ^ 2 * r22 - Real.sin h2 * Real.sin (phi2 - g02) * r02",
     "statement_sha256": "c4070d845f64f9e646b3f1a4a5033e7635ace0f1ee989b56faf81628d06be881"
   },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.accepted_fidelity_eq2": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/Recovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.Recovery",
+    "note": "Given the orthogonal branch decomposition in (1), projection has\nprobability ∑ aᵢ². If this probability is nonzero, the normalized vector\nin (2) has squared overlap ∑ aᵢ² with the original unit vector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem accepted_fidelity_eq2 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {κ : ι → Type u_2} [inst_2 : (i : ι) → Fintype (κ i)]\n  (v : (i : ι) → κ i → ℂ) (a : ι → ℝ) (A : Finset ι),\n  (∀ (i : ι), star (v i) ⬝ᵥ v i = 1) →\n    ∑ i, a i ^ 2 = 1 →\n      have target := fun i => ↑(a i) • v i;\n      have accepted := fun i => if i ∈ A then target i else 0;\n      have s := QatlibQuantumMeasurement.Papers.SelfTelep07.successProbability A a;\n      ∑ i, star (target i) ⬝ᵥ target i = 1 ∧\n        ∑ i, star (accepted i) ⬝ᵥ accepted i = ↑s ∧\n          (0 < s →\n            have out := fun i => (↑√s)⁻¹ • accepted i;\n            ∑ i, star (out i) ⬝ᵥ out i = 1 ∧ ‖∑ i, star (target i) ⬝ᵥ out i‖ ^ 2 = s)",
+    "statement_sha256": "70c3a3fa5eab890a4411ffb729e856fd1793a9ed4dc5a66e9abce74d531d1212"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.angle_comparison_eq10": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/ProductInformation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.ProductInformation",
+    "note": "The two-parameter comparison following Eq. (10). Use y = βᴮ for the\nplus orientation and y = −βᴮ for the minus orientation. Equality holds\nexactly when the signed angles agree.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem angle_comparison_eq10 : ∀ (a b x y : ℝ),\n  0 < a →\n    0 < b →\n      x ^ 2 ≤ 1 →\n        y ^ 2 ≤ 1 →\n          have global := 1 + √(1 - ((a * x + b * y) / (a + b)) ^ 2);\n          have localValue := (a * (1 + √(1 - x ^ 2)) + b * (1 + √(1 - y ^ 2))) / (a + b);\n          localValue ≤ global ∧ (localValue = global ↔ x = y)",
+    "statement_sha256": "35965c12d8e30bf64155ca61557263ec2208314abdc4aed7a4a83ba419951544"
+  },
   "QatlibQuantumMeasurement.Papers.SelfTelep07.berryPair_diag_zero": {
     "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/SelfTeleportation.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.SelfTeleportation",
@@ -91799,6 +92119,52 @@
     ],
     "statement": "theorem broadcastCorrection_pos : ∀ {r n : ℕ}, 0 < r → 0 < n → 0 < QatlibQuantumMeasurement.Papers.SelfTelep07.broadcastCorrection r n",
     "statement_sha256": "8749ea9484e92f38cc775685c64abd5bb1809580d26e514de211fcb340703525"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.coherent_recovery_eq2": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/Recovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.Recovery",
+    "note": "The recovery in step (III) cancels the conjugate unitary in each\nblock of step (II). This holds for every complete measurement label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem coherent_recovery_eq2 : ∀ {ι : Type u_1} [inst : DecidableEq ι] (k : ι → ℕ) (U : (i : ι) → Matrix (Fin (k i)) (Fin (k i)) ℂ),\n  (∀ (i : ι), (U i).conjTranspose * U i = 1) →\n    ∀ (A : Finset ι) (v : (i : ι) → Fin (k i) → ℂ),\n      have before := fun i => if i ∈ A then (U i).conjTranspose.transpose.mulVec (v i) else 0;\n      (fun i => (U i).transpose.mulVec (before i)) = fun i => if i ∈ A then v i else 0",
+    "statement_sha256": "f962661324e032cba57cece31d4e7abc11470ed42d123b98daff2c747b72282b"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.erratum_e001_root_loss": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/ProductInformation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.ProductInformation",
+    "note": "The loss printed just before (7) is first order in the rotation angle.\nThe two pure vectors are (1,0) and (cos t,sin t), so the normalized loss\nhas limit one. No quadratic coefficient can give that limit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelfTelep07",
+        "supplemental": "s029"
+      }
+    ],
+    "statement": "theorem erratum_e001_root_loss : have loss := fun t => √(1 - Real.cos t ^ 2);\nFilter.Tendsto (fun t => loss t / |t|) (nhdsWithin 0 {0}ᶜ) (nhds 1) ∧\n  ∀ (c : ℝ), ¬Filter.Tendsto (fun t => (loss t - c * t ^ 2) / t ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds 0)",
+    "statement_sha256": "04e6505c9ec5b29e4464b8a6edb28af04539884954f63365e3687faf3c0f541e"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.erratum_e002_balanced": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/FailureRate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.FailureRate",
+    "note": "At p=q=1/2 the discarded mass divided by p^n is n+1, unbounded.\nThis concerns the specific success mass (2), not all LOCC channels.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelfTelep07",
+        "supplemental": "s030"
+      }
+    ],
+    "statement": "theorem erratum_e002_balanced : Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.SelfTelep07.rejected (1 / 2) (1 / 2) n / (1 / 2) ^ n)\n  Filter.atTop Filter.atTop",
+    "statement_sha256": "237eb2471ea3db04683ec8892e6d427a7a5607cd6cd52f349692adb74b955946"
   },
   "QatlibQuantumMeasurement.Papers.SelfTelep07.expectedErrorScale_pos": {
     "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/SelfTeleportation.lean",
@@ -91980,6 +92346,54 @@
     "statement": "theorem pow_succ_le_self : ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (n : ℕ), p ^ (n + 1) ≤ p ^ n",
     "statement_sha256": "4b3b692ee79964020cb30b95250ea70c3eccad474e47f8f3be8836d5c00d67fa"
   },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_accepted_sectors": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/QubitSectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.QubitSectors",
+    "note": "With n positive the test defining Aₙ accepts all two-row sectors except\n(n,0). This includes the endpoint of equal dimensions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem qubit_accepted_sectors : ∀ {n k : ℕ},\n  0 < n → 2 * k ≤ n → (n - 2 * k + 1 ≤ QatlibQuantumMeasurement.Papers.SelfTelep07.qubitMultiplicity n k ↔ k ≠ 0)",
+    "statement_sha256": "d9b23bf21ed7ba3e959a4b2c43eff321b87cd58a27ee6512474ecdbb422c9934"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_failure_rate": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/FailureRate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.FailureRate",
+    "note": "Exact logarithmic exponent of the qubit protocol, with convergence\nof its success mass to one whenever the state is entangled.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem qubit_failure_rate : ∀ (p q : ℝ),\n  0 < q →\n    q ≤ p →\n      p + q = 1 →\n        Filter.Tendsto (fun n => 1 - QatlibQuantumMeasurement.Papers.SelfTelep07.rejected p q n) Filter.atTop (nhds 1) ∧\n          Filter.Tendsto (fun n => Real.log (QatlibQuantumMeasurement.Papers.SelfTelep07.rejected p q n) / ↑n)\n            Filter.atTop (nhds (Real.log p))",
+    "statement_sha256": "2cbd65727aa8ecb09e420ba247ebbdf7a2d159166ba5b49d06e0c1fb54c658cf"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_success_after_eq2": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/QubitSectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.QubitSectors",
+    "note": "The two-level specialization of the estimate after Eq. (2). In the\nSchmidt basis the probability of discarding the symmetric sector is the\ndisplayed sum. Bounding its n+1 terms gives the paper's d=2 lower bound\non acceptance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem qubit_success_after_eq2 : ∀ (n : ℕ),\n  0 < n →\n    ∀ (p q : ℝ),\n      0 ≤ q →\n        q ≤ p →\n          p + q = 1 →\n            have failure :=\n              (QatlibQuantumMeasurement.Papers.Toth10.symSubspaceProj n *\n                    QatlibQuantumMeasurement.Papers.SelfTelep07.schmidtTensor n p q).trace.re;\n            (∀ (k : ℕ),\n                2 * k ≤ n →\n                  (n - 2 * k + 1 ≤ QatlibQuantumMeasurement.Papers.SelfTelep07.qubitMultiplicity n k ↔ k ≠ 0)) ∧\n              failure = ∑ k, p ^ (n - ↑k) * q ^ ↑k ∧\n                failure ≤ (↑n + 1) * p ^ n ∧ 1 - 2 * (↑n + 1) ^ 3 * p ^ n ≤ 1 - failure ∧ (q = 0 → 1 - failure = 0)",
+    "statement_sha256": "0e12af3a3afb5c421ba840cee9ff4e4dcca7de6df14a3de37c9c0f9c22f49fcd"
+  },
   "QatlibQuantumMeasurement.Papers.SelfTelep07.selfTelepCorrection_le": {
     "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/SelfTeleportation.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.SelfTeleportation",
@@ -92144,6 +92558,22 @@
     ],
     "statement": "theorem successProbability_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (A : Finset ι) (a : ι → ℝ),\n  0 ≤ QatlibQuantumMeasurement.Papers.SelfTelep07.successProbability A a",
     "statement_sha256": "f1387b1f8b5faf4a546751bde902235fa729ba3db5fe2ec206f6273c8f77f3ea"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfTelep07.transcript_fisher_split": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/ProductInformation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfTelep07.ProductInformation",
+    "note": "Lemma 1, the transcript calculation in §5.3. p and q are the local\nlikelihoods along each coordinate line. They agree at the base point\nwith P and Q. The local scores keep the opposite input frozen.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelfTelep07"
+      }
+    ],
+    "statement": "theorem transcript_fisher_split : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (P Q : ι → ℝ),\n  (∀ (x : ι), 0 < P x) →\n    (∀ (x : ι), 0 < Q x) →\n      ∀ (p q : Fin d → ι → ℝ → ℝ) (a b : ι → Fin d → ℝ),\n        (∀ (i : Fin d) (x : ι), p i x 0 = P x) →\n          (∀ (i : Fin d) (x : ι), q i x 0 = Q x) →\n            (∀ (i : Fin d) (x : ι), HasDerivAt (p i x) (a x i) 0) →\n              (∀ (i : Fin d) (x : ι), HasDerivAt (q i x) (b x i) 0) →\n                (∀ (i j : Fin d) (s t : ℝ), ∑ x, p i x s * q j x t = 1) →\n                  have μ := fun x => P x * Q x;\n                  have score := fun x k => (a x k * Q x + P x * b x k) / μ x;\n                  (∀ (i : Fin d) (x : ι), HasDerivAt (fun t => p i x t * q i x t) (a x i * Q x + P x * b x i) 0) ∧\n                    QatlibQuantumMeasurement.Papers.SelfTelep07.fisherMatrix d μ score =\n                      (QatlibQuantumMeasurement.Papers.SelfTelep07.fisherMatrix d μ fun x k => a x k / P x) +\n                        QatlibQuantumMeasurement.Papers.SelfTelep07.fisherMatrix d μ fun x k => b x k / Q x",
+    "statement_sha256": "fad395ef02b9fa250762fa12bd12a7b0d595a22081dfe9838b3025eef8cd7221"
   },
   "QatlibQuantumMeasurement.Papers.SemiAlgQST15.boundedRankDim_one": {
     "file": "QatlibQuantumMeasurement/Papers/SemiAlgQST15/SemialgebraicTomography.lean",

@@ -1,0 +1,104 @@
+{
+  "paper_id": "SDistRecon09",
+  "source_sha256": "57fd35f8bb1bf4e18d7387406b8d2f31207d69ad0009325f06d5289440b34cf8",
+  "dimensions": {
+    "math": {
+      "target": "Recovery of arbitrary Fock entries by (21) and (27) from the angular measurement (16).",
+      "boundary": "All offsets and indices, with square-summable Fock arrays, unit entry bound, and the explicit kernel entries (14) or (15). The angular integration, infinite radial interchange and differentiated series are proved. The radial proof invokes the cited Laguerre orthogonality relation. The operator-to-array representation of a displaced trace-class kernel is an input. No state-independent inversion beyond the indicated parameter ranges is inferred.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_mode_eq16": {
+              "coverage": "partial_support",
+              "note": "Taking the Fourier coefficient of the angular trace selects the k-th Fock diagonal, with the full double sum integrated termwise."
+            },
+            "QatlibQuantumMeasurement.Papers.SDistRecon09.radial_inverse_eq21": {
+              "coverage": "partial_support",
+              "note": "The radial integral against the reciprocal kernel recovers a bounded sequence entry. This uses the cited orthogonality identity and proves the required summability."
+            },
+            "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq21": {
+              "coverage": "partial_support",
+              "note": "Combines measured angular traces with the radial integral for arbitrary square-summable Fock arrays satisfying (14)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SDistRecon09.binomial_inverse_eq26": {
+              "coverage": "partial_support",
+              "note": "The binomial transform has a convergent inverse for arbitrary unit-bounded entries throughout the open half disk."
+            },
+            "QatlibQuantumMeasurement.Papers.SDistRecon09.derivative_inverse_eq27": {
+              "coverage": "partial_support",
+              "note": "The real radial derivatives of the complex damped mode give exactly the factorial-weighted convergent inverse series."
+            },
+            "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq27": {
+              "coverage": "partial_support",
+              "note": "The actual angular integral with the polynomial kernel (15) supplies the mode used in (27), including λ=0."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Eqs. (21) and (27) are identities for the exact measured distribution. Series convergence licenses the reconstruction. No rate in a sample budget is asserted here."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The two inverses are expressed as analysis of measured distributions. No circuit construction is given for these identities."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The offsets and differentiation orders index exact matrix entries. No shot, gate or query count is specified by these results."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The angular coefficient enforces the index difference k. With c=2−λ−1/λ positive, x=c r² turns the product of the two kernels into the orthogonality weight. On the diagonal the powers of λ cancel. Off the diagonal the integral vanishes. The geometric factor suffices for the infinite interchange.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At λ=0 the sole surviving term is p=n. For complex λ strictly inside the disk choose |λ|<r<1/2. A polynomial times (2r)^m bounds the absolute double sum. Differentiating the resulting power series produces the factorial (2p+k)!, cancelling the inverse weight.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§4, Eqs. (14)–(16) and §4.3, Lemma 2 and Eq. (21), p. 14": [
+        "c001"
+      ],
+      "§4.4, Lemmas 3–4, Eqs. (26)–(27), pp. 14–17": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§4, Eqs. (14)–(16) and §4.3, Lemma 2 and Eq. (21), p. 14 — The paper identifies the inverse kernel at the reciprocal parameter and derives the exact integral for each matrix entry."
+      },
+      "c002": {
+        "math": "§4.4, Lemmas 3–4, Eqs. (26)–(27), pp. 14–17 — The authors use the damped angular mode and an infinite binomial inverse to reconstruct without state-dependent decay inside the half disk."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "8108a738c083daaec85b5e35c8c63d1f7e0e09d1",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "math"
+    ],
+    "new_proof": true,
+    "locator": "§4, Eqs. (14)–(16), §4.3, pp. 13–14, §4.4, pp. 14–17",
+    "disposition": "proved the integral and differential inverses at the Fock matrix level",
+    "reason": "The asserted targets are recovery from the measured frequency component for the two indicated parameter ranges. A finite array with an assumed left inverse does not establish either. The Laguerre orthogonality identity is attributed to [15]. The authors explicitly qualify the extension outside the half disk by a state-dependent remainder condition."
+  },
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1"
+}

@@ -1,0 +1,44 @@
+{
+  "paper_id": "SelfTelep07",
+  "source_sha256": "12235ee085d1f96f3b798616fd1224fed416022f5cea56586cf14f038ea8da88",
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1",
+  "scope": "c001",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "C",
+        "circuit": "C"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [
+    "c003"
+  ],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}

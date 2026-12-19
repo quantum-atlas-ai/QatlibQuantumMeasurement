@@ -1,0 +1,74 @@
+{
+  "paper_id": "NoisyFour21",
+  "source_sha256": "21ccaf067314ffdec9b64ab3472a9ca97b44bc6f4da1346fcdc5c53cc8a0d5d4",
+  "dimensions": {
+    "math": {
+      "claims": {},
+      "reason": "The paper introduces simulated intensities in (5), applies known frames [5,48] and reports numerical reconstructions in Figs. 1–2. None is an original theoretical result."
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The angle spread indexes the plotted experiments. The authors assert no asymptotic error law."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The random rotations in (3)–(4) describe the noise model. The study offers no circuit construction theorem."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "Eleven and twenty are the cardinalities of the two borrowed frames. The tested state counts belong to the numerical experiment, with no new resource guarantee."
+    }
+  },
+  "extraction": {
+    "kind": "no_original_target",
+    "exclusions": {
+      "c001": {
+        "kind": "definition",
+        "locator": "§II, p. 2, Eqs. (3)–(5), Ref. [26]",
+        "reason": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results."
+      },
+      "c002": {
+        "kind": "prior_result",
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "reason": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      },
+      "c003": {
+        "kind": "prior_result",
+        "locator": "§I, p. 1 and §III, pp. 3–4, Eq. (16), Ref. [5]",
+        "reason": "The paper credits the eleven-vector example and its injectivity to Vinzant. Rescaling before the fit is preprocessing. The text makes no new optimality claim for eleven outcomes."
+      },
+      "c004": {
+        "kind": "definition",
+        "locator": "§II, p. 2, Eqs. (6)–(9), Refs. [29]–[32]",
+        "reason": "The triangular state parametrization and least-squares objective specify the numerical fit. There is no claim of uniqueness, exact optimizer or convergence of a solver."
+      },
+      "c005": {
+        "kind": "empirical",
+        "locator": "§§II–III, pp. 2 and 4–5, Eq. (10) and Fig. 1",
+        "reason": "The means are evaluated on a grid of 12,096 inputs by numerical fitting. The grid size is not a sample guarantee."
+      },
+      "c006": {
+        "kind": "empirical",
+        "locator": "§III and conclusion, p. 5, Fig. 2 and caption",
+        "reason": "The concurrence and fidelity curves average 200 phase states per point. The reported useful noise range is an observation of this experiment. No uniform or probabilistic theorem is given."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22",
+    "previous_claims": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c006"
+    ],
+    "disposition": "screened out after fixed-edition review",
+    "new_proof": false,
+    "previous_review": [
+      "C01-Wave20-NoisyFour21-score.json"
+    ]
+  },
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1"
+}

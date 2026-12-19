@@ -20,40 +20,37 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2–7, Secs. II–IV, Eqs. (5)–(6), (14)–(16), (21), (24), (29)–(41)",
-      "statement": "Bloch affine probability law Eqs. (5)–(6), multinomial Fisher reduction Eqs. (14)–(16), design-weighted score Gram and matrix factorization Eqs. (21), (24), minimal-tomography full-rank decomposition Eqs. (29)–(31), Sherman–Morrison block inverse Eq. (36), CRB trace expansion Eqs. (37)–(38), global unique Cauchy–Schwarz OED optimum λ*_γ = √B_γ / ∑√B_δ Eq. (40), binary specialization Eq. (41), and O(1/N_tot) convergence & sample budget.",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "§§II–IV, Eqs. (5)–(6), (14)–(21), (24) and (29)–(41)",
+      "statement": "The multinomial Fisher information factors through the allocation weights. With a minimal invertible design the trace criterion has a closed form. Its normalized positive optimum allocates shots proportionally to √Bγ and gives the Cramér–Rao criterion (∑γ√Bγ)²/N_tot in the continuous design model."
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 6–8, Sec. V, Eqs. (42), (48)–(58)",
-      "statement": "Bloch hypersphere radii Eq. (42), exact Gamma simplification of the hypersphere coordinate second moment R_N²/(N²+1) and 1/10 for qubits Eq. (56), direct CRB isotropic averaging Eqs. (55) & (58), and corrected binary averaged-Fisher formula Eq. (50).",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§V, Eqs. (42), (48)–(58)",
+      "statement": "The authors give the Bloch hypersphere radii, the average-Fisher prescription including the binary weights, and the direct average of the inverse trace criterion using coordinate variance R²/(N²+1)."
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 4–10, overcomplete numerical OED, MLE efficiency, and Figs. 1–6",
-      "statement": "Overcomplete (non-minimal) convex/numerical optimal experiment design, asymptotic MLE attainment of the CRB, and empirical polarization-tomography / numerical contour evaluations.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
-      ]
+        "math"
+      ],
+      "locator": "§III, p. 4, Eqs. (22)–(28)",
+      "statement": "For an invertible Fisher matrix linear in the allocation weights, Eq. (26) gives the multiplier-adjusted gradient of tr(F⁻¹). Eqs. (27)–(28) give the Hessian using the anticommutator of F with F⁻¹(∂δF)F⁻¹."
     }
   ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.binary_avg_fisher_corrected_eq50",
-      "claims": [
-        "c002"
-      ],
-      "note": "Corrected Binary Averaged-Fisher Formula (Sec. V.A, Eqs. (48)–(53), p. 7 of 0911.4310v1): for a binary POVM with averaged inverse-probability moments `g₁, g₂ > 0`, the exact normalization denominator in Eq. (51) sums over BOTH outcomes (`β ∈ {1, 2}`), giving `f = (g₁⁻¹ + g₂⁻¹)⁻¹ = g₁ g₂ / (g₁ + g₂)`, so Eq. (50) does NOT vanish: `⟨b⟩ = g₁⁻¹ d (1 - f g₁⁻¹) = d / (g₁ + g₂) > 0`!"
+      "claims": [],
+      "note": "Repairs the omitted second binary outcome in e001. This does not prove the printed weight (53).",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.binary_oed_weight_eq41",
@@ -119,10 +116,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_oed_sample_complexity",
-      "claims": [
-        "c001"
-      ],
-      "note": "Sec. II.B, Eq. (17) Asymptotic & finite-sample resource bound: the optimal minimal-tomography CRB `B_opt / N_tot = (∑ √B_γ)² / N_tot` tends to `0` as `N_tot → ∞`, and achieves `B_opt / N_tot ≤ ε` whenever `N_tot ≥ (∑ √B_γ)² / ε`."
+      "claims": [],
+      "note": "The inverse precision budget is an extra consequence for the bound. The authors optimize allocation weights and make no estimator performance guarantee at that budget.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.multinomial_fisher_reduction",
@@ -151,6 +147,59 @@
         "c001"
       ],
       "note": "Eq. (21), entrywise: the design-weighted score Gram formula is the weighted sum of derivative products divided by the outcome probability."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.fisher_independent_eq16",
+      "claims": [
+        "c001"
+      ],
+      "note": "Starting with independent raw moments, all cross-configuration terms vanish after contraction with the centered scores. This proves (16)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.rounded_weight_eq20",
+      "claims": [
+        "c001"
+      ],
+      "note": "The nearest integer prescription has relative error at most 1/(2N) and converges to the prescribed weight."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.rounded_fisher_eq21",
+      "claims": [
+        "c001"
+      ],
+      "note": "Summation over all settings and outcomes gives the Fisher matrix in the limit in (21)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.design_gradient_eq26",
+      "claims": [
+        "c003"
+      ],
+      "note": "Differentiates the inverse trace along a general affine direction with multiplier on the invertible locus."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.setting_trace_eq26",
+      "claims": [
+        "c003"
+      ],
+      "note": "Taking the selected outcome-block trace gives the configuration derivative in (26)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.erratum_e002_hessian",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.design_hessian_corrected",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "The derivative of (26) repairs e002. It gives no positive evidence for the original second derivative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.erratum_e003_counts",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -163,6 +212,62 @@
       "basis": {
         "locator": "PDF p. 7, Sec. V.A, Eq. (53)",
         "note": "Confirmed erratum witness e001; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The two-outcome averaged inverse Fisher coefficient is dγ/(g₁γ+g₂γ).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§V.A, Eqs. (50)–(53)",
+        "note": "Repairs the omitted second binary outcome in e001. This does not prove the printed weight (53)."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "The bound Bopt/N tends to zero and is at most ε if N ≥ Bopt/ε.",
+      "aspects": [
+        "asymptotic",
+        "resource"
+      ],
+      "basis": {
+        "locator": "§II.B, Eq. (17), §IV, Eq. (40)",
+        "note": "The inverse precision budget is an extra consequence for the bound. The authors optimize allocation weights and make no estimator performance guarantee at that budget."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "The first anticommutator argument in (28) is F. Differentiating the inverse square requires F⁻¹. The printed Hessian can therefore differ even on a regular qubit design.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 4, Eqs. (27)–(28)",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "For an invertible design the second derivative uses the anticommutator of F⁻¹ with F⁻¹(∂δF)F⁻¹.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, Eqs. (27)–(28)",
+        "note": "The derivative of (26) repairs e002. It gives no positive evidence for the original second derivative."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Independence of different configurations forces zero covariance. The raw second moment in (15) omits the product of the means for different configurations.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II.B, p. 3, Eq. (15)",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
       }
     }
   ],
@@ -197,66 +302,135 @@
           "file": "QatlibQuantumMeasurement/Papers/Nunn09/MinimalOEDAndAveraging.lean"
         }
       ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The first anticommutator argument in (28) is F. Differentiating the inverse square requires F⁻¹. The printed Hessian can therefore differ even on a regular qubit design.",
+      "source": {
+        "locator": "§III, p. 4, Eqs. (27)–(28)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/0911.4310v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For F=(2/3)I, G=diag(2,0,0) and V=F⁻¹GF⁻¹, tr(G(FV+VF))=12. The entry obtained by differentiating the gradient is 27. The gradient and the minimal-design optimizer are unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.erratum_e002_hessian",
+          "file": "QatlibQuantumMeasurement/Papers/Nunn09/DesignDerivatives.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Independence of different configurations forces zero covariance. The raw second moment in (15) omits the product of the means for different configurations.",
+      "source": {
+        "locator": "§II.B, p. 3, Eq. (15)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/0911.4310v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For one independent fair binary trial per setting, the four outcome pairs are equiprobable. The expectation of the product of two first-outcome counts is 1/4, whereas the configuration delta in (15) gives zero. Summing the extra term against the two outcome gradients gives zero by normalization, so (16) survives."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.erratum_e003_counts",
+          "file": "QatlibQuantumMeasurement/Papers/Nunn09/RoundedDesign.lean"
+        }
+      ]
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Bloch Fisher information formulation, analytic minimal-tomography OED (Eqs. 24–41), hypersphere isotropic CRB averaging (Eqs. 42, 48–58), and overcomplete OED.",
-      "boundary": "Proves all analytic minimal-OED and isotropic-averaging theorems of 0911.4310v1 (14 claim-bound public theorems plus 1 supplemental erratum witness): Eqs. (5)–(6), (14)–(16), (21), (24), (29)–(31), Sherman–Morrison Eq. (36), CRB trace Eq. (37)–(38), global unique Cauchy–Schwarz optimum Eqs. (40)–(41), hypersphere radii Eq. (42), Gamma second moment Eq. (56), direct CRB isotropic average Eqs. (55)/(58), and confirmed Sec. V.A Eq. (53) erratum e001. Overcomplete numerical OED and empirical simulations remain open.",
+      "target": "The multinomial calculation, relaxed design, analytic derivatives, minimal-design optimum and both averaging prescriptions.",
+      "boundary": "Direct summation with independent count moments gives (16) despite (15). The gradient (26) holds on the invertible locus. The Hessian (28) and binary average (53) fail as printed. The corrected formulas are supplemental. The direct average uses the isotropic second moment. No numerical reconstruction or allocation plot is treated as a theorem.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.binary_avg_fisher_corrected_eq50",
-          "coverage": "full",
-          "note": "Eq. (50): corrected binary averaged-Fisher weight."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.bloch_hypersphere_radii_eq42",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (42): inscribed/circumscribed Bloch hypersphere radii."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.design_gradient_eq26",
+          "coverage": "partial_support",
+          "note": "Differentiates the inverse trace along a general affine direction with multiplier on the invertible locus."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.direct_crb_isotropic_avg_eq55_eq58",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eqs. (55) & (58): isotropic CRB averaging."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.fisher_independent_eq16",
+          "coverage": "partial_support",
+          "note": "Starting with independent raw moments, all cross-configuration terms vanish after contraction with the centered scores. This proves (16)."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.hypersphere_second_moment_eq56",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (56): exact Gamma simplification to R_N²/(N²+1) and 1/10."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_crb_trace_eq37",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eqs. (37)–(38): minimal-tomography CRB trace."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.multinomial_fisher_reduction",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eqs. (14)–(16): multinomial Fisher reduction."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.oed_global_optimum_eq40",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (40): global unique Cauchy–Schwarz OED optimum."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.setting_trace_eq26",
+          "coverage": "partial_support",
+          "note": "Taking the selected outcome-block trace gives the configuration derivative in (26)."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.sherman_morrison_prob_block_inv",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (36): exact Sherman–Morrison block inverse."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Asymptotic O(1/N_tot) CRB error scaling and MLE attainment of the CRB.",
-      "boundary": "Proves exact O(1/N_tot) convergence B_opt / N_tot → 0 for the minimal-tomography OED CRB; asymptotic MLE normality and efficiency convergence remain open.",
+      "target": "Relaxation of counts and the Fisher entry, Eqs. (20)–(21).",
+      "boundary": "Rounding Nλγ gives a fraction within 1/(2N) of λγ, hence the limiting Fisher entry. This concerns relative counts. Rounding separately need not conserve the exact budget at finite N. The Cramér–Rao criterion in (17) is a lower bound on risk.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_oed_sample_complexity",
-          "coverage": "full",
-          "note": "Exact Tendsto convergence B_opt / N_tot → 0."
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.rounded_fisher_eq21",
+          "coverage": "partial_support",
+          "note": "Summation over all settings and outcomes gives the Fisher matrix in the limit in (21)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.rounded_weight_eq20",
+          "coverage": "partial_support",
+          "note": "The nearest integer prescription has relative error at most 1/(2N) and converges to the prescribed weight."
         }
       ]
     },
@@ -266,25 +440,25 @@
     },
     "resource": {
       "rank": "B",
-      "target": "Optimal measurement-setting allocation weights λ*_γ and total copy budget N_tot for target CRB precision ε.",
-      "boundary": "Proves the unique optimal setting allocation λ*_γ = √B_γ / ∑√B_δ (Eqs. 40–41) and sufficient copy count N_tot ≥ B_opt / ε for minimal tomography; overcomplete multi-setting numerical allocations remain open.",
+      "target": "Optimal distribution of the given measurement budget among configurations in the relaxed minimal design, Eqs. (19)–(20), (40)–(41).",
+      "boundary": "The positive square-root allocation minimizes the criterion for a fixed budget. The nearest integer prescription yields the limiting proportions. No exact integer optimum or universal sample size for actual reconstruction accuracy is claimed.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_oed_sample_complexity",
-          "coverage": "full",
-          "note": "Sufficient total copy budget N_tot ≥ B_opt / ε."
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.oed_global_optimum_eq40",
+          "coverage": "partial_support",
+          "note": "Eq. (40): exact optimal setting resource allocation."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.oed_global_optimum_eq40",
-          "coverage": "full",
-          "note": "Eq. (40): exact optimal setting resource allocation."
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.rounded_weight_eq20",
+          "coverage": "partial_support",
+          "note": "The nearest integer prescription has relative error at most 1/(2N) and converges to the prescribed weight."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "7cec06897e58e778887d8a0c9ea425c8d63cb257",
-    "note": "Proves all analytic minimal-OED and isotropic-averaging theorems of 0911.4310v1 (14 claim-bound public theorems plus 1 supplemental erratum witness): Eqs. (5)–(6), (14)–(16), (21), (24), (29)–(31), Sherman–Morrison Eq. (36), CRB trace Eq. (37)–(38), global unique Cauchy–Schwarz optimum Eqs. (40)–(41), hypersphere radii Eq. (42), Gamma second moment Eq. (56), direct CRB isotropic average Eqs. (55)/(58), and confirmed Sec. V.A Eq. (53) erratum e001. Overcomplete numerical OED and empirical simulations remain open."
-  }
+    "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1"
+  },
+  "summary": "Optimal experiment design is studied through the Fisher matrix. The relaxed minimal design allocates shots according to square-root weights. Raw count moments, the Hessian and the binary averaged design have separate errata."
 }

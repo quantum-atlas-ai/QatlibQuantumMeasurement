@@ -1,0 +1,176 @@
+{
+  "paper_id": "SelfTelep07",
+  "source_sha256": "12235ee085d1f96f3b798616fd1224fed416022f5cea56586cf14f038ea8da88",
+  "dimensions": {
+    "math": {
+      "target": "Sector fidelity, product Fisher matrices and the claimed loss comparison.",
+      "boundary": "The postselected overlap, qubit rejected weight, regular finite-transcript score split and signed-angle inequality are proved. The full LOCC instrument, its treatment of rejected outcomes, arbitrary-dimension multiplicities and attainability of the Fisher optima are outstanding. The root loss need not have a quadratic expansion.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.coherent_recovery_eq2": {
+              "coverage": "restricted",
+              "note": "For every outcome family Bob’s transposed corrections cancel the conjugate unitaries on all selected sectors."
+            },
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.accepted_fidelity_eq2": {
+              "coverage": "restricted",
+              "note": "The accepted mass is the squared norm of the projected vector and equals the squared overlap after normalization for nonzero success."
+            },
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_accepted_sectors": {
+              "coverage": "restricted",
+              "note": "For the two-row dimensions, the selection criterion rejects precisely the single-row partition."
+            },
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_success_after_eq2": {
+              "coverage": "restricted",
+              "note": "The symmetric-sector trace gives the exact qubit deficit, the product endpoint and the printed prefactor at d=2."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.transcript_fisher_split": {
+              "coverage": "restricted",
+              "note": "Fisher matrices split for regular finite interactive transcripts with differentiable factored probabilities normalized under independent variations."
+            },
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.angle_comparison_eq10": {
+              "coverage": "restricted",
+              "note": "The two displayed scalar expressions have the claimed order, with equality exactly at equal signed angles. Identification as attainable optima is still required."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Exponential deficit of self-teleportation and the order of the product-state loss gap.",
+      "boundary": "The rejected qubit mass has logarithmic rate log p₁. For p₁=p₂ the ratio to p₁ⁿ diverges. The general dimension estimate and the product-family 1/n inference remain unproved.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_success_after_eq2": {
+              "coverage": "restricted",
+              "note": "The symmetric-sector trace gives the exact qubit deficit, the product endpoint and the printed prefactor at d=2."
+            },
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.qubit_failure_rate": {
+              "coverage": "restricted",
+              "note": "The success mass tends to one and log of the rejected mass divided by n tends to log p₁ for entangled qubits."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "Coherent projection and conditional recovery in the three steps of §2.3.",
+      "boundary": "The block recovery cancels the conjugated unitaries without reading the sector. The full measurement and state preparation, including the treatment of failure outcomes, have yet to be derived.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.coherent_recovery_eq2": {
+              "coverage": "restricted",
+              "note": "For every outcome family Bob’s transposed corrections cancel the conjugate unitaries on all selected sectors."
+            },
+            "QatlibQuantumMeasurement.Papers.SelfTelep07.accepted_fidelity_eq2": {
+              "coverage": "restricted",
+              "note": "The accepted mass is the squared norm of the projected vector and equals the squared overlap after normalization for nonzero success."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The input consists of n bipartite pairs. Section 2 bounds output fidelity versus n and specifies a classical outcome. No separate cost in communicated bits, gates or copies for prescribed precision is asserted."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For two rows (n−k,k) the acceptance test fails precisely for k=0. In a Schmidt basis the symmetric trace is ∑ p^{n−j}q^j. At q=0 this is one, and at p=q=1/2 it is (n+1)/2^n. Recovery acts on every accepted block simultaneously.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "Independent variations of the two inputs twice differentiate the global normalization and annihilate the mixed score. The exact Jensen deficit vanishes precisely when the signed angles coincide, with orientation immaterial if both are zero.",
+        "errata": []
+      },
+      "c003": {
+        "test": "On the pure-state path (cos t,sin t) the stated loss equals |sin t| and has a nonzero first-order limit after division by |t|. This invalidates the quadratic premise. It does not supply an alternative optimal risk rate.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§§2.1–2.3, pp. 1–2, Eqs. (1)–(2) and following fidelity bound, Appendix (11)–(12)": [
+        "c001"
+      ],
+      "§§5.2–5.3, pp. 4–5, Lemma 1, Eqs. (8)–(10) and subsequent comparison": [
+        "c002"
+      ],
+      "§§5.1–5.2, p. 4 immediately before (7), p. 5 conclusion of the comparison after (10)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§2.1–2.3, pp. 1–2, Eqs. (1)–(2) and following fidelity bound, Appendix (11)–(12) — The authors identify the accepted mass and the fidelity of the sector protocol.",
+        "asymptotic": "§§2.1–2.3, pp. 1–2, Eqs. (1)–(2) and following fidelity bound, Appendix (11)–(12) — The polynomial times p₁ⁿ bound is displayed below (2). The introduction describes the exponential rate.",
+        "circuit": "§§2.1–2.3, pp. 1–2, Eqs. (1)–(2) and following fidelity bound, Appendix (11)–(12) — Selection, measurement with a common label and transposed recovery are asserted to return the coherent sum (2)."
+      },
+      "c002": {
+        "math": "§§5.2–5.3, pp. 4–5, Lemma 1, Eqs. (8)–(10) and subsequent comparison — The proof decomposes the Fisher matrix into two local contributions and compares the two-parameter optima using the signed angle."
+      },
+      "c003": {
+        "math": "§§5.1–5.2, p. 4 immediately before (7), p. 5 conclusion of the comparison after (10) — The square-root loss immediately before (7) is equated with a quadratic local expression.",
+        "asymptotic": "§§5.1–5.2, p. 4 immediately before (7), p. 5 conclusion of the comparison after (10) — The product-state comparison concludes with a claim of an order 1/n error gap."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "8108a738c083daaec85b5e35c8c63d1f7e0e09d1",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "math",
+      "asymptotic",
+      "circuit",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§§2.1–2.3, pp. 1–2, §§5.1–5.3, pp. 3–5, dimension formulas (11)–(12)",
+    "disposition": "proved the block recovery, two-level acceptance rate, product-score decomposition and angle comparison. Kept the error-rate inference separate",
+    "reason": "Step II communicates the entire measurement outcome, a family of unitaries. Reading out the Young index would destroy the needed coherence. The copy index in §2 gives a fidelity bound, with no separate cost optimization. Neither a generic power estimate nor a change to squared loss establishes the original estimation gap.",
+    "split": {
+      "c002": [
+        "c002",
+        "c003"
+      ]
+    }
+  },
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1"
+}

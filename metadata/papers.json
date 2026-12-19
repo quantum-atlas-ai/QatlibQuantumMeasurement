@@ -3670,13 +3670,13 @@
       "Artur Czerwinski"
     ],
     "cited_by": [],
-    "claims": 6,
+    "claims": 0,
     "file": "metadata/papers/NoisyFour21.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.NoisyFour21.LocalRotation",
       "QatlibQuantumMeasurement.Papers.NoisyFour21.MUBReadout"
     ],
-    "supplemental_results": 0,
+    "supplemental_results": 11,
     "theorems": 11,
     "title": "Quantum state tomography of four-level systems with noisy measurements",
     "year": "2020"
@@ -3773,11 +3773,13 @@
     "claims": 3,
     "file": "metadata/papers/Nunn09.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.Nunn09.DesignDerivatives",
       "QatlibQuantumMeasurement.Papers.Nunn09.DesignFisher",
-      "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging"
+      "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+      "QatlibQuantumMeasurement.Papers.Nunn09.RoundedDesign"
     ],
-    "supplemental_results": 1,
-    "theorems": 15,
+    "supplemental_results": 6,
+    "theorems": 23,
     "title": "Optimal experiment design revisited: fair, precise and minimal tomography",
     "year": "2009"
   },
@@ -4175,11 +4177,12 @@
     "claims": 3,
     "file": "metadata/papers/PartialMUB08.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection",
       "QatlibQuantumMeasurement.Papers.PartialMUB08.GaloisFieldMUB",
       "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB"
     ],
     "supplemental_results": 1,
-    "theorems": 29,
+    "theorems": 34,
     "title": "Entanglement associated with mutually unbiased bases",
     "year": "2008"
   },
@@ -5287,10 +5290,13 @@
     "claims": 2,
     "file": "metadata/papers/SDistRecon09.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode",
+      "QatlibQuantumMeasurement.Papers.SDistRecon09.DerivativeInverse",
+      "QatlibQuantumMeasurement.Papers.SDistRecon09.RadialInverse",
       "QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction"
     ],
     "supplemental_results": 31,
-    "theorems": 31,
+    "theorems": 37,
     "title": "State reconstruction formulas for the s-distributions and quadratures",
     "year": "2009"
   },
@@ -5568,13 +5574,17 @@
       "Keiji Matsumoto"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "file": "metadata/papers/SelfTelep07.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.SelfTelep07.FailureRate",
+      "QatlibQuantumMeasurement.Papers.SelfTelep07.ProductInformation",
+      "QatlibQuantumMeasurement.Papers.SelfTelep07.QubitSectors",
+      "QatlibQuantumMeasurement.Papers.SelfTelep07.Recovery",
       "QatlibQuantumMeasurement.Papers.SelfTelep07.SelfTeleportation"
     ],
-    "supplemental_results": 28,
-    "theorems": 28,
+    "supplemental_results": 30,
+    "theorems": 37,
     "title": "Self-teleportation and its application on LOCC estimation and other tasks",
     "year": "2007"
   },

@@ -13,233 +13,222 @@
     "kind": "paper",
     "sha256": "21ccaf067314ffdec9b64ab3472a9ca97b44bc6f4da1346fcdc5c53cc8a0d5d4"
   },
-  "claims": [
-    {
-      "id": "c001",
-      "locator": "PDF p. 2, Sec. II Eqs. (3)–(5)",
-      "statement": "For each realization of six local angles, the four-level measurement perturbation is the product of the two displayed two-level unitary rotations. The observed pure-state intensity is the squared overlap of the rotated frame vector with the input state.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "c002",
-      "locator": "PDF pp. 3–4, Sec. III Eq. (15), printed twenty-element frame",
-      "statement": "The twenty specific normalized vectors form five mutually unbiased bases in four dimensions. Their ideal intensity data identify the pure-state projector and are overcomplete.",
-      "aspects": [
-        "math",
-        "resource"
-      ]
-    },
-    {
-      "id": "c003",
-      "locator": "PDF p. 4, Sec. III Eq. (16), eleven-element Vinzant frame and normalization",
-      "statement": "The eleven printed nonzero vectors, with normalization before the least-squares fit, give injective complex phase retrieval.",
-      "aspects": [
-        "math",
-        "resource"
-      ]
-    },
-    {
-      "id": "c004",
-      "locator": "PDF p. 2, Sec. II Eqs. (6)–(9)",
-      "statement": "Reconstruction fits the normalized triangular Gram parametrization against ideal expected intensities and noisy squared overlaps by least squares.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "c005",
-      "locator": "PDF pp. 2, 4–5, Sec. II Eq. (10) and Sec. III Fig. 1",
-      "statement": "Numerical reconstructions compare average fidelity and purity for the two frames over the 12,096 sampled four-level pure states as the Gaussian angle standard deviation varies.",
-      "aspects": [
-        "math",
-        "resource"
-      ]
-    },
-    {
-      "id": "c006",
-      "locator": "PDF pp. 3, 5, Sec. II Eqs. (11)–(14) and Sec. III Fig. 2",
-      "statement": "The phase-entangled input family is reconstructed, and the numerical comparison records average fidelity and concurrence and the stated noise range for entanglement detection.",
-      "aspects": [
-        "math",
-        "resource"
-      ]
-    }
-  ],
+  "claims": [],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation_unitary",
-      "claims": [
-        "c001"
-      ],
-      "note": "Verifies unitarity of the literal two-level Eq. (3) trigonometric and phase entries."
+      "claims": [],
+      "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.perturbation_unitary",
-      "claims": [
-        "c001"
-      ],
-      "note": "Verifies unitarity of the actual tensor product of the two Eq. (3) rotations."
+      "claims": [],
+      "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.noisyIntensity_eq_trace",
-      "claims": [
-        "c001"
-      ],
-      "note": "Identifies the pointwise Eq. (5) intensity with the Born pairing of the actual rotated rank-one effect."
+      "claims": [],
+      "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation_zero",
-      "claims": [
-        "c001"
-      ],
-      "note": "Evaluates the printed rotation at zero angles."
+      "claims": [],
+      "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation_flip",
-      "claims": [
-        "c001"
-      ],
-      "note": "Evaluates a single pi/2 mixing angle in the actual product-model consumer."
+      "claims": [],
+      "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect_trace",
-      "claims": [
-        "c002"
-      ],
-      "note": "Verifies unit trace of every printed outer product."
+      "claims": [],
+      "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect_positive",
-      "claims": [
-        "c002"
-      ],
-      "note": "Verifies positivity of each exact printed effect."
+      "claims": [],
+      "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem.",
+      "supplemental": "s007"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_basis_sum",
-      "claims": [
-        "c002"
-      ],
-      "note": "Verifies that each of the five actual groups of four effects is a complete measurement."
+      "claims": [],
+      "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem.",
+      "supplemental": "s008"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_overlap",
-      "claims": [
-        "c002"
-      ],
-      "note": "Verifies the exact cross-basis one-quarter overlap and count of distinct effects in the twenty-element table."
+      "claims": [],
+      "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem.",
+      "supplemental": "s009"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_synthesis",
-      "claims": [
-        "c002"
-      ],
-      "note": "Verifies the explicit dual synthesis identity using the actual printed effect coefficients."
+      "claims": [],
+      "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem.",
+      "supplemental": "s010"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_readout_injective",
-      "claims": [
-        "c002"
-      ],
-      "note": "Proves that the actual Eq. (15) readout identifies every complex matrix, hence the pure projector."
+      "claims": [],
+      "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem.",
+      "supplemental": "s011"
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Verifies unitarity of the literal two-level Eq. (3) trigonometric and phase entries.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 2, Eqs. (3)–(5), Ref. [26]",
+        "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Verifies unitarity of the actual tensor product of the two Eq. (3) rotations.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 2, Eqs. (3)–(5), Ref. [26]",
+        "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Identifies the pointwise Eq. (5) intensity with the Born pairing of the actual rotated rank-one effect.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 2, Eqs. (3)–(5), Ref. [26]",
+        "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Evaluates the printed rotation at zero angles.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 2, Eqs. (3)–(5), Ref. [26]",
+        "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Evaluates a single pi/2 mixing angle in the actual product-model consumer.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 2, Eqs. (3)–(5), Ref. [26]",
+        "note": "The authors specify a noise model and define the simulated intensity. The pointwise unitary and Born identities verify model inputs. They are not presented as original results."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Verifies unit trace of every printed outer product.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "Verifies positivity of each exact printed effect.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "Verifies that each of the five actual groups of four effects is a complete measurement.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      }
+    },
+    {
+      "id": "s009",
+      "statement": "Verifies the exact cross-basis one-quarter overlap and count of distinct effects in the twenty-element table.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      }
+    },
+    {
+      "id": "s010",
+      "statement": "Verifies the explicit dual synthesis identity using the actual printed effect coefficients.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      }
+    },
+    {
+      "id": "s011",
+      "statement": "Proves that the actual Eq. (15) readout identifies every complex matrix, hence the pure projector.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§§I and III, pp. 1 and 3, Eq. (15), Ref. [48]",
+        "note": "The five bases in dimension four are taken from [48]. Ideal injectivity is a property used in the comparison. The authors supply no new frame theorem."
+      }
+    }
+  ],
   "errata": [],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "The exact product-rotation intensity model, ideal measurement designs, least-squares reconstruction and finite-noise figures of merit.",
-      "boundary": "The shot-specific unitary and Born algebra and the twenty-element MUB frame are exact. The Vinzant frame, full optimizer, Gaussian averaging and performance curves remain open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation_flip",
-          "coverage": "partial_support",
-          "note": "Evaluates a single pi/2 mixing angle in the actual product-model consumer."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation_unitary",
-          "coverage": "full",
-          "note": "Verifies unitarity of the literal two-level Eq. (3) trigonometric and phase entries."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.localRotation_zero",
-          "coverage": "partial_support",
-          "note": "Evaluates the printed rotation at zero angles."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect_positive",
-          "coverage": "partial_support",
-          "note": "Verifies positivity of each exact printed effect."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mubEffect_trace",
-          "coverage": "partial_support",
-          "note": "Verifies unit trace of every printed outer product."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_basis_sum",
-          "coverage": "full",
-          "note": "Verifies that each of the five actual groups of four effects is a complete measurement."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_overlap",
-          "coverage": "full",
-          "note": "Verifies the exact cross-basis one-quarter overlap and count of distinct effects in the twenty-element table."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_readout_injective",
-          "coverage": "generalization",
-          "note": "Proves that the actual Eq. (15) readout identifies every complex matrix, hence the pure projector."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_synthesis",
-          "coverage": "full",
-          "note": "Verifies the explicit dual synthesis identity using the actual printed effect coefficients."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.noisyIntensity_eq_trace",
-          "coverage": "full",
-          "note": "Identifies the pointwise Eq. (5) intensity with the Born pairing of the actual rotated rank-one effect."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.perturbation_unitary",
-          "coverage": "full",
-          "note": "Verifies unitarity of the actual tensor product of the two Eq. (3) rotations."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "The paper introduces simulated intensities in (5), applies known frames [5,48] and reports numerical reconstructions in Figs. 1–2. None is an original theoretical result."
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The paper gives finite numerical experiments and a finite Gaussian angle model without an asymptotic estimation theorem."
+      "reason": "The angle spread indexes the plotted experiments. The authors assert no asymptotic error law."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The two-site product is a measurement-noise model. The paper gives no gate-level implementation or circuit complexity result."
+      "reason": "The random rotations in (3)–(4) describe the noise model. The study offers no circuit construction theorem."
     },
     "resource": {
-      "rank": "C",
-      "target": "The size and redundancy of the concrete frames and their noise-dependent numerical comparisons.",
-      "boundary": "The twenty distinct projectors and five complete bases are verified. Eleven-vector injectivity, minimality, copy complexity and empirical performance comparisons remain open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_basis_sum",
-          "coverage": "full",
-          "note": "Verifies that each of the five actual groups of four effects is a complete measurement."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.NoisyFour21.mub_overlap",
-          "coverage": "full",
-          "note": "Verifies the exact cross-basis one-quarter overlap and count of distinct effects in the twenty-element table."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "Eleven and twenty are the cardinalities of the two borrowed frames. The tested state counts belong to the numerical experiment, with no new resource guarantee."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22"
-  }
+    "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1",
+    "note": "No original theorem identified in the fixed edition. Existing library results are supplemental."
+  },
+  "summary": "Numerical comparison of two previously known frames under a random rotation model. The library’s algebra for the perturbations and the twenty-vector design is retained separately."
 }

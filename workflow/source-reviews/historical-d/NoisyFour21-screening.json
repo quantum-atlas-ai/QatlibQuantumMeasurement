@@ -1,0 +1,23 @@
+{
+  "paper_id": "NoisyFour21",
+  "source_sha256": "21ccaf067314ffdec9b64ab3472a9ca97b44bc6f4da1346fcdc5c53cc8a0d5d4",
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1",
+  "scope": "screening",
+  "decision": "no_original_target",
+  "excluded_claims": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006"
+  ],
+  "previous_dimensions": {
+    "math": "C",
+    "asymptotic": "not_applicable",
+    "circuit": "not_applicable",
+    "resource": "C"
+  },
+  "verified_scope": [],
+  "proof_delivery": false
+}

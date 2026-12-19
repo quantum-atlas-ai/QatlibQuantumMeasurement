@@ -1,0 +1,45 @@
+{
+  "paper_id": "Nunn09",
+  "source_sha256": "14ff0a49ba99eea9cf1a8a8c8c0848badf7f02b2d85e352892330076e640f4cf",
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

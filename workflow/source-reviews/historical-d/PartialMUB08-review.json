@@ -1,0 +1,158 @@
+{
+  "paper_id": "PartialMUB08",
+  "source_sha256": "ea4d597fa72557d4a682f58283244c07519a451651c4fc1c4f4b5cdc23a60662",
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1",
+  "dimensions": {
+    "math": {
+      "target": "Finite entangled bases and joint observables, the prime-power construction, and the continuous common eigenstate and projection in §III.",
+      "boundary": "The finite orthonormality, partial unbiasedness, projections and Weyl eigenstate argument hold also when the two slopes coincide, contradicting the distinctness remark e001. For real slopes the commutator vanishes on twice differentiable line restrictions. The eigenvalue and projection equations hold on compactly supported tests, with diagonal delta pairing and the printed normalization.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity": {
+              "coverage": "partial_support",
+              "note": "Eq. (2.8): maximal entanglement of all two-particle basis states."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_partialUnbiased": {
+              "coverage": "partial_support",
+              "note": "Eq. (2.9): partial unbiasedness across distinct bases."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_complete": {
+              "coverage": "partial_support",
+              "note": "Sec. II: completeness of two-particle bases."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.primeMUB_isMUB": {
+              "coverage": "partial_support",
+              "note": "Eq. (2.1): explicit odd-prime MUB verification."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_spectral_decomp": {
+              "coverage": "partial_support",
+              "note": "Eq. (2.5): Schwinger operator spectral decomposition."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_primeMUB_eigenstate": {
+              "coverage": "partial_support",
+              "note": "Sec. II, p. 2: two-particle eigenvalue equation."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.primeTwoPart_proj": {
+              "coverage": "partial_support",
+              "note": "Eq. (2.11): two-particle projection identity."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.schwinger_kronecker_commute_and_entangled": {
+              "coverage": "partial_support",
+              "note": "Footnote [14]: entanglement of every nonzero common eigenstate."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.normSq_quadratic_fieldChar_sum": {
+              "coverage": "partial_support",
+              "note": "Appendix A: odd-characteristic quadratic Gauss-sum modulus."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.galoisMUB_isMUB": {
+              "coverage": "full",
+              "note": "Appendix A, Eq. (A1): odd prime-power Galois-field MUBs satisfy IsMUB."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.galoisTwoPart_proj": {
+              "coverage": "full",
+              "note": "Appendix A, Eq. (A3): two-particle Galois-field projection identity."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.chirp_eigenvalue": {
+              "coverage": "full",
+              "note": "Differentiation of (B5) gives (3.2)."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.diagonal_projection": {
+              "coverage": "full",
+              "note": "The bra subtracts the phase, with both normalization factors present."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.continuous_projection_eqB6": {
+              "coverage": "full",
+              "note": "The pairing with an arbitrary compactly supported continuous test is integrable and agrees with (3.7) and (B6)."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.common_eigenstate_eq36": {
+              "coverage": "full",
+              "note": "Integration by parts yields the common eigenvalue c against every compactly supported C¹ diagonal test for every pair of slopes adding up to b."
+            },
+            "QatlibQuantumMeasurement.Papers.PartialMUB08.joint_commute_eq36": {
+              "coverage": "full",
+              "note": "The two differential operators commute along each line of simultaneous translation when their slopes have the same sum."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Section III defines a continuous model directly. It does not state a convergence rate from finite-dimensional bases."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The Weyl observables and the coordinate projections are specified mathematically, without a gate sequence or synthesis claim."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The basis cardinalities count the vectors in an identity. No preparation, copy or precision budget is derived from them."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The reduced state is maximally mixed on each basis vector and the shifted projection uses both slope labels. At odd prime p the equal choice b₁=b₂=b/2 is legitimate and refutes only the distinctness remark.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "The nontrivial additive character cancels on nonzero frequencies and gives the quadratic sum norm for all odd prime powers. When the labels sum correctly the overlap in (A3) retains exactly one factor 1/√d.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The derivative tangent to x=y is the sum of the two coordinate derivatives. Transposition gives +i times that derivative. Subtracting the phase of the bra removes exactly the two measured labels. For identical labels the result is the constant 1/(2π).",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF pp. 2–5, Sec. II, Eqs. (2.1)–(2.11), and Footnote [14]": [
+        "c001"
+      ],
+      "PDF p. 4, Appendix A, Eqs. (A1)–(A3)": [
+        "c002"
+      ],
+      "§III, p. 3, Eqs. (3.2)–(3.7) and Appendix B, p. 4, Eqs. (B4)–(B6)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 2–5, Sec. II, Eqs. (2.1)–(2.11), and Footnote [14] — The two-particle finite construction gives orthonormal entangled bases and their measurement and Weyl identities. The authors additionally exclude equal slopes."
+      },
+      "c002": {
+        "math": "PDF p. 4, Appendix A, Eqs. (A1)–(A3) — The trace character extends the odd-prime MUB construction and the projection rule to prime powers."
+      },
+      "c003": {
+        "math": "§III, p. 3, Eqs. (3.2)–(3.7) and Appendix B, p. 4, Eqs. (B4)–(B6) — The constructed diagonal state is a common generalized eigenstate for two commuting observables. The authors give its partial projection and the remaining labels in (3.7) and (B6)."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch2-PartialMUB08-score.json",
+    "previous_ids": [
+      "c003"
+    ],
+    "new_proof": true,
+    "disposition": "proved the continuous projection and differential identities, removed a misattributed appendix and unquantified applications",
+    "locator": "Introduction p. 1, §III p. 3, Appendix B p. 4",
+    "reason": "The Wigner expression in the introduction is background about the continuous single-particle states. Appendix B derives the continuous projection (B6), with no discrete Wigner theorem. The application following (3.7) is a qualitative outline. No convergence from a sequence of finite EPR pairs is asserted."
+  }
+}

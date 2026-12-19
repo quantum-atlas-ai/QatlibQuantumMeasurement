@@ -1,0 +1,8 @@
+{
+  "paper_id": "SelfTelep07",
+  "source_sha256": "12235ee085d1f96f3b798616fd1224fed416022f5cea56586cf14f038ea8da88",
+  "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1",
+  "scope": "e002",
+  "passed": true,
+  "assessment": "confirmed"
+}

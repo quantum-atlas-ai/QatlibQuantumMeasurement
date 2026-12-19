@@ -18,19 +18,19 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF p. 14, Sec. 4.3, Eq. (21)",
-      "statement": "Let rho be a state on the Fock space and lambda in (-1,0). For all k,n in N, rho_{n+k,n} = 2 * integral_0^infinity W^lambda_{rho,k}(r) K^{lambda^{-1}}_{n,n+k}(r) r dr, where W^lambda_{rho,k}(r) = (1/2pi) * integral_0^{2pi} e^{ik theta} tr[rho D(re^{i theta}) K^lambda D(re^{i theta})^*] d theta and K^lambda_{nm}(r) is the Cahill-Glauber matrix element (14). Scope: lambda is real with -1<lambda<0; rho is positive trace class with tr rho=1; k,n in N; H is separable with the fixed Fock basis; K^lambda is the Cahill-Glauber matrix element (14), with K^{lambda^{-1}} read from the same explicit Laguerre formula; the series-integral interchange is licensed by Lemma 2 (p. 14). No decay assumption on rho is needed.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§4, Eqs. (14)–(16) and §4.3, Lemma 2 and Eq. (21), p. 14",
+      "statement": "For a density operator in the Fock basis, −1<λ<0 real and k,n≥0, the k-th angular mode of the λ distribution recovers ρₙ₊ₖ,ₙ by the radial integral of twice that mode times K^{1/λ}_{n,n+k}(r) r on the positive half-line, with no decay assumption on the state."
     },
     {
       "id": "c002",
-      "locator": "PDF p. 17, Sec. 4.4, Eq. (27)",
-      "statement": "Let rho be a state and lambda in C with |lambda|<1/2. For all n,k in N, rho_{n+k,n} = sqrt(n!/(n+k)!) * sum_{p=n}^infinity binom(p,n) ((p+k)!/(2p+k)!) ((-lambda)^{p-n}/(1-lambda)^{2p+k+1}) [d_r^{2p+k}(e^{(1-lambda)r^2} W^lambda_{rho,k}(r))]_{r=0}. Scope: rho is any state; lambda in C with |lambda|<1/2 and lambda not equal to 1; n,k in N; W^lambda_{rho,k} is defined by (16); the derivatives are evaluated at r=0; Lemma 4 licenses termwise differentiation. For |lambda|>=1/2 the inversion additionally requires Lemma 3's condition lim_k R_k^n=0, i.e. prior knowledge of the state; lambda=0 is covered by the Q-function limit.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§4.4, Lemmas 3–4, Eqs. (26)–(27), pp. 14–17",
+      "statement": "For each Fock offset k and index n, if |λ|<1/2 the series (27) using derivatives of order 2p+k at zero of exp((1−λ)r²) times the measured angular mode converges to ρₙ₊ₖ,ₙ. At λ=0 this includes Q-function reconstruction."
     }
   ],
   "theorem_bindings": [
@@ -219,6 +219,48 @@
       "claims": [],
       "supplemental": "s031",
       "note": "Supporting result in the formal model: state_trace_eq_one."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_mode_eq16",
+      "claims": [
+        "c001"
+      ],
+      "note": "Taking the Fourier coefficient of the angular trace selects the k-th Fock diagonal, with the full double sum integrated termwise."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.radial_inverse_eq21",
+      "claims": [
+        "c001"
+      ],
+      "note": "The radial integral against the reciprocal kernel recovers a bounded sequence entry. This uses the cited orthogonality identity and proves the required summability."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq21",
+      "claims": [
+        "c001"
+      ],
+      "note": "Combines measured angular traces with the radial integral for arbitrary square-summable Fock arrays satisfying (14)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.binomial_inverse_eq26",
+      "claims": [
+        "c002"
+      ],
+      "note": "The binomial transform has a convergent inverse for arbitrary unit-bounded entries throughout the open half disk."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.derivative_inverse_eq27",
+      "claims": [
+        "c002"
+      ],
+      "note": "The real radial derivatives of the complex damped mode give exactly the factorial-weighted convergent inverse series."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq27",
+      "claims": [
+        "c002"
+      ],
+      "note": "The actual angular integral with the polynomial kernel (15) supplies the mode used in (27), including λ=0."
     }
   ],
   "supplemental_results": [
@@ -444,26 +486,58 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "D",
-      "target": "PDF p. 14, Sec. 4.3, Eq. (21); PDF p. 17, Sec. 4.4, Eq. (27)",
-      "boundary": "Finite matrix roundtrip with a supplied inverse is available as a supporting lemma. The Cahill–Glauber inversion kernel, the infinite radial integral in Eq. (21), and the convergent series in Eq. (27) remain open."
+      "rank": "B",
+      "target": "Recovery of arbitrary Fock entries by (21) and (27) from the angular measurement (16).",
+      "boundary": "All offsets and indices, with square-summable Fock arrays, unit entry bound, and the explicit kernel entries (14) or (15). The angular integration, infinite radial interchange and differentiated series are proved. The radial proof invokes the cited Laguerre orthogonality relation. The operator-to-array representation of a displaced trace-class kernel is an input. No state-independent inversion beyond the indicated parameter ranges is inferred.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.binomial_inverse_eq26",
+          "coverage": "partial_support",
+          "note": "The binomial transform has a convergent inverse for arbitrary unit-bounded entries throughout the open half disk."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.derivative_inverse_eq27",
+          "coverage": "partial_support",
+          "note": "The real radial derivatives of the complex damped mode give exactly the factorial-weighted convergent inverse series."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq21",
+          "coverage": "partial_support",
+          "note": "Combines measured angular traces with the radial integral for arbitrary square-summable Fock arrays satisfying (14)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_inverse_eq27",
+          "coverage": "partial_support",
+          "note": "The actual angular integral with the polynomial kernel (15) supplies the mode used in (27), including λ=0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.measured_mode_eq16",
+          "coverage": "partial_support",
+          "note": "Taking the Fourier coefficient of the angular trace selects the k-th Fock diagonal, with the full double sum integrated termwise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SDistRecon09.radial_inverse_eq21",
+          "coverage": "partial_support",
+          "note": "The radial integral against the reciprocal kernel recovers a bounded sequence entry. This uses the cited orthogonality identity and proves the required summability."
+        }
+      ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The audited target is an exact model identity or reconstruction formula. Analytic continuity assumptions are included in its mathematical scope."
+      "reason": "Eqs. (21) and (27) are identities for the exact measured distribution. Series convergence licenses the reconstruction. No rate in a sample budget is asserted here."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The audited target concerns measurement or estimation without a compiled gate circuit."
+      "reason": "The two inverses are expressed as analysis of measured distributions. No circuit construction is given for these identities."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The work gives measurement or estimation formulas without a separate gate, copy, query, or communication bound for this target."
+      "reason": "The offsets and differentiation orders index exact matrix entries. No shot, gate or query count is specified by these results."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "8108a738c083daaec85b5e35c8c63d1f7e0e09d1",
-    "note": "0 declarations support a bounded paper claim. 31 supporting declarations are supplemental. Finite matrix roundtrip with a supplied inverse is available as a supporting lemma. The Cahill–Glauber inversion kernel, the infinite radial integral in Eq. (21), and the convergent series in Eq. (27) remain open."
-  }
+    "library_commit": "26ce3ed440184e5691e3dd184bc5d227780098d1"
+  },
+  "summary": "Two exact reconstructions recover Fock matrix entries from angular modes. A reciprocal-parameter radial integral works for −1<λ<0 and a convergent series of derivatives works for |λ|<1/2."
 }
