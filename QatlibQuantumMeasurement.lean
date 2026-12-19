@@ -242,8 +242,11 @@ public import QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
 public import QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature
+public import QatlibQuantumMeasurement.Papers.FirstOrder10.BlockScaling
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds
+public import QatlibQuantumMeasurement.Papers.FirstOrder10.PilotLimit
+public import QatlibQuantumMeasurement.Papers.FirstOrder10.RandomizedReduction
 public import QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases
 public import QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation
 public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.Interleaved
