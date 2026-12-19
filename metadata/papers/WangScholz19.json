@@ -18,21 +18,36 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II, Theorem 1 and Corollary 1",
-      "statement": "If every one-sided measurement comparison has noncoverage at most its assigned budget, the intersection of the half-spaces covers the true probabilities with level at least one minus their sum.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "Theorem 1, pp. 2–3 and Appendix A, p. 8, Lemma 1",
+      "statement": "The intersection of one-sided confidence sets has failure probability at most the sum of the allocated risks. This rule also combines several measurements."
     },
     {
       "id": "c002",
-      "locator": "Theorem 1 proof in Appendix A and Corollary 1",
-      "statement": "The binomial marginal and the specified binary-relative-entropy cutoff give the one-sided bound and resulting finite-copy confidence polytope for each POVM.",
       "aspects": [
         "math",
-        "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "Theorem 1, pp. 2–3 and Appendix A, pp. 7–8, (1)–(2)",
+      "statement": "For n independent repetitions the authors choose a positive increment over each observed fraction by setting n times the binary relative entropy equal to minus the logarithm of the assigned risk. The resulting upper half-spaces cover the true probabilities simultaneously with failure probability at most the total risk."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Corollary 1 and Eq. (1), p. 3, Appendix A, p. 8",
+      "statement": "In the given traceless orthogonal coordinates the i-th probability bound is the half-space 1+(d−1)r·ηᵢ≤mᵢqᵢ for the upper threshold qᵢ."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Appendix B, pp. 8–9, higher-order facets",
+      "statement": "Grouping outcomes supplies additional confidence inequalities by applying the same binary construction to sums of effects, with the failure budget redistributed."
     }
   ],
   "theorem_bindings": [
@@ -41,45 +56,252 @@
       "claims": [
         "c001"
       ],
-      "note": "Simultaneous one-sided coverage in Theorem 1 of arXiv:1808.09988v1, with the Clopper–Pearson marginal bounds supplied. Independence between the outcome counts for different POVM elements is unnecessary."
+      "note": "Applies the summed failure rule to the one-sided half-spaces."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.combine",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the finite intersection result for arbitrary measurable confidence events on a common probability space."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.exists_root",
+      "claims": [
+        "c002"
+      ],
+      "note": "Establishes existence for all nonsaturated counts, including zero."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.Root.weight",
+      "claims": [
+        "c002"
+      ],
+      "note": "Converts the logarithmic threshold at n trials to the likelihood-ratio identity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.tail_at_root",
+      "claims": [
+        "c002"
+      ],
+      "note": "Sums over the actual independent records and bounds the probability of at most k hits when the true weight exceeds the chosen root."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace",
+      "claims": [
+        "c003"
+      ],
+      "note": "Evaluates the matrix trace and proves the half-space equivalence for the given generator relations."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.binomial_transform",
+      "claims": [
+        "c004"
+      ],
+      "note": "Derives the complete binary transform for an arbitrary subset without independence between the counts of effects."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.no_increment_at_all",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.upper_exists",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Separate completion of the cutoff prescription. No positive coverage is assigned to the missing endpoint."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.one_sided",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Separate completion of the cutoff prescription. No positive coverage is assigned to the missing endpoint."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.confidence",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Separate completion of the cutoff prescription. No positive coverage is assigned to the missing endpoint."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "At nᵢ=n no positive increment can keep the threshold in the probability interval. The statement quantifies over every possible record.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Theorem 1 and pp. 7–8, Appendix A",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Full cutoff functions exist after assigning upper threshold one to count n.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Theorem 1 and pp. 7–8, Appendix A",
+        "note": "Separate completion of the cutoff prescription. No positive coverage is assigned to the missing endpoint."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "The endpoint-completed rule has error at most ε for the entire event of rejection, by choosing its largest rejected count.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Theorem 1 and pp. 7–8, Appendix A",
+        "note": "Separate completion of the cutoff prescription. No positive coverage is assigned to the missing endpoint."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "With the endpoint convention, every collection of groups covers the truth simultaneously with probability at least one minus the total risk.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, Theorem 1 and pp. 7–8, Appendix A",
+        "note": "Separate completion of the cutoff prescription. No positive coverage is assigned to the missing endpoint."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002",
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "At nᵢ=n no positive increment can keep the threshold in the probability interval. The statement quantifies over every possible record.",
+      "source": {
+        "locator": "p. 2, Theorem 1 and pp. 7–8, Appendix A",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1808.09988v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "All n copies can report the same effect, for example with probability one in a projective eigenstate. At frequency one every positive displacement exceeds one. A bound of one at full count is sufficient."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.no_increment_at_all",
+          "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Cutoff.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c004"
+      ],
+      "classification": "typo",
+      "summary": "The displayed second partition repeats E₁ and omits E₂.",
+      "source": {
+        "locator": "p. 8, Appendix B, second SIC partition",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1808.09988v1#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The complement of E₁+E₃ in the four-effect POVM is E₂+E₄, not E₁+E₄. The general grouping rule uses true complements."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "doi": "10.1103/PhysRevLett.122.190401",
   "venue": "Physical Review Letters 122, 190401",
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Construction and uniform coverage of one-sided confidence polytopes.",
-      "boundary": "The simultaneous coverage follows from the one-sided observable bounds via a finite union of failure events. Establishing those marginal bounds by the source cutoff and the polytope geometry remains open.",
+      "rank": "B",
+      "target": "Finite coverage under individual risks, the Bloch-coordinate half-spaces and grouping of measurement effects.",
+      "boundary": "The product record law gives a binomial transform and the correct lower-tail estimate for every count below n. The literal positive-root prescription omits the all-success case. Under a separately recorded endpoint convention the finite construction works on every record, including mutually dependent grouped counts. The Bloch formula is conditional on the chosen generator normalization.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace_coverage",
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.Root.weight",
           "coverage": "partial_support",
-          "note": "Simultaneous one-sided coverage in Theorem 1 of arXiv:1808.09988v1, with the Clopper–Pearson marginal bounds supplied. Independence between the outcome counts for different POVM elements is unnecessary."
+          "note": "Converts the logarithmic threshold at n trials to the likelihood-ratio identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.binomial_transform",
+          "coverage": "partial_support",
+          "note": "Derives the complete binary transform for an arbitrary subset without independence between the counts of effects."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.combine",
+          "coverage": "full",
+          "note": "Proves the finite intersection result for arbitrary measurable confidence events on a common probability space."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.exists_root",
+          "coverage": "partial_support",
+          "note": "Establishes existence for all nonsaturated counts, including zero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace",
+          "coverage": "full",
+          "note": "Evaluates the matrix trace and proves the half-space equivalence for the given generator relations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace_coverage",
+          "coverage": "full",
+          "note": "Applies the summed failure rule to the one-sided half-spaces."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.tail_at_root",
+          "coverage": "partial_support",
+          "note": "Sums over the actual independent records and bounds the probability of at most k hits when the true weight exceeds the chosen root."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Size and shape of confidence polytopes at large sample counts.",
-      "boundary": "The statistical asymptotic guarantee remains open."
+      "rank": "not_applicable",
+      "reason": "Theorem 1 gives a finite, coverage-calibrated confidence set. The comparisons of region size in §IV do not state a limiting rate for the proposed construction."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result concerns measurement statistics and does not give a gate-level circuit."
+      "reason": "The list of POVM effects specifies the input experiment. The device runs do not give a gate or depth guarantee."
     },
     "resource": {
-      "rank": "D",
-      "target": "Number and optimization cost of half-space tests on measurement data.",
-      "boundary": "The operational sample or implementation guarantee remains open."
+      "rank": "B",
+      "target": "The n-copy threshold from the allocated failure risk in Theorem 1.",
+      "boundary": "The exponent is exact for all positive n and each proper risk. At count n there is no positive increment remaining inside the simplex. The endpoint convention is separate. The paper supplies no inversion of the rule into an optimal sample size for a prescribed diameter.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.Root.weight",
+          "coverage": "partial_support",
+          "note": "Converts the logarithmic threshold at n trials to the likelihood-ratio identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.exists_root",
+          "coverage": "partial_support",
+          "note": "Establishes existence for all nonsaturated counts, including zero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangScholz19.tail_at_root",
+          "coverage": "partial_support",
+          "note": "Sums over the actual independent records and bounds the probability of at most k hits when the true weight exceeds the chosen root."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c0f08206897bd1cdc79bdfc9678100680ba5ddce",
-    "note": "The simultaneous coverage follows from the one-sided observable bounds via a finite union of failure events. Establishing those marginal bounds by the source cutoff and the polytope geometry remains open."
-  }
+    "library_commit": "c26370d493cd8656897ebf080a8746137a028840"
+  },
+  "summary": "The finite one-sided bound follows by summing tilted record weights. Intersections, including grouped outcomes, obey the summed risk budget. The all-success record needs a separate upper threshold of one."
 }

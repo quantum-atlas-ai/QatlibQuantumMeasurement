@@ -1,0 +1,175 @@
+{
+  "paper_id": "WangScholz19",
+  "source_sha256": "baef3292778470f13a60ffea83d06e8901cb78b2729794b353ccb771dc786837",
+  "dimensions": {
+    "math": {
+      "target": "Finite coverage under individual risks, the Bloch-coordinate half-spaces and grouping of measurement effects.",
+      "boundary": "The product record law gives a binomial transform and the correct lower-tail estimate for every count below n. The literal positive-root prescription omits the all-success case. Under a separately recorded endpoint convention the finite construction works on every record, including mutually dependent grouped counts. The Bloch formula is conditional on the chosen generator normalization.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.WangScholz19.combine": {
+              "coverage": "full",
+              "note": "Proves the finite intersection result for arbitrary measurable confidence events on a common probability space."
+            },
+            "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace_coverage": {
+              "coverage": "full",
+              "note": "Applies the summed failure rule to the one-sided half-spaces."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.WangScholz19.exists_root": {
+              "coverage": "partial_support",
+              "note": "Establishes existence for all nonsaturated counts, including zero."
+            },
+            "QatlibQuantumMeasurement.Papers.WangScholz19.Root.weight": {
+              "coverage": "partial_support",
+              "note": "Converts the logarithmic threshold at n trials to the likelihood-ratio identity."
+            },
+            "QatlibQuantumMeasurement.Papers.WangScholz19.tail_at_root": {
+              "coverage": "partial_support",
+              "note": "Sums over the actual independent records and bounds the probability of at most k hits when the true weight exceeds the chosen root."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace": {
+              "coverage": "full",
+              "note": "Evaluates the matrix trace and proves the half-space equivalence for the given generator relations."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.WangScholz19.binomial_transform": {
+              "coverage": "partial_support",
+              "note": "Derives the complete binary transform for an arbitrary subset without independence between the counts of effects."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Theorem 1 gives a finite, coverage-calibrated confidence set. The comparisons of region size in §IV do not state a limiting rate for the proposed construction."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The list of POVM effects specifies the input experiment. The device runs do not give a gate or depth guarantee."
+    },
+    "resource": {
+      "target": "The n-copy threshold from the allocated failure risk in Theorem 1.",
+      "boundary": "The exponent is exact for all positive n and each proper risk. At count n there is no positive increment remaining inside the simplex. The endpoint convention is separate. The paper supplies no inversion of the rule into an optimal sample size for a prescribed diameter.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.WangScholz19.exists_root": {
+              "coverage": "partial_support",
+              "note": "Establishes existence for all nonsaturated counts, including zero."
+            },
+            "QatlibQuantumMeasurement.Papers.WangScholz19.Root.weight": {
+              "coverage": "partial_support",
+              "note": "Converts the logarithmic threshold at n trials to the likelihood-ratio identity."
+            },
+            "QatlibQuantumMeasurement.Papers.WangScholz19.tail_at_root": {
+              "coverage": "partial_support",
+              "note": "Sums over the actual independent records and bounds the probability of at most k hits when the true weight exceeds the chosen root."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The complement is a union regardless of dependence. Using independent errors here would wrongly exclude different outcomes of the same measurement.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For k<n the likelihood polynomial is positive at k/n and zero at one, and the log equation has an interior root. The tilted record weights bound the entire lower tail at that root. For k=0 the zero power is one. At k=n a positive increment is impossible, as recorded in e001.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Tracelessness removes the two first-order terms. The cross term contributes 2c²=d(d−1) times the dot product. Positivity of mᵢ allows multiplication without changing the direction of the inequality.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Summing products of independent record weights against separate hit and miss factors gives the binomial probability generating polynomial with success parameter equal to the sum of the group weights. The same endpoint issue applies to grouped data.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "Theorem 1, pp. 2–3 and Appendix A, p. 8, Lemma 1": [
+        "c001"
+      ],
+      "Theorem 1, pp. 2–3 and Appendix A, pp. 7–8, (1)–(2)": [
+        "c002"
+      ],
+      "Corollary 1 and Eq. (1), p. 3, Appendix A, p. 8": [
+        "c003"
+      ],
+      "Appendix B, pp. 8–9, higher-order facets": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theorem 1, pp. 2–3 and Appendix A, p. 8, Lemma 1 — Appendix A and Lemma 1 bound the failure of an intersection by the sum of the individual failure probabilities."
+      },
+      "c002": {
+        "math": "Theorem 1, pp. 2–3 and Appendix A, pp. 7–8, (1)–(2) — Theorem 1 states that upper thresholds from binary relative entropy define a confidence region for every possible data set.",
+        "resource": "Theorem 1, pp. 2–3 and Appendix A, pp. 7–8, (1)–(2) — The equation for the increment includes the actual number n of independent samples and the allocated logarithmic risk."
+      },
+      "c003": {
+        "math": "Corollary 1 and Eq. (1), p. 3, Appendix A, p. 8 — Corollary 1 rewrites each Born inequality using the stated orthogonality and the scale mᵢ."
+      },
+      "c004": {
+        "math": "Appendix B, pp. 8–9, higher-order facets — Appendix B applies binary confidence comparisons to unions of outcomes, including overlapping choices of groups."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "c0f08206897bd1cdc79bdfc9678100680ba5ddce",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§II pp. 2–3, §§III–IV pp. 3–4, Appendices A–B pp. 7–9",
+    "disposition": "proved the finite binomial transform, cutoff tail, coordinates and intersection rule, and isolated the endpoint convention",
+    "reason": "Theorem 1 uses a finite number of independent repetitions and risks chosen for the effects. No asymptotic error exponent is claimed. The plotted comparisons of region sizes with credibility regions and the optimization of later measurements are empirical. Appendix B permits extra grouped inequalities but leaves the optimal grouping open. The number of possible groups describes candidate inequalities and need not equal the number of active facets.",
+    "added_from_source": {
+      "c003": "Exact half-space constants in Corollary 1.",
+      "c004": "Additional grouped measurement comparisons."
+    }
+  },
+  "library_commit": "c26370d493cd8656897ebf080a8746137a028840"
+}

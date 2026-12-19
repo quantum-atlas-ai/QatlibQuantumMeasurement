@@ -2350,13 +2350,15 @@
       "Xiaoting Wang"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "file": "metadata/papers/HanGuoWang22.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram"
+      "QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram",
+      "QatlibQuantumMeasurement.Papers.HanGuoWang22.LocalMaps",
+      "QatlibQuantumMeasurement.Papers.HanGuoWang22.SiteUpdate"
     ],
     "supplemental_results": 5,
-    "theorems": 7,
+    "theorems": 13,
     "title": "Density matrix reconstruction using non-negative matrix product states",
     "year": "2022"
   },
@@ -6404,13 +6406,18 @@
       "Zhexuan Gong"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 5,
     "file": "metadata/papers/TTCrossQST22.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross"
+      "QatlibQuantumMeasurement.Papers.TTCrossQST22.CopyBudget",
+      "QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross",
+      "QatlibQuantumMeasurement.Papers.TTCrossQST22.MissingPivot",
+      "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliReadout",
+      "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliTransfer",
+      "QatlibQuantumMeasurement.Papers.TTCrossQST22.SampledTrain"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 1,
+    "theorems": 16,
     "title": "Quantum state tomography with tensor train cross approximation",
     "year": "2022"
   },
@@ -6858,14 +6865,17 @@
       "Renato Renner"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "doi": "10.1103/PhysRevLett.122.190401",
     "file": "metadata/papers/WangScholz19.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.WangScholz19.Confidence",
+      "QatlibQuantumMeasurement.Papers.WangScholz19.Cutoff",
+      "QatlibQuantumMeasurement.Papers.WangScholz19.FiniteTail",
       "QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage"
     ],
-    "supplemental_results": 0,
-    "theorems": 1,
+    "supplemental_results": 4,
+    "theorems": 11,
     "title": "Confidence Polytopes in Quantum State Tomography",
     "year": "2019"
   },

@@ -1,0 +1,51 @@
+{
+  "paper_id": "WangScholz19",
+  "source_sha256": "baef3292778470f13a60ffea83d06e8901cb78b2729794b353ccb771dc786837",
+  "library_commit": "c26370d493cd8656897ebf080a8746137a028840",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004"
+  ],
+  "passed": true
+}

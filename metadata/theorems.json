@@ -47112,6 +47112,22 @@
     "statement": "theorem twoRateChannel_tracelessDiagonal : ∀ {d : ℕ} (a b : ℂ) (X : QatlibQuantumMeasurement.Papers.HamProtocol21.Operator d),\n  Matrix.trace X = 0 →\n    (∀ (i j : Fin d), i ≠ j → X i j = 0) → (QatlibQuantumMeasurement.Papers.HamProtocol21.twoRateChannel a b) X = b • X",
     "statement_sha256": "8c36648807b6a8203ed179a9ef0ab5994d36857004327c0120fc93fd421912a5"
   },
+  "QatlibQuantumMeasurement.Papers.HanGuoWang22.apply_local": {
+    "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/LocalMaps.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.LocalMaps",
+    "note": "Eq. (4). The output still uses the identical family B of bond\ntypes, without taking a tensor product of bond spaces.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HanGuoWang22"
+      }
+    ],
+    "statement": "theorem apply_local : ∀ {S : Type u_1} {J : Type u_2} {X : Type u_3} {Y : Type u_4} [inst : Fintype S] [inst_1 : DecidableEq S]\n  [inst_2 : Fintype J] [inst_3 : DecidableEq J] (B : J → Type u_5) [inst_4 : (j : J) → Fintype (B j)] (l r : S → J)\n  [inst_5 : Fintype X] (M : Y → X → ℂ) (W : QatlibQuantumMeasurement.Papers.HanGuoWang22.Core B l r X) (y : S → Y),\n  QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r\n      (QatlibQuantumMeasurement.Papers.HanGuoWang22.physical B l r M W) y =\n    ∑ x, (∏ i, M (y i) (x i)) * QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r W x",
+    "statement_sha256": "d1878594483aa19fb1b785a94ba6f05206b6a5cf75c000a67fb1d8f723c2971b"
+  },
   "QatlibQuantumMeasurement.Papers.HanGuoWang22.histSum_eq_count": {
     "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/Histogram.lean",
     "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram",
@@ -47126,6 +47142,54 @@
     ],
     "statement": "theorem histSum_eq_count : ∀ {W : Type u_1} [inst : DecidableEq W] (n : ℕ) (f : Fin n → W) (w : W),\n  QatlibQuantumMeasurement.Papers.HanGuoWang22.histSum n f w = QatlibQuantumMeasurement.Papers.HanGuoWang22.count n f w",
     "statement_sha256": "68aeeba0a20fda4bd09aa63885aef5b3f6282d1e6af9974ff3e1ff778d405774"
+  },
+  "QatlibQuantumMeasurement.Papers.HanGuoWang22.invert_local": {
+    "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/LocalMaps.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.LocalMaps",
+    "note": "Applying the local dual to the observed probability tensor\nrecovers the full operator entry by entry.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HanGuoWang22"
+      }
+    ],
+    "statement": "theorem invert_local : ∀ {S : Type u_1} {J : Type u_2} {X : Type u_3} {Y : Type u_4} [inst : Fintype S] [inst_1 : DecidableEq S]\n  [inst_2 : Fintype J] [inst_3 : DecidableEq J] (B : J → Type u_5) [inst_4 : (j : J) → Fintype (B j)] (l r : S → J)\n  [inst_5 : Fintype X] [inst_6 : Fintype Y] [inst_7 : DecidableEq X] (M : Y → X → ℂ) (D : X → Y → ℂ),\n  (∀ (x z : X), ∑ y, D x y * M y z = if x = z then 1 else 0) →\n    ∀ (W : QatlibQuantumMeasurement.Papers.HanGuoWang22.Core B l r X) (x : S → X),\n      ∑ y,\n          (∏ i, D (x i) (y i)) *\n            QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r\n              (QatlibQuantumMeasurement.Papers.HanGuoWang22.physical B l r M W) y =\n        QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r W x",
+    "statement_sha256": "bbb3056e7291333c65f0bbb1f911a4821aee62ba64b9d367222ba2e4b86dfb11"
+  },
+  "QatlibQuantumMeasurement.Papers.HanGuoWang22.local_update": {
+    "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/SiteUpdate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.SiteUpdate",
+    "note": "The local multiplicative update agrees with evaluating its\nnumerator from the records and denominator from the two Gram tables.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HanGuoWang22"
+      }
+    ],
+    "statement": "theorem local_update : ∀ {I : Type u_1} {J : Type u_2} {X : Type u_3} {Y : Type u_4} {T : Type u_5} [inst : Fintype I] [inst_1 : Fintype J]\n  [inst_2 : Fintype X] [inst_3 : Fintype Y] (L : X → I → ℝ) (R : Y → J → ℝ) [inst_4 : Fintype T]\n  [inst_5 : DecidableEq X] [inst_6 : DecidableEq Y] (sample : T → X × Y) (w : T → ℝ) (W : I → J → ℝ) (k : I) (l : J),\n  QatlibQuantumMeasurement.Papers.HanGuoWang22.contract L R (QatlibQuantumMeasurement.Papers.HanGuoWang22.model L R W) k\n        l ≠\n      0 →\n    W k l *\n        (QatlibQuantumMeasurement.Papers.HanGuoWang22.contract L R\n            (QatlibQuantumMeasurement.Papers.HanGuoWang22.empirical sample w) k l /\n          QatlibQuantumMeasurement.Papers.HanGuoWang22.contract L R\n            (QatlibQuantumMeasurement.Papers.HanGuoWang22.model L R W) k l) =\n      W k l *\n        ((∑ t, w t * (L (sample t).1 k * R (sample t).2 l)) /\n          ∑ i,\n            ∑ j,\n              W i j * QatlibQuantumMeasurement.Papers.HanGuoWang22.gram L i k *\n                QatlibQuantumMeasurement.Papers.HanGuoWang22.gram R j l)",
+    "statement_sha256": "141b1bdce8d17cd0ca09c0d27c740d65bd963b138a0b549d3784272641ee1b14"
+  },
+  "QatlibQuantumMeasurement.Papers.HanGuoWang22.model_contraction": {
+    "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/SiteUpdate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.SiteUpdate",
+    "note": "Denominator of (15) for an arbitrary center slice.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HanGuoWang22"
+      }
+    ],
+    "statement": "theorem model_contraction : ∀ {I : Type u_1} {J : Type u_2} {X : Type u_3} {Y : Type u_4} [inst : Fintype I] [inst_1 : Fintype J]\n  [inst_2 : Fintype X] [inst_3 : Fintype Y] (L : X → I → ℝ) (R : Y → J → ℝ) (W : I → J → ℝ) (k : I) (l : J),\n  QatlibQuantumMeasurement.Papers.HanGuoWang22.contract L R (QatlibQuantumMeasurement.Papers.HanGuoWang22.model L R W) k\n      l =\n    ∑ i,\n      ∑ j,\n        W i j * QatlibQuantumMeasurement.Papers.HanGuoWang22.gram L i k *\n          QatlibQuantumMeasurement.Papers.HanGuoWang22.gram R j l",
+    "statement_sha256": "29e5410de331844c6a34237162f936143409a07a04e31f47b84914eebc5edb7a"
   },
   "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_eq_oneHot_sum": {
     "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/Histogram.lean",
@@ -47188,6 +47252,38 @@
     ],
     "statement": "theorem normHist_sum_one : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (n : ℕ) (f : Fin n → W),\n  n ≠ 0 → ∑ w, QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist n f w = 1",
     "statement_sha256": "da7c4eb227193e85a1756e4e78907d691495bd005812943e02cb6e807fc480c0"
+  },
+  "QatlibQuantumMeasurement.Papers.HanGuoWang22.one_hot_train": {
+    "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/LocalMaps.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.LocalMaps",
+    "note": "A word is represented by one delta per site and a singleton label\nat each bond.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HanGuoWang22"
+      }
+    ],
+    "statement": "theorem one_hot_train : ∀ {S : Type u_1} {J : Type u_2} {X : Type u_3} [inst : Fintype S] [inst_1 : Fintype J] [inst_2 : DecidableEq J]\n  (l r : S → J) [inst_3 : DecidableEq X] (x y : S → X),\n  QatlibQuantumMeasurement.Papers.HanGuoWang22.train (fun x => Unit) l r (fun i x_1 x_2 v => if v = x i then 1 else 0)\n        y =\n      ↑(QatlibQuantumMeasurement.Papers.HanGuoWang22.oneHot x y) ∧\n    Fintype.card Unit = 1",
+    "statement_sha256": "ebf82897dbfd986f829a8ea290a3d46676046df0c742fb6436a41a1270f258fb"
+  },
+  "QatlibQuantumMeasurement.Papers.HanGuoWang22.sample_contraction": {
+    "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/SiteUpdate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.SiteUpdate",
+    "note": "Numerator of (15), evaluated by the one-hot contractions in (18).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HanGuoWang22"
+      }
+    ],
+    "statement": "theorem sample_contraction : ∀ {I : Type u_1} {J : Type u_2} {X : Type u_3} {Y : Type u_4} {T : Type u_5} [inst : Fintype X] [inst_1 : Fintype Y]\n  (L : X → I → ℝ) (R : Y → J → ℝ) [inst_2 : Fintype T] [inst_3 : DecidableEq X] [inst_4 : DecidableEq Y]\n  (sample : T → X × Y) (w : T → ℝ) (k : I) (l : J),\n  QatlibQuantumMeasurement.Papers.HanGuoWang22.contract L R\n      (QatlibQuantumMeasurement.Papers.HanGuoWang22.empirical sample w) k l =\n    ∑ t, w t * (L (sample t).1 k * R (sample t).2 l)",
+    "statement_sha256": "159bf9a5cc5fdeb0486e95f8cce3e69e9cb7662d34e5d63061f015cdbc22e697"
   },
   "QatlibQuantumMeasurement.Papers.HanGuoWang22.sum_count": {
     "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/Histogram.lean",
@@ -108531,6 +108627,69 @@
     "statement": "theorem trace_normalized_eq_one_of_ne_zero : ∀ {n : Type u_1} [inst : Fintype n] (T : Matrix n n ℂ),\n  T ≠ 0 → (QatlibQuantumMeasurement.Papers.TMatForm14.normalized T).trace = 1",
     "statement_sha256": "08ff3dc16a8ed9e4e2c2f2e412f2574e354312b3311287c8f6cf8d262185fb3c"
   },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.read_exact": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/SampledTrain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.SampledTrain",
+    "note": "The recursive cross uses the actual pivot inside each column\nblock. Only these blocks and the last table enter the evaluator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem read_exact : ∀ {χ r n : ℕ} (s : QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples r n)\n  (A : QatlibQuantumMeasurement.Papers.TTCrossQST22.Table r n),\n  QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.valid χ s A → s.read = A",
+    "statement_sha256": "13d9500ba138d7b5c3eed383d6f2da58a0491836af7dcd1c8a144bab7610658e"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.slot_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/SampledTrain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.SampledTrain",
+    "note": "The 4Nχ² estimate counts exact samples given successful pivots.\nIt excludes any search for these pivots.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem slot_bound : ∀ {χ r n : ℕ} (s : QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples r n)\n  (A : QatlibQuantumMeasurement.Papers.TTCrossQST22.Table r n),\n  QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.valid χ s A → 1 ≤ χ → s.slots ≤ n * (4 * χ ^ 2)",
+    "statement_sha256": "29cd92f894fd0ab5e93bc917f3d489a3708a31a8325badb5608dba4400132062"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.bond_two_indistinguishable": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/MissingPivot.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.MissingPivot",
+    "note": "Even a history-dependent choice of local Pauli settings cannot\nidentify every unknown two-channel MPO below the full setting count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "TTCrossQST22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem bond_two_indistinguishable : ∀ {n : ℕ},\n  0 < n →\n    ∀\n      (choose :\n        QatlibQuantumMeasurement.Papers.TTCrossQST22.History n →\n          QatlibQuantumMeasurement.Papers.IncompLowRank15.Setting n),\n      ∀ m < 3 ^ n,\n        ∃ ρ σ,\n          QatlibQuantumMeasurement.Papers.TTCrossQST22.TwoChannels ρ ∧\n            QatlibQuantumMeasurement.Papers.TTCrossQST22.TwoChannels σ ∧\n              ρ.PosSemidef ∧\n                σ.PosSemidef ∧\n                  ρ.trace = 1 ∧\n                    σ.trace = 1 ∧\n                      ρ ≠ σ ∧\n                        QatlibQuantumMeasurement.Papers.TTCrossQST22.history choose\n                            (QatlibQuantumMeasurement.Papers.IncompLowRank15.born ρ) m =\n                          QatlibQuantumMeasurement.Papers.TTCrossQST22.history choose\n                            (QatlibQuantumMeasurement.Papers.IncompLowRank15.born σ) m",
+    "statement_sha256": "6637fec673da31b8f4c62aea358524ed5cefc3e79253843bf493463e6947e241"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/CopyBudget.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.CopyBudget",
+    "note": "Eq. (17). The threshold sits between the two printed exponential\nbudgets, and suffices for the squared RMS-relative target.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem budget : ∀ {n : ℕ}\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n)\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n) ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (ε : ℝ),\n        0 < ε →\n          have P := (ρ * ρ).trace.re;\n          have cost := 2 ^ n / (ε ^ 2 * P);\n          2 ^ n / ε ^ 2 ≤ cost ∧ cost ≤ 4 ^ n / ε ^ 2 ∧ ∀ (m : ℕ), cost ≤ ↑m → 1 / ↑m ≤ ε ^ 2 * (P / 2 ^ n)",
+    "statement_sha256": "7cf00f81ffe6a79fd37a05d138395559ba947a2bbe3d331980e4507bcc437cce"
+  },
   "QatlibQuantumMeasurement.Papers.TTCrossQST22.cross_exact": {
     "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/MatrixCross.lean",
     "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross",
@@ -108546,6 +108705,22 @@
     ],
     "statement": "theorem cross_exact : ∀ {K : Type u_1} {m : Type u_2} {n : Type u_3} {k : Type u_4} [inst : Field K] [Fintype m] [inst_2 : Fintype n]\n  [inst_3 : Fintype k] [inst_4 : DecidableEq k] [DecidableEq m] [DecidableEq n] (A : Matrix m n K) (rows : k → m)\n  (cols : k → n),\n  IsUnit (A.submatrix rows cols).det →\n    (A.submatrix rows cols).rank = A.rank → A = A.submatrix id cols * (A.submatrix rows cols)⁻¹ * A.submatrix rows id",
     "statement_sha256": "0ad59af79b21a1181babeb1a5b5fd7723d410b107ed8920bf78d01b65b6545f7"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.four_slices": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliTransfer.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliTransfer",
+    "note": "Signs of the Y component use the trace ordering.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem four_slices : ∀ (A : Fin 2 × Fin 2 → ℂ),\n  have F := fun i => ∑ p, QatlibQuantumMeasurement.Papers.TTCrossQST22.localPauli i p * A p;\n  F 0 = (A (0, 0) + A (1, 1)) / 2 ∧\n    F 1 = (A (0, 1) + A (1, 0)) / 2 ∧ F 2 = Complex.I * (A (0, 1) - A (1, 0)) / 2 ∧ F 3 = (A (0, 0) - A (1, 1)) / 2",
+    "statement_sha256": "2d80c934d583429bbda934937e03342d31479409ec2272020df9026daedae544"
   },
   "QatlibQuantumMeasurement.Papers.TTCrossQST22.mul_colPick": {
     "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/MatrixCross.lean",
@@ -108563,6 +108738,54 @@
     "statement": "theorem mul_colPick : ∀ {K : Type u_1} {m : Type u_2} {n : Type u_3} {k : Type u_4} [inst : Field K] [inst_1 : Fintype n]\n  [inst_2 : DecidableEq n] (A : Matrix m n K) (cols : k → n),\n  A * QatlibQuantumMeasurement.Papers.TTCrossQST22.colPick cols = A.submatrix id cols",
     "statement_sha256": "3619c44b65949b81631c3cf235cd92ca6e9ed56e9c4503d02c362f8e01bf5f72"
   },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.parity_readout": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliReadout",
+    "note": "A single setting returns every moment obtained by replacing\nany subset of axes by the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem parity_readout : ∀ {n : ℕ}\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n)\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n) ℂ)\n  (w : QatlibQuantumMeasurement.Papers.TTCrossQST22.Word n),\n  (ρ * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat w).trace.re =\n    ∑ o,\n      QatlibQuantumMeasurement.Papers.IncompLowRank15.maskedSign\n          (QatlibQuantumMeasurement.Papers.TTCrossQST22.supportOf w) o *\n        QatlibQuantumMeasurement.Papers.IncompLowRank15.born ρ (QatlibQuantumMeasurement.Papers.TTCrossQST22.basisOf w)\n          o",
+    "statement_sha256": "945dd60135a06d89a0490e410f5eb1d44824b348c352c99740e48c73ac446858"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.pauli_mean_square": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliReadout",
+    "note": "Eq. (16) as an identity for the square of the RMS.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem pauli_mean_square : ∀ {n : ℕ}\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n)\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n) ℂ),\n  ρ.IsHermitian →\n    (∑ w, ‖(ρ * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat w).trace‖ ^ 2) / 4 ^ n = (ρ * ρ).trace.re / 2 ^ n",
+    "statement_sha256": "c5d236aa35ceb29c1496d6e8b4ff537ef3d10b1e1cb8ab27b961e84f5cd31db2"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.read_density": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliReadout",
+    "note": "Eqs. (3)–(4) with the output of the recursive evaluator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem read_density : ∀ {n χ : ℕ} (s : QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples 1 n)\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n)\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n) ℂ),\n  QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.valid χ s\n      (Matrix.of fun x w => QatlibQuantumMeasurement.Papers.TTCrossQST22.coeff ρ w) →\n    QatlibQuantumMeasurement.Papers.TTCrossQST22.synthesis (s.read 0) = ρ",
+    "statement_sha256": "47612f73e5fd334af4eaa19e61abe1c1d6d67fdd3093b14bda5327af6b78d444"
+  },
   "QatlibQuantumMeasurement.Papers.TTCrossQST22.rowPick_mul": {
     "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/MatrixCross.lean",
     "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross",
@@ -108578,6 +108801,86 @@
     ],
     "statement": "theorem rowPick_mul : ∀ {K : Type u_1} {m : Type u_2} {n : Type u_3} {k : Type u_4} [inst : Field K] [inst_1 : Fintype m]\n  [inst_2 : DecidableEq m] (A : Matrix m n K) (rows : k → m),\n  QatlibQuantumMeasurement.Papers.TTCrossQST22.rowPick rows * A = A.submatrix rows id",
     "statement_sha256": "9acc33199ab443cc9eab597a65178c121294cdf172771c30f78101132ebb736b"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.sign_mse": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/CopyBudget.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.CopyBudget",
+    "note": "Squared standard-error bound used immediately before (16).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem sign_mse : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p Z : Ω → ℝ),\n  ∑ o, p o = 1 →\n    (∀ (o : Ω), Z o ^ 2 = 1) →\n      ∀ (m : ℕ),\n        0 < m →\n          have μ := ∑ o, p o * Z o;\n          ∑ s, (∏ i, p (s i)) * ((∑ i, Z (s i)) / ↑m - μ) ^ 2 ≤ 1 / ↑m",
+    "statement_sha256": "71dcbe0d6958c4a15860b399738cc605ce919978e9ccd1781cbd27cc162d946d"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.trace_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliReadout",
+    "note": "The normalized Pauli synthesis preserves the coefficient pairing\nup to the factor 2^n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem trace_pair : ∀ {n : ℕ} (a b : QatlibQuantumMeasurement.Papers.TTCrossQST22.Word n → ℂ),\n  ((QatlibQuantumMeasurement.Papers.TTCrossQST22.synthesis a).conjTranspose *\n          QatlibQuantumMeasurement.Papers.TTCrossQST22.synthesis b).trace /\n      2 ^ n =\n    ∑ w, star (a w) * b w",
+    "statement_sha256": "63f60ddd002a274c03d2dcd7941a0a5ae2bc48aca3e661a0bc29a5eee7edfeef"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_overlap": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliTransfer.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliTransfer",
+    "note": "Eq. (14). Each contraction over the four letters can be carried\nout independently before contracting the doubled bond labels.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem train_overlap : ∀ {n : ℕ} {J : Type u_1} {K : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J] (B : J → Type u_3)\n  [inst_2 : (j : J) → Fintype (B j)] (l r : Fin n → J) [inst_3 : Fintype K] [inst_4 : DecidableEq K] (D : K → Type u_4)\n  [inst_5 : (k : K) → Fintype (D k)] (u v : Fin n → K)\n  (G : QatlibQuantumMeasurement.Papers.HanGuoWang22.Core B l r (Fin 4))\n  (H : QatlibQuantumMeasurement.Papers.HanGuoWang22.Core D u v (Fin 4)),\n  ((QatlibQuantumMeasurement.Papers.TTCrossQST22.synthesis\n              (QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r G)).conjTranspose *\n          QatlibQuantumMeasurement.Papers.TTCrossQST22.synthesis\n            (QatlibQuantumMeasurement.Papers.HanGuoWang22.train D u v H)).trace /\n      2 ^ n =\n    ∑ b, ∑ c, ∏ i, ∑ a, star (G i (b (l i)) (b (r i)) a) * H i (c (u i)) (c (v i)) a",
+    "statement_sha256": "02c572f9b5c5d7e6b6a3f3e798347995a02143109994695380d421c769295144"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_pauli": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliTransfer.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliTransfer",
+    "note": "Eqs. (9)–(10) give exactly (4), with no change of bond types.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem train_pauli : ∀ {n : ℕ} {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (B : J → Type u_3)\n  [inst_2 : (j : J) → Fintype (B j)] (l r : Fin n → J)\n  (W : QatlibQuantumMeasurement.Papers.HanGuoWang22.Core B l r (Fin 2 × Fin 2))\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n)\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n) ℂ),\n  (∀ (x y : QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n),\n      ρ x y = QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r W fun i => (x i, y i)) →\n    ∀ (a : QatlibQuantumMeasurement.Papers.TTCrossQST22.Word n),\n      QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r\n          (QatlibQuantumMeasurement.Papers.HanGuoWang22.physical B l r\n            QatlibQuantumMeasurement.Papers.TTCrossQST22.localPauli W)\n          a =\n        QatlibQuantumMeasurement.Papers.TTCrossQST22.coeff ρ a",
+    "statement_sha256": "9459933e08361dc397572a2664f76466d78ef91a220ebb2ab703e2d8d78196de"
+  },
+  "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/PauliTransfer.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TTCrossQST22.PauliTransfer",
+    "note": "Eq. (8). Close the physical legs before summing the bond labels.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TTCrossQST22"
+      }
+    ],
+    "statement": "theorem train_trace : ∀ {n : ℕ} {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (B : J → Type u_3)\n  [inst_2 : (j : J) → Fintype (B j)] (l r : Fin n → J)\n  (W : QatlibQuantumMeasurement.Papers.HanGuoWang22.Core B l r (Fin 2 × Fin 2))\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n)\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n) ℂ),\n  (∀ (x y : QatlibQuantumMeasurement.Papers.IncompLowRank15.Basis n),\n      ρ x y = QatlibQuantumMeasurement.Papers.HanGuoWang22.train B l r W fun i => (x i, y i)) →\n    ρ.trace = ∑ b, ∏ i, (W i (b (l i)) (b (r i)) (0, 0) + W i (b (l i)) (b (r i)) (1, 1))",
+    "statement_sha256": "61ad4551a06373822093c426115fddfad68347b26ed4b97dc68d95a74cfdbbfa"
   },
   "QatlibQuantumMeasurement.Papers.TasksPrem13.cor3_necessary_condition": {
     "file": "QatlibQuantumMeasurement/Papers/TasksPrem13/TasksAndPremises.lean",
@@ -114155,6 +114458,101 @@
     "statement": "theorem zero_kl_identifies : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] [inst_4 : Fintype D] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K)\n  (r : S → Bool → K ≃ K),\n  (∀ (j : S) (n : D) (c : Bool) (m : K),\n      QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n c ((r j c) m)) =\n        QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m)) →\n    QatlibQuantumMeasurement.Papers.WangFidelity18.HasLocalExpansion v →\n      (∀ (j : S) (n : D), ∑ m, QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m) = 1) →\n        ∀ (f : (S → D) → (S → Bool) → ℝ),\n          (∀ (n : S → D) (c : S → Bool), 0 ≤ f n c) →\n            ∑ n, ∑ c, f n c = 1 →\n              (∀ (n : S → D), 0 < QatlibQuantumMeasurement.Papers.WangFidelity18.orbitWeight f n) →\n                ∀ (ρ σ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n                  Matrix.PosSemidef ρ →\n                    Matrix.PosSemidef σ →\n                      Matrix.trace ρ = 1 →\n                        Matrix.trace σ = 1 →\n                          (∀ (z : QatlibQuantumMeasurement.Papers.WangFidelity18.Sample S D K),\n                              0 < QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f σ z) →\n                            QatlibQuantumMeasurement.Concepts.RelativeEntropy.relEntropy\n                                  (QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f ρ)\n                                  (QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f σ) =\n                                0 →\n                              ρ = σ",
     "statement_sha256": "2980928cb193e66b670da1d117c0b1e9529753ba40a158f4f75e52fac03c9868"
   },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.Root.weight": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Cutoff",
+    "note": "The likelihood ratio at the chosen threshold, used in Appendix A.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem weight : ∀ {n k : ℕ} {ε q : ℝ},\n  k < n →\n    0 < ε →\n      QatlibQuantumMeasurement.Papers.WangScholz19.Root n k ε q →\n        ε * (↑k / ↑n / q) ^ k * ((1 - ↑k / ↑n) / (1 - q)) ^ (n - k) = 1",
+    "statement_sha256": "b405d6e7e8207895e9ad9ecb61f42cab4840e9fb0745c34b5882c6e519f5e667"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.binomial_transform": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/FiniteTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.FiniteTail",
+    "note": "Binomial transform for one outcome, or a union of outcomes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem binomial_transform : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (n : ℕ) (p : I → ℝ),\n  ∑ i, p i = 1 →\n    ∀ (S : Finset I) (a b : ℝ),\n      ∑ w,\n          QatlibQuantumMeasurement.Papers.WangScholz19.mass p w *\n            (a ^ QatlibQuantumMeasurement.Papers.WangScholz19.hits S w *\n              b ^ (n - QatlibQuantumMeasurement.Papers.WangScholz19.hits S w)) =\n        ((∑ i ∈ S, p i) * a + (1 - ∑ i ∈ S, p i) * b) ^ n",
+    "statement_sha256": "53b6e9fe32e62444ca77aabe749756f26a0833d6f000b4f6ab4a96d894d98491"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.combine": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Confidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Confidence",
+    "note": "Appendix A, Lemma 1. Different experiments may have dependent\nconfidence events on a common probability space.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem combine : ∀ {J : Type u_2} [inst : Fintype J] {Ω : Type u_4} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (G : J → Set Ω),\n  (∀ (j : J), MeasurableSet (G j)) →\n    ∀ (ε : J → ℝ), (∀ (j : J), 1 - ε j ≤ μ.real (G j)) → 1 - ∑ j, ε j ≤ μ.real (⋂ j, G j)",
+    "statement_sha256": "39072c31a3bb80beb3ee5e312a8da2a300c47aee67436b76da41846994ed1b9d"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.confidence": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Confidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Confidence",
+    "note": "Theorem 1 and Appendix B, with upper endpoint 1 at full count.\nUse singleton sets for the original POVM.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WangScholz19",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem confidence : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J] {n : ℕ} (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (S : J → Finset I) (ε : J → ℝ),\n        (∀ (j : J), 0 < ε j) →\n          ∀ (q : J → ℕ → ℝ),\n            (∀ (j : J), QatlibQuantumMeasurement.Papers.WangScholz19.Upper n (ε j) (q j)) →\n              1 - ∑ j, ε j ≤\n                ∑ w,\n                  if ∀ (j : J), ∑ i ∈ S j, p i ≤ q j (QatlibQuantumMeasurement.Papers.WangScholz19.hits (S j) w) then\n                    QatlibQuantumMeasurement.Papers.WangScholz19.mass p w\n                  else 0",
+    "statement_sha256": "7456dad783f57e8603581521c2fbaf45c8953344d2063644ad93e279a76cd515"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.exists_root": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Cutoff",
+    "note": "A root exists for every nonsaturated count and every proper risk.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem exists_root : ∀ {n k : ℕ} {ε : ℝ}, k < n → 0 < ε → ε < 1 → ∃ q, QatlibQuantumMeasurement.Papers.WangScholz19.Root n k ε q",
+    "statement_sha256": "aa10c1d30ad4227643ea4c0e1670a7b8456cce028cb2eafeaecc6241c25ef478"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Confidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Confidence",
+    "note": "Corollary 1. Compute the Born trace using the normalization\ntr(HᵢHⱼ)=2δᵢⱼ and c²=d(d−1)/2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem halfspace : ∀ {d : ℕ} {L : Type u_3} [inst : Fintype L] [inst_1 : DecidableEq L] [NeZero d] (H : L → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : L), (H i).trace = 0) →\n    (∀ (i j : L), (H i * H j).trace = if i = j then 2 else 0) →\n      ∀ (r η : L → ℝ) {c m : ℝ},\n        2 * c ^ 2 = ↑d * (↑d - 1) →\n          0 < m →\n            ∀ (q : ℝ),\n              (QatlibQuantumMeasurement.Papers.WangScholz19.bloch H η c m *\n                        QatlibQuantumMeasurement.Papers.WangScholz19.bloch H r c ↑d).trace.re ≤\n                  q ↔\n                1 + (↑d - 1) * ∑ j, r j * η j ≤ m * q",
+    "statement_sha256": "98f81d799da765e51c0e7b64b6bf35e57743839a547a52317ec9a08593f568ea"
+  },
   "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace_coverage": {
     "file": "QatlibQuantumMeasurement/Papers/WangScholz19/HalfspaceCoverage.lean",
     "module": "QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage",
@@ -114170,6 +114568,67 @@
     ],
     "statement": "theorem halfspace_coverage : ∀ {Ω : Type u_1} {I : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype I] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (truth : I → ℝ) (threshold : I → Ω → ℝ),\n  (∀ (i : I), Measurable (threshold i)) →\n    ∀ (budget : I → ℝ),\n      (∀ (i : I), μ.real {ω | threshold i ω < truth i} ≤ budget i) →\n        1 - ∑ i, budget i ≤ μ.real {ω | ∀ (i : I), truth i ≤ threshold i ω}",
     "statement_sha256": "80d2c1d7762dd7a58a0ba6c3db4313d98a7a58c91552d3bf12173c2752a7c2ee"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.no_increment_at_all": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Cutoff",
+    "note": "At the all-success record the prescribed positive displacement\ncannot give another probability.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WangScholz19",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem no_increment_at_all : ∀ {n : ℕ}, 0 < n → ¬∃ δ, 0 < δ ∧ ↑n / ↑n + δ ≤ 1",
+    "statement_sha256": "63d1d46ee37fd5dbebedf28409aedd5d8ae2a54174f5ed75330c5d1fcd543c0e"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.one_sided": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/FiniteTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.FiniteTail",
+    "note": "One-sided error control including saturated and empty groups.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WangScholz19",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem one_sided : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {n : ℕ} (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (S : Finset I) {ε : ℝ},\n        0 < ε →\n          ∀ {q : ℕ → ℝ},\n            QatlibQuantumMeasurement.Papers.WangScholz19.Upper n ε q →\n              (∑ w,\n                  if q (QatlibQuantumMeasurement.Papers.WangScholz19.hits S w) < ∑ i ∈ S, p i then\n                    QatlibQuantumMeasurement.Papers.WangScholz19.mass p w\n                  else 0) ≤\n                ε",
+    "statement_sha256": "15374791d6f25794ac4e3c2ec31978dfcedcb95ad7dcf7fa568a8d215b114a17"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.tail_at_root": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/FiniteTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.FiniteTail",
+    "note": "Appendix A, for the cutoff determined at a fixed count k<n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem tail_at_root : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {n : ℕ} (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (S : Finset I) {k : ℕ},\n        k < n →\n          ∀ {ε q : ℝ},\n            0 < ε →\n              QatlibQuantumMeasurement.Papers.WangScholz19.Root n k ε q →\n                q < ∑ i ∈ S, p i →\n                  (∑ w,\n                      if QatlibQuantumMeasurement.Papers.WangScholz19.hits S w ≤ k then\n                        QatlibQuantumMeasurement.Papers.WangScholz19.mass p w\n                      else 0) ≤\n                    ε",
+    "statement_sha256": "d8a9117bdd06b1061181d504ccbf32331fef7e80f66b53ce87eadbd60595615f"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.upper_exists": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/Confidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.Confidence",
+    "note": "Existence of a full cutoff function with the endpoint convention.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WangScholz19",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem upper_exists : ∀ (n : ℕ) {ε : ℝ}, 0 < ε → ε < 1 → ∃ q, QatlibQuantumMeasurement.Papers.WangScholz19.Upper n ε q",
+    "statement_sha256": "c83fdd16fb425bcfc13875291ee1dbdd8de39b0a7189e6ed22f600a0e74e5aee"
   },
   "QatlibQuantumMeasurement.Papers.WavePrec19.cosHalfPhase_sq_add_sinHalfPhase_sq": {
     "file": "QatlibQuantumMeasurement/Papers/WavePrec19/WavefunctionPrecision.lean",

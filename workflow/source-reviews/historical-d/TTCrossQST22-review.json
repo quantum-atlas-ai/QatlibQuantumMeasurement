@@ -1,0 +1,253 @@
+{
+  "paper_id": "TTCrossQST22",
+  "source_sha256": "f265859be6f1531ad84098de7a46dc6cebe10456db22955e3f08d76111e02ef2",
+  "dimensions": {
+    "math": {
+      "target": "Reconstruction from exact Pauli cross data, local transformations, identifiability, Hilbert–Schmidt overlaps and the variance calculation.",
+      "boundary": "The recursive evaluator has actual square nonsingular rank-preserving cross blocks and a final sampled table. The case of oversampled rectangular or singular pseudoinverses is outside this implementation. The entry oracle can be realized by local Pauli bases. Bond dimension alone does not select successful entries, even with exact probability access. The RMS bound concerns the accuracy of individual Pauli expectations.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.read_exact": {
+              "coverage": "partial_support",
+              "note": "Proves the full recursive identity with square rank-preserving pivots."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.read_density": {
+              "coverage": "partial_support",
+              "note": "Substitutes the reconstructed coefficient tensor into the complete Pauli expansion and obtains equality of density matrices."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.cross_exact": {
+              "coverage": "partial_support",
+              "note": "The actual selected nonsingular square block gives the exact unfolding identity used by the recursive evaluator."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.parity_readout": {
+              "coverage": "full",
+              "note": "For every Pauli word, computes the expectation from one explicit setting, ignoring identity positions."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_trace": {
+              "coverage": "full",
+              "note": "Closes the physical legs before summing over the bond indices as in (8)."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.four_slices": {
+              "coverage": "full",
+              "note": "Verifies the four component formulas of (9)–(10)."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_pauli": {
+              "coverage": "full",
+              "note": "Applies the transformation over all sites, including its normalization, on unchanged bond types."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.trace_pair": {
+              "coverage": "full",
+              "note": "Evaluates the normalized overlap of the Pauli syntheses."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_overlap": {
+              "coverage": "full",
+              "note": "Proves the full doubled contraction in (14) with independently indexed bond dimensions."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.pauli_mean_square": {
+              "coverage": "full",
+              "note": "Proves (16) in squared form by completeness of the Pauli basis."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.sign_mse": {
+              "coverage": "full",
+              "note": "Proves the independent sign mean-square bound by a finite sum over sample strings."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget": {
+              "coverage": "full",
+              "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Linear scaling for supplied sample positions, the advertised scaling without such information, and the purity-dependent exponential copy range.",
+      "boundary": "The entry count is linear at fixed χ. A two-channel family obstructs any deterministic adaptive protocol using fewer than 3^N Pauli settings uniformly. The independent sign estimate gives the stated two exponential budgets at fixed relative tolerance.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.slot_bound": {
+              "coverage": "full",
+              "note": "At most 4Nχ² stored entries suffice for any certified sample selection."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget": {
+              "coverage": "full",
+              "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Local settings are specified by axes. The paper makes no gate count or circuit synthesis claim for the measurement layer."
+    },
+    "resource": {
+      "target": "Pauli entries, settings and individual-copy budget at the RMS scale in (16)–(17).",
+      "boundary": "Given pivots, at most 4Nχ² entries suffice. Each can be obtained from one local setting and a setting also supplies masked parities. There is no comparable worst-case bound for finding the pivots from unknown data. The per-basis budget is for independent trials at fixed axes.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.slot_bound": {
+              "coverage": "full",
+              "note": "At most 4Nχ² stored entries suffice for any certified sample selection."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.parity_readout": {
+              "coverage": "full",
+              "note": "For every Pauli word, computes the expectation from one explicit setting, ignoring identity positions."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.sign_mse": {
+              "coverage": "full",
+              "note": "Proves the independent sign mean-square bound by a finite sum over sample strings."
+            },
+            "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget": {
+              "coverage": "full",
+              "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The pivot is selected from the stored column block. Its inverse and the recursively reconstructed row tensor recover the unfolding. All pivot ranks are checked independently of the bond bound. A rank-deficient oversampling step would need a pseudoinverse.",
+        "errata": []
+      },
+      "c002": {
+        "test": "A column block contains 4rᵢ₋₁rᵢ entries and stores its own pivot. The last table contains 4r entries. The mask can also discard any local outcome. These counts assume that the sampled blocks already have the required ranks.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Run the policy on the uniform data history. If a full-weight setting is missed then both signs of that Pauli word in (I±P)/2^N have exactly this history. Each uses a diagonal MPO with two bond labels. The argument concerns uniform identification without supplied pivots.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "For one site the Y coefficient uses i times the difference of the two off-diagonal entries divided by two. For N sites the factor in (14) is 2^N on the trace side. Conjugation acts on the first train only.",
+        "errata": []
+      },
+      "c005": {
+        "test": "An independent average of signs has squared error at most 1/M. The maximally mixed purity 2^−N gives the larger threshold, and purity one gives the smaller. This criterion does not control noise amplification in the inverse pivots.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§I, pp. 2–3, (1)–(2), Fig. 2, application in §II, (3)–(4)": [
+        "c001"
+      ],
+      "pp. 1–3, Fig. 2 and the count after (2), §II after (4)": [
+        "c002"
+      ],
+      "pp. 1–2, last two paragraphs of introduction, and p. 3, §II after (4)": [
+        "c003"
+      ],
+      "p. 4, Eqs. (8)–(14)": [
+        "c004"
+      ],
+      "pp. 5–6, §III, Eqs. (16)–(17)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§I, pp. 2–3, (1)–(2), Fig. 2, application in §II, (3)–(4) — Section II applies the recursive exact crosses of Fig. 2 to the normalized Pauli coefficients to recover the whole density matrix."
+      },
+      "c002": {
+        "math": "pp. 1–3, Fig. 2 and the count after (2), §II after (4) — An expectation is a signed sum of outcome probabilities, with identities corresponding to ignored axes.",
+        "asymptotic": "pp. 1–3, Fig. 2 and the count after (2), §II after (4) — The stored tensor entries grow at most linearly in N for a fixed rank bound and local dimension four.",
+        "resource": "pp. 1–3, Fig. 2 and the count after (2), §II after (4) — The sampled column dimensions in Fig. 2 give about 4Nχ² entries. Each one uses at most one distinct Pauli setting."
+      },
+      "c003": {
+        "math": "pp. 1–2, last two paragraphs of introduction, and p. 3, §II after (4) — The introduction presents efficient local Pauli identification of an unknown fixed-bond MPO.",
+        "asymptotic": "pp. 1–2, last two paragraphs of introduction, and p. 3, §II after (4) — The claimed linear setting scaling is described as optimal for the class.",
+        "resource": "pp. 1–2, last two paragraphs of introduction, and p. 3, §II after (4) — The comparison with the full 3^N settings treats the choice of settings as available from unknown-state tomography."
+      },
+      "c004": {
+        "math": "p. 4, Eqs. (8)–(14) — The authors convert MPO slices to Pauli coefficients and contract two copies of the resulting tensor network to evaluate (14)."
+      },
+      "c005": {
+        "math": "pp. 5–6, §III, Eqs. (16)–(17) — Equations (16)–(17) estimate the RMS over all 4^N Pauli expectations using the purity.",
+        "asymptotic": "pp. 5–6, §III, Eqs. (16)–(17) — The two ends of the per-setting budget grow as 2^N and 4^N at fixed ε.",
+        "resource": "pp. 5–6, §III, Eqs. (16)–(17) — The sufficient copy threshold in (17) follows from a standard deviation no greater than 1/√M."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "af6ef4cadf04f1ca1c9c60ba9109a06b95eb7774",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–6, introduction, §§I–IV, Fig. 2, (1)–(4), (8)–(17)",
+    "disposition": "separated exact reconstruction and the number of supplied sample entries from the unconditional linear-setting claim, and derived the RMS copy criterion",
+    "reason": "Section I reviews CUR and tensor cross methods [37]–[45]. The original application concerns Pauli entries measured on the quantum state. Its presentation includes an optimality claim in the introduction. Section III compares numerical errors with earlier stability work [39,40]. Section IV reports supervised learning experiments. No independent polynomial stability theorem or global learning guarantee is asserted. The benchmark LPTN construction on p. 4 is credited to [53].",
+    "added_from_source": {
+      "c003": "The uniform setting guarantee, independent of the entry count for a successful choice.",
+      "c004": "Local coordinates and overlap.",
+      "c005": "Pauli RMS and per-basis shot budget."
+    }
+  },
+  "library_commit": "c26370d493cd8656897ebf080a8746137a028840"
+}

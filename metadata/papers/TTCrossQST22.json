@@ -19,35 +19,105 @@
     "kind": "paper",
     "version": "v1"
   },
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Bounded MPO dimension alone does not give uniform exact identification from O(N) local Pauli settings for an unknown input.",
+      "source": {
+        "locator": "pp. 1–3, introduction and paragraph on minimal measurement bases following (4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2207.06397v1#page=1",
+          "https://arxiv.org/pdf/2207.06397v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For every deterministic adaptive setting rule of length below 3^N, follow its uniform-outcome history and choose an omitted setting s. Both density matrices (I±Pₛ)/2^N have bond dimension at most two and produce this entire history even for exact probabilities. They differ at s. This obstruction leaves the cost for already supplied successful pivots and the numerical examples intact."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.bond_two_indistinguishable",
+          "file": "QatlibQuantumMeasurement/Papers/TTCrossQST22/MissingPivot.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF p. 2, Section I, Eq. (1), exact reconstruction with a nonsingular square pivot",
-      "statement": "For the selected rows I and columns J, define C=A(:,J), R=A(I,:) and U=A(I,J). When the square pivot U is nonsingular and has the same rank as A, the actual selected submatrices satisfy A=C U⁻¹ R.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§I, pp. 2–3, (1)–(2), Fig. 2, application in §II, (3)–(4)",
+      "statement": "On each exact rank-preserving cross the selected columns and residual rows recover the unfolding. Applying these identities recursively to the Pauli coefficient tensor reconstructs the operator."
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 2–5, Sections I–III, tensor-train cross approximation and QST",
-      "statement": "Derive the rectangular pseudoinverse and the recursive tensor-train construction, show how local measurements recover the full MPO, and establish the resource and noisy-error bounds.",
       "aspects": [
         "math",
+        "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "pp. 1–3, Fig. 2 and the count after (2), §II after (4)",
+      "statement": "Given suitable cross positions, the sampled blocks require about Ndr² tensor entries, giving O(N) local Pauli settings at fixed bond bound with d=4. A setting supplies the required expectation and those obtained by replacing some axes by identities."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "pp. 1–2, last two paragraphs of introduction, and p. 3, §II after (4)",
+      "statement": "The paper presents linear scaling in the number of distinct local Pauli bases as sufficient and optimal for tomography of an unknown MPO of bounded bond dimension."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 4, Eqs. (8)–(14)",
+      "statement": "The change from the computational MPO to Pauli coordinates acts on each site and preserves the auxiliary dimensions. Contracting the two Pauli trains computes the normalized Hilbert–Schmidt overlap needed in the distance (11)."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "pp. 5–6, §III, Eqs. (16)–(17)",
+      "statement": "The mean squared Pauli expectation is the purity divided by 2^N. Using the stated single-copy sign variance bound leads to the sufficient per-basis budget 2^N/(ε² tr(ρ²)), ranging from 2^N/ε² to 4^N/ε²."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Bounded MPO dimension alone does not give uniform exact identification from O(N) local Pauli settings for an unknown input.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, introduction and paragraph on minimal measurement bases following (4)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.cross_exact",
       "claims": [
         "c001"
       ],
-      "note": "With a square invertible pivot of rank equal to that of `A`, the selected\nmatrix cross reconstructs `A` as `C U⁻¹ R`."
+      "note": "The actual selected nonsingular square block gives the exact unfolding identity used by the recursive evaluator."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.mul_colPick",
@@ -62,48 +132,218 @@
         "c001"
       ],
       "note": "The coordinate projection extracts exactly the selected rows."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.read_exact",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the full recursive identity with square rank-preserving pivots."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.read_density",
+      "claims": [
+        "c001"
+      ],
+      "note": "Substitutes the reconstructed coefficient tensor into the complete Pauli expansion and obtains equality of density matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.slot_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "At most 4Nχ² stored entries suffice for any certified sample selection."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.parity_readout",
+      "claims": [
+        "c002"
+      ],
+      "note": "For every Pauli word, computes the expectation from one explicit setting, ignoring identity positions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_trace",
+      "claims": [
+        "c004"
+      ],
+      "note": "Closes the physical legs before summing over the bond indices as in (8)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.four_slices",
+      "claims": [
+        "c004"
+      ],
+      "note": "Verifies the four component formulas of (9)–(10)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_pauli",
+      "claims": [
+        "c004"
+      ],
+      "note": "Applies the transformation over all sites, including its normalization, on unchanged bond types."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.trace_pair",
+      "claims": [
+        "c004"
+      ],
+      "note": "Evaluates the normalized overlap of the Pauli syntheses."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_overlap",
+      "claims": [
+        "c004"
+      ],
+      "note": "Proves the full doubled contraction in (14) with independently indexed bond dimensions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.pauli_mean_square",
+      "claims": [
+        "c005"
+      ],
+      "note": "Proves (16) in squared form by completeness of the Pauli basis."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.sign_mse",
+      "claims": [
+        "c005"
+      ],
+      "note": "Proves the independent sign mean-square bound by a finite sum over sample strings."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget",
+      "claims": [
+        "c005"
+      ],
+      "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.bond_two_indistinguishable",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "af6ef4cadf04f1ca1c9c60ba9109a06b95eb7774",
-    "note": "Fixed source and actual compiled declarations independently matched. The general rectangular pseudoinverse, recursive tensor-train decomposition and MPO recovery of Section II, and noisy error and resource bounds of Section III remain open."
+    "library_commit": "c26370d493cd8656897ebf080a8746137a028840",
+    "status": "reviewed"
   },
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "PDF p. 2, Section I, Eq. (1), exact reconstruction with a nonsingular square pivot",
-      "boundary": "The general rectangular pseudoinverse, recursive tensor-train decomposition and MPO recovery of Section II, and noisy error and resource bounds of Section III remain open.",
+      "target": "Reconstruction from exact Pauli cross data, local transformations, identifiability, Hilbert–Schmidt overlaps and the variance calculation.",
+      "boundary": "The recursive evaluator has actual square nonsingular rank-preserving cross blocks and a final sampled table. The case of oversampled rectangular or singular pseudoinverses is outside this implementation. The entry oracle can be realized by local Pauli bases. Bond dimension alone does not select successful entries, even with exact probability access. The RMS bound concerns the accuracy of individual Pauli expectations.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.read_exact",
+          "coverage": "partial_support",
+          "note": "Proves the full recursive identity with square rank-preserving pivots."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget",
+          "coverage": "full",
+          "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.cross_exact",
           "coverage": "partial_support",
-          "note": "With a square invertible pivot of rank equal to that of `A`, the selected\nmatrix cross reconstructs `A` as `C U⁻¹ R`."
+          "note": "The actual selected nonsingular square block gives the exact unfolding identity used by the recursive evaluator."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.mul_colPick",
-          "coverage": "partial_support",
-          "note": "The coordinate inclusion extracts exactly the selected columns."
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.four_slices",
+          "coverage": "full",
+          "note": "Verifies the four component formulas of (9)–(10)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.rowPick_mul",
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.parity_readout",
+          "coverage": "full",
+          "note": "For every Pauli word, computes the expectation from one explicit setting, ignoring identity positions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.pauli_mean_square",
+          "coverage": "full",
+          "note": "Proves (16) in squared form by completeness of the Pauli basis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.read_density",
           "coverage": "partial_support",
-          "note": "The coordinate projection extracts exactly the selected rows."
+          "note": "Substitutes the reconstructed coefficient tensor into the complete Pauli expansion and obtains equality of density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.sign_mse",
+          "coverage": "full",
+          "note": "Proves the independent sign mean-square bound by a finite sum over sample strings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.trace_pair",
+          "coverage": "full",
+          "note": "Evaluates the normalized overlap of the Pauli syntheses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_overlap",
+          "coverage": "full",
+          "note": "Proves the full doubled contraction in (14) with independently indexed bond dimensions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_pauli",
+          "coverage": "full",
+          "note": "Applies the transformation over all sites, including its normalization, on unchanged bond types."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.train_trace",
+          "coverage": "full",
+          "note": "Closes the physical legs before summing over the bond indices as in (8)."
         }
       ]
     },
     "asymptotic": {
-      "rank": "not_applicable",
-      "reason": "The registered square-pivot reconstruction is an exact finite matrix identity."
+      "rank": "C",
+      "target": "Linear scaling for supplied sample positions, the advertised scaling without such information, and the purity-dependent exponential copy range.",
+      "boundary": "The entry count is linear at fixed χ. A two-channel family obstructs any deterministic adaptive protocol using fewer than 3^N Pauli settings uniformly. The independent sign estimate gives the stated two exponential budgets at fixed relative tolerance.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.slot_bound",
+          "coverage": "full",
+          "note": "At most 4Nχ² stored entries suffice for any certified sample selection."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget",
+          "coverage": "full",
+          "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The registered result is a matrix identity without a circuit model."
+      "reason": "Local settings are specified by axes. The paper makes no gate count or circuit synthesis claim for the measurement layer."
     },
     "resource": {
-      "rank": "D",
-      "target": "Section II local setting count and Section III finite-copy error requirements",
-      "boundary": "The general rectangular pseudoinverse, recursive tensor-train decomposition and MPO recovery of Section II, and noisy error and resource bounds of Section III remain open."
+      "rank": "C",
+      "target": "Pauli entries, settings and individual-copy budget at the RMS scale in (16)–(17).",
+      "boundary": "Given pivots, at most 4Nχ² entries suffice. Each can be obtained from one local setting and a setting also supplies masked parities. There is no comparable worst-case bound for finding the pivots from unknown data. The per-basis budget is for independent trials at fixed axes.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.Samples.slot_bound",
+          "coverage": "full",
+          "note": "At most 4Nχ² stored entries suffice for any certified sample selection."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.budget",
+          "coverage": "full",
+          "note": "Derives both purity bounds for density operators and verifies the sufficient threshold and its exponential endpoints."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.parity_readout",
+          "coverage": "full",
+          "note": "For every Pauli word, computes the expectation from one explicit setting, ignoring identity positions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TTCrossQST22.sign_mse",
+          "coverage": "full",
+          "note": "Proves the independent sign mean-square bound by a finite sum over sample strings."
+        }
+      ]
     }
-  }
+  },
+  "summary": "Given rank-preserving pivots, the stored Pauli blocks reconstruct the state in at most 4Nχ² sampled entries. Without pivot information, even a bond-two family obstructs a uniform linear setting guarantee. The per-setting precision budget depends on purity as in (17)."
 }

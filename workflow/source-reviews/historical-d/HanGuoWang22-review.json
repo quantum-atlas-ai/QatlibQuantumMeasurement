@@ -1,0 +1,165 @@
+{
+  "paper_id": "HanGuoWang22",
+  "source_sha256": "38c3fed61852a1f2a245694836d5dd15334492de6009844b3b05570680699712",
+  "dimensions": {
+    "math": {
+      "target": "Histogram tensor trains, local inversion on operator indices and the fixed-site multiplicative fit.",
+      "boundary": "The local informationally complete map is supplied with its left inverse, with the index ordering for the trace pairing. The proof acts on actual physical and auxiliary indices. The update holds for prefix and suffix tables and a nonzero denominator. It does not require an optimizer or positivity of an approximate reconstructed density matrix.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.one_hot_train": {
+              "coverage": "full",
+              "note": "Implements the one-hot word as a train with singleton bonds and proves equality to its delta."
+            },
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_eq_oneHot_sum": {
+              "coverage": "full",
+              "note": "The histogram is exactly the sum of the individual one-hot terms divided by the sample count."
+            },
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_isProbability": {
+              "coverage": "full",
+              "note": "Nonempty samples give a normalized, nonnegative empirical distribution."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.apply_local": {
+              "coverage": "full",
+              "note": "The measured global train is the product action of the site maps, indexed by exactly the original bonds."
+            },
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.invert_local": {
+              "coverage": "full",
+              "note": "Reconstructs every global operator entry from the probability tensor with the same bond spaces."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.model_contraction": {
+              "coverage": "full",
+              "note": "The model term gives the double Gram contraction."
+            },
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.sample_contraction": {
+              "coverage": "full",
+              "note": "The data term gives (18) directly from the individual observations."
+            },
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.local_update": {
+              "coverage": "full",
+              "note": "Verifies the resulting elementwise multiplicative update for a nonzero model denominator."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The finite tensor contractions have exact dimension statements. The learning curves in the Results section do not state a theorem on the convergence of the tensor search."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The local POVM is supplied. The factorization and updates are classical and give no gate synthesis result."
+    },
+    "resource": {
+      "target": "Bond sizes of the sample tensors and of the sitewise map in (4)–(5).",
+      "boundary": "Each sample uses one label per bond. The conversion retains the same auxiliary index type on every bond. This concerns the representation, without asserting minimality of any supplied bond dimensions.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.one_hot_train": {
+              "coverage": "full",
+              "note": "Implements the one-hot word as a train with singleton bonds and proves equality to its delta."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.apply_local": {
+              "coverage": "full",
+              "note": "The measured global train is the product action of the site maps, indexed by exactly the original bonds."
+            },
+            "QatlibQuantumMeasurement.Papers.HanGuoWang22.invert_local": {
+              "coverage": "full",
+              "note": "Reconstructs every global operator entry from the probability tensor with the same bond spaces."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "One unequal letter makes the product zero. If all letters agree the word contributes one. Repeated records thus reproduce the normalized multiplicities.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Interchanging the finite sum over physical words with the sum over bonds exposes a product of local transforms. Composing with the local inverse restores each original operator entry.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The fixed letter is included in the sample weight. On one-hot data the sums over all remaining words collapse to the observed prefixes and suffixes. The predicted slice instead produces the two Gram contractions.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "p. 2, Eqs. (5)–(6)": [
+        "c001"
+      ],
+      "p. 2, Eqs. (2)–(4) and following paragraph": [
+        "c002"
+      ],
+      "p. 3, Eqs. (8)–(18), Algorithm 1 on pp. 3–4": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 2, Eqs. (5)–(6) — The authors encode each sample as a product of one-site deltas and weight the strings by observed frequencies.",
+        "resource": "p. 2, Eqs. (5)–(6) — All auxiliary indices for a single sample in (5) have dimension one."
+      },
+      "c002": {
+        "math": "p. 2, Eqs. (2)–(4) and following paragraph — The product measurement in (2)–(4) acts on each site and can be inverted locally.",
+        "resource": "p. 2, Eqs. (2)–(4) and following paragraph — The authors state equality of the auxiliary bond dimensions in both representations."
+      },
+      "c003": {
+        "math": "p. 3, Eqs. (8)–(18), Algorithm 1 on pp. 3–4 — For each center slice (12)–(18) factor the denominator into two environment Gram matrices and the empirical numerator into weighted sample contractions."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "ba5aad20207874beaf30abc45d3c8d51d0c4055f",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–4, Eqs. (2)–(18), Algorithm 1 and experimental comparisons on pp. 4–6",
+    "disposition": "proved the one-hot bond size, local inversion with unchanged bonds and the actual multiplicative update contractions",
+    "reason": "The paper credits the multiplicative decrease result for nonnegative matrix factorization to [33]. Algorithm 1 describes a near-optimal output and does not give a global optimization or fidelity guarantee. The observation that the empirical frequencies converge is classical sampling background. Error trends and sweep counts concern the plotted experiments. The exact bond statement and contraction formulas are original parts of the proposed implementation.",
+    "added_from_source": {
+      "c003": "Both the data and model contractions of the actual update."
+    }
+  },
+  "library_commit": "c26370d493cd8656897ebf080a8746137a028840"
+}

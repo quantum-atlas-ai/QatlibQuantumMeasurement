@@ -18,21 +18,29 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II, Eqs. (5)–(6), empirical one-hot mixture",
-      "statement": "The empirical distribution of a nonempty sample is the normalized sum of one-hot observations. The coefficient of each outcome is its multiplicity divided by the number of samples, and the weights are nonnegative and sum to one.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "p. 2, Eqs. (5)–(6)",
+      "statement": "Each sample word is a one-hot tensor train with every bond of dimension one. Summing these trains with the empirical multiplicities divided by the sample count represents the empirical probability distribution."
     },
     {
       "id": "c002",
-      "locator": "Remaining conclusions of the fixed edition",
-      "statement": "The tensor-train factorization, non-negative matrix factorization, and density reconstruction guarantees remain open.",
       "aspects": [
         "math",
-        "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "p. 2, Eqs. (2)–(4) and following paragraph",
+      "statement": "Applying the local informationally complete measurement map to the physical indices of a matrix product operator produces a probability tensor train with the same bond dimensions. A local inverse transforms the probabilities back to the operator."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 3, Eqs. (8)–(18), Algorithm 1 on pp. 3–4",
+      "statement": "With the other sites fixed, the tensor contraction is a linear fit of the center tensor. In the multiplicative update (15) the model contraction factors through two Gram matrices and the data contraction can be evaluated from the sample weights and one-hot words as in (18)."
     }
   ],
   "theorem_bindings": [
@@ -47,14 +55,14 @@
       "claims": [
         "c001"
       ],
-      "note": "The empirical weight is the normalized sum of one-hot samples."
+      "note": "The histogram is exactly the sum of the individual one-hot terms divided by the sample count."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_isProbability",
       "claims": [
         "c001"
       ],
-      "note": "A nonempty empirical histogram is a probability vector."
+      "note": "Nonempty samples give a normalized, nonnegative empirical distribution."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_nonneg",
@@ -79,6 +87,48 @@
       "claims": [],
       "note": "One observation contributes to exactly one outcome.",
       "supplemental": "s005"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.one_hot_train",
+      "claims": [
+        "c001"
+      ],
+      "note": "Implements the one-hot word as a train with singleton bonds and proves equality to its delta."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.apply_local",
+      "claims": [
+        "c002"
+      ],
+      "note": "The measured global train is the product action of the site maps, indexed by exactly the original bonds."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.invert_local",
+      "claims": [
+        "c002"
+      ],
+      "note": "Reconstructs every global operator entry from the probability tensor with the same bond spaces."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.model_contraction",
+      "claims": [
+        "c003"
+      ],
+      "note": "The model term gives the double Gram contraction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.sample_contraction",
+      "claims": [
+        "c003"
+      ],
+      "note": "The data term gives (18) directly from the individual observations."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.local_update",
+      "claims": [
+        "c003"
+      ],
+      "note": "Verifies the resulting elementwise multiplicative update for a nonzero model denominator."
     }
   ],
   "supplemental_results": [
@@ -118,69 +168,112 @@
       ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "The text calls the sample-dependent term evaluated in (18) the denominator of (15).",
+      "source": {
+        "locator": "p. 3, sentence between (15) and (16)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2204.12383v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In (15) the sample tensor occurs above the fraction bar. The denominator contains the model tensor and two Gram matrices. The contraction formulas themselves distinguish the two correctly."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "The empirical distribution of a nonempty sample is the normalized sum of one-hot observations. The coefficient of each outcome is its multiplicity divided by the number of samples, and the weights are nonnegative and sum to one.",
-      "boundary": "The empirical distribution of a nonempty sample is the normalized sum of one-hot observations. The coefficient of each outcome is its multiplicity divided by the number of samples, and the weights are nonnegative and sum to one. The tensor-train factorization, non-negative matrix factorization, and density reconstruction guarantees remain open.",
+      "rank": "A",
+      "target": "Histogram tensor trains, local inversion on operator indices and the fixed-site multiplicative fit.",
+      "boundary": "The local informationally complete map is supplied with its left inverse, with the index ordering for the trace pairing. The proof acts on actual physical and auxiliary indices. The update holds for prefix and suffix tables and a nonzero denominator. It does not require an optimizer or positivity of an approximate reconstructed density matrix.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.histSum_eq_count",
-          "coverage": "partial_support",
-          "note": "Summing one-hot indicators counts the chosen outcome."
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.apply_local",
+          "coverage": "full",
+          "note": "The measured global train is the product action of the site maps, indexed by exactly the original bonds."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.invert_local",
+          "coverage": "full",
+          "note": "Reconstructs every global operator entry from the probability tensor with the same bond spaces."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.local_update",
+          "coverage": "full",
+          "note": "Verifies the resulting elementwise multiplicative update for a nonzero model denominator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.model_contraction",
+          "coverage": "full",
+          "note": "The model term gives the double Gram contraction."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_eq_oneHot_sum",
-          "coverage": "partial_support",
-          "note": "The empirical weight is the normalized sum of one-hot samples."
+          "coverage": "full",
+          "note": "The histogram is exactly the sum of the individual one-hot terms divided by the sample count."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_isProbability",
-          "coverage": "partial_support",
-          "note": "A nonempty empirical histogram is a probability vector."
+          "coverage": "full",
+          "note": "Nonempty samples give a normalized, nonnegative empirical distribution."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_nonneg",
-          "coverage": "partial_support",
-          "note": "Empirical probabilities are nonnegative."
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.one_hot_train",
+          "coverage": "full",
+          "note": "Implements the one-hot word as a train with singleton bonds and proves equality to its delta."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.normHist_sum_one",
-          "coverage": "partial_support",
-          "note": "A nonempty sample gives a normalized empirical histogram."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.sum_count",
-          "coverage": "partial_support",
-          "note": "The sum of all multiplicities is the sample size."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.sum_indicator",
-          "coverage": "partial_support",
-          "note": "One observation contributes to exactly one outcome."
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.sample_contraction",
+          "coverage": "full",
+          "note": "The data term gives (18) directly from the individual observations."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The broader statistical guarantees of the fixed edition.",
-      "boundary": "The statistical asymptotic guarantee remains open."
+      "rank": "not_applicable",
+      "reason": "The finite tensor contractions have exact dimension statements. The learning curves in the Results section do not state a theorem on the convergence of the tensor search."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result concerns measurement statistics and does not give a gate-level circuit."
+      "reason": "The local POVM is supplied. The factorization and updates are classical and give no gate synthesis result."
     },
     "resource": {
-      "rank": "D",
-      "target": "The operational sample or computational claims of the fixed edition.",
-      "boundary": "The operational sample or implementation guarantee remains open."
+      "rank": "A",
+      "target": "Bond sizes of the sample tensors and of the sitewise map in (4)–(5).",
+      "boundary": "Each sample uses one label per bond. The conversion retains the same auxiliary index type on every bond. This concerns the representation, without asserting minimality of any supplied bond dimensions.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.apply_local",
+          "coverage": "full",
+          "note": "The measured global train is the product action of the site maps, indexed by exactly the original bonds."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.invert_local",
+          "coverage": "full",
+          "note": "Reconstructs every global operator entry from the probability tensor with the same bond spaces."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HanGuoWang22.one_hot_train",
+          "coverage": "full",
+          "note": "Implements the one-hot word as a train with singleton bonds and proves equality to its delta."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ba5aad20207874beaf30abc45d3c8d51d0c4055f",
-    "note": "The empirical distribution of a nonempty sample is the normalized sum of one-hot observations. The coefficient of each outcome is its multiplicity divided by the number of samples, and the weights are nonnegative and sum to one. The tensor-train factorization, non-negative matrix factorization, and density reconstruction guarantees remain open."
-  }
+    "library_commit": "c26370d493cd8656897ebf080a8746137a028840"
+  },
+  "summary": "One-hot records have singleton bonds. Sitewise informationally complete maps and their left inverses preserve the bond spaces. The fixed-site update separates into a Gram contraction and a weighted contraction over observed records."
 }
