@@ -662,14 +662,21 @@
       "Dominik Šafránek"
     ],
     "cited_by": [],
-    "claims": 16,
+    "claims": 11,
     "doi": "10.1103/physreva.95.052320",
     "file": "metadata/papers/BuresRank16.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.RankChange"
+      "QatlibQuantumMeasurement.Papers.BuresRank16.CoordinateLimits",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.FlatDirection",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.Illustrations",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.RankChange",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.MetricCorrection",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.PurityCurve",
+      "QatlibQuantumMeasurement.Papers.BuresRank16.Regularize"
     ],
-    "supplemental_results": 1,
-    "theorems": 20,
+    "supplemental_results": 2,
+    "theorems": 35,
     "title": "Discontinuities of the quantum Fisher information and the Bures metric",
     "year": "2016"
   },

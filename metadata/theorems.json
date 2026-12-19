@@ -19141,7 +19141,7 @@
     "paper_links": [
       {
         "claims": [
-          "c014"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19157,7 +19157,7 @@
     "paper_links": [
       {
         "claims": [
-          "c015"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19173,7 +19173,7 @@
     "paper_links": [
       {
         "claims": [
-          "c015"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19189,7 +19189,7 @@
     "paper_links": [
       {
         "claims": [
-          "c015"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19205,7 +19205,7 @@
     "paper_links": [
       {
         "claims": [
-          "c016"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19221,7 +19221,7 @@
     "paper_links": [
       {
         "claims": [
-          "c016"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19269,7 +19269,7 @@
     "paper_links": [
       {
         "claims": [
-          "c016"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19285,7 +19285,7 @@
     "paper_links": [
       {
         "claims": [
-          "c016"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19317,7 +19317,7 @@
     "paper_links": [
       {
         "claims": [
-          "c014"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19397,7 +19397,7 @@
     "paper_links": [
       {
         "claims": [
-          "c014"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19428,7 +19428,7 @@
     "paper_links": [
       {
         "claims": [
-          "c016"
+          "c005"
         ],
         "paper_id": "BuresRank16"
       }
@@ -19450,6 +19450,245 @@
     ],
     "statement": "theorem zero_sld_information : QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.sldInformation 0 0 = 0",
     "statement_sha256": "3676e0f2b5c97835c1ff0fc333dd748b0bf6a90bb0a5c82612096f5163ef8215"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.discontinuous": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Oscillations.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations",
+    "note": "Both discontinuities claimed in the caption, with an explicit\nsequence converging to the base point.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem discontinuous : HasDerivAt (deriv QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.prob) 0 0 ∧\n  ¬ContinuousAt (deriv (deriv QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.prob)) 0 ∧\n    ¬ContinuousAt QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.curve 0",
+    "statement_sha256": "9328e357cc41afae0bbed82f0e721a1d597d974cafbea0e0df40ecbccc94d6a8"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.blend_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Regularize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Regularize",
+    "note": "Theorem 4. A zero-zero tangent entry stays zero for the entire\nregularization. The Hessian correction is added after the limit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem blend_limit : ∀ {ι : Type u_1} [inst : Fintype ι] (p r : ι → ℝ) (A B : Matrix ι ι ℂ),\n  (∀ (i j : ι), p i + p j = 0 → A i j = 0) →\n    ∀ (c : ℝ),\n      have f := fun ν =>\n        QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fisher\n          (QatlibQuantumMeasurement.Papers.BuresRank16.blend p r ν) (↑(1 - ν) • A) (↑(1 - ν) • B);\n      Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0))\n          (nhds (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fisher p A B)) ∧\n        Filter.Tendsto (fun ν => f ν + c) (nhdsWithin 0 (Set.Ioi 0))\n          (nhds (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fisher p A B + c))",
+    "statement_sha256": "961bdb4ddae3c527fd998759ad59b816ac2ae18db4b396dd4b31bd75a18977e9"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.bures_at": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/PurityCurve.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.PurityCurve",
+    "note": "Eq. (11), including all zeros of sine or cosine.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem bures_at : ∀ (x : ℝ),\n  Filter.Tendsto\n    (fun t => 4 * (QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.buresDistanceSquared x (x + t) / t ^ 2))\n    (nhdsWithin 0 {0}ᶜ) (nhds 4)",
+    "statement_sha256": "c7c7949ba3fbe9c208ac799d160df4104f91a2a7c640ba03cbaf9b9b42751131"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.coordinate_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/CoordinateLimits.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.CoordinateLimits",
+    "note": "Theorem 2 along either of the two named coordinates, for a finite\nspectral splitting with the given branch behavior.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem coordinate_limit : ∀ {ι : Type u_1} [inst : Fintype ι] (f : ℝ → ℝ) (p a b H : ι → ℝ → ℝ),\n  ContinuousAt f 0 →\n    (∀ (k : ι), ContinuousAt (p k) 0) →\n      (∀ (k : ι), ContinuousAt (a k) 0) →\n        (∀ (k : ι), ContinuousAt (b k) 0) →\n          (∀ (k : ι), ContinuousAt (H k) 0) →\n            (∀ (k : ι), p k 0 = 0 → QatlibQuantumMeasurement.Papers.BuresRank16.Along (p k) (a k) (b k) (H k)) →\n              Filter.Tendsto (QatlibQuantumMeasurement.Papers.BuresRank16.lineInfo f p a b) (nhdsWithin 0 {0}ᶜ)\n                  (nhds (QatlibQuantumMeasurement.Papers.BuresRank16.lineCorrected f p a b H 0)) ∧\n                ContinuousAt (QatlibQuantumMeasurement.Papers.BuresRank16.lineCorrected f p a b H) 0",
+    "statement_sha256": "75e7bdfe90a018292c4ddc63902bfdb1fd2be3073c98f56f04fb39091d9c6afb"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.discontinuity": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Regularize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Regularize",
+    "note": "Corollary 2 at a fixed matrix entry, using the coordinate limit\nof Theorem 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem discontinuity : ∀ {ι : Type u_1} [inst : Fintype ι] (H : ℝ → ℝ) (B : ι → ℝ),\n  ∑ i, B i ≠ 0 → Filter.Tendsto H (nhdsWithin 0 {0}ᶜ) (nhds (H 0 + 2 * ∑ i, B i)) → ¬ContinuousAt H 0",
+    "statement_sha256": "6aa4b5b933d82da8a0395d2732cf2168c9a544afab8503417c3cc5bff9f5d9de"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.dominance": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/MetricCorrection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.MetricCorrection",
+    "note": "Corollary 1. Each Hessian at a vanishing population is positive\nsemidefinite. Equality requires all of these contributions to vanish.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem dominance : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] (p : ι → ℝ) (H G : Matrix J J ℝ) (B : ι → Matrix J J ℝ),\n  (∀ (i : ι), p i = 0 → (B i).PosSemidef) →\n    (G = H + 2 • ∑ i, if p i = 0 then B i else 0) → (G - H).PosSemidef ∧ (G = H ↔ ∀ (i : ι), p i = 0 → B i = 0)",
+    "statement_sha256": "53ddcc3165b9c5511842b838c023215ff04fc03df25547af86241e17ab1e8bad"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.fisher_at": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/PurityCurve.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.PurityCurve",
+    "note": "The ordinary spectral formula is zero precisely at the rank-one\npoints, Eq. (12).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem fisher_at : ∀ (x : ℝ),\n  QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.spectralQFI x =\n    if Real.sin x = 0 ∨ Real.cos x = 0 then 0 else 4",
+    "statement_sha256": "f4d745e2c1fdfc87332b1a917febb9b51ecfd60282bd34d12635de392f38a1c2"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.flat_jump": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/FlatDirection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.FlatDirection",
+    "note": "A smooth two-level example for the zero directional Hessian case\nomitted by Eq. (17). The metric in this statement is computed from\nnative root fidelity on a neighborhood of (0,0).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BuresRank16",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem flat_jump : (∀ (x y : ℝ),\n    x ^ 2 + y ^ 4 < 1 →\n      Qatlib.Foundations.PureStateMath.IsDensityOperator (QatlibQuantumMeasurement.Papers.BuresRank16.flatState x y)) ∧\n  deriv (deriv fun x => x ^ 2) 0 = 2 ∧\n    deriv (deriv fun y => y ^ 4) 0 = 0 ∧\n      (∀ (y : ℝ),\n          y ^ 4 < 1 →\n            Filter.Tendsto\n              (fun t =>\n                8 *\n                    (1 -\n                      Qatlib.Concepts.MixedFidelity.FidelityMetric.Froot\n                        (QatlibQuantumMeasurement.Papers.BuresRank16.flatState 0 y)\n                        (QatlibQuantumMeasurement.Papers.BuresRank16.flatState t y)) /\n                  t ^ 2)\n              (nhdsWithin 0 {0}ᶜ) (nhds (QatlibQuantumMeasurement.Papers.BuresRank16.flatMetric y))) ∧\n        (∀ᶠ (y : ℝ) in nhdsWithin 0 {0}ᶜ,\n            QatlibQuantumMeasurement.Papers.BuresRank16.flatMetric y -\n                QatlibQuantumMeasurement.Papers.BuresRank16.flatMetric 0 =\n              -4) ∧\n          ¬ContinuousAt QatlibQuantumMeasurement.Papers.BuresRank16.flatMetric 0",
+    "statement_sha256": "35331cced52acdd58ec897024d19fdd5b2b76619ceb796bdae9b24fa1d7239ca"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.full_rank_blend": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Regularize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Regularize",
+    "note": "The regularized state in the common eigenbasis is strictly\npositive for 0<ν<1 and has trace one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem full_rank_blend : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p r : ι → ℝ),\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (i : ι), 0 < r i) →\n      ∑ i, p i = 1 →\n        ∑ i, r i = 1 →\n          ∀ {ν : ℝ},\n            0 < ν →\n              ν < 1 →\n                (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.base\n                      (QatlibQuantumMeasurement.Papers.BuresRank16.blend p r ν)).PosDef ∧\n                  (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.base\n                        (QatlibQuantumMeasurement.Papers.BuresRank16.blend p r ν)).trace =\n                    1",
+    "statement_sha256": "8b21d8376caeacab0d30849e550fcf6bd87d43b9609609fdd98687102d805667"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.line_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/MetricCorrection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.MetricCorrection",
+    "note": "Four times the Bures metric along a line, with the correction\nfrom the eigenvalues opening at second order.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem line_limit : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p c : ι → ℝ} {ρ : ℝ → Matrix ι ι ℂ} {A : Matrix ι ι ℂ},\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      QatlibQuantumMeasurement.Papers.BuresRank16.Expansion p c ρ A →\n        Filter.Tendsto\n          (fun t =>\n            4 * (2 * (1 - (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.compressed p (ρ t)).trace.re) / t ^ 2))\n          (nhdsWithin 0 {0}ᶜ)\n          (nhds\n            (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fisher p A A + 2 * ∑ i, if p i = 0 then c i else 0))",
+    "statement_sha256": "128e80ff93409fc8b2e2bd5e5c79c57a0f79a212a6ba48ac0b998cb2d46d4ecf"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.linear_displacement": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Regularize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Regularize",
+    "note": "Appendix A. A purely linear displacement with zero diagonal in\nthe kernel has no kernel population term. Consequently both indices\nof every surviving summand lie in the positive support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem linear_displacement : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (ρ : ℝ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ),\n        (∀ (t : ℝ), (ρ t).PosSemidef) →\n          (∀ (t : ℝ), (ρ t).trace = 1) →\n            Filter.Tendsto ρ (nhdsWithin 0 {0}ᶜ) (nhds (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.base p)) →\n              Filter.Tendsto (fun t => (↑t)⁻¹ • (ρ t - QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.base p))\n                  (nhdsWithin 0 {0}ᶜ) (nhds A) →\n                (∀ (i : ι), p i = 0 → ∀ᶠ (t : ℝ) in nhdsWithin 0 {0}ᶜ, ρ t i i = 0) →\n                  Filter.Tendsto\n                    (fun t =>\n                      2 * (1 - (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.compressed p (ρ t)).trace.re) /\n                        t ^ 2)\n                    (nhdsWithin 0 {0}ᶜ)\n                    (nhds\n                      (∑ i,\n                        if p i = 0 then 0\n                        else ∑ j, if p j = 0 then 0 else p j * Complex.normSq (A i j) / (p i + p j) ^ 2))",
+    "statement_sha256": "dafdcf8a26c92af407dc72312d0128739ea20d0d8fd62644bea4c47a7fbf2225"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.metric_correction": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/MetricCorrection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.MetricCorrection",
+    "note": "Theorem 1 for spectral expansions along all parameter directions.\nH and G are specified separately by their SLD and Bures definitions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem metric_correction : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype J] [DecidableEq J]\n  {p : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (H G : Matrix J J ℝ) (B : ι → Matrix J J ℝ),\n        H.IsSymm →\n          G.IsSymm →\n            (∀ (i : ι), (B i).IsSymm) →\n              ∀ (ρ : (J → ℝ) → ℝ → Matrix ι ι ℂ) (A : (J → ℝ) → Matrix ι ι ℂ),\n                (∀ (v : J → ℝ),\n                    QatlibQuantumMeasurement.Papers.BuresRank16.Expansion p\n                      (fun i => QatlibQuantumMeasurement.Papers.BuresRank16.quad (B i) v) (ρ v) (A v)) →\n                  (∀ (v : J → ℝ),\n                      QatlibQuantumMeasurement.Papers.BuresRank16.quad H v =\n                        QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.fisher p (A v) (A v)) →\n                    (∀ (v : J → ℝ),\n                        Filter.Tendsto\n                          (fun t =>\n                            4 *\n                              (2 *\n                                  (1 -\n                                    (QatlibQuantumMeasurement.Papers.FidSuscQFI14.Spectral.compressed p\n                                          (ρ v t)).trace.re) /\n                                t ^ 2))\n                          (nhdsWithin 0 {0}ᶜ) (nhds (QatlibQuantumMeasurement.Papers.BuresRank16.quad G v))) →\n                      G = H + 2 • ∑ i, if p i = 0 then B i else 0",
+    "statement_sha256": "96783dcb786d669dfc08c4e6dd0cdc191ee15b3dd7bb2bd9a845ee5a97ee10cb"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.qutrit_jump": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Illustrations.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Illustrations",
+    "note": "Example 2. The coordinate of estimation is continuous for Hc\nwhile the other coordinate gives a jump of −2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem qutrit_jump : QatlibQuantumMeasurement.Papers.BuresRank16.qutritInfo 0 0 = 0 ∧\n  QatlibQuantumMeasurement.Papers.BuresRank16.qutritMetric 0 0 = 2 ∧\n    ContinuousAt (fun x => QatlibQuantumMeasurement.Papers.BuresRank16.qutritMetric x 0) 0 ∧\n      Filter.Tendsto\n        (fun y =>\n          QatlibQuantumMeasurement.Papers.BuresRank16.qutritMetric 0 y -\n            QatlibQuantumMeasurement.Papers.BuresRank16.qutritMetric 0 0)\n        (nhdsWithin 0 {0}ᶜ) (nhds (-2))",
+    "statement_sha256": "d63553416e8f0f2f367d4457a5660c0d08c48ad59cb91cff770c17f2c00d216b"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.regularized_formula": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/PurityCurve.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.PurityCurve",
+    "note": "Information of the regularized model (26) with ν held fixed.\nThe numerator is the squared derivative of the first population.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem regularized_formula : ∀ (ε ν : ℝ),\n  0 < ν →\n    ν < 1 →\n      have q := fun t => (1 - ν) * Real.sin t ^ 2 + ν / 2;\n      deriv q ε ^ 2 / q ε + deriv q ε ^ 2 / (1 - q ε) =\n        4 * (1 - ν) ^ 2 * Real.sin (2 * ε) ^ 2 / (1 - (1 - ν) ^ 2 * Real.cos (2 * ε) ^ 2)",
+    "statement_sha256": "aa6bc94022b25b4428dbf5a67e655b57613bd74b0d583dfcf0db460bb83c5290"
+  },
+  "QatlibQuantumMeasurement.Papers.BuresRank16.regulator_ray": {
+    "file": "QatlibQuantumMeasurement/Papers/BuresRank16/Illustrations.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BuresRank16.Illustrations",
+    "note": "The ray used in Example 3 has √ν=2ε. Along that ray the\nexact formula (27) tends to the approximation in (32).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "BuresRank16"
+      }
+    ],
+    "statement": "theorem regulator_ray : Filter.Tendsto\n  (fun t => 4 * (1 - (2 * t) ^ 2) ^ 2 * Real.sin (2 * t) ^ 2 / (1 - (1 - (2 * t) ^ 2) ^ 2 * Real.cos (2 * t) ^ 2))\n  (nhdsWithin 0 {0}ᶜ) (nhds (4 / 3))",
+    "statement_sha256": "75b227e0079e5956e99e2f2f9f30e3cd5e0d459454a845af02c628d49cd5856d"
   },
   "QatlibQuantumMeasurement.Papers.CSBounds12.ancilla_free_process_tomography_eq37": {
     "file": "QatlibQuantumMeasurement/Papers/CSBounds12/MatrixBernsteinAndDFE.lean",
@@ -33055,8 +33294,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥𝐔[Fin n]), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
-    "statement_sha256": "72747e0e123c4cdcfe930b319d5f64a34e9664f9f60b985b34eccf0f99321d2e"
+    "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥(Matrix.unitaryGroup (Fin n) ℂ)), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
+    "statement_sha256": "21eeb4af7d84321c9fcb9012ae9ba8933f53851f5583a00e0d2390a59c8dda3e"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.exists_takagi_factorization": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/ReducedSpectrum.lean",
@@ -34459,8 +34698,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
-    "statement_sha256": "29e8ff110ea1be306f6230cfe52909248f4b25cf650609eb932bec5713559ae3"
+    "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
+    "statement_sha256": "897fdc77cf4a4cf047a18fd4d77085402666cf5dc3d5a430720da10604107ded"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_one": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/ReducedSpectrum.lean",
@@ -34905,8 +35144,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
-    "statement_sha256": "86eee3e7091241628a9d04a9d13be049f93a760903216490f43c7c2e838972f8"
+    "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
+    "statement_sha256": "208e9ced0f357b297a597b3ae7841c9365d4c151c4d9859147d7f55e0b4675eb"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.theorem61_bosons": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/HodgeDuality.lean",
@@ -35193,8 +35432,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
-    "statement_sha256": "bc8676b49d67bce6cfef595edb81efe7e4436c2febad35bec535514f2dccabd9"
+    "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
+    "statement_sha256": "7663f62e3761b53a9993889b19ab16ac5d1e60fe3e0719f85b359c66cf52aedd"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.wApprox_eq_scaled_difference": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/WState.lean",

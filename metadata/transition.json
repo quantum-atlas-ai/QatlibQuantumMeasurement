@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "f0880c0a9615c9c68eaa21861f6ef68f64d58f7a",
-  "candidate_library_commit": "9e8a5be741a4db2597e501e068ebe8ab0c9ef3cc",
+  "base_metadata_commit": "e3012cd7eb008b1eacf2c7e7ac6c134051a84087",
+  "candidate_library_commit": "2420db3d8975b576cf55da36d18c5e85441851a1",
   "retained_papers": {
     "AbstainQST12": "69bb37bed8e116fdb5a197012c661f65a251bd45f6a7246140107fb7cba9e369",
     "AchariaGuta17": "db457c7f5cc08cf0c57043db2480d8392ea3a30b444cbf1b5813a702a57e2c3f",
@@ -58,6 +58,7 @@
     "DeltaQuench19": "cc0a57b2c41e71ac499c548a7606515a9cb2792525b18eadea02fbf5f176a80c",
     "DerkaFinite97": "251c57ed777c3891ecbf5ca8c698315623d213ecf63bf96067d5ae4fd87ff19e",
     "DetectorMitig19": "7378cfc7397b1ed87d7a3e29b9cddd56065ffaa7b5cf43f41a0bb9d1649f979b",
+    "DetectorNoise26": "9e4d44b10ce63bf23fd9bd54a2bc16b2182bcdb4923ace7305e4325b326fdf3b",
     "DilutedMLE06": "9911b7c40e13e183bc5a39784525fe7d69419bfa64ce9a2c856441c7a2ef3947",
     "DirectErr16": "2a3320e3ab26dd18da5e915a36ca8034d00c3d03af0464e39ff61b9f7e8e6ac1",
     "DispPhoton09": "d7e59dc87dc442e3a9d38cf59cf464940766ffd45ada29349463d81931daf063",
@@ -84,6 +85,7 @@
     "FerrieMLE18": "b36e4b38cfe9a9f257f232f6f35ff078784d804ec7e515828036a42b5ff6cfd9",
     "FewBasisQST20": "29f2b342289ad890be1841164ab7ebd8919c98d445ff0bb209d64eb789111661",
     "FidLower22": "0cc996fe5ea526fd44a270f352de04faf20c5f4cb1f0262b703e0ae47a95bf69",
+    "FidSuscQFI14": "e1daca390992228350f78da05c12190f5f7f9df94ef5866ad633cbe634be2c87",
     "FilterConf12": "b07758eb8fff887035c1b884ef78235339d00194913f52dd783f656a9cea8cc9",
     "FiniteDisc12": "591b125c983b9394bb8904e9e8f6d9f316af9a4b0a97b5f0dc4d09c83aaaba1e",
     "FinitePureEst05": "bc488a11f165379cdbb6e4b09cbeea43d1694d17b98e78d59a757857389a73a8",

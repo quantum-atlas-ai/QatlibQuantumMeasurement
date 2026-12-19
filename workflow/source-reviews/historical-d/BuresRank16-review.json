@@ -1,0 +1,335 @@
+{
+  "paper_id": "BuresRank16",
+  "source_sha256": "729c910817d8ce036ab0617d3cf15cc11f1cdba6f92f4118c995f777e292e9f5",
+  "dimensions": {
+    "math": {
+      "target": "The difference between the pointwise Fisher matrix and the Bures metric, its behavior at changes of rank, and a regularized evaluation at the boundary.",
+      "boundary": "The positive root calculation uses first-order spectral frame data and second-order opening coefficients. Coordinate convergence is checked when a mode remains zero or has positive directional curvature, with a continuous regular part. No general construction of these spectral data from C² of the matrix is assumed to be proved. Theorem 3 fails for a smooth diagonal family. The plotted oscillatory formula is tested as displayed.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.line_limit": {
+              "coverage": "partial_support",
+              "note": "Calculates the line element from the root of the sandwiched density and the directional spectral expansion."
+            },
+            "QatlibQuantumMeasurement.Papers.BuresRank16.metric_correction": {
+              "coverage": "partial_support",
+              "note": "Obtains the matrix correction twice the sum of vanishing-mode Hessians by uniqueness of the directional forms."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.coordinate_limit": {
+              "coverage": "partial_support",
+              "note": "Proves both the punctured Fisher limit and continuity of the corrected entry in either named coordinate for the specified finite splitting."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.full_rank_blend": {
+              "coverage": "full",
+              "note": "Checks strict positivity and unit trace of the regularized state."
+            },
+            "QatlibQuantumMeasurement.Papers.BuresRank16.blend_limit": {
+              "coverage": "full",
+              "note": "Computes the two one-sided limits of the regular spectral sum with an arbitrary fixed correction."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.bures_at": {
+              "coverage": "full",
+              "note": "Four times the Bures quotient has limit four at every real base parameter."
+            },
+            "QatlibQuantumMeasurement.Papers.BuresRank16.fisher_at": {
+              "coverage": "full",
+              "note": "Evaluates the trigonometric pointwise information with both singular branches."
+            },
+            "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_root_fidelity": {
+              "coverage": "full",
+              "note": "The actual root fidelity of the diagonal states is the sum of the two absolute products."
+            },
+            "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_isDensity": {
+              "coverage": "full",
+              "note": "Both populations give a physical density at every parameter."
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.linear_displacement": {
+              "coverage": "partial_support",
+              "note": "Directly derives the support-restricted limit for a displacement with zero kernel diagonal."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.dominance": {
+              "coverage": "full",
+              "note": "Proves PSD order and both directions of the equality condition from the Hessian correction."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.discontinuity": {
+              "coverage": "full",
+              "note": "Derives the discontinuity implication from the coordinate limit, within its scope."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.qutrit_jump": {
+              "coverage": "full",
+              "note": "Proves both origin values, x continuity and a jump of −2 along y from the explicit corrected diagonal formulas."
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.discontinuous": {
+              "coverage": "partial_support",
+              "note": "Proves the derivative assertions and the discontinuity of the plotted function using a concrete sequence."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BuresRank16.regularized_formula": {
+              "coverage": "full",
+              "note": "Derives the exact formula from the population derivative for positive weight below one."
+            },
+            "QatlibQuantumMeasurement.Papers.BuresRank16.regulator_ray": {
+              "coverage": "full",
+              "note": "Computes the directional limit from the exact expression."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Limits describe local differential quantities. The paper makes no new large-sample rate assertion in this calculation."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The mixtures and diagonal families are analytic models. No circuit realization theorem is stated."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "No new claim about the cost in measurements or copies accompanies the regularization."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c002": {
+        "test": "The diagonal elements of the positive root of the compression yield the actual line limit. In the base eigenbasis, polarization of the resulting equality of real symmetric quadratic forms determines every mixed entry. Existence of the indicated spectral expansions is a premise.",
+        "errata": []
+      },
+      "c003": {
+        "test": "On a quadratic opening divide both derivatives by the displacement and the population by its square. Their limits give twice the mixed second derivative. On a persistent zero mode this derivative vanishes. The argument leaves higher-order openings and the derivation of the regular spectral part from matrix smoothness unresolved.",
+        "errata": []
+      },
+      "c004": {
+        "test": "The fixed auxiliary state rescales the two tangents by 1−ν. Zero–zero terms vanish identically and positive denominators admit termwise limits. A constant Hessian correction is added after taking the same limit.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Near any fixed point the absolute products reduce to the cosine of the displacement, including when a trigonometric factor is zero. The positive denominators in the ordinary information sum are treated separately.",
+        "errata": []
+      },
+      "c006": {
+        "test": "In a physical displacement with no population in the base kernel the second-order kernel trace vanishes. Both indices in the compressed trace can be restricted to the support. In a parameterized curve the absent weight may be quadratic. The proof uses the row-weighted version of the sum and an explicit kernel condition.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Given (13), the Hessians at the zero minima are positive semidefinite. Their sum can vanish only if every term vanishes.",
+        "errata": []
+      },
+      "c008": {
+        "test": "The coordinate limit from Theorem 2 would equal the pointwise value under continuity. Uniqueness of the limit contradicts (16) in the nonzero case.",
+        "errata": []
+      },
+      "c009": {
+        "test": "For the population x²+y⁴ the second derivative in y vanishes at zero, so the mode is omitted in (17) for direction e_y. At each nearby nonzero y it nevertheless has positive weight. The exact Bures calculation in e001 contradicts (18) and the necessity of a nonzero jump in (17) for coordinate discontinuity.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c010": {
+        "test": "For the three diagonal populations use their scalar derivatives in the first coordinate and the correction (13). On the x axis the quotient simplifies to two. On the punctured y axis all terms vanish.",
+        "errata": []
+      },
+      "c011": {
+        "test": "On the sequence 1/(2πn) the second derivative and the displayed information stay away from their respective values at zero. Differentiability at the origin is verified directly. The expression for the plotted metric is used as given.",
+        "errata": []
+      },
+      "c012": {
+        "test": "The two Bernoulli terms simplify using the double-angle identity. Substitution of ν=(2ε)² and the sine quotient limit gives 4/3. The decimal evaluation at one point is a numerical illustration.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF p. 4, Theorem 1, Eq. (13), and pp. 9–11, Appendix B": [
+        "c002"
+      ],
+      "PDF p. 4, Theorem 2, Eq. (15), and pp. 11–12, Appendix C": [
+        "c003"
+      ],
+      "PDF p. 6, Theorem 4, Eqs. (22)–(24)": [
+        "c004"
+      ],
+      "pp. 3–4, Fig. 1 and Example 1, Eqs. (10)–(12)": [
+        "c005"
+      ],
+      "PDF pp. 3 and 8–9, §II comparison and Appendix A, Eqs. (A1)–(A10)": [
+        "c006"
+      ],
+      "PDF p. 4, Corollary 1, Eq. (14)": [
+        "c007"
+      ],
+      "PDF p. 5, Corollary 2, Eq. (16)": [
+        "c008"
+      ],
+      "PDF pp. 5–6, Theorem 3, Eqs. (17)–(18), and pp. 12–13, Appendix D": [
+        "c009"
+      ],
+      "PDF pp. 5–6, Example 2, Eqs. (19)–(21), and Fig. 3": [
+        "c010"
+      ],
+      "PDF p. 5, Fig. 2 and accompanying paragraph": [
+        "c011"
+      ],
+      "PDF pp. 6–7, Eqs. (25)–(32), Example 3 and Fig. 4": [
+        "c012"
+      ]
+    },
+    "assertions": {
+      "c002": {
+        "math": "PDF p. 4, Theorem 1, Eq. (13), and pp. 9–11, Appendix B — Theorem 1 identifies the correction in (13) for C² families, including singular points."
+      },
+      "c003": {
+        "math": "PDF p. 4, Theorem 2, Eq. (15), and pp. 11–12, Appendix C — Theorem 2 asserts the two coordinate limits and separate continuity in (15)."
+      },
+      "c004": {
+        "math": "PDF p. 6, Theorem 4, Eqs. (22)–(24) — Theorem 4 gives the zero-weight limit using a full-rank auxiliary diagonal in the base eigenbasis."
+      },
+      "c005": {
+        "math": "pp. 3–4, Fig. 1 and Example 1, Eqs. (10)–(12) — Example 1 evaluates (11) and (12) throughout the purity curve."
+      },
+      "c006": {
+        "math": "PDF pp. 3 and 8–9, §II comparison and Appendix A, Eqs. (A1)–(A10) — Appendix A contrasts the support sum obtained in the linear displacement calculation with the parametric line element."
+      },
+      "c007": {
+        "math": "PDF p. 4, Corollary 1, Eq. (14) — Corollary 1 asserts matrix dominance and characterizes equality."
+      },
+      "c008": {
+        "math": "PDF p. 5, Corollary 2, Eq. (16) — Corollary 2 deduces discontinuity when the indicated sum is nonzero."
+      },
+      "c009": {
+        "math": "PDF pp. 5–6, Theorem 3, Eqs. (17)–(18), and pp. 12–13, Appendix D — Theorem 3 states the directional equality (18) and an if-and-only-if criterion for coordinate continuity using (17)."
+      },
+      "c010": {
+        "math": "PDF pp. 5–6, Example 2, Eqs. (19)–(21), and Fig. 3 — Example 2 gives the values at the origin and the two different directional behaviors of (19)–(21)."
+      },
+      "c011": {
+        "math": "PDF p. 5, Fig. 2 and accompanying paragraph — The caption of Fig. 2 presents a twice differentiable state at zero with discontinuous second derivative and discontinuous corrected information."
+      },
+      "c012": {
+        "math": "PDF pp. 6–7, Eqs. (25)–(32), Example 3 and Fig. 4 — The regularized qubit example gives (27) and the directional value in (32)."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "6fbb4b58efa55337ae7a74ac532ac6f2e47cf967",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c006",
+      "c007",
+      "c008",
+      "c009",
+      "c010",
+      "c011",
+      "c012",
+      "c013",
+      "c014",
+      "c015",
+      "c016"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C06-BuresRank16-score.json",
+    "withdrawn_claims": {
+      "c001": {
+        "kind": "definition",
+        "locator": "pp. 2–3, Eqs. (1)–(4), (6)–(9)",
+        "reason": "Definitions of pointwise information and four times the local Bures metric fix the two quantities to be compared. Their discrepancy is Theorem 1."
+      },
+      "c013": {
+        "kind": "prior_result",
+        "locator": "p. 2, Eq. (5), references [2,35], and §IV on p. 8",
+        "reason": "The paper cites the locally unbiased Cramér–Rao inequality as background and discusses which of the two matrices it uses."
+      },
+      "c014": {
+        "kind": "merged",
+        "locator": "pp. 3–4, Eqs. (6)–(12) and Fig. 1",
+        "reason": "These are steps of Example 1. The original finite fidelity, local limit and positivity results remain bound to its single source assertion.",
+        "into": "c005"
+      },
+      "c015": {
+        "kind": "merged",
+        "locator": "pp. 3–4, Eqs. (6)–(12) and Fig. 1",
+        "reason": "These are steps of Example 1. The original finite fidelity, local limit and positivity results remain bound to its single source assertion.",
+        "into": "c005"
+      },
+      "c016": {
+        "kind": "merged",
+        "locator": "pp. 3–4, Eqs. (6)–(12) and Fig. 1",
+        "reason": "These are steps of Example 1. The original finite fidelity, local limit and positivity results remain bound to its single source assertion.",
+        "into": "c005"
+      }
+    },
+    "locator": "pp. 2–8, Theorems 1–4, Corollaries 1–2, Examples 1–3 and Fig. 2, Appendices A–E",
+    "disposition": "Scoped the paper to the metric, information and their limiting behavior. Combined the derivations of Example 1 and retained the failed general jump formula as an open source obligation.",
+    "reason": "The two definitions and cited estimation bound have no independent novelty claim. The manuscript proves a metric correction, describes coordinate and directional limits and supplies explicit examples. Equation (17) omits a mode whose curvature in the chosen direction vanishes even though the mode opens to fourth order."
+  },
+  "library_commit": "2420db3d8975b576cf55da36d18c5e85441851a1"
+}

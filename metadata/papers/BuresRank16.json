@@ -9,14 +9,6 @@
       "aspects": [
         "math"
       ],
-      "id": "c001",
-      "locator": "PDF pp. 2–3, §II, Eqs. (1)–(4) and (6)–(9)",
-      "statement": "The paper distinguishes the pointwise SLD quantum Fisher matrix H from four times the local Bures metric, denoted Hc."
-    },
-    {
-      "aspects": [
-        "math"
-      ],
       "id": "c002",
       "locator": "PDF p. 4, Theorem 1, Eq. (13), and pp. 9–11, Appendix B",
       "statement": "For the stipulated smooth finite density family Hcᵢⱼ equals Hᵢⱼ plus twice the sum of ∂ᵢ∂ⱼpₖ over eigenvalues vanishing at the operating point."
@@ -38,12 +30,12 @@
       "statement": "Mix the density family with a fixed full-rank state diagonal in the source eigenbasis. At fixed state parameters the mixed-state formula converges to H as the mixing weight tends to zero. Recover Hc by adding the zero-eigenvalue Hessian correction."
     },
     {
+      "id": "c005",
       "aspects": [
         "math"
       ],
-      "id": "c005",
-      "locator": "PDF p. 3, Fig. 1, and p. 4, Example 1, Eqs. (10)–(12)",
-      "statement": "The diagonal state with populations sin² ε and cos² ε has Hc=4 throughout, and H=4 except at integer multiples of π/2, where it is zero."
+      "locator": "pp. 3–4, Fig. 1 and Example 1, Eqs. (10)–(12)",
+      "statement": "For the diagonal curve with populations sin²ε and cos²ε, four times the Bures metric is four at every point. Pointwise Fisher information is four when both populations are positive, and zero when either vanishes."
     },
     {
       "aspects": [
@@ -100,42 +92,38 @@
       "id": "c012",
       "locator": "PDF pp. 6–7, Eqs. (25)–(32), Example 3 and Fig. 4",
       "statement": "For the regularized Example 1 state the paper computes an exact two-parameter formula for the ε information, and illustrates a directional approximation using the regulator chart."
-    },
-    {
-      "aspects": [
-        "math"
-      ],
-      "id": "c013",
-      "locator": "PDF p. 2, Eq. (5), and p. 8, §IV",
-      "statement": "In the stated local-unbiased regime with positive definite information, the covariance is bounded below in PSD order by H⁻¹."
-    },
-    {
-      "aspects": [
-        "math"
-      ],
-      "id": "c014",
-      "locator": "PDF p. 3, Eqs. (6)–(8), and p. 4, Example 1, Eq. (10) and the fidelity formula preceding Eq. (11)",
-      "statement": "For the purity family ρ̂_ε = sin²ε|0⟩⟨0| + cos²ε|1⟩⟨1| the Uhlmann fidelity between ρ̂_s and ρ̂_t equals (|sin s sin t| + |cos s cos t|)², so its root fidelity is |sin s sin t| + |cos s cos t| and the squared Bures distance from ρ̂_0 is d_B²(ρ̂_0, ρ̂_t) = 2(1 − |cos t|)."
-    },
-    {
-      "aspects": [
-        "math"
-      ],
-      "id": "c015",
-      "locator": "PDF p. 3, Fig. 1, and p. 4, Example 1, Eqs. (10)–(12)",
-      "statement": "In Example 1, for t ≠ 0 with cos t ≥ 0, the quotient d_B²/t² at the origin is (sin(t/2)/(t/2))². Its punctured limit is 1 and the limit of four times the quotient is 4, giving the value of Hc at the origin in Eq. (11)."
-    },
-    {
-      "aspects": [
-        "math"
-      ],
-      "id": "c016",
-      "locator": "PDF p. 2, Eq. (4), and p. 4, Example 1, Eqs. (10)–(12)",
-      "statement": "The populations p₀(ε) = sin²ε and p₁(ε) = cos²ε form a probability vector for every ε, so each ρ̂_ε is a density operator; ρ̂_ε has rank two exactly when sin ε and cos ε are both nonzero and rank one at ε = 0, where the population derivative sin 2ε vanishes and the density is differentiable with zero derivative. At ε = kπ/2 the pair of vanishing populations is excluded from the Fisher-information sum because its denominator p_k + p_l vanishes."
     }
   ],
   "doi": "10.1103/physreva.95.052320",
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c009"
+      ],
+      "classification": "counterexample",
+      "summary": "The directional jump expression misses a zero eigenvalue which opens to fourth order in the chosen direction. Its vanishing does not imply the stated coordinate continuity.",
+      "source": {
+        "locator": "p. 5, Theorem 3, Eqs. (17)–(18) and Appendix D",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1612.04581v2#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Use the diagonal state with populations x²+y⁴ and 1−x²−y⁴ in a neighborhood of zero. Its vanishing mode has xx curvature 2 and yy curvature 0 at zero. For direction e_y, (17) sums over no modes, giving zero. Direct root fidelity gives Hc_xx(0,0)=4 and Hc_xx(0,y)=0 for 0<y⁴<1. The jump is −4. This contradicts (18) and the equivalence, without testing the separate sufficient condition with nonzero (17)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.flat_jump",
+          "file": "QatlibQuantumMeasurement/Papers/BuresRank16/FlatDirection.lean"
+        }
+      ]
+    }
+  ],
   "id": "BuresRank16",
   "relations": [
     {
@@ -380,7 +368,7 @@
     "url": "https://arxiv.org/pdf/1612.04581v2",
     "version": "v2"
   },
-  "summary": "Šafránek compares the quantum Fisher information matrix H with four times the Bures metric Hc and shows they coincide for full-rank states but differ exactly at points where the density matrix changes rank: H is discontinuous there while Hc remains finite, and Hc ≥ H in the positive-semidefinite order. The paper derives an explicit Bures-metric formula valid for singular and non-singular states (Theorem 1), a continuity statement for Hc in each coordinate (Theorem 2), a characterization of the directional jumps of Hc and of continuity along a coordinate (Theorem 3), and an expression of H as a limit of Fisher information matrices of mixed full-rank states (Theorem 4). Three examples illustrate the behaviour: a diagonal qubit purity family with constant Hc = 4 but H vanishing at ε = kπ/2, a qutrit family with a directional jump, and a mixedness-regularized version of the qubit example used to demonstrate directional Taylor expansion. The library formalizes the base-point facts of the qubit example: the density, rank and derivative structure, the root fidelity and squared Bures distance, the quotient limits recovering Hc = 4, and the vanishing SLD information at ε = 0.",
+  "summary": "The spectral expansion yields the Hessian correction to the pointwise Fisher matrix. Coordinate limits hold for the verified branch conditions. The directional formula of Theorem 3 fails for a smooth fourth-order opening. The regularization and the two diagonal examples can be evaluated directly.",
   "supplemental_results": [
     {
       "aspects": [
@@ -388,42 +376,53 @@
       ],
       "id": "s001",
       "statement": "For the purity family of Eq. (10) at the singular endpoint ε = 0 the population tangent sin 2ε vanishes, so the state derivative is zero; the zero operator then satisfies the symmetric logarithmic derivative equation for ρ̂_0 and the associated SLD information vanishes. This is a formal consequence of the displayed family and of the H = 0 branch of Eq. (12), not a separately stated result of the source."
+    },
+    {
+      "id": "s002",
+      "statement": "The directional jump expression misses a zero eigenvalue which opens to fourth order in the chosen direction. Its vanishing does not imply the stated coordinate continuity.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 5, Theorem 3, Eqs. (17)–(18) and Appendix D",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
   "theorem_bindings": [
     {
       "claims": [
-        "c014"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_distance_squared_zero"
     },
     {
       "claims": [
-        "c015"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_quotient_half_angle"
     },
     {
       "claims": [
-        "c015"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_quotient_tendsto"
     },
     {
       "claims": [
-        "c015"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.four_bures_quotient_tendsto"
     },
     {
       "claims": [
-        "c016"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.populations_isProbVector"
     },
     {
       "claims": [
-        "c016"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_deriv_zero"
     },
@@ -441,13 +440,14 @@
     },
     {
       "claims": [
-        "c016"
+        "c005"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_isDensity"
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_isDensity",
+      "note": "Both populations give a physical density at every parameter."
     },
     {
       "claims": [
-        "c016"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_rank_two"
     },
@@ -459,9 +459,10 @@
     },
     {
       "claims": [
-        "c014"
+        "c005"
       ],
-      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_root_fidelity"
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_root_fidelity",
+      "note": "The actual root fidelity of the diagonal states is the sum of the two absolute products."
     },
     {
       "claims": [
@@ -489,7 +490,7 @@
     },
     {
       "claims": [
-        "c014"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.sqrt_source_fidelity"
     },
@@ -500,7 +501,7 @@
     },
     {
       "claims": [
-        "c016"
+        "c005"
       ],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.zero_population_pair_is_excluded"
     },
@@ -508,6 +509,110 @@
       "claims": [],
       "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.zero_sld_information",
       "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.line_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Calculates the line element from the root of the sandwiched density and the directional spectral expansion."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.metric_correction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Obtains the matrix correction twice the sum of vanishing-mode Hessians by uniqueness of the directional forms."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.coordinate_limit",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves both the punctured Fisher limit and continuity of the corrected entry in either named coordinate for the specified finite splitting."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.full_rank_blend",
+      "claims": [
+        "c004"
+      ],
+      "note": "Checks strict positivity and unit trace of the regularized state."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.blend_limit",
+      "claims": [
+        "c004"
+      ],
+      "note": "Computes the two one-sided limits of the regular spectral sum with an arbitrary fixed correction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.bures_at",
+      "claims": [
+        "c005"
+      ],
+      "note": "Four times the Bures quotient has limit four at every real base parameter."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.fisher_at",
+      "claims": [
+        "c005"
+      ],
+      "note": "Evaluates the trigonometric pointwise information with both singular branches."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.linear_displacement",
+      "claims": [
+        "c006"
+      ],
+      "note": "Directly derives the support-restricted limit for a displacement with zero kernel diagonal."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.dominance",
+      "claims": [
+        "c007"
+      ],
+      "note": "Proves PSD order and both directions of the equality condition from the Hessian correction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.discontinuity",
+      "claims": [
+        "c008"
+      ],
+      "note": "Derives the discontinuity implication from the coordinate limit, within its scope."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.flat_jump",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.qutrit_jump",
+      "claims": [
+        "c010"
+      ],
+      "note": "Proves both origin values, x continuity and a jump of −2 along y from the explicit corrected diagonal formulas."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.discontinuous",
+      "claims": [
+        "c011"
+      ],
+      "note": "Proves the derivative assertions and the discontinuity of the plotted function using a concrete sequence."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.regularized_formula",
+      "claims": [
+        "c012"
+      ],
+      "note": "Derives the exact formula from the population derivative for positive weight below one."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.regulator_ray",
+      "claims": [
+        "c012"
+      ],
+      "note": "Computes the directional limit from the exact expression."
     }
   ],
   "title": "Discontinuities of the quantum Fisher information and the Bures metric",
@@ -515,116 +620,106 @@
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Relate quantum Fisher information to the Bures metric at rank changes, including the Hessian correction, continuity and directional jumps, the full-rank regularization and the diagonal qubit family of Example 1.",
-      "boundary": "Example 1 is established at the origin, with a punctured limit and a conditional rank result. No proof of Theorems 1–4 or every exceptional point.",
+      "target": "The difference between the pointwise Fisher matrix and the Bures metric, its behavior at changes of rank, and a regularized evaluation at the boundary.",
+      "boundary": "The positive root calculation uses first-order spectral frame data and second-order opening coefficients. Coordinate convergence is checked when a mode remains zero or has positive directional curvature, with a continuous regular part. No general construction of these spectral data from C² of the matrix is assumed to be proved. Theorem 3 fails for a smooth diagonal family. The plotted oscillatory formula is tested as displayed.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_distance_squared_zero",
-          "coverage": "full",
-          "note": "The finite squared distance from the base point, evaluated at the actual second state. B03.07–18 (6–8), B04.03–14 Example 1 (10). Restricted to the diagonal qubit. The displayed square follows by unfolding sourceFidelity, without a separate registry theorem for it."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_quotient_half_angle",
-          "coverage": "full",
-          "note": "In the punctured region of positive cosine, the quotient is a squared sinc at half the angle. B03.20–23 Fig. 1, B04.06–22 (10–12). The quotient at t=0 itself is not the limit statement. This establishes only the metric coefficient at the origin."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_quotient_tendsto",
-          "coverage": "full",
-          "note": "The exact state-pair Bures quotient converges to the metric coefficient one. B03.20–23 Fig. 1, B04.06–22 (10–12). The quotient at t=0 itself is not the limit statement. This establishes only the metric coefficient at the origin."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.four_bures_quotient_tendsto",
-          "coverage": "full",
-          "note": "Eq. (9) gives four times the metric coefficient, so the endpoint Bures value is four. B03.20–23 Fig. 1, B04.06–22 (10–12). The quotient at t=0 itself is not the limit statement. This establishes only the metric coefficient at the origin."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.populations_isProbVector",
-          "coverage": "restricted",
-          "note": "The diagonal populations are nonnegative and sum to one at every parameter. B02.38–45 (4), B04.03–24 Example 1 (10–12). The converse rank implication and exclusion at all kπ/2 remain open. Rank one and HasDerivAt at zero are linked under c005. No standalone all-t population derivative theorem is bound here."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_deriv_zero",
-          "coverage": "restricted",
-          "note": "The derivative matrix at zero, used directly in the QFI summand. B02.38–45 (4), B04.03–24 Example 1 (10–12). The converse rank implication and exclusion at all kπ/2 remain open. Rank one and HasDerivAt at zero are linked under c005. No standalone all-t population derivative theorem is bound here."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_eventually_rank_two",
-          "coverage": "restricted",
-          "note": "The source state has rank two at every point in a punctured neighborhood of zero. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_hasDerivAt_zero",
-          "coverage": "restricted",
-          "note": "The derivative at zero of the full complex matrix in Eq. (10) vanishes. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_isDensity",
-          "coverage": "restricted",
-          "note": "Every point of the curve is a native positive semidefinite density matrix of trace one. B02.38–45 (4), B04.03–24 Example 1 (10–12). The converse rank implication and exclusion at all kπ/2 remain open. Rank one and HasDerivAt at zero are linked under c005. No standalone all-t population derivative theorem is bound here."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_rank_two",
-          "coverage": "restricted",
-          "note": "Both nonzero trigonometric populations give full rank. B02.38–45 (4), B04.03–24 Example 1 (10–12). The converse rank implication and exclusion at all kπ/2 remain open. Rank one and HasDerivAt at zero are linked under c005. No standalone all-t population derivative theorem is bound here."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_density_zero_rank",
-          "coverage": "restricted",
-          "note": "At the base point, the statement concerns the rank-one state supported on the second coordinate. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
+          "coverage": "full",
+          "note": "Both populations give a physical density at every parameter."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.purity_root_fidelity",
           "coverage": "full",
-          "note": "The native root fidelity of any two states of Eq. (10) is the sum of absolute products. B03.07–18 (6–8), B04.03–14 Example 1 (10). Restricted to the diagonal qubit. The displayed square follows by unfolding sourceFidelity, without a separate registry theorem for it."
+          "note": "The actual root fidelity of the diagonal states is the sum of the two absolute products."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.rank_change_endpoint",
-          "coverage": "restricted",
-          "note": "At the rank-changing endpoint the spectral and four-times-Bures values are zero and four. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.Oscillations.discontinuous",
+          "coverage": "partial_support",
+          "note": "Proves the derivative assertions and the discontinuity of the plotted function using a concrete sequence."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.root_fidelity_zero",
-          "coverage": "restricted",
-          "note": "The native fidelity amplitude from the base state is the absolute value of cosine. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.sld_information_zero",
-          "coverage": "restricted",
-          "note": "All Hermitian SLD solutions give the same zero information at the base point. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.spectral_qfi_zero",
-          "coverage": "restricted",
-          "note": "All included summands vanish at zero, with the zero denominator explicitly skipped. B03.20–23 Fig. 1, B04.03–24 Example 1 (10–12). Prove the regular formula away from kπ/2, every singular point and Hc everywhere. The joint endpoint theorem proves the origin only. Figure 1 is on p. 3."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.sqrt_source_fidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.blend_limit",
           "coverage": "full",
-          "note": "The square root of the paper's squared fidelity agrees with the native root fidelity. B03.07–18 (6–8), B04.03–14 Example 1 (10). Restricted to the diagonal qubit. The displayed square follows by unfolding sourceFidelity, without a separate registry theorem for it."
+          "note": "Computes the two one-sided limits of the regular spectral sum with an arbitrary fixed correction."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.zero_population_pair_is_excluded",
-          "coverage": "restricted",
-          "note": "The vanishing eigenvalue pair is excluded by the strict denominator condition at zero. B02.38–45 (4), B04.03–24 Example 1 (10–12). The converse rank implication and exclusion at all kπ/2 remain open. Rank one and HasDerivAt at zero are linked under c005. No standalone all-t population derivative theorem is bound here."
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.bures_at",
+          "coverage": "full",
+          "note": "Four times the Bures quotient has limit four at every real base parameter."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.coordinate_limit",
+          "coverage": "partial_support",
+          "note": "Proves both the punctured Fisher limit and continuity of the corrected entry in either named coordinate for the specified finite splitting."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.discontinuity",
+          "coverage": "full",
+          "note": "Derives the discontinuity implication from the coordinate limit, within its scope."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.dominance",
+          "coverage": "full",
+          "note": "Proves PSD order and both directions of the equality condition from the Hessian correction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.fisher_at",
+          "coverage": "full",
+          "note": "Evaluates the trigonometric pointwise information with both singular branches."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.full_rank_blend",
+          "coverage": "full",
+          "note": "Checks strict positivity and unit trace of the regularized state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.line_limit",
+          "coverage": "partial_support",
+          "note": "Calculates the line element from the root of the sandwiched density and the directional spectral expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.linear_displacement",
+          "coverage": "partial_support",
+          "note": "Directly derives the support-restricted limit for a displacement with zero kernel diagonal."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.metric_correction",
+          "coverage": "partial_support",
+          "note": "Obtains the matrix correction twice the sum of vanishing-mode Hessians by uniqueness of the directional forms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.qutrit_jump",
+          "coverage": "full",
+          "note": "Proves both origin values, x continuity and a jump of −2 along y from the explicit corrected diagonal formulas."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.regularized_formula",
+          "coverage": "full",
+          "note": "Derives the exact formula from the population derivative for positive weight below one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BuresRank16.regulator_ray",
+          "coverage": "full",
+          "note": "Computes the directional limit from the exact expression."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "Limits in displacement and the regulator describe metric behavior. No input-size or sample-complexity target occurs (pp. 4–7)."
+      "reason": "Limits describe local differential quantities. The paper makes no new large-sample rate assertion in this calculation."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The displayed families are density matrices. No circuit implementation is asserted (pp. 4–7)."
+      "reason": "The mixtures and diagonal families are analytic models. No circuit realization theorem is stated."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The Cramér–Rao inequality and regularization do not count queries, samples, qubits or gates (pp. 2, 6–8)."
+      "reason": "No new claim about the cost in measurements or copies accompanies the regularization."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "6fbb4b58efa55337ae7a74ac532ac6f2e47cf967"
+    "library_commit": "2420db3d8975b576cf55da36d18c5e85441851a1",
+    "status": "reviewed"
   }
 }
