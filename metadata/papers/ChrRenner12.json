@@ -17,44 +17,45 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Lemma 1 & Theorem 1 (pp. 3, 6–7, 10, Eq. 4)",
-      "statement": "Symmetric-subspace dimension bound dim(n, d) = C(n+d-1, d-1) ≤ (n+1)^{d-1}, doubling domination (1 + dim(2n, D)) dim(n, D) ≤ dim(2n, D)², operator de Finetti domination ρ ≤ c τ on the symmetric subspace (Lemma 1), and measure-theoretic / matrix-operator reliable prediction failure bound ∑_b p_fail(b) ≤ ε (Theorem 1).",
       "aspects": [
         "math"
       ],
-      "kind": "theorem"
+      "locator": "Letter pp. 3–4, Supplement pp. 6–7, Lemma 1 and Theorem 1, Eq. (4)",
+      "statement": "The invariant average times the dimension dominates any symmetric density operator. Bounding each posterior failure integral by ε divided by the dimension for the joint sample gives unconditional failure probability at most ε."
     },
     {
       "id": "c002",
-      "locator": "Corollary 1 (pp. 4, 7–10, Eqs. 2–3, 5–6; repaired radius)",
-      "statement": "Enlarging a credible region Ω_μ with posterior tail ≤ ε / (2 dim(2n, d²)) by purified-distance radius δ satisfying the repaired condition δ² ≥ (4/n)(ln(2/ε) + 2 ln dim(2n, d²)) produces a uniform (and pointwise adversarial) (1 - ε)-confidence region using the exact Uhlmann fidelity bound F^{2k'} ≤ exp(-(δ²/4) k').",
       "aspects": [
         "math",
         "resource"
       ],
-      "kind": "corollary"
+      "locator": "Letter p. 4, Supplement pp. 7–10, Corollary 1, Eqs. (5)–(6)",
+      "statement": "With tail at most ε/(2 dim(2n,d²)), the authors assert coverage at least 1−ε at every true state after enlarging by purified distance δ, with δ²=(2/n)(ln(2/ε)+2 ln dim(2n,d²))."
     },
     {
       "id": "c003",
-      "locator": "Sec. 2 & Appendices A, C–D (pp. 4–5, 10–12, 20–22, Eqs. 7–9, Footnote 45, Cor. 5)",
-      "statement": "Independent-measurement MLE log-likelihood equivalence Eq. (7), Gibbs/KL nonnegativity Eq. (9), discrete Pinsker inequality (1/2)‖p - q‖₁² ≤ D(p ‖ q), POVM-induced 1-norm O(1/√n) error-bar scaling, asymptotic vanishing δ_n = O(√(d² ln n / n)) → 0, Footnote [45] Bloch covering 4/Δ², Appendix C/D Corollary 5 qubit Holevo Fourier convergence, and Appendix A complex polarization uniqueness.",
       "aspects": [
         "math",
-        "asymptotic",
-        "resource"
+        "asymptotic"
       ],
-      "kind": "proposition"
+      "locator": "Letter pp. 4–5, Supplement pp. 10–11, Eqs. (7)–(9), and pp. 20–23, Corollary 5 and applications",
+      "statement": "Independent frequencies determine likelihood maxima by relative entropy. The predicted widths in the measurement seminorm have order 1/√n at fixed likelihood level. For qubits the covariant distribution approaches a point and the balanced measurement estimate approaches the uniform equator, with the displayed harmonic coefficients."
     },
     {
       "id": "c004",
-      "locator": "Supplemental Sec. 1 & Appendices B–C (continuous U(d²) Schur integral & representation theory)",
-      "statement": "Continuous U(d²)-invariant integral over pure states constructing the de Finetti operator τ = ∫ |φ⟩⟨φ|^{⊗ n} dφ via Schur's lemma, continuous covariant Holevo POVM integral, and high-dimensional U(d) Peter–Weyl / Clebsch–Gordan expansion and numerical integration runtime.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ],
-      "kind": "theorem"
+      "locator": "Supplement pp. 12–13, Theorem 2 and proof",
+      "statement": "Each operator on Symⁿ(ℂᵈ) is determined by its diagonal matrix elements on x⊗ⁿ for unit x. The authors first recover the matrix elements between arbitrary tensor powers."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Supplement pp. 12–13, Theorem 3, Lemma 3, and Appendix B, Corollary 3",
+      "statement": "The operator is an integral of the projectors onto x⊗ⁿ weighted by a P-function. Its harmonic coefficients through degree n are unique and the higher modes have no effect."
     }
   ],
   "theorem_bindings": [
@@ -70,21 +71,21 @@
       "claims": [
         "c001"
       ],
-      "note": "Symmetry identity `dim(n, d) = (n + d - 1 choose d - 1)` for `d ≥ 1` (p. 3, p. 7)."
+      "note": "The two binomial forms agree in positive dimension."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_pos",
       "claims": [
         "c001"
       ],
-      "note": "Positivity of `symDim n d` for `d ≥ 1`."
+      "note": "The dimension divisor is positive."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_le_pow",
       "claims": [
         "c001"
       ],
-      "note": "**Lemma 1 (Combinatorial Bound, p. 6)**:\nFor every `n : ℕ` and `d ≥ 1`, `dim(n, d) = (n + d - 1 choose n) ≤ (n + 1)^(d - 1)`."
+      "note": "The dimension has the stated polynomial upper bound."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_double_dom",
@@ -112,104 +113,152 @@
       "claims": [
         "c001"
       ],
-      "note": "**Lemma 1 (Operator Domination, p. 6)**:\nLet `P_sym` be the orthogonal projector onto the symmetric subspace (`IsStarProjection P_sym`),\nlet `τ` be the de Finetti operator satisfying the Schur-lemma identity `c • τ = P_sym` (`c > 0`),\nand let `ρ` be any density matrix (`ρ.PosSemidef`, `ρ.trace = 1`) supported on `range P_sym`\n(`P_sym * ρ * P_sym = ρ`). Then `ρ ≤ P_sym = c • τ`, i.e., `(c • τ - ρ).PosSemidef`."
+      "note": "Assuming the Schur average identity, positivity, trace and symmetric support give the operator inequality."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_measure",
       "claims": [
         "c001"
       ],
-      "note": "**Theorem 1 (Measure-Theoretic Formulation, Letter p. 3 & Supplemental p. 7, Eq. 4)**:\nLet `(Ω, μ)` be a probability measure space (e.g., `P(H ⊗ K)` with Haar measure `dx` or `S(H)`\nwith Hilbert-Schmidt measure `dσ`), `{ℓ b}` a finite family of nonnegative outcome likelihoods\nwith `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior density `ν b x = (c b)⁻¹ * ℓ b x`.\nSuppose each outcome `b` satisfies:\n1. De Finetti domination `p_fail b ≤ D * ∫ x, ℓ b x * t_fail b x ∂μ` (`D > 0`);\n2. Criterion Eq. (4): for every `b` with `c b > 0`, `∫ x, ν b x * t_fail b x ∂μ ≤ ε / D`\n   (and for `c b = 0`, `∫ x, ℓ b x * t_fail b x ∂μ = 0`).\nThen the outcome-averaged failure probability satisfies **`∑ b, p_fail b ≤ ε`**."
+      "note": "The likelihood integral estimate uses the stated domination and posterior normalizations."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_matrix",
       "claims": [
         "c001"
       ],
-      "note": "**Theorem 1 (Matrix-Operator Version, p. 3 & p. 7)**:\nLet `{M b}` be positive semidefinite joint measurement-and-test operators on `I`\n(modeling `(B^n ⊗ 1_K^{⊗ n}) ⊗ T_{μ_{B^n}}^{fail}`), let `ρ` be the joint state dominated by\n`D • τ` (`(D • τ - ρ).PosSemidef`, `D > 0`), and let `q : Outcome → ℝ` (`q b ≥ 0`, `∑ q = 1`)\nbe the reference outcome distribution with `Re Tr[M b τ] ≤ q b * (ε / D)`. Then\n`∑ b, Re Tr[M b ρ] ≤ ε`."
+      "note": "Testing the positive operator bound gives the sum-of-failure estimate."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.fidelity_sq_pow_le_exp_quarter",
-      "claims": [
-        "c002"
-      ],
-      "note": "**Exact Repaired Fidelity-Power Exponential Bound**:\nIf root fidelity `F ∈ [0, 1]` has purified distance `P(F) = √(1 - F²) ≥ δ / 2` (`0 ≤ δ`),\nthen `F² ≤ 1 - δ² / 4 ≤ exp(-δ² / 4)` and for every `k' : ℕ`,\n`(F ^ 2) ^ k' ≤ exp(-(δ² / 4) * k')`."
+      "claims": [],
+      "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_repaired",
-      "claims": [
-        "c002"
-      ],
-      "note": "**Repaired Corollary 1 (Uniform Confidence Regions for Arbitrary Priors, Eqs. 2–3, 5–6,\nwith corrected radius `δ² ≥ (4 / n) (ln(2 / ε) + 2 ln dim(2n, d²))`)**:\nIn the exact measure-theoretic setup of pp. 7–10:\n- `(Ω, μ)` is a measure space (purified pure states `P(H ⊗ K)` with Haar measure);\n- `ℓ b x ≥ 0` are POVM likelihoods with `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior\n  `ν b x = (c b)⁻¹ * ℓ b x`;\n- `Q : Ω → ℝ` is any prior probability density (`Q ≥ 0`);\n- For each outcome `b`, `Ω_μ b ⊆ Ω_δ b` are measurable subsets and `t_fail b : Ω → ℝ` is the\n  `k' = n`-copy covariant failure test (`0 ≤ t_fail b x ≤ 1`) satisfying:\n  1. `∀ x ∉ Ω_δ b, 1 - ε'' ≤ t_fail b x` (where `ε'' = symDim n (d^2) * exp(-(δ²/4) * n)`);\n  2. `∀ x ∈ Ω_μ b, t_fail b x ≤ ε''`;\n  3. De Finetti domination on `2n` copies:\n     `∑ b, ∫ x, Q x * ℓ b x * t_fail b x ∂μ ≤ symDim (2 * n) (d^2) * ∑ b, ∫ x, ℓ b x * t_fail b x ∂μ`;\n  4. High-probability region criterion Eq. (5):\n     `∀ b, ∫ x in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤ c b * ((ε / 2) * (symDim (2 * n) (d^2) : ℝ)⁻¹)`;\n  5. Prior normalization under the POVM: `∑ b, ∫ x, Q x * ℓ b x ∂μ = 1`.\nThen:\n- `P_fail = ∑ b, ∫ x in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ ≤ ε'' + symDim (2 * n) (d^2) * ε'' + ε / 2`;\n- For `1 ≤ n`, `2 ≤ d`, `0 < ε`, and the repaired radius\n  `δ² ≥ (4 / n) * (Real.log (2 / ε) + 2 * Real.log (symDim (2 * n) (d^2)))`,\n  **`P_fail ≤ ε`**!"
+      "claims": [],
+      "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_pointwise",
-      "claims": [
-        "c002"
-      ],
-      "note": "**Repaired Corollary 1 (Pointwise / Adversarial Single-State Coverage, p. 4 & p. 10 line 741)**:\nSpecializing to a Dirac delta at ANY fixed (even adversarially chosen) state `x₀ ∈ Ω`,\nthe confidence region `Ω_δ b` contains `x₀` with probability at least `1 - ε`:\n`∑ b, (if x₀ ∈ Ω_δ b then ℓ b x₀ else 0) ≥ 1 - ε`."
+      "claims": [],
+      "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_measurement_mle_equiv_eq7",
       "claims": [
         "c003"
       ],
-      "note": "**Sec. 2, Eq. (7) Maximum-Likelihood Equivalence**:\nFor independent POVM measurements with outcome counts `f : Fin r → ℕ` (`∑ f = n > 0`) and\nrelative frequencies `fbar i = (f i : ℝ) / n`, comparing product likelihoods\n`∏ i, (p₁ i)^(f i)` is equivalent to comparing the normalized log-likelihood\n`∑ i, fbar i * Real.log (p i)`."
+      "note": "With positive probabilities the product ordering is exactly the empirical log-likelihood ordering."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv_nonneg_and_eq_zero_iff",
       "claims": [
         "c003"
       ],
-      "note": "**Gibbs' Inequality & Eq. (9) Unique Global Minimizer**:\nFor probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`0 ≤ klDiv p q`, and `klDiv p q = 0 ↔ p = q`. In particular, `f̄ = E(σ)` (Eq. 9) is the unique\nglobal minimizer of the decay exponent `- ∑ f̄_i ln(tr E_i σ)` (Eq. 8)."
+      "note": "Gibbs inequality for the discrete likelihood application."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete",
       "claims": [
         "c003"
       ],
-      "note": "**Sec. 2, p. 11 Discrete Pinsker Inequality**:\nFor any two probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`(1 / 2) * (∑ i, |p i - q i|) ^ 2 ≤ klDiv p q`."
+      "note": "The classical input bounds the measured one-norm divergence."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling",
       "claims": [
         "c003"
       ],
-      "note": "**Sec. 2, p. 11 Normalization Constant Sandwich & POVM-Induced Seminorm `O(1/√n)` Scaling**:\n1. If `L_max / poly_n ≤ c_n ≤ L_max` (`L_max > 0`, `poly_n ≥ 1`), then\n   `0 ≤ (Real.log L_max - Real.log c_n) / n ≤ Real.log poly_n / n`;\n2. If `klDiv fbar (E σ) ≤ C / n` (`C ≥ 0`, `n > 0`), then the POVM-induced `ℓ₁` distance\n   satisfies `∑ i, |fbar i - E σ i| ≤ √(2 * C) / √n` (i.e., `O(1 / √n)` error bars, pp. 4, 11)."
+      "note": "A divergence budget C/n gives the stated seminorm scale. Polynomial evidence bounds are hypotheses."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_radius_asymptotic_vanishes",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Asymptotic Confidence-Region Radius Bound & Convergence to Zero**:\nFor any fixed dimension `d ≥ 2` and failure tolerance `ε ∈ (0, 1]`, the repaired Corollary 1\nenlargement radius\n`δ(n) = √((4 / n) * (ln(2 / ε) + 2 ln dim(2n, d²)))`\nsatisfies the explicit `O(√(d² ln n / n))` upper bound and converges to `0` as `n → ∞`."
+      "claims": [],
+      "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`."
+      "claims": [],
+      "note": "The spherical area estimate is an auxiliary comparison, with no separate complexity guarantee.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5",
       "claims": [
         "c003"
       ],
-      "note": "**Appendix C/D Corollary 5 (p. 20 line 1534, p. 22 line 1713)**:\nFor qubit Holevo covariant estimation (`d = 2`) and any moment `ℓ ≤ n`, the exact Fourier\ncoefficient `c(n, ℓ) = n! (n + 1)! / ((n - ℓ)! (n + ℓ + 1)!)` satisfies\n`1 - ℓ (ℓ + 1) / (n + 2) ≤ c(n, ℓ) ≤ 1`."
+      "note": "The stated factorial ratio satisfies the upper and lower bounds for degrees through n."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.complex_polarization_uniqueness",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Appendix A, Theorem 2 (Finite-Dimensional Complex Polarization Uniqueness, p. 12)**:\nAny linear operator `B : Matrix I I ℂ` on a finite-dimensional complex Hilbert space whose\ndiagonal expectation `⟨x|B|x⟩` vanishes for all `x : I → ℂ` must be identically zero (`B = 0`),\nby the exact polarization identity\n`4 ⟨x|B|y⟩ = ⟨x+y|B|x+y⟩ - ⟨x-y|B|x-y⟩ - i⟨x+iy|B|x+iy⟩ + i⟨x-iy|B|x-iy⟩`."
+      "claims": [],
+      "note": "Theorem 2 only supplies power-vector data. This general polarization lemma takes the quadratic form on all vectors.",
+      "supplemental": "s007"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.erratum_e001_corollary1_exponent_and_radius",
       "claims": [],
       "note": "**Confirmed Erratum `e001` (Letter p. 4 Eq. 3; Supplemental p. 7 Eq. 5, p. 9 lines 628–633\nand 701, p. 10 lines 731–735)**:\nChristandl and Renner define `F(σ, σ') = ‖√σ √σ'‖₁` (root fidelity) and\n`P(σ, σ') = √(1 - F(σ, σ')²)` (purified distance). On p. 9 (lines 628–633 and 701), for states\nseparated by `P(tr_K φ, tr_K ψ) ≥ δ / 2`, they assert\n`max F(tr_K φ, tr_K ψ)^{k'} ≤ exp(-(δ² / 2) k')`, and deduce\n`δ² = (2 / n) (ln(2 / ε) + 2 ln dim(2n, d²))`.\nIn fact, when `P = δ / 2` (so `F = √(1 - δ² / 4)` and `F² = 1 - δ² / 4`), for EVERY `0 < δ ≤ √2`\nand EVERY `k' ≥ 1`:\n1. `exp(-(δ² / 2) * k') < (F ^ 2) ^ k'` (strictly refuting the bound even with the true overlap\n   `tr[φ^{⊗ k'} ψ^{⊗ k'}] = F^{2 k'}`), AND\n2. `(F ^ 2) ^ k' < F ^ k'` (so the printed `F^{k'} ≤ exp(-(δ² / 2) * k')` fails by an even wider\n   margin).\nIn particular, at `δ = 1, k' = 1`, `exp(-1/2) < 3/4 < √(3/4)`.",
       "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.corollary1_printed_radius",
+      "claims": [
+        "c002"
+      ],
+      "note": "Pointwise coverage at the original factor two, using the Schur identity, product reference trace formula and the squared purification-overlap bound as inputs."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.holevo_fixed_degree",
+      "claims": [
+        "c003"
+      ],
+      "note": "The factorial coefficients of p. 22 converge to one at each fixed degree."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_fixed_degree",
+      "claims": [
+        "c003"
+      ],
+      "note": "The product on p. 23 tends to one. The actual normalized second moment tends to −1/2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.q_representation_unique",
+      "claims": [
+        "c004"
+      ],
+      "note": "Equality on the unit sphere implies equality of the endomorphisms on the span of pure powers for any n and positive finite dimension."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_exists",
+      "claims": [
+        "c005"
+      ],
+      "note": "Every operator is an integral of power projectors with a weight of Q form, on the unit sphere with any finite full-support measure."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_kernel",
+      "claims": [
+        "c005"
+      ],
+      "note": "The integral is unchanged exactly for weight differences orthogonal to every Q-function. The identification with harmonic degrees ≤ n remains."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_product_disagreement",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_zonal_two",
+      "claims": [],
+      "supplemental": "s009",
+      "note": "Corrected moment supporting e002, derived by integrating the derivative of z(1−z²)^(m+1)."
     }
   ],
   "supplemental_results": [
@@ -223,6 +272,94 @@
         "locator": "Fixed PDF p. 4 Eq. (3), p. 7 Eq. (5), p. 9 lines 628–633 & 701, p. 10 lines 731–735",
         "note": "Confirmed erratum witness e001; excluded from coverage grades (repaired with factor 4/n in confidence_region_corollary1_repaired)."
       }
+    },
+    {
+      "id": "s002",
+      "statement": "The squared fidelity to the k-th power is at most exp(−kδ²/4) under the half-radius distance separation.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement pp. 9–10, proof of Corollary 1",
+        "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "The half-radius construction yields coverage under its corrected test bound and the larger radius with factor four.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement pp. 9–10, proof of Corollary 1",
+        "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Pointwise coverage for the enlarged radius follows from the corrected half-radius test assumptions.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement pp. 9–10, proof of Corollary 1",
+        "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "The squared radius with factor four tends to zero at fixed dimension and confidence.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement pp. 9–10, proof of Corollary 1",
+        "note": "An alternative with the larger radius for the half-radius test argument. The printed radius is treated by a different proof."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "The area of a cap of angular radius Δ is at most πΔ².",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Letter, endnote [45]",
+        "note": "The spherical area estimate is an auxiliary comparison, with no separate complexity guarantee."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "All diagonal values of a complex sesquilinear form determine the form.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement, p. 12",
+        "note": "Theorem 2 only supplies power-vector data. This general polarization lemma takes the quadratic form on all vectors."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "At n=4 and degree two the product gives −3/7. The normalized zonal moment for two of each outcome is −2/7. The fixed-degree limit is unaffected in this example.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement p. 23, Basis Measurements, displayed product for even degree and n/2",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s009",
+      "statement": "For m outcomes of each kind the normalized second zonal moment is −m/(2m+3).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Supplement p. 23, Basis Measurements",
+        "note": "Corrected moment supporting e002, derived by integrating the derivative of z(1−z²)^(m+1)."
+      }
     }
   ],
   "errata": [
@@ -232,7 +369,7 @@
         "c002"
       ],
       "classification": "counterexample",
-      "summary": "On p. 9 (lines 628–633 & 701), p. 4 Eq. (3), p. 7 Eq. (5), and p. 10 (lines 731–735), for purified distance P = √(1 - F²) ≥ δ/2, the paper writes F^{k'} ≤ exp(-(δ²/2) k') and deduces enlargement radius δ² = (2/n)(ln(2/ε) + 2 ln dim(2n, d²)). In fact F² = 1 - δ²/4, and exp(-(δ²/2) k') < (F²)^{k'} < F^{k'} strictly for EVERY 0 < δ ≤ √2 and k' ≥ 1 (at δ=1, k'=1: e^{-1/2} < 3/4 < √(3/4)). Repairing the exponent to F^{2k'} ≤ exp(-(δ²/4) k') restores Corollary 1 with δ² ≥ (4/n)(ln(2/ε) + 2 ln dim(2n, d²)).",
+      "summary": "The half-radius exponential bound in the proof of Corollary 1 fails. At distance δ/2 the squared fidelity is 1−δ²/4. For δ=1 and one test copy the claimed upper bound exp(−1/2) is smaller than 3/4. This invalidates the displayed proof step. It does not refute coverage at the stated radius.",
       "source": {
         "locator": "Fixed PDF p. 4 Eq. (3), p. 7 Eq. (5), pp. 9–10",
         "evidence_urls": [
@@ -241,7 +378,7 @@
       },
       "assessment": {
         "status": "confirmed",
-        "basis": "Refuted for all 0 < δ ≤ √2, k' ≥ 1 in erratum_e001_corollary1_exponent_and_radius; repaired in fidelity_sq_pow_le_exp_quarter and confidence_region_corollary1_repaired."
+        "basis": "The existing inequality counterexample concerns the cap estimate only. A pointwise test against the true purification uses the full separation δ in the excluded case. The operator and integral argument then works at the radius of Eq. (3) under the Schur, product Born and purification identities."
       },
       "repair": {
         "status": "unrepaired"
@@ -252,6 +389,34 @@
           "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean"
         }
       ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "At n=4 and degree two the product gives −3/7. The normalized zonal moment for two of each outcome is −2/7. The fixed-degree limit is unaffected in this example.",
+      "source": {
+        "locator": "Supplement p. 23, Basis Measurements, displayed product for even degree and n/2",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1108.5329v2#page=23",
+          "https://arxiv.org/pdf/1108.5329v2#page=20"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In the coordinate z=cos θ the likelihood is proportional to (1−z²)². Integrating against (3z²−1)/2 and dividing by its normalizer gives −2/7. The product on p. 23 instead multiplies −1/2 by (1−1/7)(1−0/8). The preceding factorial expression on p. 20 is consistent with the integral."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_product_disagreement",
+          "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/BalancedQubit.lean"
+        }
+      ]
     }
   ],
   "relations": [],
@@ -260,233 +425,123 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Operator de Finetti Lemma 1, Theorem 1 reliable predictions, repaired Corollary 1 uniform/pointwise confidence regions, independent-measurement MLE / KL / Pinsker analysis, Cor. 5 Fourier bounds, and continuous U(d²) Schur/Peter–Weyl constructions.",
-      "boundary": "Proves 21 claim-bound theorems closing symmetric-subspace bounds, operator Lemma 1, measure & matrix Theorem 1, repaired Corollary 1 (uniform & pointwise), Eq. (7) MLE, Gibbs/KL Eq. (9), discrete Pinsker inequality, POVM seminorm scaling, Bloch covering, Cor. 5 Fourier bounds, and App. A polarization, plus confirmed erratum witness e001. Continuous U(d²) Schur integral, continuous covariant Holevo POVM integral, and App. B–C representation theory remain open.",
+      "target": "Prediction and confidence guarantees, independent likelihoods, coherent-power operator representations and the qubit coefficient calculations.",
+      "boundary": "The printed confidence radius is recovered via a pointwise test under explicit operator-average and purification inputs. Q uniqueness holds for arbitrary operators and tensor powers. A continuous P-representative and the kernel test are proved. Identifying the Q span with the degree cutoff and deriving all qubit harmonic formulas remain. The printed balanced coefficient fails already at four copies.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45",
-          "coverage": "full",
-          "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.complex_polarization_uniqueness",
-          "coverage": "full",
-          "note": "**Appendix A, Theorem 2 (Finite-Dimensional Complex Polarization Uniqueness, p. 12)**:\nAny linear operator `B : Matrix I I ℂ` on a finite-dimensional complex Hilbert space whose\ndiagonal expectation `⟨x|B|x⟩` vanishes for all `x : I → ℂ` must be identically zero (`B = 0`),\nby the exact polarization identity\n`4 ⟨x|B|y⟩ = ⟨x+y|B|x+y⟩ - ⟨x-y|B|x-y⟩ - i⟨x+iy|B|x+iy⟩ + i⟨x-iy|B|x-iy⟩`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_radius_asymptotic_vanishes",
-          "coverage": "full",
-          "note": "**Asymptotic Confidence-Region Radius Bound & Convergence to Zero**:\nFor any fixed dimension `d ≥ 2` and failure tolerance `ε ∈ (0, 1]`, the repaired Corollary 1\nenlargement radius\n`δ(n) = √((4 / n) * (ln(2 / ε) + 2 ln dim(2n, d²)))`\nsatisfies the explicit `O(√(d² ln n / n))` upper bound and converges to `0` as `n → ∞`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_pointwise",
-          "coverage": "full",
-          "note": "**Repaired Corollary 1 (Pointwise / Adversarial Single-State Coverage, p. 4 & p. 10 line 741)**:\nSpecializing to a Dirac delta at ANY fixed (even adversarially chosen) state `x₀ ∈ Ω`,\nthe confidence region `Ω_δ b` contains `x₀` with probability at least `1 - ε`:\n`∑ b, (if x₀ ∈ Ω_δ b then ℓ b x₀ else 0) ≥ 1 - ε`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_repaired",
-          "coverage": "full",
-          "note": "**Repaired Corollary 1 (Uniform Confidence Regions for Arbitrary Priors, Eqs. 2–3, 5–6,\nwith corrected radius `δ² ≥ (4 / n) (ln(2 / ε) + 2 ln dim(2n, d²))`)**:\nIn the exact measure-theoretic setup of pp. 7–10:\n- `(Ω, μ)` is a measure space (purified pure states `P(H ⊗ K)` with Haar measure);\n- `ℓ b x ≥ 0` are POVM likelihoods with `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior\n  `ν b x = (c b)⁻¹ * ℓ b x`;\n- `Q : Ω → ℝ` is any prior probability density (`Q ≥ 0`);\n- For each outcome `b`, `Ω_μ b ⊆ Ω_δ b` are measurable subsets and `t_fail b : Ω → ℝ` is the\n  `k' = n`-copy covariant failure test (`0 ≤ t_fail b x ≤ 1`) satisfying:\n  1. `∀ x ∉ Ω_δ b, 1 - ε'' ≤ t_fail b x` (where `ε'' = symDim n (d^2) * exp(-(δ²/4) * n)`);\n  2. `∀ x ∈ Ω_μ b, t_fail b x ≤ ε''`;\n  3. De Finetti domination on `2n` copies:\n     `∑ b, ∫ x, Q x * ℓ b x * t_fail b x ∂μ ≤ symDim (2 * n) (d^2) * ∑ b, ∫ x, ℓ b x * t_fail b x ∂μ`;\n  4. High-probability region criterion Eq. (5):\n     `∀ b, ∫ x in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤ c b * ((ε / 2) * (symDim (2 * n) (d^2) : ℝ)⁻¹)`;\n  5. Prior normalization under the POVM: `∑ b, ∫ x, Q x * ℓ b x ∂μ = 1`.\nThen:\n- `P_fail = ∑ b, ∫ x in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ ≤ ε'' + symDim (2 * n) (d^2) * ε'' + ε / 2`;\n- For `1 ≤ n`, `2 ≤ d`, `0 < ε`, and the repaired radius\n  `δ² ≥ (4 / n) * (Real.log (2 / ε) + 2 * Real.log (symDim (2 * n) (d^2)))`,\n  **`P_fail ≤ ε`**!"
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.failure_average_le",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.corollary1_printed_radius",
           "coverage": "partial_support",
-          "note": "The final outcome-average step of Theorem 1 in arXiv:1108.5329v2. A reference law normalized to one, a supplied domination inequality, and the reference conditional test bounds yield the total failure bound."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.fidelity_sq_pow_le_exp_quarter",
-          "coverage": "full",
-          "note": "**Exact Repaired Fidelity-Power Exponential Bound**:\nIf root fidelity `F ∈ [0, 1]` has purified distance `P(F) = √(1 - F²) ≥ δ / 2` (`0 ≤ δ`),\nthen `F² ≤ 1 - δ² / 4 ≤ exp(-δ² / 4)` and for every `k' : ℕ`,\n`(F ^ 2) ^ k' ≤ exp(-(δ² / 4) * k')`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling",
-          "coverage": "full",
-          "note": "**Sec. 2, p. 11 Normalization Constant Sandwich & POVM-Induced Seminorm `O(1/√n)` Scaling**:\n1. If `L_max / poly_n ≤ c_n ≤ L_max` (`L_max > 0`, `poly_n ≥ 1`), then\n   `0 ≤ (Real.log L_max - Real.log c_n) / n ≤ Real.log poly_n / n`;\n2. If `klDiv fbar (E σ) ≤ C / n` (`C ≥ 0`, `n > 0`), then the POVM-induced `ℓ₁` distance\n   satisfies `∑ i, |fbar i - E σ i| ≤ √(2 * C) / √n` (i.e., `O(1 / √n)` error bars, pp. 4, 11)."
+          "note": "Pointwise coverage at the original factor two, using the Schur identity, product reference trace formula and the squared purification-overlap bound as inputs."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_measurement_mle_equiv_eq7",
-          "coverage": "full",
-          "note": "**Sec. 2, Eq. (7) Maximum-Likelihood Equivalence**:\nFor independent POVM measurements with outcome counts `f : Fin r → ℕ` (`∑ f = n > 0`) and\nrelative frequencies `fbar i = (f i : ℝ) / n`, comparing product likelihoods\n`∏ i, (p₁ i)^(f i)` is equivalent to comparing the normalized log-likelihood\n`∑ i, fbar i * Real.log (p i)`."
+          "coverage": "partial_support",
+          "note": "With positive probabilities the product ordering is exactly the empirical log-likelihood ordering."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv_nonneg_and_eq_zero_iff",
-          "coverage": "full",
-          "note": "**Gibbs' Inequality & Eq. (9) Unique Global Minimizer**:\nFor probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`0 ≤ klDiv p q`, and `klDiv p q = 0 ↔ p = q`. In particular, `f̄ = E(σ)` (Eq. 9) is the unique\nglobal minimizer of the decay exponent `- ∑ f̄_i ln(tr E_i σ)` (Eq. 8)."
+          "coverage": "partial_support",
+          "note": "Gibbs inequality for the discrete likelihood application."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.operator_deFinetti_domination_lemma1",
-          "coverage": "full",
-          "note": "**Lemma 1 (Operator Domination, p. 6)**:\nLet `P_sym` be the orthogonal projector onto the symmetric subspace (`IsStarProjection P_sym`),\nlet `τ` be the de Finetti operator satisfying the Schur-lemma identity `c • τ = P_sym` (`c > 0`),\nand let `ρ` be any density matrix (`ρ.PosSemidef`, `ρ.trace = 1`) supported on `range P_sym`\n(`P_sym * ρ * P_sym = ρ`). Then `ρ ≤ P_sym = c • τ`, i.e., `(c • τ - ρ).PosSemidef`."
+          "coverage": "partial_support",
+          "note": "Assuming the Schur average identity, positivity, trace and symmetric support give the operator inequality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_exists",
+          "coverage": "partial_support",
+          "note": "Every operator is an integral of power projectors with a weight of Q form, on the unit sphere with any finite full-support measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_kernel",
+          "coverage": "partial_support",
+          "note": "The integral is unchanged exactly for weight differences orthogonal to every Q-function. The identification with harmonic degrees ≤ n remains."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete",
+          "coverage": "partial_support",
+          "note": "The classical input bounds the measured one-norm divergence."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.q_representation_unique",
           "coverage": "full",
-          "note": "**Sec. 2, p. 11 Discrete Pinsker Inequality**:\nFor any two probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`(1 / 2) * (∑ i, |p i - q i|) ^ 2 ≤ klDiv p q`."
+          "note": "Equality on the unit sphere implies equality of the endomorphisms on the span of pure powers for any n and positive finite dimension."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5",
-          "coverage": "full",
-          "note": "**Appendix C/D Corollary 5 (p. 20 line 1534, p. 22 line 1713)**:\nFor qubit Holevo covariant estimation (`d = 2`) and any moment `ℓ ≤ n`, the exact Fourier\ncoefficient `c(n, ℓ) = n! (n + 1)! / ((n - ℓ)! (n + ℓ + 1)!)` satisfies\n`1 - ℓ (ℓ + 1) / (n + 2) ≤ c(n, ℓ) ≤ 1`."
+          "coverage": "partial_support",
+          "note": "The stated factorial ratio satisfies the upper and lower bounds for degrees through n."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_matrix",
-          "coverage": "full",
-          "note": "**Theorem 1 (Matrix-Operator Version, p. 3 & p. 7)**:\nLet `{M b}` be positive semidefinite joint measurement-and-test operators on `I`\n(modeling `(B^n ⊗ 1_K^{⊗ n}) ⊗ T_{μ_{B^n}}^{fail}`), let `ρ` be the joint state dominated by\n`D • τ` (`(D • τ - ρ).PosSemidef`, `D > 0`), and let `q : Outcome → ℝ` (`q b ≥ 0`, `∑ q = 1`)\nbe the reference outcome distribution with `Re Tr[M b τ] ≤ q b * (ε / D)`. Then\n`∑ b, Re Tr[M b ρ] ≤ ε`."
+          "coverage": "partial_support",
+          "note": "Testing the positive operator bound gives the sum-of-failure estimate."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_measure",
-          "coverage": "full",
-          "note": "**Theorem 1 (Measure-Theoretic Formulation, Letter p. 3 & Supplemental p. 7, Eq. 4)**:\nLet `(Ω, μ)` be a probability measure space (e.g., `P(H ⊗ K)` with Haar measure `dx` or `S(H)`\nwith Hilbert-Schmidt measure `dσ`), `{ℓ b}` a finite family of nonnegative outcome likelihoods\nwith `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior density `ν b x = (c b)⁻¹ * ℓ b x`.\nSuppose each outcome `b` satisfies:\n1. De Finetti domination `p_fail b ≤ D * ∫ x, ℓ b x * t_fail b x ∂μ` (`D > 0`);\n2. Criterion Eq. (4): for every `b` with `c b > 0`, `∫ x, ν b x * t_fail b x ∂μ ≤ ε / D`\n   (and for `c b = 0`, `∫ x, ℓ b x * t_fail b x ∂μ = 0`).\nThen the outcome-averaged failure probability satisfies **`∑ b, p_fail b ≤ ε`**."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_double_dom",
           "coverage": "partial_support",
-          "note": "**p. 10 Line 731 Combinatorial Domination**:\nFor every `n ≥ 1` and `D ≥ 2` (in particular `D = d² ≥ 4` for `d ≥ 2`),\n`symDim n D + 1 ≤ symDim (2 * n) D` and hence\n`(1 + symDim (2 * n) D) * symDim n D ≤ (symDim (2 * n) D) ^ 2`."
+          "note": "The likelihood integral estimate uses the stated domination and posterior normalizations."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_eq_choose_sub",
           "coverage": "partial_support",
-          "note": "Symmetry identity `dim(n, d) = (n + d - 1 choose d - 1)` for `d ≥ 1` (p. 3, p. 7)."
+          "note": "The two binomial forms agree in positive dimension."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_le_pow",
-          "coverage": "full",
-          "note": "**Lemma 1 (Combinatorial Bound, p. 6)**:\nFor every `n : ℕ` and `d ≥ 1`, `dim(n, d) = (n + d - 1 choose n) ≤ (n + 1)^(d - 1)`."
+          "coverage": "partial_support",
+          "note": "The dimension has the stated polynomial upper bound."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_pos",
           "coverage": "partial_support",
-          "note": "Positivity of `symDim n d` for `d ≥ 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.trace_mul_posSemidef_re_nonneg",
-          "coverage": "partial_support",
-          "note": "Helper: for positive semidefinite complex matrices `A` and `B`, `0 ≤ Re(Tr(A B))`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.trace_mul_re_le_of_posSemidef",
-          "coverage": "partial_support",
-          "note": "Monotonicity of `Re(Tr(M ·))` under the Loewner order for PSD `M`."
+          "note": "The dimension divisor is positive."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Asymptotic vanishing of the confidence-region enlargement δ_n = O(√(d² ln n / n)) → 0, O(1/√n) independent-measurement error-bar decay, and Cor. 5 Fourier convergence.",
-      "boundary": "Proves exact asymptotic vanishing δ_n → 0, O(1/√n) POVM-seminorm scaling via Pinsker's inequality, and Cor. 5 Fourier bounds; continuous-integral asymptotic Gaussianity of the Holevo posterior in App. B–C remains open.",
+      "target": "Independent-data error widths and fixed-degree limits in the qubit examples of Appendix D.",
+      "boundary": "The likelihood bound gives the seminorm width under a 1/n divergence budget. The factorial coefficients, the printed fixed product and the independently integrated second moment have their asserted limits. Full weak convergence of the distributions remains.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45",
-          "coverage": "full",
-          "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_fixed_degree",
+          "coverage": "partial_support",
+          "note": "The product on p. 23 tends to one. The actual normalized second moment tends to −1/2."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.complex_polarization_uniqueness",
-          "coverage": "full",
-          "note": "**Appendix A, Theorem 2 (Finite-Dimensional Complex Polarization Uniqueness, p. 12)**:\nAny linear operator `B : Matrix I I ℂ` on a finite-dimensional complex Hilbert space whose\ndiagonal expectation `⟨x|B|x⟩` vanishes for all `x : I → ℂ` must be identically zero (`B = 0`),\nby the exact polarization identity\n`4 ⟨x|B|y⟩ = ⟨x+y|B|x+y⟩ - ⟨x-y|B|x-y⟩ - i⟨x+iy|B|x+iy⟩ + i⟨x-iy|B|x-iy⟩`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_radius_asymptotic_vanishes",
-          "coverage": "full",
-          "note": "**Asymptotic Confidence-Region Radius Bound & Convergence to Zero**:\nFor any fixed dimension `d ≥ 2` and failure tolerance `ε ∈ (0, 1]`, the repaired Corollary 1\nenlargement radius\n`δ(n) = √((4 / n) * (ln(2 / ε) + 2 ln dim(2n, d²)))`\nsatisfies the explicit `O(√(d² ln n / n))` upper bound and converges to `0` as `n → ∞`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.holevo_fixed_degree",
+          "coverage": "partial_support",
+          "note": "The factorial coefficients of p. 22 converge to one at each fixed degree."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling",
-          "coverage": "full",
-          "note": "**Sec. 2, p. 11 Normalization Constant Sandwich & POVM-Induced Seminorm `O(1/√n)` Scaling**:\n1. If `L_max / poly_n ≤ c_n ≤ L_max` (`L_max > 0`, `poly_n ≥ 1`), then\n   `0 ≤ (Real.log L_max - Real.log c_n) / n ≤ Real.log poly_n / n`;\n2. If `klDiv fbar (E σ) ≤ C / n` (`C ≥ 0`, `n > 0`), then the POVM-induced `ℓ₁` distance\n   satisfies `∑ i, |fbar i - E σ i| ≤ √(2 * C) / √n` (i.e., `O(1 / √n)` error bars, pp. 4, 11)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_measurement_mle_equiv_eq7",
-          "coverage": "full",
-          "note": "**Sec. 2, Eq. (7) Maximum-Likelihood Equivalence**:\nFor independent POVM measurements with outcome counts `f : Fin r → ℕ` (`∑ f = n > 0`) and\nrelative frequencies `fbar i = (f i : ℝ) / n`, comparing product likelihoods\n`∏ i, (p₁ i)^(f i)` is equivalent to comparing the normalized log-likelihood\n`∑ i, fbar i * Real.log (p i)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv_nonneg_and_eq_zero_iff",
-          "coverage": "full",
-          "note": "**Gibbs' Inequality & Eq. (9) Unique Global Minimizer**:\nFor probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`0 ≤ klDiv p q`, and `klDiv p q = 0 ↔ p = q`. In particular, `f̄ = E(σ)` (Eq. 9) is the unique\nglobal minimizer of the decay exponent `- ∑ f̄_i ln(tr E_i σ)` (Eq. 8)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete",
-          "coverage": "full",
-          "note": "**Sec. 2, p. 11 Discrete Pinsker Inequality**:\nFor any two probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`(1 / 2) * (∑ i, |p i - q i|) ^ 2 ≤ klDiv p q`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5",
-          "coverage": "full",
-          "note": "**Appendix C/D Corollary 5 (p. 20 line 1534, p. 22 line 1713)**:\nFor qubit Holevo covariant estimation (`d = 2`) and any moment `ℓ ≤ n`, the exact Fourier\ncoefficient `c(n, ℓ) = n! (n + 1)! / ((n - ℓ)! (n + ℓ + 1)!)` satisfies\n`1 - ℓ (ℓ + 1) / (n + 2) ≤ c(n, ℓ) ≤ 1`."
+          "coverage": "partial_support",
+          "note": "A divergence budget C/n gives the stated seminorm scale. Polynomial evidence bounds are hypotheses."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper analyzes statistical confidence regions for arbitrary quantum measurements without gate-level circuit decompositions."
+      "reason": "The POVM and auxiliary tests are mathematical effects. No implementation cost or gate count is claimed."
     },
     "resource": {
       "rank": "B",
-      "target": "Explicit sample/dimension dependence of the confidence enlargement δ² ≥ (4/n)(ln(2/ε) + 2(d²-1) ln(2n+1)), O(1/√n) independent-measurement scaling, Bloch-sphere covering cost 4/Δ², and classical integration cost.",
-      "boundary": "Proves explicit finite-n sample-dimension radius dependence (repaired Corollary 1), O(1/√n) scaling, and Footnote [45] Bloch covering bound 4/Δ²; classical numerical integration / Monte-Carlo computational cost for high-dimensional state spaces remains open.",
+      "target": "Coverage at the explicit n, dimension and confidence dependence of Corollary 1.",
+      "boundary": "The original radius with factor two suffices in the pointwise operator model under the stated average and overlap identities. No computation-cost or covering-number target is inferred from the illustration.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45",
-          "coverage": "full",
-          "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.complex_polarization_uniqueness",
-          "coverage": "full",
-          "note": "**Appendix A, Theorem 2 (Finite-Dimensional Complex Polarization Uniqueness, p. 12)**:\nAny linear operator `B : Matrix I I ℂ` on a finite-dimensional complex Hilbert space whose\ndiagonal expectation `⟨x|B|x⟩` vanishes for all `x : I → ℂ` must be identically zero (`B = 0`),\nby the exact polarization identity\n`4 ⟨x|B|y⟩ = ⟨x+y|B|x+y⟩ - ⟨x-y|B|x-y⟩ - i⟨x+iy|B|x+iy⟩ + i⟨x-iy|B|x-iy⟩`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_radius_asymptotic_vanishes",
-          "coverage": "full",
-          "note": "**Asymptotic Confidence-Region Radius Bound & Convergence to Zero**:\nFor any fixed dimension `d ≥ 2` and failure tolerance `ε ∈ (0, 1]`, the repaired Corollary 1\nenlargement radius\n`δ(n) = √((4 / n) * (ln(2 / ε) + 2 ln dim(2n, d²)))`\nsatisfies the explicit `O(√(d² ln n / n))` upper bound and converges to `0` as `n → ∞`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_pointwise",
-          "coverage": "full",
-          "note": "**Repaired Corollary 1 (Pointwise / Adversarial Single-State Coverage, p. 4 & p. 10 line 741)**:\nSpecializing to a Dirac delta at ANY fixed (even adversarially chosen) state `x₀ ∈ Ω`,\nthe confidence region `Ω_δ b` contains `x₀` with probability at least `1 - ε`:\n`∑ b, (if x₀ ∈ Ω_δ b then ℓ b x₀ else 0) ≥ 1 - ε`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_repaired",
-          "coverage": "full",
-          "note": "**Repaired Corollary 1 (Uniform Confidence Regions for Arbitrary Priors, Eqs. 2–3, 5–6,\nwith corrected radius `δ² ≥ (4 / n) (ln(2 / ε) + 2 ln dim(2n, d²))`)**:\nIn the exact measure-theoretic setup of pp. 7–10:\n- `(Ω, μ)` is a measure space (purified pure states `P(H ⊗ K)` with Haar measure);\n- `ℓ b x ≥ 0` are POVM likelihoods with `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior\n  `ν b x = (c b)⁻¹ * ℓ b x`;\n- `Q : Ω → ℝ` is any prior probability density (`Q ≥ 0`);\n- For each outcome `b`, `Ω_μ b ⊆ Ω_δ b` are measurable subsets and `t_fail b : Ω → ℝ` is the\n  `k' = n`-copy covariant failure test (`0 ≤ t_fail b x ≤ 1`) satisfying:\n  1. `∀ x ∉ Ω_δ b, 1 - ε'' ≤ t_fail b x` (where `ε'' = symDim n (d^2) * exp(-(δ²/4) * n)`);\n  2. `∀ x ∈ Ω_μ b, t_fail b x ≤ ε''`;\n  3. De Finetti domination on `2n` copies:\n     `∑ b, ∫ x, Q x * ℓ b x * t_fail b x ∂μ ≤ symDim (2 * n) (d^2) * ∑ b, ∫ x, ℓ b x * t_fail b x ∂μ`;\n  4. High-probability region criterion Eq. (5):\n     `∀ b, ∫ x in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤ c b * ((ε / 2) * (symDim (2 * n) (d^2) : ℝ)⁻¹)`;\n  5. Prior normalization under the POVM: `∑ b, ∫ x, Q x * ℓ b x ∂μ = 1`.\nThen:\n- `P_fail = ∑ b, ∫ x in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ ≤ ε'' + symDim (2 * n) (d^2) * ε'' + ε / 2`;\n- For `1 ≤ n`, `2 ≤ d`, `0 < ε`, and the repaired radius\n  `δ² ≥ (4 / n) * (Real.log (2 / ε) + 2 * Real.log (symDim (2 * n) (d^2)))`,\n  **`P_fail ≤ ε`**!"
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.fidelity_sq_pow_le_exp_quarter",
-          "coverage": "full",
-          "note": "**Exact Repaired Fidelity-Power Exponential Bound**:\nIf root fidelity `F ∈ [0, 1]` has purified distance `P(F) = √(1 - F²) ≥ δ / 2` (`0 ≤ δ`),\nthen `F² ≤ 1 - δ² / 4 ≤ exp(-δ² / 4)` and for every `k' : ℕ`,\n`(F ^ 2) ^ k' ≤ exp(-(δ² / 4) * k')`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling",
-          "coverage": "full",
-          "note": "**Sec. 2, p. 11 Normalization Constant Sandwich & POVM-Induced Seminorm `O(1/√n)` Scaling**:\n1. If `L_max / poly_n ≤ c_n ≤ L_max` (`L_max > 0`, `poly_n ≥ 1`), then\n   `0 ≤ (Real.log L_max - Real.log c_n) / n ≤ Real.log poly_n / n`;\n2. If `klDiv fbar (E σ) ≤ C / n` (`C ≥ 0`, `n > 0`), then the POVM-induced `ℓ₁` distance\n   satisfies `∑ i, |fbar i - E σ i| ≤ √(2 * C) / √n` (i.e., `O(1 / √n)` error bars, pp. 4, 11)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_measurement_mle_equiv_eq7",
-          "coverage": "full",
-          "note": "**Sec. 2, Eq. (7) Maximum-Likelihood Equivalence**:\nFor independent POVM measurements with outcome counts `f : Fin r → ℕ` (`∑ f = n > 0`) and\nrelative frequencies `fbar i = (f i : ℝ) / n`, comparing product likelihoods\n`∏ i, (p₁ i)^(f i)` is equivalent to comparing the normalized log-likelihood\n`∑ i, fbar i * Real.log (p i)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv_nonneg_and_eq_zero_iff",
-          "coverage": "full",
-          "note": "**Gibbs' Inequality & Eq. (9) Unique Global Minimizer**:\nFor probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`0 ≤ klDiv p q`, and `klDiv p q = 0 ↔ p = q`. In particular, `f̄ = E(σ)` (Eq. 9) is the unique\nglobal minimizer of the decay exponent `- ∑ f̄_i ln(tr E_i σ)` (Eq. 8)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete",
-          "coverage": "full",
-          "note": "**Sec. 2, p. 11 Discrete Pinsker Inequality**:\nFor any two probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`(1 / 2) * (∑ i, |p i - q i|) ^ 2 ≤ klDiv p q`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5",
-          "coverage": "full",
-          "note": "**Appendix C/D Corollary 5 (p. 20 line 1534, p. 22 line 1713)**:\nFor qubit Holevo covariant estimation (`d = 2`) and any moment `ℓ ≤ n`, the exact Fourier\ncoefficient `c(n, ℓ) = n! (n + 1)! / ((n - ℓ)! (n + ℓ + 1)!)` satisfies\n`1 - ℓ (ℓ + 1) / (n + 2) ≤ c(n, ℓ) ≤ 1`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.corollary1_printed_radius",
+          "coverage": "partial_support",
+          "note": "Pointwise coverage at the original factor two, using the Schur identity, product reference trace formula and the squared purification-overlap bound as inputs."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
-    "note": "Proves 21 claim-bound theorems covering Lemma 1, Theorem 1 (measure & matrix), repaired Corollary 1 (factor 4/n), MLE/KL/Pinsker, O(1/√n) scaling, asymptotic δ_n → 0, Bloch covering, Cor. 5, and App. A polarization, plus major confirmed erratum e001 (pp. 4, 7, 9–10); continuous U(d²) Schur integral & App. B–C representation theory remain open."
-  }
+    "library_commit": "2eabb6fa9fc805dd63a4e2d4f1f098083e11b51b"
+  },
+  "summary": "Posterior bounds yield prediction and pointwise coverage under the stated operator inputs. Power expectations determine symmetric-space operators and yield an integral representation. A half-radius proof step and a finite balanced-qubit coefficient need correction."
 }

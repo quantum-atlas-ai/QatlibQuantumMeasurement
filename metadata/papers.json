@@ -823,15 +823,19 @@
       "Renato Renner"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 5,
     "doi": "10.1103/PhysRevLett.109.120403",
     "file": "metadata/papers/ChrRenner12.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit",
       "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
-      "QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage"
+      "QatlibQuantumMeasurement.Papers.ChrRenner12.PRepresentation",
+      "QatlibQuantumMeasurement.Papers.ChrRenner12.PointwiseRadius",
+      "QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage",
+      "QatlibQuantumMeasurement.Papers.ChrRenner12.QRepresentation"
     ],
-    "supplemental_results": 1,
-    "theorems": 22,
+    "supplemental_results": 9,
+    "theorems": 30,
     "title": "Reliable Quantum State Tomography",
     "year": "2012"
   },
@@ -2675,10 +2679,13 @@
     "file": "metadata/papers/JointSIC11.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.JointSIC11.AnisotropyAndMultipartite",
-      "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC"
+      "QatlibQuantumMeasurement.Papers.JointSIC11.AxialIntegral",
+      "QatlibQuantumMeasurement.Papers.JointSIC11.GaussianRadius",
+      "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+      "QatlibQuantumMeasurement.Papers.JointSIC11.ProductVariance"
     ],
     "supplemental_results": 0,
-    "theorems": 25,
+    "theorems": 31,
     "title": "Quantum State Tomography with Joint SIC POMs and Product SIC POMs",
     "year": "2011"
   },

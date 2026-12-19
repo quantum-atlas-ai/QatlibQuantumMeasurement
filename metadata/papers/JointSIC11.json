@@ -17,56 +17,49 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. II & IV, Eqs. (10), (14)–(17), (35), (40)–(41), Fig. 3",
-      "statement": "SIC-POVM overlap matrix and inverse, canonical dual reconstruction operators Θ_j = d(d+1) P_j - I via DualFrameTomography, Kronecker factorization of product SIC-POVMs, frame-superoperator optimality Eqs. (14)–(15), exact joint and product MSE formulas Eqs. (17), (35), (41), bipartite gap, two-qutrit ratio 34/25, and n-qubit (5/4)^n scaling.",
       "aspects": [
         "math",
         "resource"
       ],
-      "kind": "theorem"
+      "locator": "§II.C, p. 4, Eqs. (14)–(17), §III.D Eq. (35) and §IV.A, pp. 9–10, Eqs. (40)–(41)",
+      "statement": "The canonical SIC dual gives the single-system linear reconstruction error (17). Products use the tensor product dual. At equal N, Eq. (41) exceeds the joint error for nontrivial local dimensions, giving the qubit and two-qutrit comparisons."
     },
     {
       "id": "c002",
-      "locator": "Sec. III.A–B, Eqs. (19)–(21), (25)–(26)",
-      "statement": "Exact Wigner semicircle normalization ∫_{-√(2d)}^{√(2d)} f_G(x) dx = d, exact first absolute moment yielding E_tr = (4/(3π))√(d E_M) Eq. (21), and exact large-d scaling limits E_tr ~ (4/(3π)) d^{3/2}/√N vs E_HS ~ d/√N Eqs. (25)–(26).",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
       ],
-      "kind": "proposition"
+      "locator": "§III.A–B, pp. 5–6, Eqs. (18)–(21), (25)–(26)",
+      "statement": "Under the Gaussian error model and the semicircle approximation for isotropic noise, the predicted trace error is (4/(3π))√(d E_M). The predicted large-d mean trace and Hilbert–Schmidt errors scale as d^(3/2)/√N and d/√N respectively, with the stated constants."
     },
     {
       "id": "c003",
-      "locator": "Secs. II.B, III.B–D, Eqs. (8)–(9), (24), (27), (30)–(35), (37)–(39)",
-      "statement": "Frame-potential lower bound Eq. (8), Hoggar bounds Eq. (9), exact SIC-POM Φ₃ = (d²+3d)/(d+1)², 3-design isotropy lower bound Eq. (24) & pure-state 4-eigenvalue check, 2-design upper bound Eq. (27), white-noise SIC exact dual & MSE Eqs. (30)–(32), and explicit 3D qubit tetrahedron Bloch covariance & leg eigenvalues Eqs. (33)–(35), (37)–(39).",
       "aspects": [
         "math",
         "resource"
       ],
-      "kind": "proposition"
+      "locator": "§III.B–D, pp. 6–9, Eqs. (24), (27), (30)–(35) and (37)–(39)",
+      "statement": "The authors compare squared-error fluctuations by the third frame potential, evaluate the SIC value, and give the white-noise reconstruction, mean squared error and tetrahedral qubit covariance including the axial spectrum."
     },
     {
       "id": "c004",
-      "locator": "Sec. IV.A–B, Eqs. (40), (44)–(46), Fig. 3",
-      "statement": "Global bipartite MSE ratio maximum 34/25 uniquely attained at (d₁, d₂) = (3, 3) over all integers d₁, d₂ ≥ 2, strict monotonicity for d₁ ≥ 3, large-dimension bound R ≤ 1 + 2/d₁ + 2/d₂, and arbitrary k-party product SIC optimality with exponential joint-vs-product divergence Eq. (46).",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
       ],
-      "kind": "theorem"
+      "locator": "§IV.A–B, pp. 10–12, Eqs. (41)–(46) and Fig. 3",
+      "statement": "For the maximally mixed state the bipartite product-to-joint MSE ratio peaks at 34/25 for two qutrits and decreases with the first local dimension from three onwards. Eq. (42) predicts the variance using global and reduced purities. Products of local SICs are optimal among products. For equal local dimension their relative MSE penalty grows exponentially with party count."
     },
     {
       "id": "c005",
-      "locator": "Sec. III.A & III.D, Eqs. (18), (22), (36), (42)",
-      "statement": "Large-N multinomial CLT / GUE empirical eigenvalue convergence to the Wigner semicircle density, χ²_{d²-1} Gamma-ratio integral Eq. (22) for E_HS, and 3D ellipsoidal Gaussian integral Eq. (36) for qubit mean trace distance.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ],
-      "kind": "proposition"
+      "locator": "§III.A, p. 5, Eq. (22), and §III.D, pp. 8–9, Eqs. (35)–(37)",
+      "statement": "In the isotropic Gaussian model the mean Hilbert–Schmidt distance is √(E_M/(d²−1)) times √2 Γ(d²/2)/Γ((d²−1)/2). The paper also evaluates the mean Euclidean length under a three-dimensional Gaussian for two equal variances, including all the branches in Eq. (36)."
     }
   ],
   "theorem_bindings": [
@@ -194,21 +187,21 @@
       "claims": [
         "c002"
       ],
-      "note": "**Sec. III.A, Eqs. (25)–(26) Large-`d` Asymptotics of Mean Trace Distance vs HS Distance**:\nFor any copy number `N > 0` and purity family `p(d) ∈ [0, 1]`, the Wigner trace distance\n`E_tr(d) = (4 / (3 π)) * √(d * jointSICMSE d N (p d))` satisfies:\n1. Exact ratio `E_tr(d) / √(jointSICMSE d N (p d)) = (4 / (3 π)) * √d` (`√d` separation);\n2. `Tendsto (fun d : ℕ => E_tr(d) / ((4 / (3 * π)) * ((d : ℝ) * √d) / √N)) atTop (nhds 1)`\n   (Eq. 25 asymptotic `E_tr ~ (4 / (3 π)) d^(3/2) / √N`);\n3. `Tendsto (fun d : ℕ => √(jointSICMSE d N (p d)) / ((d : ℝ) / √N)) atTop (nhds 1)`\n   (Eq. 26 asymptotic `E_HS ~ d / √N`)."
+      "note": "Under the modeled trace formula and bounded purity the predicted trace mean and root MSE have the two large-d equivalents."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.frame_potential_bounds_and_sic_phi3",
       "claims": [
         "c003"
       ],
-      "note": "**Sec. II.B, Eqs. (8)–(9) Frame-Potential Lower Bound & Exact SIC-POM `Φ₃` (pp. 3, 7)**:\n1. For any positive semidefinite operator `S_t` on a `D`-dimensional symmetric subspace (`D > 0`)\n   with eigenvalues `lam : Fin D → ℝ` summing to `d`, `Φ_t = ∑ lam² ≥ d² / D`;\n2. Hoggar lower bounds Eq. (9) evaluate to `d`, `d²`, `d² (d + 1) / 2` for `t = 1, 2, 3`;\n3. For a `d`-dimensional SIC-POM (`d²` elements with `w_j = 1 / d` and\n   `|⟨ψ_j|ψ_k⟩|² = (d δ_{jk} + 1) / (d + 1)`), the exact order-3 frame potential is\n   `Φ_3 = (d² + 3 d) / (d + 1)²`, satisfying\n   `6 d / ((d + 1)(d + 2)) ≤ Φ_3 ≤ 2 d / (d + 1)`."
+      "note": "The SIC third frame potential follows by counting diagonal and off-diagonal pairs. The trace inequality and small design dimensions are tools. This proof does not derive the general Hoggar bounds."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.anisotropy_bounds_eq24_eq27_and_isotropic_spectrum",
       "claims": [
         "c003"
       ],
-      "note": "**Sec. III.B–C, Eqs. (23)–(24), (27) & Pure-State Isotropic Spectrum (p. 6)**:\nFor `d ≥ 2`, purity `tr2 ∈ [1/d, 1]`, and `tr3 ≥ 1 / d²`:\n1. If `Φ_3 ≥ 6 d / ((d + 1)(d + 2))`, then Eq. (24) holds:\n   `tightICAnisotropy d (6 d / ((d+1)(d+2))) tr2 tr3 ≤ tightICAnisotropy d Φ3 tr2 tr3`,\n   and the 3-design value simplifies to the exact closed form of Eq. (24);\n2. If `Φ_3 ≤ 2 d / (d + 1)` (any weighted 2-design), then Eq. (27) holds:\n   `tightICAnisotropy d Φ3 tr2 tr3 ≤ d² + 2 d + 2 d (d + 1) (tr2 - 1 / d)`;\n3. For a pure state (`tr2 = tr3 = 1`) under an isotropic 3-design, the four eigenvalues\n   `(d+1)/(d+2), 2(d+1)/(d+2), 0, 2d/(d+2)` with multiplicities `d(d-2), 2(d-1), 1, 1`\n   sum to `d² + d - 2` (Eq. 17) and their squares sum exactly to Eq. (24)!"
+      "note": "Algebraic consequences of the scalar moment and trace constraints in (24)–(27), with the pure-state spectrum checked in the specified model."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.white_noise_sic_exact_dual_and_mse_eq30_eq32",
@@ -244,6 +237,48 @@
         "c004"
       ],
       "note": "**Sec. IV.B, Eqs. (40), (44)–(47) Multipartite Product Optimality & Exponential Ratio Growth**:\n1. Product optimality (generalizing Eq. 40 to `k` parties): if each local frame superoperator\n   satisfies `Tr(F_j⁻¹) ≥ (d_j + 1)(d_j² - 1) + 1 = d_j (d_j² + d_j - 1)` (wait: `Tr(F_j⁻¹) = 1/1 + Tr(F_{0,j}⁻¹) ≥ d_j + (d_j + 1)(d_j² - 1) = d_j (d_j² + d_j - 1)`? Check: `F_j = I/d_j + F_{0,j}` so `F_j⁻¹ = d_j I/d_j² + F_{0,j}⁻¹` has `Tr(F_j⁻¹) = d_j + Tr(F_{0,j}⁻¹) ≥ d_j + (d_j + 1)(d_j² - 1) = d_j³ + d_j² - 1`? Check at `d_j = 2`: `2 + 3*3 = 11`? Wait: `d_j(d_j² + d_j - 1) = 2 * 5 = 10`! Because `I = |1⟩⟩⟨⟨1|` has norm `‖1‖² = d_j`, so `|1⟩⟩⟨⟨1|/d_j` is a unit projector with eigenvalue `1`, so `F_j = 1 · P_1 + F_{0,j}`, so `Tr(F_j⁻¹) = 1 + Tr(F_{0,j}⁻¹) ≥ 1 + (d_j + 1)(d_j² - 1) = d_j (d_j² + d_j - 1)`! Check `d_j = 2`: `1 + 3 * 3 = 10 = 2 * 5`! Check `d_j = 3`: `1 + 4 * 8 = 33 = 3 * 11`!! EXACT!!);\n2. Equal-dimension `k`-party exponential ratio Eq. (46): for `d_j = d₁ ≥ 2` and `d = d₁^k`,\n   `((∏_{j : Fin k} (d₁² + d₁ - 1)) / (d² + d - 1)) = (1 + 1 / d - 1 / d²)⁻¹ * (1 + 1 / d₁ - 1 / d₁²) ^ k`,\n   which diverges to `+∞` exponentially fast as `k → ∞`!"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.product_collisions_eq42",
+      "claims": [
+        "c004"
+      ],
+      "note": "Expanding the two squared dual overlaps gives Eq. (42) from the joint and marginal collision identities after removing the constant term. The discarded centering terms are outside this approximation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.gaussian_radius",
+      "claims": [
+        "c005"
+      ],
+      "note": "The normalized chi-square density with positive shape has the stated square-root moment."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.hs_distance_eq22",
+      "claims": [
+        "c005"
+      ],
+      "note": "Substitution of the d²−1 radial degrees of freedom yields (22) including zero input MSE."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.collapsed_axes_eq36",
+      "claims": [
+        "c005"
+      ],
+      "note": "The one-, two- and three-dimensional means agree with the three special branches of (36)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.oblate_eq36",
+      "claims": [
+        "c005"
+      ],
+      "note": "The reduced angular integral is evaluated for a positive smaller axial deviation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.prolate_eq36",
+      "claims": [
+        "c005"
+      ],
+      "note": "The integral for the larger axial deviation gives the logarithmic form."
     }
   ],
   "supplemental_results": [],
@@ -252,18 +287,23 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "SIC-POVM dual-frame inversion & optimality, Wigner semicircle exact integrals Eqs. (19)–(21), frame-potential anisotropy & white-noise SIC Eqs. (8)–(9), (24), (27), (30)–(32), qubit tetrahedron Bloch covariance Eqs. (33)–(39), bipartite/multipartite optimality & global max 34/25, and GUE weak convergence.",
-      "boundary": "Proves 25 claim-bound theorems closing all finite-dimensional algebraic, frame-potential, anisotropy, white-noise, qubit Bloch covariance/eigenvalue, bipartite global max 34/25, arbitrary k-party product optimality, and exact Wigner semicircle integral theorems; large-N GUE random-matrix convergence, Gamma-ratio Eq. (22), and 3D ellipsoidal integral Eq. (36) remain open.",
+      "target": "The SIC reconstruction and error comparisons, moment estimates, radial integral (22) and all five variance branches of (36).",
+      "boundary": "The inversion, error comparisons, semicircle moments, radial expectation and reduced axial integrals are verified. The anisotropy calculation uses the frame moment expression, and (42) uses the SIC collision identities. The full Cartesian Gaussian integral has not been transformed to the reduced coordinates in Lean.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.anisotropy_bounds_eq24_eq27_and_isotropic_spectrum",
           "coverage": "full",
-          "note": "**Sec. III.B–C, Eqs. (23)–(24), (27) & Pure-State Isotropic Spectrum (p. 6)**:\nFor `d ≥ 2`, purity `tr2 ∈ [1/d, 1]`, and `tr3 ≥ 1 / d²`:\n1. If `Φ_3 ≥ 6 d / ((d + 1)(d + 2))`, then Eq. (24) holds:\n   `tightICAnisotropy d (6 d / ((d+1)(d+2))) tr2 tr3 ≤ tightICAnisotropy d Φ3 tr2 tr3`,\n   and the 3-design value simplifies to the exact closed form of Eq. (24);\n2. If `Φ_3 ≤ 2 d / (d + 1)` (any weighted 2-design), then Eq. (27) holds:\n   `tightICAnisotropy d Φ3 tr2 tr3 ≤ d² + 2 d + 2 d (d + 1) (tr2 - 1 / d)`;\n3. For a pure state (`tr2 = tr3 = 1`) under an isotropic 3-design, the four eigenvalues\n   `(d+1)/(d+2), 2(d+1)/(d+2), 0, 2d/(d+2)` with multiplicities `d(d-2), 2(d-1), 1, 1`\n   sum to `d² + d - 2` (Eq. 17) and their squares sum exactly to Eq. (24)!"
+          "note": "Algebraic consequences of the scalar moment and trace constraints in (24)–(27), with the pure-state spectrum checked in the specified model."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.bipartite_mse_ratio_global_max_and_monotonicity",
           "coverage": "full",
           "note": "**Sec. IV.A, Fig. 3 Global Maximum `34 / 25` and Strict Monotonicity (p. 10)**:\nFor ALL integer dimensions `d₁ ≥ 2, d₂ ≥ 2`:\n1. Exact rational formula\n   `bipartiteMixedMSERatio d₁ d₂ = (d₁ d₂ (d₁² + d₁ - 1)(d₂² + d₂ - 1) - 1) / ((d₁ d₂ + 1)(d₁² d₂² - 1))`;\n2. **Global maximum**: `bipartiteMixedMSERatio d₁ d₂ ≤ 34 / 25`, with equality iff `(d₁, d₂) = (3, 3)`;\n3. **Strict monotonicity**: for fixed `d₂ ≥ 2`, `bipartiteMixedMSERatio (d₁ + 1) d₂ < bipartiteMixedMSERatio d₁ d₂`\n   for every `d₁ ≥ 3`;\n4. **Large-dimension limit**: `bipartiteMixedMSERatio d₁ d₂ ≤ 1 + 2 / d₁ + 2 / d₂` for all `d₁, d₂ ≥ 2`,\n   so the bipartite efficiency gap vanishes as `d₁, d₂ → ∞`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.collapsed_axes_eq36",
+          "coverage": "partial_support",
+          "note": "The one-, two- and three-dimensional means agree with the three special branches of (36)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.dualFromInverse_sic_eq_sicDual",
@@ -278,7 +318,17 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.frame_potential_bounds_and_sic_phi3",
           "coverage": "full",
-          "note": "**Sec. II.B, Eqs. (8)–(9) Frame-Potential Lower Bound & Exact SIC-POM `Φ₃` (pp. 3, 7)**:\n1. For any positive semidefinite operator `S_t` on a `D`-dimensional symmetric subspace (`D > 0`)\n   with eigenvalues `lam : Fin D → ℝ` summing to `d`, `Φ_t = ∑ lam² ≥ d² / D`;\n2. Hoggar lower bounds Eq. (9) evaluate to `d`, `d²`, `d² (d + 1) / 2` for `t = 1, 2, 3`;\n3. For a `d`-dimensional SIC-POM (`d²` elements with `w_j = 1 / d` and\n   `|⟨ψ_j|ψ_k⟩|² = (d δ_{jk} + 1) / (d + 1)`), the exact order-3 frame potential is\n   `Φ_3 = (d² + 3 d) / (d + 1)²`, satisfying\n   `6 d / ((d + 1)(d + 2)) ≤ Φ_3 ≤ 2 d / (d + 1)`."
+          "note": "The SIC third frame potential follows by counting diagonal and off-diagonal pairs. The trace inequality and small design dimensions are tools. This proof does not derive the general Hoggar bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.gaussian_radius",
+          "coverage": "partial_support",
+          "note": "The normalized chi-square density with positive shape has the stated square-root moment."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.hs_distance_eq22",
+          "coverage": "full",
+          "note": "Substitution of the d²−1 radial degrees of freedom yields (22) including zero input MSE."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE_lt_productSICMSE",
@@ -306,6 +356,11 @@
           "note": "Sec. IV B: for `n`-qubit systems (`d = 2^n`), the product SIC-POVM scaled purity-independent MSE factor `5^n` grows exponentially faster than the joint SIC-POVM leading factor `4^n`: `(5 / 4)^n * (4^n) = 5^n`, and for `n ≥ 1`, `4^n + 2^n - 1 < 5^n` (for `n ≥ 2`) with `5^n / 4^n = (5 / 4)^n`."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.oblate_eq36",
+          "coverage": "partial_support",
+          "note": "The reduced angular integral is evaluated for a positive smaller axial deviation."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.productSICMSE_sub_jointSICMSE",
           "coverage": "full",
           "note": "Exact bipartite MSE gap between product and joint SIC-POVMs (comparing Eq. (41) against Eq. (17) at dimension `d = d₁ d₂`): `productSICMSE d₁ d₂ N p - jointSICMSE (d₁ * d₂) N p = (d₁ - 1)(d₂ - 1)(d₁ + d₂ + 2) / N`."
@@ -321,9 +376,19 @@
           "note": "Sec. IV: the overlap matrix of a bipartite product SIC-POVM factorizes as the Kronecker product `G₁ ⊗ G₂` of the local SIC-POVM overlap matrices (1105.4561v1, Sec. IV and Eq. (40))."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.product_collisions_eq42",
+          "coverage": "partial_support",
+          "note": "Expanding the two squared dual overlaps gives Eq. (42) from the joint and marginal collision identities after removing the constant term. The discarded centering terms are outside this approximation."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.product_reconstruct_kron",
           "coverage": "partial_support",
           "note": "Sec. IV: product reconstruction operators `Θ_{j₁,j₂} = Θ_{j₁} ⊗ Θ_{j₂}` reconstruct any product operator `ρ₁ ⊗ ρ₂` from local product Born probabilities `Tr((P_{j₁} ⊗ P_{j₂})(ρ₁ ⊗ ρ₂))` (1105.4561v1, Sec. IV, before Eq. (40))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.prolate_eq36",
+          "coverage": "partial_support",
+          "note": "The integral for the larger axial deviation gives the logarithmic form."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.qubit_bloch_mse_eq",
@@ -378,14 +443,14 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.wigner_trace_vs_hs_asymptotics_eq25_eq26",
           "coverage": "full",
-          "note": "**Sec. III.A, Eqs. (25)–(26) Large-`d` Asymptotics of Mean Trace Distance vs HS Distance**:\nFor any copy number `N > 0` and purity family `p(d) ∈ [0, 1]`, the Wigner trace distance\n`E_tr(d) = (4 / (3 π)) * √(d * jointSICMSE d N (p d))` satisfies:\n1. Exact ratio `E_tr(d) / √(jointSICMSE d N (p d)) = (4 / (3 π)) * √d` (`√d` separation);\n2. `Tendsto (fun d : ℕ => E_tr(d) / ((4 / (3 * π)) * ((d : ℝ) * √d) / √N)) atTop (nhds 1)`\n   (Eq. 25 asymptotic `E_tr ~ (4 / (3 π)) d^(3/2) / √N`);\n3. `Tendsto (fun d : ℕ => √(jointSICMSE d N (p d)) / ((d : ℝ) / √N)) atTop (nhds 1)`\n   (Eq. 26 asymptotic `E_HS ~ d / √N`)."
+          "note": "Under the modeled trace formula and bounded purity the predicted trace mean and root MSE have the two large-d equivalents."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Large-d scaling E_tr ~ (4/(3π)) d^{3/2}/√N vs E_HS ~ d/√N Eqs. (25)–(26), bipartite large-d efficiency → 1, k-partite exponential ratio divergence Eq. (46), and large-N GUE limit.",
-      "boundary": "Proves exact large-d E_tr vs E_HS asymptotics Eqs. (25)–(26), bipartite 1 + 2/d₁ + 2/d₂ limit, and k-partite exponential divergence Eq. (46); large-N multinomial-to-GUE weak convergence remains open.",
+      "target": "Dimension and party-count dependence in Eqs. (25)–(26) and (44)–(46) within the stated model.",
+      "boundary": "The predicted trace error and root MSE have the stated large-d equivalents. The bipartite ratio is bounded and the equal-dimension multipartite ratio diverges exponentially. A limit comparison between the exact gamma ratio and its root-MSE approximation and the precise first-order bipartite correction remain.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.bipartite_mse_ratio_global_max_and_monotonicity",
@@ -405,23 +470,23 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.wigner_trace_vs_hs_asymptotics_eq25_eq26",
           "coverage": "full",
-          "note": "**Sec. III.A, Eqs. (25)–(26) Large-`d` Asymptotics of Mean Trace Distance vs HS Distance**:\nFor any copy number `N > 0` and purity family `p(d) ∈ [0, 1]`, the Wigner trace distance\n`E_tr(d) = (4 / (3 π)) * √(d * jointSICMSE d N (p d))` satisfies:\n1. Exact ratio `E_tr(d) / √(jointSICMSE d N (p d)) = (4 / (3 π)) * √d` (`√d` separation);\n2. `Tendsto (fun d : ℕ => E_tr(d) / ((4 / (3 * π)) * ((d : ℝ) * √d) / √N)) atTop (nhds 1)`\n   (Eq. 25 asymptotic `E_tr ~ (4 / (3 π)) d^(3/2) / √N`);\n3. `Tendsto (fun d : ℕ => √(jointSICMSE d N (p d)) / ((d : ℝ) / √N)) atTop (nhds 1)`\n   (Eq. 26 asymptotic `E_HS ~ d / √N`)."
+          "note": "Under the modeled trace formula and bounded purity the predicted trace mean and root MSE have the two large-d equivalents."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper compares joint and product SIC measurements without gate-count circuit decompositions."
+      "reason": "The joint and product measurements are compared by error and locality. There is no quantitative circuit compilation claim."
     },
     "resource": {
       "rank": "B",
-      "target": "Exact copy-count 1/N MSE formulas for joint, white-noise, bipartite, and k-partite product SIC-POMs, exact comparative overhead (34/25 bipartite max, (α+1)² white-noise, exponential k-partite), and finite-N Gaussian approximation error.",
-      "boundary": "Proves exact 1/N copy-count MSE formulas and exact joint-vs-product / white-noise comparative resource overheads across arbitrary dimensions and party counts; finite-N Gaussian approximation error for Eqs. (22) & (36) remains open.",
+      "target": "Relative mean-square performance for the same number of copies, including the noisy and product schemes, and the dimension-dependent predicted errors.",
+      "boundary": "Exact comparisons for the stated 1/N errors and their square-root scaling are verified. The code uses the moment models for mean errors and the local frame lower bounds for product optimality. No confidence-level or Gaussian approximation sample threshold is inferred.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.anisotropy_bounds_eq24_eq27_and_isotropic_spectrum",
           "coverage": "full",
-          "note": "**Sec. III.B–C, Eqs. (23)–(24), (27) & Pure-State Isotropic Spectrum (p. 6)**:\nFor `d ≥ 2`, purity `tr2 ∈ [1/d, 1]`, and `tr3 ≥ 1 / d²`:\n1. If `Φ_3 ≥ 6 d / ((d + 1)(d + 2))`, then Eq. (24) holds:\n   `tightICAnisotropy d (6 d / ((d+1)(d+2))) tr2 tr3 ≤ tightICAnisotropy d Φ3 tr2 tr3`,\n   and the 3-design value simplifies to the exact closed form of Eq. (24);\n2. If `Φ_3 ≤ 2 d / (d + 1)` (any weighted 2-design), then Eq. (27) holds:\n   `tightICAnisotropy d Φ3 tr2 tr3 ≤ d² + 2 d + 2 d (d + 1) (tr2 - 1 / d)`;\n3. For a pure state (`tr2 = tr3 = 1`) under an isotropic 3-design, the four eigenvalues\n   `(d+1)/(d+2), 2(d+1)/(d+2), 0, 2d/(d+2)` with multiplicities `d(d-2), 2(d-1), 1, 1`\n   sum to `d² + d - 2` (Eq. 17) and their squares sum exactly to Eq. (24)!"
+          "note": "Algebraic consequences of the scalar moment and trace constraints in (24)–(27), with the pure-state spectrum checked in the specified model."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.bipartite_mse_ratio_global_max_and_monotonicity",
@@ -441,7 +506,7 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.frame_potential_bounds_and_sic_phi3",
           "coverage": "full",
-          "note": "**Sec. II.B, Eqs. (8)–(9) Frame-Potential Lower Bound & Exact SIC-POM `Φ₃` (pp. 3, 7)**:\n1. For any positive semidefinite operator `S_t` on a `D`-dimensional symmetric subspace (`D > 0`)\n   with eigenvalues `lam : Fin D → ℝ` summing to `d`, `Φ_t = ∑ lam² ≥ d² / D`;\n2. Hoggar lower bounds Eq. (9) evaluate to `d`, `d²`, `d² (d + 1) / 2` for `t = 1, 2, 3`;\n3. For a `d`-dimensional SIC-POM (`d²` elements with `w_j = 1 / d` and\n   `|⟨ψ_j|ψ_k⟩|² = (d δ_{jk} + 1) / (d + 1)`), the exact order-3 frame potential is\n   `Φ_3 = (d² + 3 d) / (d + 1)²`, satisfying\n   `6 d / ((d + 1)(d + 2)) ≤ Φ_3 ≤ 2 d / (d + 1)`."
+          "note": "The SIC third frame potential follows by counting diagonal and off-diagonal pairs. The trace inequality and small design dimensions are tools. This proof does not derive the general Hoggar bounds."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE_lt_productSICMSE",
@@ -541,14 +606,14 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.wigner_trace_vs_hs_asymptotics_eq25_eq26",
           "coverage": "full",
-          "note": "**Sec. III.A, Eqs. (25)–(26) Large-`d` Asymptotics of Mean Trace Distance vs HS Distance**:\nFor any copy number `N > 0` and purity family `p(d) ∈ [0, 1]`, the Wigner trace distance\n`E_tr(d) = (4 / (3 π)) * √(d * jointSICMSE d N (p d))` satisfies:\n1. Exact ratio `E_tr(d) / √(jointSICMSE d N (p d)) = (4 / (3 π)) * √d` (`√d` separation);\n2. `Tendsto (fun d : ℕ => E_tr(d) / ((4 / (3 * π)) * ((d : ℝ) * √d) / √N)) atTop (nhds 1)`\n   (Eq. 25 asymptotic `E_tr ~ (4 / (3 π)) d^(3/2) / √N`);\n3. `Tendsto (fun d : ℕ => √(jointSICMSE d N (p d)) / ((d : ℝ) / √N)) atTop (nhds 1)`\n   (Eq. 26 asymptotic `E_HS ~ d / √N`)."
+          "note": "Under the modeled trace formula and bounded purity the predicted trace mean and root MSE have the two large-d equivalents."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
-    "note": "Proves 25 claim-bound theorems (JointProductSIC + AnisotropyAndMultipartite) closing SIC dual-frame inversion, exact Wigner semicircle integrals & large-d asymptotics, frame-potential/anisotropy bounds, white-noise SIC, qubit tetrahedron covariance & leg eigenvalues, global bipartite max 34/25, and k-party exponential divergence; large-N GUE weak convergence and Eqs. (22)/(36) Gaussian integrals remain open."
-  }
+    "library_commit": "2eabb6fa9fc805dd63a4e2d4f1f098083e11b51b"
+  },
+  "summary": "Joint and local product SIC measurements have distinct errors at a fixed copy count. The calculation includes the modeled trace and radial means, the branches of the axial angular integral and the collision terms of the product variance."
 }

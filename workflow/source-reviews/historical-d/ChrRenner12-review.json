@@ -1,0 +1,225 @@
+{
+  "paper_id": "ChrRenner12",
+  "source_sha256": "17fe3a4dd4dedc68d0b94b274898c524908e6acd5daf6ac7c00386135b5e1ed9",
+  "library_commit": "2eabb6fa9fc805dd63a4e2d4f1f098083e11b51b",
+  "dimensions": {
+    "math": {
+      "target": "Prediction and confidence guarantees, independent likelihoods, coherent-power operator representations and the qubit coefficient calculations.",
+      "boundary": "The printed confidence radius is recovered via a pointwise test under explicit operator-average and purification inputs. Q uniqueness holds for arbitrary operators and tensor powers. A continuous P-representative and the kernel test are proved. Identifying the Q span with the degree cutoff and deriving all qubit harmonic formulas remain. The printed balanced coefficient fails already at four copies.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_eq_choose_sub": {
+              "coverage": "partial_support",
+              "note": "The two binomial forms agree in positive dimension."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_pos": {
+              "coverage": "partial_support",
+              "note": "The dimension divisor is positive."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_le_pow": {
+              "coverage": "partial_support",
+              "note": "The dimension has the stated polynomial upper bound."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.operator_deFinetti_domination_lemma1": {
+              "coverage": "partial_support",
+              "note": "Assuming the Schur average identity, positivity, trace and symmetric support give the operator inequality."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_measure": {
+              "coverage": "partial_support",
+              "note": "The likelihood integral estimate uses the stated domination and posterior normalizations."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_matrix": {
+              "coverage": "partial_support",
+              "note": "Testing the positive operator bound gives the sum-of-failure estimate."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.corollary1_printed_radius": {
+              "coverage": "partial_support",
+              "note": "Pointwise coverage at the original factor two, using the Schur identity, product reference trace formula and the squared purification-overlap bound as inputs."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_measurement_mle_equiv_eq7": {
+              "coverage": "partial_support",
+              "note": "With positive probabilities the product ordering is exactly the empirical log-likelihood ordering."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv_nonneg_and_eq_zero_iff": {
+              "coverage": "partial_support",
+              "note": "Gibbs inequality for the discrete likelihood application."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete": {
+              "coverage": "partial_support",
+              "note": "The classical input bounds the measured one-norm divergence."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5": {
+              "coverage": "partial_support",
+              "note": "The stated factorial ratio satisfies the upper and lower bounds for degrees through n."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.q_representation_unique": {
+              "coverage": "full",
+              "note": "Equality on the unit sphere implies equality of the endomorphisms on the span of pure powers for any n and positive finite dimension."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_exists": {
+              "coverage": "partial_support",
+              "note": "Every operator is an integral of power projectors with a weight of Q form, on the unit sphere with any finite full-support measure."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_kernel": {
+              "coverage": "partial_support",
+              "note": "The integral is unchanged exactly for weight differences orthogonal to every Q-function. The identification with harmonic degrees ≤ n remains."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Independent-data error widths and fixed-degree limits in the qubit examples of Appendix D.",
+      "boundary": "The likelihood bound gives the seminorm width under a 1/n divergence budget. The factorial coefficients, the printed fixed product and the independently integrated second moment have their asserted limits. Full weak convergence of the distributions remains.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.holevo_fixed_degree": {
+              "coverage": "partial_support",
+              "note": "The factorial coefficients of p. 22 converge to one at each fixed degree."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_fixed_degree": {
+              "coverage": "partial_support",
+              "note": "The product on p. 23 tends to one. The actual normalized second moment tends to −1/2."
+            },
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling": {
+              "coverage": "partial_support",
+              "note": "A divergence budget C/n gives the stated seminorm scale. Polynomial evidence bounds are hypotheses."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The POVM and auxiliary tests are mathematical effects. No implementation cost or gate count is claimed."
+    },
+    "resource": {
+      "target": "Coverage at the explicit n, dimension and confidence dependence of Corollary 1.",
+      "boundary": "The original radius with factor two suffices in the pointwise operator model under the stated average and overlap identities. No computation-cost or covering-number target is inferred from the illustration.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ChrRenner12.corollary1_printed_radius": {
+              "coverage": "partial_support",
+              "note": "Pointwise coverage at the original factor two, using the Schur identity, product reference trace formula and the squared purification-overlap bound as inputs."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "A zero posterior weight contributes zero under domination. The general proof uses the invariant average identity. Pointwise support on the symmetric subspace alone does not establish that identity.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The estimate in e001 already fails for δ=1. Testing n copies against one fixed true purification gives a factor qⁿ with q≤1−δ² on the original region whenever coverage fails. The code combines this bound with the tail without a half-radius split.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "At n=4 and degree two compare the printed product against direct integration of (1−z²)² times (3z²−1)/2. Their limits agree despite their finite discrepancy.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "A real line through two combinations of x and y gives a polynomial whose value at i is the mixed element. Normalization, the zero vector, symmetry support and span extension are all checked.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Testing the integral against each operator gives its Q-function pairing. A weight in the Q span cannot pair to zero with the whole span unless it vanishes for a full-support measure.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "Letter pp. 3–4, Supplement pp. 6–7, Lemma 1 and Theorem 1, Eq. (4)": [
+        "c001"
+      ],
+      "Letter p. 4, Supplement pp. 7–10, Corollary 1, Eqs. (5)–(6)": [
+        "c002"
+      ],
+      "Letter pp. 4–5, Supplement pp. 10–11, Eqs. (7)–(9), and pp. 20–23, Corollary 5 and applications": [
+        "c003"
+      ],
+      "Supplement pp. 12–13, Theorem 2 and proof": [
+        "c004"
+      ],
+      "Supplement pp. 12–13, Theorem 3, Lemma 3, and Appendix B, Corollary 3": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Letter pp. 3–4, Supplement pp. 6–7, Lemma 1 and Theorem 1, Eq. (4) — The symmetric-state domination yields an unconditional prediction guarantee for posterior-controlled tests."
+      },
+      "c002": {
+        "math": "Letter p. 4, Supplement pp. 7–10, Corollary 1, Eqs. (5)–(6) — The paper gives pointwise coverage at its printed enlargement radius for any true state.",
+        "resource": "Letter p. 4, Supplement pp. 7–10, Corollary 1, Eqs. (5)–(6) — The δ² bound has factor 2/n with a squared dimension penalty inside the logarithm."
+      },
+      "c003": {
+        "math": "Letter pp. 4–5, Supplement pp. 10–11, Eqs. (7)–(9), and pp. 20–23, Corollary 5 and applications — The paper gives a likelihood description and qubit harmonic formulas for the covariant and balanced examples.",
+        "asymptotic": "Letter pp. 4–5, Supplement pp. 10–11, Eqs. (7)–(9), and pp. 20–23, Corollary 5 and applications — The likelihood widths scale as n^(−1/2) and each fixed harmonic approaches the corresponding limiting coefficient."
+      },
+      "c004": {
+        "math": "Supplement pp. 12–13, Theorem 2 and proof — The authors identify a general complex operator on the symmetric tensor space using only unit-vector power expectations."
+      },
+      "c005": {
+        "math": "Supplement pp. 12–13, Theorem 3, Lemma 3, and Appendix B, Corollary 3 — The authors give an integral representation and separate its determined coefficients from its free higher modes."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch8-ChrRenner12-score.json",
+    "previous_ids": [
+      "c004"
+    ],
+    "new_proof": true,
+    "locator": "Letter pp. 3–5. Supplement pp. 6–13, 15 and 20–23.",
+    "disposition": "separated Theorems 2 and 3 from the cited group theory. Proved Q uniqueness, existence and the kernel criterion for P, recovered the printed radius with another test, and checked the qubit moments.",
+    "reason": "Schur averaging is invoked using irreducibility from [3]. Theorem 5 cites [11], Lemma 2 cites [10], and the covariant measurement is attributed to Holevo. These inputs are distinct from the specific representation and coefficient consequences. Page 4 disclaims any particular efficient algorithm for computing regions. The quantitative coverage radius itself is explicit.",
+    "added_from_source": {
+      "c005": "The P-representation and its coefficient cutoff are a separate theorem from Q uniqueness."
+    }
+  }
+}

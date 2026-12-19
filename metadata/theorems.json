@@ -22421,10 +22421,10 @@
     "statement": "theorem universal_qubit_moments : ∀ {J : Type u_1} [inst : Fintype J] (w : J → ℝ) (v : J → Fin 3 → ℝ),\n  ∑ j, w j = 1 →\n    (∀ (x : Fin 3 → ℝ), x ⬝ᵥ x = 1 → QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity w v x = 2 / 3) →\n      (∀ (i : Fin 3), QatlibQuantumMeasurement.Papers.ChannelFree17.meanCoordinate w v i = 0) ∧\n        ∀ (i k : Fin 3),\n          QatlibQuantumMeasurement.Papers.ChannelFree17.secondCoordinate w v i k = if i = k then 1 / 3 else 0",
     "statement_sha256": "9fd6f6bd62b9fe0da402ea8c677ed9d76ca23315c336114f30ac2881b32aba0f"
   },
-  "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45": {
-    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean",
-    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
-    "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`.",
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_fixed_degree": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/BalancedQubit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit",
+    "note": "The printed finite product still tends to one for every fixed degree,\nand the actual normalized second moment tends to the equatorial value.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -22432,6 +22432,51 @@
           "c003"
         ],
         "paper_id": "ChrRenner12"
+      }
+    ],
+    "statement": "theorem balanced_fixed_degree : ∀ (l : ℕ),\n  Filter.Tendsto (fun n => ∏ i ∈ Finset.Icc 1 l, (1 - (↑l - ↑i) / (↑n + 2 + ↑i))) Filter.atTop (nhds 1) ∧\n    Filter.Tendsto\n      (fun m => (∫ (z : ℝ) in -1..1, (1 - z ^ 2) ^ m * ((3 * z ^ 2 - 1) / 2)) / ∫ (z : ℝ) in -1..1, (1 - z ^ 2) ^ m)\n      Filter.atTop (nhds (-1 / 2))",
+    "statement_sha256": "f343b49ce1dbf7e69c817cd38d0d665d3cb6380a36c735b8e4b6a5651e6fe5fe"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_product_disagreement": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/BalancedQubit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit",
+    "note": "At n=4 the finite product printed on p. 23 disagrees with the\nnormalized second moment. Here the prefactor is the equatorial value.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem balanced_product_disagreement : (∫ (z : ℝ) in -1..1, (1 - z ^ 2) ^ 2 * ((3 * z ^ 2 - 1) / 2)) / ∫ (z : ℝ) in -1..1, (1 - z ^ 2) ^ 2 = -2 / 7 ∧\n  -1 / 2 * ∏ i ∈ Finset.Icc 1 2, (1 - (2 - ↑i) / (4 + 2 + ↑i)) = -3 / 7 ∧ -2 / 7 ≠ -3 / 7",
+    "statement_sha256": "13a271c53942b78946626abd3874c6732ecdce7d20203b62dc7b849b8e13b91b"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.balanced_zonal_two": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/BalancedQubit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit",
+    "note": "Exact normalized degree-two moment at equal frequencies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem balanced_zonal_two : ∀ (m : ℕ),\n  (∫ (z : ℝ) in -1..1, (1 - z ^ 2) ^ m * ((3 * z ^ 2 - 1) / 2)) / ∫ (z : ℝ) in -1..1, (1 - z ^ 2) ^ m =\n    -↑m / (2 * ↑m + 3)",
+    "statement_sha256": "5c39cf909b826c1c6746f6bf8cc4138923500f4ebd89ce40c2d8a73da2b78b70"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+    "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem bloch_sphere_covering_fn45 : ∀ {Δ : ℝ},\n  0 < Δ →\n    Δ ≤ Real.pi →\n      2 * Real.pi * (1 - Real.cos Δ) ≤ Real.pi * Δ ^ 2 ∧ 4 / Δ ^ 2 ≤ 4 * Real.pi / (2 * Real.pi * (1 - Real.cos Δ))",
@@ -22444,10 +22489,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "ChrRenner12"
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem complex_polarization_uniqueness : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (B : Matrix I I ℂ),\n  (∀ (x : I → ℂ), star x ⬝ᵥ B.mulVec x = 0) → B = 0",
@@ -22460,10 +22504,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "ChrRenner12"
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem confidence_radius_asymptotic_vanishes : ∀ {d : ℕ},\n  2 ≤ d →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 →\n          (∀ (n : ℕ),\n              1 ≤ n →\n                4 / ↑n *\n                    (Real.log (2 / ε) +\n                      2 * Real.log ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2))) ≤\n                  4 / ↑n * (Real.log (2 / ε) + 2 * ↑(d ^ 2 - 1) * Real.log (2 * ↑n + 1))) ∧\n            Filter.Tendsto\n              (fun n =>\n                √(4 / ↑n *\n                    (Real.log (2 / ε) +\n                      2 * Real.log ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)))))\n              Filter.atTop (nhds 0)",
@@ -22476,10 +22519,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "ChrRenner12"
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem confidence_region_corollary1_pointwise : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {Outcome : Type u_2}\n  [inst_1 : Fintype Outcome] {n d : ℕ},\n  1 ≤ n →\n    2 ≤ d →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          ∀ (ℓ t_fail : Outcome → Ω → ℝ) (x₀ : Ω) (Ω_μ Ω_δ : Outcome → Set Ω)\n            [inst_2 : (b : Outcome) → Decidable (x₀ ∈ Ω_δ b)],\n            (∀ (b : Outcome), MeasurableSet (Ω_μ b)) →\n              (∀ (b : Outcome) (x : Ω), 0 ≤ ℓ b x) →\n                (∀ (b : Outcome) (x : Ω), 0 ≤ t_fail b x) →\n                  (∀ (b : Outcome) (x : Ω), t_fail b x ≤ 1) →\n                    (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x) μ) →\n                      (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x * t_fail b x) μ) →\n                        ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n                          ∑ b, ℓ b x₀ = 1 →\n                            (∀ (b : Outcome),\n                                x₀ ∉ Ω_δ b →\n                                  1 -\n                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                        Real.exp (-(δ ^ 2 / 4) * ↑n) ≤\n                                    t_fail b x₀) →\n                              (∀ (b : Outcome),\n                                  ∀ x ∈ Ω_μ b,\n                                    t_fail b x ≤\n                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                        Real.exp (-(δ ^ 2 / 4) * ↑n)) →\n                                ∑ b, ℓ b x₀ * t_fail b x₀ ≤\n                                    ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)) *\n                                      ∑ b, ∫ (x : Ω), ℓ b x * t_fail b x ∂μ →\n                                  (∀ (b : Outcome),\n                                      ∫ (x : Ω) in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤\n                                        (∫ (x : Ω), ℓ b x ∂μ) *\n                                          (ε / 2 *\n                                            (↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                  (d ^ 2)))⁻¹)) →\n                                    4 / ↑n *\n                                          (Real.log (2 / ε) +\n                                            2 *\n                                              Real.log\n                                                ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2))) ≤\n                                        δ ^ 2 →\n                                      1 - ε ≤ ∑ b, if x₀ ∈ Ω_δ b then ℓ b x₀ else 0",
@@ -22492,14 +22534,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem confidence_region_corollary1_repaired : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {Outcome : Type u_2}\n  [inst_1 : Fintype Outcome] {n d : ℕ},\n  1 ≤ n →\n    2 ≤ d →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          ∀ (ℓ t_fail : Outcome → Ω → ℝ) (Q : Ω → ℝ) (Ω_μ Ω_δ : Outcome → Set Ω),\n            (∀ (b : Outcome), MeasurableSet (Ω_μ b)) →\n              (∀ (b : Outcome), MeasurableSet (Ω_δ b)) →\n                (∀ (x : Ω), 0 ≤ Q x) →\n                  (∀ (b : Outcome) (x : Ω), 0 ≤ ℓ b x) →\n                    (∀ (b : Outcome) (x : Ω), 0 ≤ t_fail b x) →\n                      (∀ (b : Outcome) (x : Ω), t_fail b x ≤ 1) →\n                        (∀ (b : Outcome), MeasureTheory.Integrable (fun x => Q x * ℓ b x) μ) →\n                          (∀ (b : Outcome), MeasureTheory.Integrable (fun x => Q x * ℓ b x * t_fail b x) μ) →\n                            (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x) μ) →\n                              (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x * t_fail b x) μ) →\n                                ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n                                  ∑ b, ∫ (x : Ω), Q x * ℓ b x ∂μ = 1 →\n                                    (∀ (b : Outcome),\n                                        ∀ x ∈ (Ω_δ b)ᶜ,\n                                          1 -\n                                              ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                Real.exp (-(δ ^ 2 / 4) * ↑n) ≤\n                                            t_fail b x) →\n                                      (∀ (b : Outcome),\n                                          ∀ x ∈ Ω_μ b,\n                                            t_fail b x ≤\n                                              ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                Real.exp (-(δ ^ 2 / 4) * ↑n)) →\n                                        ∑ b, ∫ (x : Ω), Q x * ℓ b x * t_fail b x ∂μ ≤\n                                            ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)) *\n                                              ∑ b, ∫ (x : Ω), ℓ b x * t_fail b x ∂μ →\n                                          (∀ (b : Outcome),\n                                              ∫ (x : Ω) in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤\n                                                (∫ (x : Ω), ℓ b x ∂μ) *\n                                                  (ε / 2 *\n                                                    (↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                          (d ^ 2)))⁻¹)) →\n                                            4 / ↑n *\n                                                  (Real.log (2 / ε) +\n                                                    2 *\n                                                      Real.log\n                                                        ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                            (d ^ 2))) ≤\n                                                δ ^ 2 →\n                                              have ε'' :=\n                                                ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                  Real.exp (-(δ ^ 2 / 4) * ↑n);\n                                              have P_fail := ∑ b, ∫ (x : Ω) in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ;\n                                              P_fail ≤\n                                                  ε'' +\n                                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                            (d ^ 2)) *\n                                                        ε'' +\n                                                    ε / 2 ∧\n                                                P_fail ≤ ε",
+    "statement_sha256": "7a75f87035ef75eba259e46172e0a7b92cc93ffe067fc09f1671a12841c91d6b"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.corollary1_printed_radius": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/PointwiseRadius.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.PointwiseRadius",
+    "note": "Corollary 1, pointwise for a fixed true state. The joint test `M b`\nconsists of the measured effect on the first n systems and the fixed pure\nreference test on the last n. Here `q` is the squared overlap of purifications\nand `Fsq` the squared fidelity after taking the partial trace. The assumptions\n`hschur`, `href`, and `hqF` are the average, product and overlap identities\nneeded to specialize the operator and measure argument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
         "claims": [
           "c002"
         ],
         "paper_id": "ChrRenner12"
       }
     ],
-    "statement": "theorem confidence_region_corollary1_repaired : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {Outcome : Type u_2}\n  [inst_1 : Fintype Outcome] {n d : ℕ},\n  1 ≤ n →\n    2 ≤ d →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          ∀ (ℓ t_fail : Outcome → Ω → ℝ) (Q : Ω → ℝ) (Ω_μ Ω_δ : Outcome → Set Ω),\n            (∀ (b : Outcome), MeasurableSet (Ω_μ b)) →\n              (∀ (b : Outcome), MeasurableSet (Ω_δ b)) →\n                (∀ (x : Ω), 0 ≤ Q x) →\n                  (∀ (b : Outcome) (x : Ω), 0 ≤ ℓ b x) →\n                    (∀ (b : Outcome) (x : Ω), 0 ≤ t_fail b x) →\n                      (∀ (b : Outcome) (x : Ω), t_fail b x ≤ 1) →\n                        (∀ (b : Outcome), MeasureTheory.Integrable (fun x => Q x * ℓ b x) μ) →\n                          (∀ (b : Outcome), MeasureTheory.Integrable (fun x => Q x * ℓ b x * t_fail b x) μ) →\n                            (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x) μ) →\n                              (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x * t_fail b x) μ) →\n                                ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n                                  ∑ b, ∫ (x : Ω), Q x * ℓ b x ∂μ = 1 →\n                                    (∀ (b : Outcome),\n                                        ∀ x ∈ (Ω_δ b)ᶜ,\n                                          1 -\n                                              ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                Real.exp (-(δ ^ 2 / 4) * ↑n) ≤\n                                            t_fail b x) →\n                                      (∀ (b : Outcome),\n                                          ∀ x ∈ Ω_μ b,\n                                            t_fail b x ≤\n                                              ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                Real.exp (-(δ ^ 2 / 4) * ↑n)) →\n                                        ∑ b, ∫ (x : Ω), Q x * ℓ b x * t_fail b x ∂μ ≤\n                                            ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)) *\n                                              ∑ b, ∫ (x : Ω), ℓ b x * t_fail b x ∂μ →\n                                          (∀ (b : Outcome),\n                                              ∫ (x : Ω) in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤\n                                                (∫ (x : Ω), ℓ b x ∂μ) *\n                                                  (ε / 2 *\n                                                    (↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                          (d ^ 2)))⁻¹)) →\n                                            4 / ↑n *\n                                                  (Real.log (2 / ε) +\n                                                    2 *\n                                                      Real.log\n                                                        ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                            (d ^ 2))) ≤\n                                                δ ^ 2 →\n                                              have ε'' :=\n                                                ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                  Real.exp (-(δ ^ 2 / 4) * ↑n);\n                                              have P_fail := ∑ b, ∫ (x : Ω) in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ;\n                                              P_fail ≤\n                                                  ε'' +\n                                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                            (d ^ 2)) *\n                                                        ε'' +\n                                                    ε / 2 ∧\n                                                P_fail ≤ ε",
-    "statement_sha256": "7a75f87035ef75eba259e46172e0a7b92cc93ffe067fc09f1671a12841c91d6b"
+    "statement": "theorem corollary1_printed_radius : ∀ {Ω : Type u_1} {I : Type u_2} {J : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype I] [DecidableEq I]\n  [inst_3 : Fintype J] (μ : MeasureTheory.Measure Ω) {n d : ℕ},\n  0 < n →\n    0 < d →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          ε ≤ 1 →\n            ∀ (M : J → Matrix I I ℂ) (ρ τ P : Matrix I I ℂ),\n              IsStarProjection P →\n                ↑↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)) • τ = P →\n                  ρ.PosSemidef →\n                    ρ.trace = 1 →\n                      P * ρ * P = ρ →\n                        (∀ (b : J), (M b).PosSemidef) →\n                          ∑ b, (M b * ρ).trace.re = 1 →\n                            ∀ (ℓ : J → Ω → ℝ) (q Fsq : Ω → ℝ) (Γ : J → Set Ω),\n                              (∀ (b : J), MeasurableSet (Γ b)) →\n                                (∀ (b : J) (x : Ω), 0 ≤ ℓ b x) →\n                                  (∀ (b : J), MeasureTheory.Integrable (ℓ b) μ) →\n                                    ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n                                      (∀ (x : Ω), q x ∈ Set.Icc 0 1) →\n                                        (∀ (x : Ω), q x ≤ Fsq x) →\n                                          (∀ (b : J), MeasureTheory.Integrable (fun x => ℓ b x * q x ^ n) μ) →\n                                            (∀ (b : J), (M b * τ).trace.re = ∫ (x : Ω), ℓ b x * q x ^ n ∂μ) →\n                                              (∀ (b : J),\n                                                  ∫ (x : Ω) in (Γ b)ᶜ, ℓ b x ∂μ ≤\n                                                    (∫ (x : Ω), ℓ b x ∂μ) *\n                                                      (ε /\n                                                        (2 *\n                                                          ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                              (d ^ 2))))) →\n                                                2 / ↑n *\n                                                      (Real.log (2 / ε) +\n                                                        2 *\n                                                          Real.log\n                                                            ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                                (d ^ 2))) ≤\n                                                    δ ^ 2 →\n                                                  let covered := fun b => ∃ x ∈ Γ b, 1 - δ ^ 2 ≤ Fsq x;\n                                                  1 - ε ≤ ∑ b, if covered b then (M b * ρ).trace.re else 0",
+    "statement_sha256": "7b83659e37f585d6885d3ccaf742b2af7c32e2b1de058d64fe04e2cbe40e9d1a"
   },
   "QatlibQuantumMeasurement.Papers.ChrRenner12.erratum_e001_corollary1_exponent_and_radius": {
     "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean",
@@ -22539,14 +22596,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "ChrRenner12"
+        "claims": [],
+        "paper_id": "ChrRenner12",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem fidelity_sq_pow_le_exp_quarter : ∀ {F δ : ℝ},\n  0 ≤ F →\n    F ≤ 1 →\n      0 ≤ δ →\n        δ / 2 ≤ QatlibQuantumMeasurement.Papers.ChrRenner12.purifiedDist F →\n          ∀ (k' : ℕ), F ^ 2 ≤ 1 - δ ^ 2 / 4 ∧ (F ^ 2) ^ k' ≤ Real.exp (-(δ ^ 2 / 4) * ↑k')",
     "statement_sha256": "fc470390204f9be2eb6a8b63e59c27da340a62b578016dee03cb5be353fcb917"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.holevo_fixed_degree": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/BalancedQubit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit",
+    "note": "Fixed-degree limit for the factorial coefficients displayed on p. 22.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChrRenner12"
+      }
+    ],
+    "statement": "theorem holevo_fixed_degree : ∀ (l : ℕ),\n  Filter.Tendsto (fun n => ↑(n.factorial * (n + 1).factorial) / ↑((n - l).factorial * (n + l + 1).factorial))\n    Filter.atTop (nhds 1)",
+    "statement_sha256": "6a823a6b1227b7282d6006c026fc5db692ec2c112bbc43624129fca7095bb8cc"
   },
   "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling": {
     "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean",
@@ -22612,6 +22684,38 @@
     "statement": "theorem operator_deFinetti_domination_lemma1 : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {P_sym τ ρ : Matrix I I ℂ} {c : ℝ},\n  IsStarProjection P_sym →\n    ↑c • τ = P_sym →\n      ρ.PosSemidef → ρ.trace = 1 → P_sym * ρ * P_sym = ρ → (P_sym - ρ).PosSemidef ∧ (↑c • τ - ρ).PosSemidef",
     "statement_sha256": "dfe13cf3614244d53d52b4b41290dc67656d4a093b37509ad202c92b05d03bff"
   },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_exists": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/PRepresentation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.PRepresentation",
+    "note": "The integral in Theorem 3 in unit-vector coordinates. The weight is itself\na Q-function. Existence holds for any full-support finite measure.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ChrRenner12"
+      }
+    ],
+    "statement": "theorem p_representation_exists : ∀ {ι : Type u_2} [inst : Fintype ι] [Nonempty ι] (n : ℕ) [inst_2 : MeasurableSpace ↑(Metric.sphere 0 1)]\n  [OpensMeasurableSpace ↑(Metric.sphere 0 1)] (μ : MeasureTheory.Measure ↑(Metric.sphere 0 1))\n  [MeasureTheory.IsFiniteMeasure μ] [μ.IsOpenPosMeasure]\n  (B :\n    ↥(QatlibQuantumMeasurement.Papers.ChrRenner12.symmetricPower n ι) →L[ℂ]\n      ↥(QatlibQuantumMeasurement.Papers.ChrRenner12.symmetricPower n ι)),\n  ∃ A,\n    ∫ (x : ↑(Metric.sphere 0 1)),\n        inner ℂ (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n ↑x)\n            (A (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n ↑x)) •\n          ((InnerProductSpace.rankOne ℂ) (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n ↑x))\n            (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n ↑x) ∂μ =\n      B",
+    "statement_sha256": "08abc73793366a50d8ed70af9b7adaac6c61a06c56cd5034d8e5a38bbcc38f95"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.p_representation_kernel": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/PRepresentation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.PRepresentation",
+    "note": "The coefficient test in the proof of Theorem 3. A change of weight has\nno effect exactly when it is orthogonal to all Q-functions. To use a\ndegree cutoff one still needs to identify their harmonic span.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ChrRenner12"
+      }
+    ],
+    "statement": "theorem p_representation_kernel : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [FiniteDimensional ℂ E] {X : Type u_2}\n  [inst_3 : MeasurableSpace X] (μ : MeasureTheory.Measure X) (v : X → E) (w : X → ℂ),\n  MeasureTheory.Integrable (fun x => w x • ((InnerProductSpace.rankOne ℂ) (v x)) (v x)) μ →\n    (∫ (x : X), w x • ((InnerProductSpace.rankOne ℂ) (v x)) (v x) ∂μ = 0 ↔\n      ∀ (A : E →L[ℂ] E), ∫ (x : X), w x * (starRingEnd ℂ) (inner ℂ (v x) (A (v x))) ∂μ = 0)",
+    "statement_sha256": "3c27f922e2caded9d9a2289f8b7c370d9768392108fab26d3f067b185549f027"
+  },
   "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete": {
     "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean",
     "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
@@ -22627,6 +22731,22 @@
     ],
     "statement": "theorem pinsker_inequality_discrete : ∀ {r : ℕ} (p q : Fin r → ℝ),\n  (∀ (i : Fin r), 0 ≤ p i) →\n    (∀ (i : Fin r), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 → 1 / 2 * (∑ i, |p i - q i|) ^ 2 ≤ QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv p q",
     "statement_sha256": "d3a7fafd86932e34ec57dd83fefdb8cc2af62c938cd3f064dd5f42dd4780aadb"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.q_representation_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/QRepresentation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.QRepresentation",
+    "note": "Supplement p. 12. Equality of the Q-functions forces equality of operators,\nfor arbitrary complex operators, including non-Hermitian ones.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ChrRenner12"
+      }
+    ],
+    "statement": "theorem q_representation_unique : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] {n : ℕ}\n  (A B : Module.End ℂ ↥(QatlibQuantumMeasurement.Papers.ChrRenner12.symmetricPower n ι)),\n  (∀ (x : EuclideanSpace ℂ ι),\n      ‖x‖ = 1 →\n        inner ℂ (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n x)\n            (A (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n x)) =\n          inner ℂ (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n x)\n            (B (QatlibQuantumMeasurement.Papers.ChrRenner12.coherent n x))) →\n    A = B",
+    "statement_sha256": "4cb1f9d0b98f9fe88dad28c3fd469209c02b1469f0929442ce4efa647a5cb281"
   },
   "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5": {
     "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/ConfidenceRegions.lean",
@@ -52023,6 +52143,22 @@
     "statement": "theorem bipartite_mse_ratio_global_max_and_monotonicity : (∀ (d₁ d₂ : ℕ),\n    2 ≤ d₁ →\n      2 ≤ d₂ →\n        QatlibQuantumMeasurement.Papers.JointSIC11.bipartiteMixedMSERatio d₁ d₂ =\n          (↑d₁ * ↑d₂ * (↑d₁ ^ 2 + ↑d₁ - 1) * (↑d₂ ^ 2 + ↑d₂ - 1) - 1) / ((↑d₁ * ↑d₂ + 1) * (↑d₁ ^ 2 * ↑d₂ ^ 2 - 1))) ∧\n  (∀ (d₁ d₂ : ℕ),\n      2 ≤ d₁ →\n        2 ≤ d₂ →\n          QatlibQuantumMeasurement.Papers.JointSIC11.bipartiteMixedMSERatio d₁ d₂ ≤ 34 / 25 ∧\n            (QatlibQuantumMeasurement.Papers.JointSIC11.bipartiteMixedMSERatio d₁ d₂ = 34 / 25 ↔ d₁ = 3 ∧ d₂ = 3)) ∧\n    (∀ (d₁ d₂ : ℕ),\n        3 ≤ d₁ →\n          2 ≤ d₂ →\n            QatlibQuantumMeasurement.Papers.JointSIC11.bipartiteMixedMSERatio (d₁ + 1) d₂ <\n              QatlibQuantumMeasurement.Papers.JointSIC11.bipartiteMixedMSERatio d₁ d₂) ∧\n      ∀ (d₁ d₂ : ℕ),\n        2 ≤ d₁ →\n          2 ≤ d₂ → QatlibQuantumMeasurement.Papers.JointSIC11.bipartiteMixedMSERatio d₁ d₂ ≤ 1 + 2 / ↑d₁ + 2 / ↑d₂",
     "statement_sha256": "5edd2f7f738a7aa9b5c13720aa3a9aee865b9c42571b61e4e3f759d30740a970"
   },
+  "QatlibQuantumMeasurement.Papers.JointSIC11.collapsed_axes_eq36": {
+    "file": "QatlibQuantumMeasurement/Papers/JointSIC11/GaussianRadius.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointSIC11.GaussianRadius",
+    "note": "The one-, two-, and three-dimensional isotropic limits in Eq. (36)\nafter retaining only the directions of nonzero variance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "JointSIC11"
+      }
+    ],
+    "statement": "theorem collapsed_axes_eq36 : ∀ (σ : ℝ),\n  QatlibQuantumMeasurement.Papers.JointSIC11.gaussianRadius (1 / 2) σ = √(2 / Real.pi) * σ ∧\n    QatlibQuantumMeasurement.Papers.JointSIC11.gaussianRadius 1 σ = √(Real.pi / 2) * σ ∧\n      QatlibQuantumMeasurement.Papers.JointSIC11.gaussianRadius (3 / 2) σ = 2 * √(2 / Real.pi) * σ",
+    "statement_sha256": "20f54a51484c5b06b2ac875e535b981efd04d21537243ecdb616a6354fbad791"
+  },
   "QatlibQuantumMeasurement.Papers.JointSIC11.dualFromInverse_sic_eq_sicDual": {
     "file": "QatlibQuantumMeasurement/Papers/JointSIC11/JointProductSIC.lean",
     "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
@@ -52070,6 +52206,38 @@
     ],
     "statement": "theorem frame_potential_bounds_and_sic_phi3 : ∀ {d : ℕ},\n  2 ≤ d →\n    (∀ {D : ℕ}, 0 < D → ∀ (lam : Fin D → ℝ), ∑ i, lam i = ↑d → ↑d ^ 2 / ↑D ≤ ∑ i, lam i ^ 2) ∧\n      ((d + 1 - 1).choose 1 * (d + 0 - 1).choose 0 = d ∧\n          (d + 1 - 1).choose 1 * (d + 1 - 1).choose 1 = d ^ 2 ∧\n            (d + 2 - 1).choose 2 * (d + 1 - 1).choose 1 = d ^ 2 * (d + 1) / 2) ∧\n        have Φ3_sic := 1 / ↑d ^ 2 * (↑d ^ 2 * 1 + ↑d ^ 2 * (↑d ^ 2 - 1) * (1 / (↑d + 1)) ^ 3);\n        Φ3_sic = (↑d ^ 2 + 3 * ↑d) / (↑d + 1) ^ 2 ∧ 6 * ↑d / ((↑d + 1) * (↑d + 2)) ≤ Φ3_sic ∧ Φ3_sic ≤ 2 * ↑d / (↑d + 1)",
     "statement_sha256": "9ced4d81f222b358966f58b684f8ef1a81300794f71708c7bf314c23a93e6d60"
+  },
+  "QatlibQuantumMeasurement.Papers.JointSIC11.gaussian_radius": {
+    "file": "QatlibQuantumMeasurement/Papers/JointSIC11/GaussianRadius.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointSIC11.GaussianRadius",
+    "note": "The gamma-ratio calculation used on p. 5.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "JointSIC11"
+      }
+    ],
+    "statement": "theorem gaussian_radius : ∀ {a : ℝ},\n  0 < a →\n    ∀ (σ : ℝ),\n      QatlibQuantumMeasurement.Papers.JointSIC11.gaussianRadius a σ = σ * √2 * Real.Gamma (a + 1 / 2) / Real.Gamma a",
+    "statement_sha256": "5260a23d9ae9f8a96ea79954c86af9a02827352ea15c342a2aebe3c910a93fb8"
+  },
+  "QatlibQuantumMeasurement.Papers.JointSIC11.hs_distance_eq22": {
+    "file": "QatlibQuantumMeasurement/Papers/JointSIC11/GaussianRadius.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointSIC11.GaussianRadius",
+    "note": "Equation (22). The real space of traceless Hermitian errors has\ndimension d²−1. Isotropy sets the variance in each direction to M/(d²−1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "JointSIC11"
+      }
+    ],
+    "statement": "theorem hs_distance_eq22 : ∀ (d : ℕ),\n  2 ≤ d →\n    ∀ (M : ℝ),\n      0 ≤ M →\n        have k := ↑d ^ 2 - 1;\n        have σ := √(M / k);\n        0 ≤ σ ∧\n          k * σ ^ 2 = M ∧\n            QatlibQuantumMeasurement.Papers.JointSIC11.gaussianRadius (k / 2) σ =\n              √(M / k) * (√2 * Real.Gamma (↑d ^ 2 / 2)) / Real.Gamma (k / 2)",
+    "statement_sha256": "6df860ac487707261e2f462885743d54f1cea97453791b651423482dd1036f12"
   },
   "QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE_lt_productSICMSE": {
     "file": "QatlibQuantumMeasurement/Papers/JointSIC11/JointProductSIC.lean",
@@ -52151,6 +52319,22 @@
     "statement": "theorem nQubit_product_over_joint_leading_ratio : ∀ (n : ℕ), 5 ^ n / 4 ^ n = (5 / 4) ^ n",
     "statement_sha256": "ad3c3bec301258b767bb39b3a386d2bb6b1ec8495332759a871327ce0f4740d1"
   },
+  "QatlibQuantumMeasurement.Papers.JointSIC11.oblate_eq36": {
+    "file": "QatlibQuantumMeasurement/Papers/JointSIC11/AxialIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointSIC11.AxialIntegral",
+    "note": "The arctangent branch for σ₁=σ₂>σ₃>0.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "JointSIC11"
+      }
+    ],
+    "statement": "theorem oblate_eq36 : ∀ {a b : ℝ},\n  0 < b →\n    b < a →\n      have c := √(a ^ 2 - b ^ 2);\n      √(2 / Real.pi) * ∫ (t : ℝ) in 0..1, QatlibQuantumMeasurement.Papers.JointSIC11.axial a b t =\n        √(2 / Real.pi) * (a ^ 2 * Real.arctan (c / b) / c + b)",
+    "statement_sha256": "8ca5aa421c58b6f5b2974ad3c11fadfedde9ac31667b5dde0433c687c3cba50f"
+  },
   "QatlibQuantumMeasurement.Papers.JointSIC11.productSICMSE_sub_jointSICMSE": {
     "file": "QatlibQuantumMeasurement/Papers/JointSIC11/JointProductSIC.lean",
     "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
@@ -52199,6 +52383,22 @@
     "statement": "theorem productSIC_overlap_eq_kron : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n  [inst_3 : DecidableEq ι₂] {d₁ d₂ : ℕ} {P₁ : ι₁ → Matrix (Fin d₁) (Fin d₁) ℂ} {P₂ : ι₂ → Matrix (Fin d₂) (Fin d₂) ℂ},\n  QatlibQuantumMeasurement.Papers.JointSIC11.IsSICPOVM P₁ →\n    QatlibQuantumMeasurement.Papers.JointSIC11.IsSICPOVM P₂ →\n      ∀ (a b : ι₁ × ι₂),\n        (QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (P₁ a.1) (P₂ a.2) *\n              QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (P₁ b.1) (P₂ b.2)).trace =\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron\n            (QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d₁ ι₁)\n            (QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d₂ ι₂) a b",
     "statement_sha256": "772950b2e10bf07c21c30f1c5f789f0f64d8ad899898dffcd60acd00a08f3753"
   },
+  "QatlibQuantumMeasurement.Papers.JointSIC11.product_collisions_eq42": {
+    "file": "QatlibQuantumMeasurement/Papers/JointSIC11/ProductVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointSIC11.ProductVariance",
+    "note": "The purity-dependent terms of Eq. (42), with a = d₁(d₁+1)\nand b = d₂(d₂+1). The subtracted one is the constant term in\nthe product of the two squared overlaps.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "JointSIC11"
+      }
+    ],
+    "statement": "theorem product_collisions_eq42 : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  [inst_3 : DecidableEq κ] (p : ι × κ → ℝ) (a b u v w N : ℝ),\n  ∑ x, p x = 1 →\n    a * ∑ i, (∑ j, p (i, j)) ^ 2 = 1 + u →\n      b * ∑ j, (∑ i, p (i, j)) ^ 2 = 1 + v →\n        a * b * ∑ x, p x ^ 2 = 1 + w + u + v →\n          2 / N ^ 2 *\n              (∑ x, ∑ y, p x * p y * (((if x.1 = y.1 then a else 0) - 1) * ((if x.2 = y.2 then b else 0) - 1)) ^ 2 -\n                1) =\n            2 / N ^ 2 * ((a - 2) * (b - 2) * (1 + w + u + v) + (a - 2) * (1 + u) + (b - 2) * (1 + v))",
+    "statement_sha256": "e134155635ae2e2a121989737625dbf1ba33747dbea927c7fa848878e28117a0"
+  },
   "QatlibQuantumMeasurement.Papers.JointSIC11.product_reconstruct_kron": {
     "file": "QatlibQuantumMeasurement/Papers/JointSIC11/JointProductSIC.lean",
     "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
@@ -52214,6 +52414,22 @@
     ],
     "statement": "theorem product_reconstruct_kron : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] {d₁ d₂ : ℕ}\n  {P₁ Θ₁ : ι₁ → Matrix (Fin d₁) (Fin d₁) ℂ} {P₂ Θ₂ : ι₂ → Matrix (Fin d₂) (Fin d₂) ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame P₁ Θ₁ →\n    QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame P₂ Θ₂ →\n      ∀ (ρ₁ : Matrix (Fin d₁) (Fin d₁) ℂ) (ρ₂ : Matrix (Fin d₂) (Fin d₂) ℂ),\n        ∑ p,\n            (QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (P₁ p.1) (P₂ p.2) *\n                  QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron ρ₁ ρ₂).trace •\n              QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (Θ₁ p.1) (Θ₂ p.2) =\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron ρ₁ ρ₂",
     "statement_sha256": "4e98ecfb2a5a5bd5dc8ee991ba900eeccfda2a17ab3f911f762e32d51f14d955"
+  },
+  "QatlibQuantumMeasurement.Papers.JointSIC11.prolate_eq36": {
+    "file": "QatlibQuantumMeasurement/Papers/JointSIC11/AxialIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointSIC11.AxialIntegral",
+    "note": "The inverse hyperbolic tangent branch for σ₃>σ₁=σ₂>0.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "JointSIC11"
+      }
+    ],
+    "statement": "theorem prolate_eq36 : ∀ {a b : ℝ},\n  0 < a →\n    a < b →\n      have c := √(b ^ 2 - a ^ 2);\n      √(2 / Real.pi) * ∫ (t : ℝ) in 0..1, QatlibQuantumMeasurement.Papers.JointSIC11.axial a b t =\n        √(2 / Real.pi) * (a ^ 2 * Real.artanh (c / b) / c + b)",
+    "statement_sha256": "0bed01a8ca70e80cb78e40b57dce101c90c44ad6f2ffe5df91e973fbbd059e57"
   },
   "QatlibQuantumMeasurement.Papers.JointSIC11.qubit_bloch_mse_eq": {
     "file": "QatlibQuantumMeasurement/Papers/JointSIC11/JointProductSIC.lean",
