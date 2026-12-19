@@ -126,11 +126,17 @@ def check_transfer(paper, review, row):
 def check_c06(declarations):
     def read(path):
         return json.loads(Path(path).read_text(encoding="utf-8"))
+    from verify_transfer import reviewed_transfer, transfer
     frozen = read("workflow/source-reviews/C06-transfer.json")["papers"]
+    targets = {r["paper"]: r for r in transfer()["papers"].values()}
     count = 0
     for pid in PAPERS:
         paper = read(f"metadata/papers/{pid}.json")
         review = read(f"workflow/source-reviews/C06-{pid}-score.json")
+        if paper["coverage_review"]["library_commit"] != targets[pid]["target_review_commit"]:
+            # Keep the original review and proposal locked to the transfer snapshot.
+            # The new score must independently account for all current claims.
+            paper = reviewed_transfer(targets[pid], paper)
         check_transfer(paper, review, frozen[pid])
         count += check_records(paper, read(f"metadata/proposals/{pid}.json"), review, declarations)
     print(f"C06_EVIDENCE_OK bindings={count}")

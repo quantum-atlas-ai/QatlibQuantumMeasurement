@@ -37,6 +37,54 @@ def transfer():
     return read(ARCHIVE / "manifest.json", receipt["transfer_sha256"])
 
 
+def reviewed_transfer(row, current):
+    """Verify a fresh assessment against the exact archived local transfer."""
+    pid = row["paper"]
+    root = Path("workflow/source-reviews/historical-d")
+    old = read(root / "transfer" / f"{pid}.json", row["target_record_sha256"])
+    require(old["id"] == current["id"] == pid and old["source"] == current["source"],
+            f"Changed source edition for {pid}")
+    hashes = read(root / "transfer" / f"{pid}-revision.json")
+    require(current == read(f"metadata/papers/{pid}.json", hashes["paper"]), "stale assessment")
+    review = read(root / f"{pid}-review.json", hashes["review"])
+    report = read(root / f"{pid}-report.json", hashes["report"])
+    require(review["paper_id"] == report["paper_id"] == pid and
+            report["source_sha256"] == review["source_sha256"] == old["source"]["sha256"] and
+            report["library_commit"] == review["library_commit"] ==
+            current["coverage_review"]["library_commit"], f"Unbound review for {pid}")
+    history = review["scope_revision"]
+    prior = {c["id"]: c for c in old["claims"]}
+    active = {c["id"]: c for c in current["claims"]}
+    withdrawn = history.get("withdrawn_claims", {})
+    require(set(prior) == set(history["previous_ids"]) and
+            history["previous_commit"] == old["coverage_review"]["library_commit"] and
+            set(withdrawn) == prior.keys() - active.keys(), f"Missing claim disposition for {pid}")
+    require(set(report["claims"]) == set(active) == set(review["extraction"]["assertions"]) and
+            report["scope"] == "paper" and set(report["verified_scope"]) == set(active),
+            f"Incomplete current review for {pid}")
+    for cid, item in withdrawn.items():
+        require(item["locator"].strip() and item["reason"].strip() and
+                item["kind"] in {"prior_result", "definition", "empirical", "discussion", "merged"} and
+                (item["kind"] != "merged" or item["into"] in active),
+                f"Invalid claim disposition for {pid}/{cid}")
+        require(all(cid not in e["claims"] for e in old["errata"]),
+                f"Retain the source of the finding on {pid}/{cid}")
+    for cid, claim in active.items():
+        require(set(claim["aspects"]) == set(review["extraction"]["assertions"][cid])
+                == set(report["claims"][cid]["aspects"]), f"Incomplete review for {pid}/{cid}")
+    require(all(e in current["errata"] for e in old["errata"]), f"Lost historical erratum for {pid}")
+    require({b["fqn"] for b in old["theorem_bindings"]} <=
+            {b["fqn"] for b in current["theorem_bindings"]}, f"Lost local binding for {pid}")
+    negatives = {p["fqn"] for err in current["errata"] for p in err.get("lean_evidence", [])}
+    for dim, grade in current["coverage_claims"].items():
+        records = review["dimensions"][dim]["claims"]
+        evidence = {key for r in records.values() for key in r["evidence"]}
+        require(evidence.isdisjoint(negatives) and
+                evidence == {c["fqn"] for c in grade.get("covered_by", [])},
+                f"Invalid positive evidence for {pid}/{dim}")
+    return old
+
+
 def check_transfer():
     """Verify original records, scoped identities and archived statement digests."""
     data = transfer()
@@ -66,6 +114,9 @@ def check_transfer():
             retained = {item["id"] for item in current[group]}
             if group == "supplemental_results":
                 retained.update(row.get("external_supplemental", []))
+            if group == "claims" and not set(row[group].values()) <= retained:
+                archived = reviewed_transfer(row, current)
+                retained.update(c["id"] for c in archived["claims"])
             require(keys == row[group].keys() and set(row[group].values()) <= retained,
                     f"Unresolved {group} for {pid}")
         reader = read(f"metadata/reader/papers/{dst}.json")
