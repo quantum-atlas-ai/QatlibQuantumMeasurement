@@ -22,11 +22,43 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 6–7, Eqs. (3.17), (3.23)",
-      "statement": "The specified incomplete-basis construction has an outcome with an estimated eigenvalue 1/d−1/2 in dimension d greater than two.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§III C, p. 6, Eqs. (3.17)–(3.22)",
+      "statement": "For d>2 and d measured bases, setting the missing probabilities to 1/d for the two-component superposition in (3.17) gives an eigenvalue 1/d−1/2. The authors also give the first-basis construction (3.18) for intermediate numbers of bases."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§II C, pp. 3–4, (2.10)–(2.16), §III D, p. 7, (3.23)",
+      "statement": "The unbiased linear inversion reproduces the measured data and sets the missing probabilities to uniform. The map is idempotent and symmetric in the trace pairing. Its minimal expectation is bounded below by −(M−1)/d."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§III B, pp. 5–6, (3.12)–(3.16)",
+      "statement": "For a qutrit with three measured bases there is no affine assignment of a physical completion that is consistent with every admissible set of measured probabilities."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§II C, (2.16), §IV B and §V, pp. 8–10",
+      "statement": "A physical uniform completion maximizes the Shannon entropy of the missing probabilities. When that completion is unphysical the least-bias solution lies on the boundary of the physical set."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§IV A, p. 8, comparison of the two entropies",
+      "statement": "For intermediate numbers of bases in dimensions above two, a physical uniform completion need not maximize the von Neumann entropy among compatible states."
     }
   ],
   "theorem_bindings": [
@@ -149,6 +181,75 @@
       "claims": [],
       "supplemental": "s020",
       "note": "Eq. (2.11), measured bases: for `a < M` the truncated weight equals the measured one."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.omit_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Derives literal diagonal replacement from the full-basis projection in the omitted coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.negative_eigenvalue",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the physical input, a nonzero eigenvector, the eigenvalue in (3.17) and failure of positivity for every d>2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.read_projection",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves unit trace, agreement on all measured settings and uniform probabilities off them."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection_laws",
+      "claims": [
+        "c002"
+      ],
+      "note": "Derives idempotence and reconstruction from all settings by completeness."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.lower_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the trace symmetry and the lower bound against any physical test state."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.no_affine",
+      "claims": [
+        "c003"
+      ],
+      "note": "Refutes even midpoint-preserving physical reconstruction on all admissible three-basis data for a qutrit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical_maximum",
+      "claims": [
+        "c004"
+      ],
+      "note": "Every compatible physical estimator has at most the ULIN entropy when ULIN is physical, with equality only for that matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.boundary",
+      "claims": [
+        "c004"
+      ],
+      "note": "Proves noninvertibility for every physical maximizer when ULIN is inadmissible, using a spectral lower bound on positive definite matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.entropy_gap",
+      "claims": [
+        "c005"
+      ],
+      "note": "Exhibits two physical states of the same measured data, with ULIN strictly below the other in spectral von Neumann entropy."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.second_basis_exception",
+      "claims": [],
+      "supplemental": "s021",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -314,40 +415,139 @@
         "math"
       ],
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
+    },
+    {
+      "id": "s021",
+      "statement": "The additional term in (3.20) can vanish. The proposed second superposition need not give a negative minor for intermediate M.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 6, §III C, (3.18)–(3.21)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "The additional term in (3.20) can vanish. The proposed second superposition need not give a negative minor for intermediate M.",
+      "source": {
+        "locator": "p. 6, §III C, (3.18)–(3.21)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1509.07614v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Use the first two computational kets in d=4, M=2. The product of two Pauli Y bases is unbiased to this basis. The plus superposition in (3.18) has four probabilities 1/4 in that product basis, leaving diag(1/2,1/2,0,0) after ULIN. These two settings occur in a complete set by the two-qubit Pauli partition ZZ, XX, YY and the two cyclic off-axis commuting triples. Only the measured pair enters the calculation. Nonphysical estimates do exist as shown by (3.17)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.second_basis_exception",
+          "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/TwoBases.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The printed overlap ratio for the diagonal correction omits a factor 1/d.",
+      "source": {
+        "locator": "p. 6, below (3.20)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1509.07614v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Write u and v for the two overlaps. Their squared moduli are both 1/d. The probability for (3.18) is |u+v|²/2, hence its difference from 1/d is Re(u conjugate(v)) = Re(u/v)/d. This normalization affects the entries of (3.20) independently of the vanishing example."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "The specified incomplete-basis construction has an outcome with an estimated eigenvalue 1/d−1/2 in dimension d greater than two.",
-      "boundary": "The incomplete-basis construction and its explicit negative eigenvalue for dimension greater than two remain open. The registered theorem concerns trace normalization of a single-basis weighted estimator.",
+      "rank": "B",
+      "target": "The ULIN reconstruction map, positivity obstructions, the three-basis qutrit impossibility and entropy comparisons for complete MUB data.",
+      "boundary": "Equation (3.17) and the lower bound (3.23) hold. The argument at (3.21) needs a nonvanishing term. The affine obstruction is proved for d=M=3 in the coordinates of the missing basis. The Shannon theorem assumes a complete set of MUB. The von Neumann comparison uses an exact second witness with three settings.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.trace_single_basis_estimator",
-          "note": "A sum of trace-one basis matrices weighted by coefficients summing to one has trace one.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.boundary",
+          "coverage": "full",
+          "note": "Proves noninvertibility for every physical maximizer when ULIN is inadmissible, using a spectral lower bound on positive definite matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.entropy_gap",
+          "coverage": "full",
+          "note": "Exhibits two physical states of the same measured data, with ULIN strictly below the other in spectral von Neumann entropy."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.lower_bound",
+          "coverage": "full",
+          "note": "Proves the trace symmetry and the lower bound against any physical test state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.negative_eigenvalue",
+          "coverage": "partial_support",
+          "note": "Proves the physical input, a nonzero eigenvector, the eigenvalue in (3.17) and failure of positivity for every d>2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.no_affine",
+          "coverage": "full",
+          "note": "Refutes even midpoint-preserving physical reconstruction on all admissible three-basis data for a qutrit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.omit_one",
+          "coverage": "partial_support",
+          "note": "Derives literal diagonal replacement from the full-basis projection in the omitted coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical_maximum",
+          "coverage": "full",
+          "note": "Every compatible physical estimator has at most the ULIN entropy when ULIN is physical, with equality only for that matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection_laws",
+          "coverage": "full",
+          "note": "Derives idempotence and reconstruction from all settings by completeness."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.read_projection",
+          "coverage": "full",
+          "note": "Proves unit trace, agreement on all measured settings and uniform probabilities off them."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns a fixed finite or operator-algebraic statement without an asymptotic rate."
+      "reason": "The sampled eigenvalue trends in Fig. 1 are observations. The proposed dimension extension of (3.25) is explicitly conjectural."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "No gate or circuit correctness theorem is given for the estimator."
     },
     "resource": {
-      "rank": "D",
-      "target": "Incomplete mutually unbiased measurement coverage and the resulting estimator trade-offs.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "not_applicable",
+      "reason": "M is a parameter of the given incomplete data. An additional claim about the cost of obtaining or processing them was never specified."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The incomplete-basis construction and its explicit negative eigenvalue for dimension greater than two remain open. The registered theorem concerns trace normalization of a single-basis weighted estimator."
-  }
+    "library_commit": "9ce1fe26be97ea4a2fcb4d125bc0631128276ab6"
+  },
+  "summary": "ULIN retains the measured data and gives uniform missing probabilities. Its negative eigenvalue in (3.17) is exact, while the second proposed example needs a nonvanishing condition. No affine three-setting qutrit completion works universally. The two entropies differ even for feasible ULIN, and any physical Shannon optimizer is singular when ULIN is infeasible."
 }

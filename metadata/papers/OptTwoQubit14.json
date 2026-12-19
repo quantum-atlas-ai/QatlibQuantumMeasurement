@@ -21,11 +21,37 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 3–5, Eqs. (10), (12), (15), (20)–(23)",
-      "statement": "The proposed measurement linear system has condition number one for its chosen packing and norm.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§IV, pp. 4–5, Eqs. (20)–(23) and Appendix A, (A1)",
+      "statement": "For the real packing (22), the trace measurements of Protocol 1 give the signed permutation in (23). The forward and inverse spectral norms are one, attaining the smallest condition number."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "Abstract, §IV, pp. 4–6, Eqs. (20)–(21), (26), Tables II–III",
+      "statement": "The prescribed sixteen observables split into twelve local and four Bell-type measurements. Their full spectral implementation uses 28 nonzero-eigenvalue projectors."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "locator": "§IV, p. 5, Eqs. (24)–(25) and Fig. 2",
+      "statement": "The four nonlocal observables are related by local phase and bit-flip gates. CNOT conjugation takes them to local observables numbered 11, 12, 7 and 8 in that order."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Table I, pp. 2, 7–10, comparison with (A2)–(A12)",
+      "statement": "The competing protocols in Table I have larger squared condition numbers. The authors in particular derive a factor of five for the five mutually unbiased bases and a factor of two for the tensor Pauli protocol."
     }
   ],
   "theorem_bindings": [
@@ -190,6 +216,62 @@
       "claims": [],
       "supplemental": "s027",
       "note": "Eq. (15), lower bound: in the extremal direction `‖δx‖/‖x‖ = κ ‖δb‖/‖b‖` the\nestimate `(1/κ) ‖δb‖/‖b‖ ≤ ‖δx‖/‖x‖` becomes `(1/κ) r ≤ κ r`, which holds for\n`κ ≥ 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.data_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Establishes (23) from the actual matrices of (A1) for all sixteen real coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.actual_condition",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the two operator norm equalities, their optimal product, and inversion of the trace data."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.transition_outcomes",
+      "claims": [
+        "c002"
+      ],
+      "note": "Verifies each difference of orthogonal trace-one positive projectors with the pair labels, phases and local versus Bell support."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.readout_counts",
+      "claims": [
+        "c002"
+      ],
+      "note": "Checks the four computational projectors and counts the local and joint transitions and all the labeled outcomes."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.local_conversion",
+      "claims": [
+        "c003"
+      ],
+      "note": "Derives all three equalities (24) using gates on the indicated qubits."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled_conversion",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the four simultaneous operator identities in (25)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.pauli_extrema",
+      "claims": [
+        "c004"
+      ],
+      "note": "Derives sharp squared singular values 4 and 8 for the unscaled trace data of (A2)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.mutual_extrema",
+      "claims": [
+        "c004"
+      ],
+      "note": "Derives sharp squared singular values 1 and 5 from the complete MUB assumptions of (A5)–(A9)."
     }
   ],
   "supplemental_results": [
@@ -413,38 +495,120 @@
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "The minimum singular value of C for Protocol 2 depends on an unstated normalization.",
+      "source": {
+        "locator": "Table I, p. 2 and (A2), p. 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1409.4622v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the literal Pauli tensors in (A2) and the real vector (22), Pauli orthogonality gives squared measurement norm 4 times the squared Hilbert–Schmidt norm. Its minimum on unit packed vectors is 4, attained on a diagonal vector. Table I gives 1. A common division by two in the measurement map gives that value and preserves the ratio 2."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "The proposed measurement linear system has condition number one for its chosen packing and norm.",
-      "boundary": "The optical measurement operators and complete two-qubit linear design have not been constructed in Lean. The norm and reconstruction properties of that design remain open.",
+      "rank": "B",
+      "target": "Protocol 1 in the real packing, the measurement decomposition, local gate reductions and the comparative condition numbers.",
+      "boundary": "The trace map and its inverse are isometries. Sharp squared norm ratios give the comparisons for Protocols 2 and 5. Other comparison values, optical propagation and wave-plate settings are outside these proofs.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.one_le_kappa",
-          "note": "A positive minimum singular value and an ordered pair of extremal values imply that their ratio is at least one.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.actual_condition",
+          "coverage": "full",
+          "note": "Proves the two operator norm equalities, their optimal product, and inversion of the trace data."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled_conversion",
+          "coverage": "full",
+          "note": "Proves the four simultaneous operator identities in (25)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.data_trace",
+          "coverage": "full",
+          "note": "Establishes (23) from the actual matrices of (A1) for all sixteen real coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.local_conversion",
+          "coverage": "full",
+          "note": "Derives all three equalities (24) using gates on the indicated qubits."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.mutual_extrema",
+          "coverage": "partial_support",
+          "note": "Derives sharp squared singular values 1 and 5 from the complete MUB assumptions of (A5)–(A9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.pauli_extrema",
+          "coverage": "partial_support",
+          "note": "Derives sharp squared singular values 4 and 8 for the unscaled trace data of (A2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.readout_counts",
+          "coverage": "full",
+          "note": "Checks the four computational projectors and counts the local and joint transitions and all the labeled outcomes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.transition_outcomes",
+          "coverage": "full",
+          "note": "Verifies each difference of orthogonal trace-one positive projectors with the pair labels, phases and local versus Bell support."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns a fixed finite or operator-algebraic statement without an asymptotic rate."
+      "reason": "This is a fixed two-qubit spectral and implementation comparison. The short suggestion of a multiqubit extension in Appendix A gives no scaling guarantee."
     },
     "circuit": {
-      "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "rank": "A",
+      "target": "Gate action on the four nonlocal transitions in (24) and (25).",
+      "boundary": "Both operator conjugations are verified in computational order. Fig. 2 supplies the interpretation. Optical detector efficiencies are outside the gate equalities.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled_conversion",
+          "coverage": "full",
+          "note": "Proves the four simultaneous operator identities in (25)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.local_conversion",
+          "coverage": "full",
+          "note": "Derives all three equalities (24) using gates on the indicated qubits."
+        }
+      ]
     },
     "resource": {
-      "rank": "D",
-      "target": "The comparison of local and global measurement settings for reconstructing a two-qubit state.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "A",
+      "target": "Numbers of local and Bell measurements and projectors in the specified implementation.",
+      "boundary": "Distinguishes the sixteen operators from the twenty-eight rays of the full readout. No lower bound on projectors, shots or entangling gates is inferred.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.readout_counts",
+          "coverage": "full",
+          "note": "Checks the four computational projectors and counts the local and joint transitions and all the labeled outcomes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.transition_outcomes",
+          "coverage": "full",
+          "note": "Verifies each difference of orthogonal trace-one positive projectors with the pair labels, phases and local versus Bell support."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The optical measurement operators and complete two-qubit linear design have not been constructed in Lean. The norm and reconstruction properties of that design remain open."
-  }
+    "library_commit": "9ce1fe26be97ea4a2fcb4d125bc0631128276ab6"
+  },
+  "summary": "The sixteen actual trace measurements form a signed isometry in the stated coordinates. The spectral implementation has twelve local and four Bell observables with 28 labeled outcomes. Gate conjugation and the squared condition numbers 2 and 5 for the Pauli and MUB comparisons are verified. The other rows of Table I remain to be checked."
 }

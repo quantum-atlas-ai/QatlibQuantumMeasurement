@@ -55602,6 +55602,22 @@
     "statement": "theorem sum_weight_eq_zero : ∀ {d : ℕ} [NeZero d] (B : QatlibQuantumMeasurement.Papers.LeastBiasQST15.BasisData d),\n  B.Normalized → ∑ k, B.weight k = 0",
     "statement_sha256": "333df6607402337bb3704c1bf9ed680658d4727a026d794d3496fa1800011fc5"
   },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.boundary": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/Shannon.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Shannon",
+    "note": "If ULIN is unphysical, any physical Shannon maximizer on its\nfiber is singular. No differentiability at zero is needed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem boundary : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    (∀ (a : Fin (d + 1)) (i : Fin d), (E a i).PosSemidef) →\n      0 < d →\n        ∀ (S : Finset (Fin (d + 1))) {X : Matrix (Fin d) (Fin d) ℂ},\n          QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical X →\n            ¬QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical\n                  (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) →\n              (∀ (Y : Matrix (Fin d) (Fin d) ℂ),\n                  QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical Y →\n                    QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S Y =\n                        QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X →\n                      QatlibQuantumMeasurement.Papers.LeastBiasQST15.score E S Y ≤\n                        QatlibQuantumMeasurement.Papers.LeastBiasQST15.score E S X) →\n                ¬IsUnit X",
+    "statement_sha256": "d9600aa137d4d38df4a00294f8e231618eeab6384d568449ae09958d7add2382"
+  },
   "QatlibQuantumMeasurement.Papers.LeastBiasQST15.crossInner_eq_mul_sum": {
     "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/LeastBiasEstimation.lean",
     "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation",
@@ -55631,6 +55647,22 @@
     ],
     "statement": "theorem crossInner_eq_zero : ∀ {d : ℕ} (w v : Fin d → ℝ),\n  ∑ k, w k = 0 → ∑ l, v l = 0 → QatlibQuantumMeasurement.Papers.LeastBiasQST15.crossInner d w v = 0",
     "statement_sha256": "e7384b40bbfefc98916699ebf0756913ee5d63a305d1f8fe0c28acaad8fca894"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.entropy_gap": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/VonNeumann.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.VonNeumann",
+    "note": "For any complete qutrit MUB in coordinates of the unmeasured basis,\na physical ULIN estimate can have strictly smaller von Neumann entropy\nthan another physical completion of precisely the same data.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem entropy_gap : ∀ {E : Fin (3 + 1) → Fin 3 → Matrix (Fin 3) (Fin 3) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    ∀ (a : Fin (3 + 1)),\n      (∀ (i : Fin 3), E a i = Matrix.single i i 1) →\n        ∃ X Y,\n          ∃ (hx : QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical X) (hy :\n            QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical Y),\n            QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E (Finset.univ.erase a) X = X ∧\n              QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E (Finset.univ.erase a) Y = X ∧\n                QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy X ⋯ <\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy Y ⋯",
+    "statement_sha256": "8d51f50723d26c0278cf0002b80432fdccc060ad79aff380249759ba2ac52a19"
   },
   "QatlibQuantumMeasurement.Papers.LeastBiasQST15.estProb_ulinTrunc_ge": {
     "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/LeastBiasEstimation.lean",
@@ -55692,6 +55724,22 @@
     "statement": "theorem hsDistSq_self : ∀ {d : ℕ} (w : Fin (d + 1) → Fin d → ℝ), QatlibQuantumMeasurement.Papers.LeastBiasQST15.hsDistSq d w w = 0",
     "statement_sha256": "10f2f8ccb28a9f7de1829968f9a874f7730b591255e03b4b0a4dd627f1df427d"
   },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.lower_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Projection",
+    "note": "Equations (2.15) and (3.23). The lower bound holds against every\ntest density operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem lower_bound : ∀ {d : ℕ} (E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ) (S : Finset (Fin (d + 1)))\n  (X Y : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (a : Fin (d + 1)) (i : Fin d), (E a i).PosSemidef) →\n    X.trace = 1 →\n      Y.trace = 1 →\n        X.PosSemidef →\n          Y.PosSemidef →\n            (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X * Y).trace =\n                (X * QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S Y).trace ∧\n              (1 - ↑S.card) / ↑d ≤ (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X * Y).trace.re",
+    "statement_sha256": "19ca0859994d111efba5ebe746943cac66b2a78548bfefa34db4e832051f78a8"
+  },
   "QatlibQuantumMeasurement.Papers.LeastBiasQST15.muTrace_ne_basis": {
     "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/LeastBiasEstimation.lean",
     "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation",
@@ -55737,6 +55785,54 @@
     "statement": "theorem muTrace_self : ∀ (d : ℕ) (x : Fin (d + 1) × Fin d), QatlibQuantumMeasurement.Papers.LeastBiasQST15.muTrace d x x = 1",
     "statement_sha256": "1cab5b88657a6b2229a43490392771bd6c24ef1da4ed2890a5dce63486a68192"
   },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.negative_eigenvalue": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/MissingBasis.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.MissingBasis",
+    "note": "Equation (3.17) for any d>2. The displayed vector is nonzero,\nand a negative quadratic form rules out positivity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem negative_eigenvalue : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    2 < d →\n      ∀ (a : Fin (d + 1)),\n        (∀ (i : Fin d), E a i = Matrix.single i i 1) →\n          ∀ (i j : Fin d),\n            i ≠ j →\n              have Y :=\n                QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E (Finset.univ.erase a)\n                  (QatlibQuantumMeasurement.Papers.LeastBiasQST15.pair i j false);\n              have v := Pi.single i 1 + Pi.single j 1;\n              QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical\n                  (QatlibQuantumMeasurement.Papers.LeastBiasQST15.pair i j false) ∧\n                v ≠ 0 ∧ Y.mulVec v = ((↑d)⁻¹ - 1 / 2) • v ∧ (↑d)⁻¹ - 1 / 2 < 0 ∧ ¬Y.PosSemidef",
+    "statement_sha256": "e1fb5d558bd0febbe7d413e39f2e35babcf9be1cd0e4097736374271a351493d"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.no_affine": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/MissingBasis.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.MissingBasis",
+    "note": "Section III B. No affine physical right inverse exists, even if\nonly midpoints of admissible data are required to be preserved.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem no_affine : ∀ {E : Fin (3 + 1) → Fin 3 → Matrix (Fin 3) (Fin 3) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    ∀ (a : Fin (3 + 1)),\n      (∀ (i : Fin 3), E a i = Matrix.single i i 1) →\n        ∀ (F : Matrix (Fin 3) (Fin 3) ℂ → Matrix (Fin 3) (Fin 3) ℂ),\n          have P := QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E (Finset.univ.erase a);\n          (∀ (X : Matrix (Fin 3) (Fin 3) ℂ),\n              QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical X →\n                QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical (F (P X)) ∧ P (F (P X)) = P X) →\n            (∀ (X Y : Matrix (Fin 3) (Fin 3) ℂ),\n                QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical X →\n                  QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical Y →\n                    F ((1 / 2) • (P X + P Y)) = (1 / 2) • (F (P X) + F (P Y))) →\n              False",
+    "statement_sha256": "63750095ca166f31c0c8b0d98d105e326458f2959c6b3e7cf93a4f6d59fcf82c"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.omit_one": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Projection",
+    "note": "Uniform completion when the omitted setting is the computational basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem omit_one : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    0 < d →\n      ∀ (a : Fin (d + 1)),\n        (∀ (i : Fin d), E a i = Matrix.single i i 1) →\n          ∀ (X : Matrix (Fin d) (Fin d) ℂ),\n            X.trace = 1 →\n              ∀ (i j : Fin d),\n                QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E (Finset.univ.erase a) X i j =\n                  if i = j then (↑d)⁻¹ else X i j",
+    "statement_sha256": "291abc9184f2215e91fb218a90ac0413e260341e43d01da690588be910cebc03"
+  },
   "QatlibQuantumMeasurement.Papers.LeastBiasQST15.overlap_comm": {
     "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/LeastBiasEstimation.lean",
     "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation",
@@ -55766,6 +55862,69 @@
     ],
     "statement": "theorem overlap_self_nonneg : ∀ {d : ℕ} (w : Fin (d + 1) → Fin d → ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.LeastBiasQST15.overlap d w w",
     "statement_sha256": "16e103adfeab11ce4b2b11b2933a9971558690b349ba3e1d4659f81d5f4998a9"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical_maximum": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/Shannon.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Shannon",
+    "note": "A physical uniform completion is the unique maximizer for its\nmeasured data.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem physical_maximum : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    (∀ (a : Fin (d + 1)) (i : Fin d), (E a i).PosSemidef) →\n      0 < d →\n        ∀ (S : Finset (Fin (d + 1))) {X : Matrix (Fin d) (Fin d) ℂ},\n          QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical X →\n            QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical\n                (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) →\n              QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S\n                    (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) =\n                  QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X ∧\n                QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical\n                    (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) ∧\n                  ∀ (Y : Matrix (Fin d) (Fin d) ℂ),\n                    QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical Y →\n                      QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S Y =\n                          QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X →\n                        QatlibQuantumMeasurement.Papers.LeastBiasQST15.score E S Y ≤\n                            QatlibQuantumMeasurement.Papers.LeastBiasQST15.score E S\n                              (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) ∧\n                          (QatlibQuantumMeasurement.Papers.LeastBiasQST15.score E S\n                                (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) ≤\n                              QatlibQuantumMeasurement.Papers.LeastBiasQST15.score E S Y →\n                            Y = QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X)",
+    "statement_sha256": "11915e289581ed03cdbbd8dce27a3d9a965c57145a8f28ac67f3694e351b0d20"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection_laws": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Projection",
+    "note": "Reapplying the rule leaves it unchanged. With all d+1 bases it\nrecovers X.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem projection_laws : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    0 < d →\n      ∀ (S : Finset (Fin (d + 1))) (X : Matrix (Fin d) (Fin d) ℂ),\n        X.trace = 1 →\n          QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S\n                (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X) =\n              QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X ∧\n            QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E Finset.univ X = X",
+    "statement_sha256": "60f207d546df29b62897319d8b217bdf41f6d9819d034e41dea8d1213f95b656"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.read_projection": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Projection",
+    "note": "Equations (2.10)–(2.12) on every measured and missing basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LeastBiasQST15"
+      }
+    ],
+    "statement": "theorem read_projection : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    0 < d →\n      ∀ (S : Finset (Fin (d + 1))) (X : Matrix (Fin d) (Fin d) ℂ),\n        X.trace = 1 →\n          (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X).trace = 1 ∧\n            ∀ (a : Fin (d + 1)) (i : Fin d),\n              (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E S X * E a i).trace =\n                if a ∈ S then (X * E a i).trace else (↑d)⁻¹",
+    "statement_sha256": "490d361e82dd21557b76e080b50106bd360894ea766337821b3fe5fc4ea73035"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastBiasQST15.second_basis_exception": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/TwoBases.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastBiasQST15.TwoBases",
+    "note": "The superposition in (3.18) does not always witness nonpositivity\nfor two measured bases. Both bases are mutually unbiased and the\nreturned estimate is a density operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LeastBiasQST15",
+        "supplemental": "s021"
+      }
+    ],
+    "statement": "theorem second_basis_exception : ∃ E,\n  (∀ (i : Fin 4), E 0 i = Matrix.single i i 1) ∧\n    QatlibQuantumMeasurement.Papers.FastSimple19.BasisData (E 1) ∧\n      (∀ (i : Fin 4), (E 1 i).PosSemidef) ∧\n        (∀ (i j : Fin 4), (E 0 i * E 1 j).trace = 1 / 4) ∧\n          QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical\n              (QatlibQuantumMeasurement.Papers.LeastBiasQST15.pair 0 1 true) ∧\n            (∀ (i : Fin 4), (QatlibQuantumMeasurement.Papers.LeastBiasQST15.pair 0 1 true * E 1 i).trace = 1 / 4) ∧\n              QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical\n                (QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection E {0, 1}\n                  (QatlibQuantumMeasurement.Papers.LeastBiasQST15.pair 0 1 true))",
+    "statement_sha256": "2087a6c1e356b28044b592c825fa1de825ec1747ca376dcf09390aba62b2b145"
   },
   "QatlibQuantumMeasurement.Papers.LeastBiasQST15.shannon_entropy_uniform": {
     "file": "QatlibQuantumMeasurement/Papers/LeastBiasQST15/LeastBiasEstimation.lean",
@@ -75534,6 +75693,54 @@
     "statement": "theorem spin_fraction : ∀ (N k : ℕ) (a : ℝ),\n  Real.exp (2 * a * (↑N / 2 - ↑k)) / ∑ j ∈ Finset.range (N + 1), Real.exp (2 * a * (↑N / 2 - ↑j)) =\n    Real.exp (-(2 * a)) ^ k / QatlibQuantumMeasurement.Papers.OptSeqWeak18.partitionSum N (Real.exp (-(2 * a)))",
     "statement_sha256": "679047967415a659a37e5a8e0475571e0d7909cda7c23c1feae4052a763bb41b"
   },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.actual_condition": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Readout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Readout",
+    "note": "Spectral norm condition number and the resulting exact reconstruction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem actual_condition : ‖QatlibQuantumMeasurement.Papers.OptTwoQubit14.data.toLinearIsometry.toContinuousLinearMap‖ = 1 ∧\n  ‖QatlibQuantumMeasurement.Papers.OptTwoQubit14.data.symm.toLinearIsometry.toContinuousLinearMap‖ = 1 ∧\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.condNorm\n          ‖QatlibQuantumMeasurement.Papers.OptTwoQubit14.data.toLinearIsometry.toContinuousLinearMap‖\n          ‖QatlibQuantumMeasurement.Papers.OptTwoQubit14.data.symm.toLinearIsometry.toContinuousLinearMap‖ =\n        1 ∧\n      (∀ (x : EuclideanSpace ℝ (Fin 16)),\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.data.symm\n              (WithLp.toLp 2 fun i =>\n                (QatlibQuantumMeasurement.Papers.OptTwoQubit14.packed x *\n                      QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo i).trace.re) =\n            x) ∧\n        ∀ (a b : ℝ), 0 < b → b ≤ a → 1 ≤ QatlibQuantumMeasurement.Papers.OptTwoQubit14.kappa a b",
+    "statement_sha256": "f51d1ddbf93bf22d50dd718a1cbf487a85f8f3b0ff22f7f00e8e3db0334b7e4d"
+  },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled_conversion": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Gates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Gates",
+    "note": "Equation (25) as actual conjugation by the controlled gate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem controlled_conversion : QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled.conjTranspose =\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled ∧\n  QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled * QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled =\n      1 ∧\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled * QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 12 *\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled =\n        QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 10 ∧\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled * QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 13 *\n            QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled =\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 11 ∧\n        QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled *\n                QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 14 *\n              QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled =\n            QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 6 ∧\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled *\n                QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 15 *\n              QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled =\n            QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 7",
+    "statement_sha256": "52b7f8039ab7b582f3512544cbbb0614ca3bc4b8adffa9dcbf26aaf0fa62b241"
+  },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.data_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Readout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Readout",
+    "note": "Equation (23) follows from the trace measurements, including their signs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem data_trace : ∀ (x : EuclideanSpace ℝ (Fin 16)) (i : Fin 16),\n  (QatlibQuantumMeasurement.Papers.OptTwoQubit14.packed x * QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo i).trace =\n    ↑((QatlibQuantumMeasurement.Papers.OptTwoQubit14.data x).ofLp i)",
+    "statement_sha256": "32638b589d5030fe8c40dbb3394b5929ffb5da0eae475027df1d401f5b92b70c"
+  },
   "QatlibQuantumMeasurement.Papers.OptTwoQubit14.exampleA_det": {
     "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/ConditionNumbers.lean",
     "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers",
@@ -75774,6 +75981,22 @@
     "statement": "theorem kappa_pos : ∀ (sigmaMax sigmaMin : ℝ),\n  0 < sigmaMax → 0 < sigmaMin → 0 < QatlibQuantumMeasurement.Papers.OptTwoQubit14.kappa sigmaMax sigmaMin",
     "statement_sha256": "82ab1f520c574c60301c0fc376fae2a39026a0fa9383607d11df1a3053850d8e"
   },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.local_conversion": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Gates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Gates",
+    "note": "Equation (24), including the joint product of the two gates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem local_conversion : QatlibQuantumMeasurement.Papers.OptTwoQubit14.localGate true false *\n        QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 12 *\n      (QatlibQuantumMeasurement.Papers.OptTwoQubit14.localGate true false).conjTranspose =\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 13 ∧\n  QatlibQuantumMeasurement.Papers.OptTwoQubit14.localGate false true *\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 12 *\n        (QatlibQuantumMeasurement.Papers.OptTwoQubit14.localGate false true).conjTranspose =\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 14 ∧\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.localGate true true *\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 12 *\n        (QatlibQuantumMeasurement.Papers.OptTwoQubit14.localGate true true).conjTranspose =\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo 15",
+    "statement_sha256": "52ec0ed3c1299a6b4bfabbc0b17f227c7f691abff6ffac92e1c1a7cbb84e7efc"
+  },
   "QatlibQuantumMeasurement.Papers.OptTwoQubit14.maximallyRobust_iff": {
     "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/ConditionNumbers.lean",
     "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers",
@@ -75788,6 +76011,22 @@
     ],
     "statement": "theorem maximallyRobust_iff : ∀ (sigmaMax sigmaMin : ℝ),\n  0 < sigmaMin → (QatlibQuantumMeasurement.Papers.OptTwoQubit14.MaximallyRobust sigmaMax sigmaMin ↔ sigmaMax = sigmaMin)",
     "statement_sha256": "d505295cd8294d4f8cebca925e3982ab016ea56d89ad5fc8f63711e635714aeb"
+  },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.mutual_extrema": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Comparison.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Comparison",
+    "note": "The sharp endpoints for Protocol 5 are 1 and 5. The two test\nvectors are a diagonal difference and the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem mutual_extrema : ∀ {E : Fin (4 + 1) → Fin 4 → Matrix (Fin 4) (Fin 4) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    (∀ (a : Fin (4 + 1)) (i : Fin 4), (E a i).IsHermitian) →\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.extrema\n        (QatlibQuantumMeasurement.Papers.OptTwoQubit14.mutualEnergy E) 1 5",
+    "statement_sha256": "b6e25f889d1176bf171f624140dd065bb2558cd3c9f9532a64ef94380e9fef41"
   },
   "QatlibQuantumMeasurement.Papers.OptTwoQubit14.one_le_condNorm": {
     "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/ConditionNumbers.lean",
@@ -75818,6 +76057,22 @@
     ],
     "statement": "theorem one_le_kappa : ∀ (sigmaMax sigmaMin : ℝ),\n  0 < sigmaMin → sigmaMin ≤ sigmaMax → 1 ≤ QatlibQuantumMeasurement.Papers.OptTwoQubit14.kappa sigmaMax sigmaMin",
     "statement_sha256": "805ebbd0fd2e38789ad7a3f5e3b66895e094a7b9c641124b3a1239eea36d5aaf"
+  },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.pauli_extrema": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Comparison.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Comparison",
+    "note": "Protocol 2 has squared condition number 8/4 = 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem pauli_extrema : ∀ (e : (Fin 2 → Fin 2) ≃ Fin 4),\n  QatlibQuantumMeasurement.Papers.OptTwoQubit14.extrema (QatlibQuantumMeasurement.Papers.OptTwoQubit14.pauliEnergy e) 4\n    8",
+    "statement_sha256": "91f5b9a91383b35dfdc9a72e03cd4fcb548211f08bae9e467474ffc818082db0"
   },
   "QatlibQuantumMeasurement.Papers.OptTwoQubit14.protocol1GPOs_split": {
     "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/ConditionNumbers.lean",
@@ -75909,6 +76164,22 @@
     "statement": "theorem protocol_cond_ordering : QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol1 ≤\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol2 ∧\n  QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol2 ≤\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol6 ∧\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol6 ≤\n        QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol7 ∧\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol7 ≤\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol5 ∧\n        QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol5 ≤\n            QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol4 ∧\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol4 ≤\n            QatlibQuantumMeasurement.Papers.OptTwoQubit14.condProtocol3",
     "statement_sha256": "11f4b9cdb31d0a4b1c4b17d7a8a50291f97a545209f3f3fc5db9aca3f0d27fcc"
   },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.readout_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Projectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Projectors",
+    "note": "Four computational outcomes, eight local transitions and four Bell\ntransitions. The disjoint sum counts the spectral projectors used.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem readout_counts : (∀ (i : Fin 4),\n    QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo ⟨↑i, ⋯⟩ = Matrix.single i i 1 ∧\n      QatlibQuantumMeasurement.Papers.OptTwoQubit14.outcome\n        (QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo ⟨↑i, ⋯⟩)) ∧\n  {k | ↑k < 8}.card + 4 = 12 ∧ {k | 8 ≤ ↑k}.card = 4 ∧ Fintype.card (Fin 4 ⊕ Fin 12 × Bool) = 28",
+    "statement_sha256": "f2cc017c08d1e02d9ab43c56b18b2b151d1c6be1a78048c45b6fc90f8d68a3b1"
+  },
   "QatlibQuantumMeasurement.Papers.OptTwoQubit14.relErr_le_relErr_of_amplification": {
     "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/ConditionNumbers.lean",
     "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers",
@@ -75938,6 +76209,22 @@
     ],
     "statement": "theorem relErr_lower_bound : ∀ (k r : ℝ), 1 ≤ k → 0 ≤ r → 1 / k * r ≤ k * r",
     "statement_sha256": "a267f8fcc2436dd8e34c96d8d02e190a6f1692815b57e098cfb222886a49e813"
+  },
+  "QatlibQuantumMeasurement.Papers.OptTwoQubit14.transition_outcomes": {
+    "file": "QatlibQuantumMeasurement/Papers/OptTwoQubit14/Projectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Projectors",
+    "note": "The twelve spectral differences underlying Tables II and III.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OptTwoQubit14"
+      }
+    ],
+    "statement": "theorem transition_outcomes : ∀ (k : Fin 12),\n  match QatlibQuantumMeasurement.Papers.OptTwoQubit14.pairLabel k with\n  | (i, j, z) =>\n    i ≠ j ∧\n      star z * z = 1 ∧\n        QatlibQuantumMeasurement.Papers.OptTwoQubit14.gpo ⟨4 + ↑k, ⋯⟩ =\n            (1 / 2) •\n              (QatlibQuantumMeasurement.Papers.OptTwoQubit14.ray i j z -\n                QatlibQuantumMeasurement.Papers.OptTwoQubit14.ray i j (-z)) ∧\n          QatlibQuantumMeasurement.Papers.OptTwoQubit14.outcome\n              (QatlibQuantumMeasurement.Papers.OptTwoQubit14.ray i j z) ∧\n            QatlibQuantumMeasurement.Papers.OptTwoQubit14.outcome\n                (QatlibQuantumMeasurement.Papers.OptTwoQubit14.ray i j (-z)) ∧\n              QatlibQuantumMeasurement.Papers.OptTwoQubit14.ray i j z *\n                    QatlibQuantumMeasurement.Papers.OptTwoQubit14.ray i j (-z) =\n                  0 ∧\n                (↑i / 2 = ↑j / 2 ∨ ↑i % 2 = ↑j % 2 ↔ ↑k < 8)",
+    "statement_sha256": "fcafaf805abf04a049607f40bfdb6ee3039f9ccc9ef2334aef2d9499f02f0008"
   },
   "QatlibQuantumMeasurement.Papers.OptWeakPure17.qubitKahler_eq": {
     "file": "QatlibQuantumMeasurement/Papers/OptWeakPure17/WeakMeasurement.lean",

@@ -1,0 +1,8 @@
+{
+  "paper_id": "LeastBiasQST15",
+  "source_sha256": "debf584e05963d5ee25209555aa7632fcce28ed5f67f0b673149332253e66571",
+  "library_commit": "9ce1fe26be97ea4a2fcb4d125bc0631128276ab6",
+  "scope": "e001",
+  "passed": true,
+  "assessment": "confirmed"
+}

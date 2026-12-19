@@ -1,0 +1,187 @@
+{
+  "paper_id": "OptTwoQubit14",
+  "source_sha256": "bdc3cb95d1b60439ae3be68671eb8dd31f757c0bb0ddd0b42e04e11939574fc0",
+  "dimensions": {
+    "math": {
+      "target": "Protocol 1 in the real packing, the measurement decomposition, local gate reductions and the comparative condition numbers.",
+      "boundary": "The trace map and its inverse are isometries. Sharp squared norm ratios give the comparisons for Protocols 2 and 5. Other comparison values, optical propagation and wave-plate settings are outside these proofs.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.data_trace": {
+              "coverage": "full",
+              "note": "Establishes (23) from the actual matrices of (A1) for all sixteen real coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.actual_condition": {
+              "coverage": "full",
+              "note": "Proves the two operator norm equalities, their optimal product, and inversion of the trace data."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.transition_outcomes": {
+              "coverage": "full",
+              "note": "Verifies each difference of orthogonal trace-one positive projectors with the pair labels, phases and local versus Bell support."
+            },
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.readout_counts": {
+              "coverage": "full",
+              "note": "Checks the four computational projectors and counts the local and joint transitions and all the labeled outcomes."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.local_conversion": {
+              "coverage": "full",
+              "note": "Derives all three equalities (24) using gates on the indicated qubits."
+            },
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled_conversion": {
+              "coverage": "full",
+              "note": "Proves the four simultaneous operator identities in (25)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.pauli_extrema": {
+              "coverage": "partial_support",
+              "note": "Derives sharp squared singular values 4 and 8 for the unscaled trace data of (A2)."
+            },
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.mutual_extrema": {
+              "coverage": "partial_support",
+              "note": "Derives sharp squared singular values 1 and 5 from the complete MUB assumptions of (A5)–(A9)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "This is a fixed two-qubit spectral and implementation comparison. The short suggestion of a multiqubit extension in Appendix A gives no scaling guarantee."
+    },
+    "circuit": {
+      "target": "Gate action on the four nonlocal transitions in (24) and (25).",
+      "boundary": "Both operator conjugations are verified in computational order. Fig. 2 supplies the interpretation. Optical detector efficiencies are outside the gate equalities.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.local_conversion": {
+              "coverage": "full",
+              "note": "Derives all three equalities (24) using gates on the indicated qubits."
+            },
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.controlled_conversion": {
+              "coverage": "full",
+              "note": "Proves the four simultaneous operator identities in (25)."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Numbers of local and Bell measurements and projectors in the specified implementation.",
+      "boundary": "Distinguishes the sixteen operators from the twenty-eight rays of the full readout. No lower bound on projectors, shots or entangling gates is inferred.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.transition_outcomes": {
+              "coverage": "full",
+              "note": "Verifies each difference of orthogonal trace-one positive projectors with the pair labels, phases and local versus Bell support."
+            },
+            "QatlibQuantumMeasurement.Papers.OptTwoQubit14.readout_counts": {
+              "coverage": "full",
+              "note": "Checks the four computational projectors and counts the local and joint transitions and all the labeled outcomes."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Compute the trace against each of the sixteen matrices. Imaginary upper-triangular entries acquire minus signs. The inverse permutation and signs restore the whole vector, and both operator norms are one.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The first four are computational rays. Each remaining operator has two orthogonal rank-one outcomes. In the first eight transitions one bit of the two labels is fixed. In the last four both bits differ and the two magnitudes are equal.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Act in the ordered two-bit basis. Check conjugation of the actual complex transitions, including their imaginary signs. Verify self-adjointness and the involution of the controlled gate.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Tensor Pauli Parseval gives four times the entrywise squared norm. Complete MUB overlaps give the entrywise squared norm plus squared trace. In packed coordinates the extremal squared norm ratios are 4, 8 and 1, 5 respectively. Explicit vectors attain them. Protocols 3, 4, 6 and 7 have no independent spectral check here.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§IV, pp. 4–5, Eqs. (20)–(23) and Appendix A, (A1)": [
+        "c001"
+      ],
+      "Abstract, §IV, pp. 4–6, Eqs. (20)–(21), (26), Tables II–III": [
+        "c002"
+      ],
+      "§IV, p. 5, Eqs. (24)–(25) and Fig. 2": [
+        "c003"
+      ],
+      "Table I, pp. 2, 7–10, comparison with (A2)–(A12)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§IV, pp. 4–5, Eqs. (20)–(23) and Appendix A, (A1) — The main claim is optimal spectral conditioning for the readout of (20)–(23)."
+      },
+      "c002": {
+        "math": "Abstract, §IV, pp. 4–6, Eqs. (20)–(21), (26), Tables II–III — The listed observables are computational projectors or half-differences of two projectors with the indicated relative phases.",
+        "resource": "Abstract, §IV, pp. 4–6, Eqs. (20)–(21), (26), Tables II–III — The paper specifies twelve local and four Bell-type observables and counts 28 projectors for the unreduced implementation."
+      },
+      "c003": {
+        "math": "§IV, p. 5, Eqs. (24)–(25) and Fig. 2 — Equation (24) identifies the phase and flip conjugations on the first joint observable.",
+        "circuit": "§IV, p. 5, Eqs. (24)–(25) and Fig. 2 — Equation (25) states the four local observables obtained by the controlled-NOT in Fig. 2."
+      },
+      "c004": {
+        "math": "Table I, pp. 2, 7–10, comparison with (A2)–(A12) — Table I and the discussion on p. 8 assert the relative spectral conditioning of the other protocols."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "Abstract, Table I, §IV, Figs. 1–2 and Appendix A, pp. 1–10",
+    "disposition": "Check the condition number from the observables and separate the local readout count, gate identities and independent comparison protocols.",
+    "reason": "The abstract and §IV explicitly count local and nonlocal generalized operators. Equation (25) is a specific controlled-NOT identity. The numerical labels assigned to the protocols in the previous auxiliary file are insufficient to establish any spectral claim. Table I compares squared condition numbers. The general perturbation theorem and the Gastinel–Kahan result are cited inputs.",
+    "added_from_source": {
+      "c002": "The prescribed local and joint operators and the 28 projectors in their spectral implementation.",
+      "c003": "The actual local transformations and CNOT conversion.",
+      "c004": "The comparative claims of Table I and the conclusion."
+    }
+  },
+  "library_commit": "9ce1fe26be97ea4a2fcb4d125bc0631128276ab6"
+}

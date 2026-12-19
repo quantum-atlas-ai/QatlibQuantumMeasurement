@@ -1,0 +1,176 @@
+{
+  "paper_id": "LeastBiasQST15",
+  "source_sha256": "debf584e05963d5ee25209555aa7632fcce28ed5f67f0b673149332253e66571",
+  "dimensions": {
+    "math": {
+      "target": "The ULIN reconstruction map, positivity obstructions, the three-basis qutrit impossibility and entropy comparisons for complete MUB data.",
+      "boundary": "Equation (3.17) and the lower bound (3.23) hold. The argument at (3.21) needs a nonvanishing term. The affine obstruction is proved for d=M=3 in the coordinates of the missing basis. The Shannon theorem assumes a complete set of MUB. The von Neumann comparison uses an exact second witness with three settings.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.omit_one": {
+              "coverage": "partial_support",
+              "note": "Derives literal diagonal replacement from the full-basis projection in the omitted coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.negative_eigenvalue": {
+              "coverage": "partial_support",
+              "note": "Proves the physical input, a nonzero eigenvector, the eigenvalue in (3.17) and failure of positivity for every d>2."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.read_projection": {
+              "coverage": "full",
+              "note": "Proves unit trace, agreement on all measured settings and uniform probabilities off them."
+            },
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.projection_laws": {
+              "coverage": "full",
+              "note": "Derives idempotence and reconstruction from all settings by completeness."
+            },
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.lower_bound": {
+              "coverage": "full",
+              "note": "Proves the trace symmetry and the lower bound against any physical test state."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.no_affine": {
+              "coverage": "full",
+              "note": "Refutes even midpoint-preserving physical reconstruction on all admissible three-basis data for a qutrit."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.physical_maximum": {
+              "coverage": "full",
+              "note": "Every compatible physical estimator has at most the ULIN entropy when ULIN is physical, with equality only for that matrix."
+            },
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.boundary": {
+              "coverage": "full",
+              "note": "Proves noninvertibility for every physical maximizer when ULIN is inadmissible, using a spectral lower bound on positive definite matrices."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LeastBiasQST15.entropy_gap": {
+              "coverage": "full",
+              "note": "Exhibits two physical states of the same measured data, with ULIN strictly below the other in spectral von Neumann entropy."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The sampled eigenvalue trends in Fig. 1 are observations. The proposed dimension extension of (3.25) is explicitly conjectural."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "No gate or circuit correctness theorem is given for the estimator."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "M is a parameter of the given incomplete data. An additional claim about the cost of obtaining or processing them was never specified."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For the omitted computational basis the negative-phase superposition is a density matrix. Its estimate acts on the positive-phase vector by 1/d−1/2. For (3.18), test a computational and a Pauli Y product basis in dimension four. The second term vanishes. The latter construction cannot be used without further assumptions.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "Apply the overlap formula to every projector. To prove the bound, pair with an arbitrary density and discard only nonnegative products of probabilities.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The projected matrix contains exactly the measured information by (2.11) and (2.12). Any completion of either signed state on a pair of coordinates vanishes on the third diagonal. Midpoint preservation for three pairs forces all diagonal entries of a unit-trace state to vanish.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Uniform probabilities attain the unique per-setting entropy maximum. Missing-basis equality and the measured constraints determine the entire matrix. A strictly positive maximizer admits a short segment towards an infeasible ULIN matrix, giving strictly larger entropy.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Use d=M=3 in the coordinates of the omitted basis. The two matrices share off-diagonal entries 1/3 in one pair. The spectra are (2/3,0,1/3) and (11/15,1/15,1/5). Compare the logarithms of exact rational products. This proves the existential comparison independently of the rounded d=3, M=2 example.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§III C, p. 6, Eqs. (3.17)–(3.22)": [
+        "c001"
+      ],
+      "§II C, pp. 3–4, (2.10)–(2.16), §III D, p. 7, (3.23)": [
+        "c002"
+      ],
+      "§III B, pp. 5–6, (3.12)–(3.16)": [
+        "c003"
+      ],
+      "§II C, (2.16), §IV B and §V, pp. 8–10": [
+        "c004"
+      ],
+      "§IV A, p. 8, comparison of the two entropies": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§III C, p. 6, Eqs. (3.17)–(3.22) — The examples of §III C give negative ULIN eigenvalues for incomplete measurement sets."
+      },
+      "c002": {
+        "math": "§II C, pp. 3–4, (2.10)–(2.16), §III D, p. 7, (3.23) — The authors give the measured and unmeasured probabilities, projection laws, symmetry and lower bound."
+      },
+      "c003": {
+        "math": "§III B, pp. 5–6, (3.12)–(3.16) — The source proves the linear-map contradiction explicitly in d=M=3."
+      },
+      "c004": {
+        "math": "§II C, (2.16), §IV B and §V, pp. 8–10 — Equation (2.16), §IV B and §V A specify maximal Shannon entropy and a boundary solution for infeasible ULIN."
+      },
+      "c005": {
+        "math": "§IV A, p. 8, comparison of the two entropies — Section IV A asserts that the two entropy criteria can disagree for a physical ULIN estimate."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§II C, §§III B–D, IV A–B, V A, pp. 3–10",
+    "disposition": "Withdraw the unspecified measurement-resource target. Test the two different nonpositivity constructions separately and check the two entropy criteria.",
+    "reason": "The number M specifies the input subset of bases. No acquisition budget or inverse accuracy law is asserted for the estimator. Equations (3.17) and (3.18) use different input bases. Equation (3.25) is explicitly a conjecture and Fig. 1 reports numerical optimizations. Section IV C uses a small regularization parameter for numerical optimization without a theorem giving convergence or an iteration budget.",
+    "added_from_source": {
+      "c002": "ULIN identities and the expectation bound that appeared only in the old locator.",
+      "c003": "Nonexistence of a linear estimator in the stated qutrit example.",
+      "c004": "Shannon optimization and the boundary when ULIN is unphysical.",
+      "c005": "The authors explicitly contrast the two entropy criteria."
+    }
+  },
+  "library_commit": "9ce1fe26be97ea4a2fcb4d125bc0631128276ab6"
+}

@@ -2875,13 +2875,18 @@
       "Berthold-Georg Englert"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 5,
     "file": "metadata/papers/LeastBiasQST15.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation"
+      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation",
+      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.MissingBasis",
+      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Projection",
+      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.Shannon",
+      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.TwoBases",
+      "QatlibQuantumMeasurement.Papers.LeastBiasQST15.VonNeumann"
     ],
-    "supplemental_results": 20,
-    "theorems": 20,
+    "supplemental_results": 21,
+    "theorems": 30,
     "title": "Least-bias state estimation with incomplete unbiased measurements",
     "year": "2015"
   },
@@ -4081,13 +4086,17 @@
       "Franco Nori"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 4,
     "file": "metadata/papers/OptTwoQubit14.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers"
+      "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Comparison",
+      "QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers",
+      "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Gates",
+      "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Projectors",
+      "QatlibQuantumMeasurement.Papers.OptTwoQubit14.Readout"
     ],
     "supplemental_results": 27,
-    "theorems": 27,
+    "theorems": 35,
     "title": "Optimal two-qubit tomography based on local and global measurements: Maximal robustness against errors as described by condition numbers",
     "year": "2014"
   },
