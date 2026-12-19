@@ -1,6 +1,7 @@
 module
 
 public import QatlibQuantumMeasurement.Concepts.AssignmentMatrix
+public import QatlibQuantumMeasurement.Concepts.CoherenceReadout
 public import QatlibQuantumMeasurement.Concepts.DualFrameTomography
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Concepts.MoorePenrose
@@ -188,8 +189,13 @@ public import QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds
 public import QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases
 public import QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation
+public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.Interleaved
+public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.Products
 public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases
+public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.ReadoutTests
+public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.SupportChain
 public import QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography
+public import QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization
 public import QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography
 public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrameLip21.SecantSpectrum
