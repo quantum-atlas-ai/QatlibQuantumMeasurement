@@ -736,14 +736,18 @@
       "J. Eisert"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 7,
     "file": "metadata/papers/CVCompSens11.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing",
-      "QatlibQuantumMeasurement.Papers.CVCompSens11.CertificationAndTruncation"
+      "QatlibQuantumMeasurement.Papers.CVCompSens11.Certificate",
+      "QatlibQuantumMeasurement.Papers.CVCompSens11.CertificationAndTruncation",
+      "QatlibQuantumMeasurement.Papers.CVCompSens11.Deviations",
+      "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere",
+      "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum"
     ],
-    "supplemental_results": 2,
-    "theorems": 48,
+    "supplemental_results": 10,
+    "theorems": 55,
     "title": "Continuous-variable quantum compressed sensing",
     "year": "2011"
   },

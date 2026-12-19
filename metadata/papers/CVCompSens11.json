@@ -19,57 +19,65 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. 2–3.1, 4–5, Theorem 1, Eqs. (1)–(19)",
-      "statement": "Finite-dimensional tight-frame compressed sensing algebraic core: rank-r cone inequalities, exact tight-frame reconstruction Eq. (3), Theorem 1 unique trace-norm minimizer Eqs. (5)–(12), Lemma 1→Lemma 2 Bernstein variance/range reduction Eqs. (14)–(18), Fourier threshold Eq. (13), RIP Frobenius/trace stability bounds, golfing exponential contraction Eq. (19), and pure-state Fock fidelity truncation.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ],
-      "kind": "theorem"
+      "locator": "§2, pp. 3–5, (2)–(12) and Theorem 1",
+      "statement": "Under the stated tangent-space, dual and restricted sampling conditions, the target is the unique trace-norm minimizer of the tight-frame recovery program."
     },
     {
       "id": "c002",
-      "locator": "Secs. 3.1.2 & 3.2, Lemmas 4–6, Eqs. (25)–(33), (41)–(45)",
-      "statement": "Conditioned approximate tight-frame error bound ≤ 1/(8√r) Eqs. (25)–(27), imperfect Fourier-type Operator-Bernstein variance and exponent bounds Lemmas 4–5 Eqs. (30), (33), and Lemma 6 conditional second-moment bound ≤ 2/n and exponent Eqs. (41)–(45).",
       "aspects": [
         "math",
+        "asymptotic",
         "resource"
       ],
-      "kind": "lemma"
+      "locator": "§§3.1–3.2, pp. 5–12, Theorems 2 and 3, (13)–(53)",
+      "statement": "Efficient compressed sensing is possible under the Fourier-type bound outside the exceptional set (13), or for the state-dependent incoherence bounds (38)–(39) outside the stated exceptional set. The construction uses groups of samples and geometrically contracting residuals."
     },
     {
       "id": "c003",
-      "locator": "Sec. 3.2 & Appendix, Lemma 8 & Theorem 4, Eqs. (52)–(53), (57), (60), (87)–(90)",
-      "statement": "Measure-theoretic probability inversion on arbitrary product probability spaces (Lemma 8 via Fubini–Tonelli and Markov's inequality) and Theorem 4 polynomial failure decay 32 r^{3/2} n³ m exp(-ν/8) ≤ n^{-k}.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ],
-      "kind": "theorem"
+      "locator": "§4.1, pp. 13–14, and Appendix, pp. 21–22, (94)–(96)",
+      "statement": "Certification checks the sufficient dual bounds from Theorem 1. The authors give an SDP representation for the approximate certificate search."
     },
     {
       "id": "c004",
-      "locator": "Sec. 4.2 & Appendix, Eqs. (65)–(67), (97)–(98)",
-      "statement": "Noisy low-rank truncation error ‖S_q - ρ‖₂ ≤ 2 δ Eqs. (65)–(67), and valid Fock-diagonal Markov tail bound ∑_{n > N} p_n ≤ N_mean / (N + 1) Eqs. (97)–(98) (with coherent Fock states and SDP certificate recorded as errata e001–e002).",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
       ],
-      "kind": "proposition"
+      "locator": "§4.2, pp. 14–15, (62)–(67) and Appendix, p. 22, (97)–(99)",
+      "statement": "The paper gives the finite-energy Fock cutoff estimate, applies the low-rank noise tolerance to the reconstruction error and supplies the bound on the required cutoff."
     },
     {
       "id": "c005",
-      "locator": "Secs. 3.1–3.2, 5 & Appendix, Lemma 2, Eqs. (15), (55), (68)–(86)",
-      "statement": "Ahlswede–Winter noncommutative matrix-Bernstein inequality Lemma 2 itself, Haar spherical concentration Eqs. (55) & (83)–(86), and infinite-dimensional continuous-variable Wigner/heterodyne phase-space tight frames Eqs. (68)–(80).",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§5.1, pp. 15–16, (68)–(74) and Definition 1",
+      "statement": "With Fock cutoff N and n=N+1, (73) is a probability density and the observables of (74) form a normalized tight frame satisfying (3)."
+    },
+    {
+      "id": "c006",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§5.2, pp. 16–17, (75)–(80)",
+      "statement": "Averaging the unweighted full radial slice of (78)–(79) over the homodyne angle gives the generalized tight frame (80)."
+    },
+    {
+      "id": "c007",
       "aspects": [
         "math",
         "asymptotic",
         "resource"
       ],
-      "kind": "theorem"
+      "locator": "§3.3, pp. 12–13, Theorem 4, (54)–(60) and Appendix, pp. 19–20, (83)–(86)",
+      "statement": "For conjugation-invariant state distributions and frames of polylogarithmic trace norm, the probability of failure of efficient reconstruction is claimed to decay polynomially. The proof controls incoherence by spherical concentration and probability inversion."
     }
   ],
   "theorem_bindings": [
@@ -218,7 +226,7 @@
       "claims": [
         "c001"
       ],
-      "note": "The comparison behind (12) of 1111.0853v1: if `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` (the complement of (9)) and `c₁ < K(1 − c₂)`, then `c₁‖Δ_T‖₂ < (1 − c₂)‖Δ_T^⊥‖₂`, so the pairing estimate (12) is strictly positive."
+      "note": "The scalar comparison makes the trace-norm increase strict."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_trace_norm_increase",
@@ -251,98 +259,92 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.deviation_exponent_eq",
       "claims": [
-        "c001"
+        "c002"
       ],
       "note": "Lemma 1 from Lemma 2: inserting the variance bound (17), `V = mV₀² = 2nνr/m`, and the oversampling factor `κ = m/(nr)` into the exponent of (15) reproduces the exponent of (14), as asserted after Eq. (18) of 1111.0853v1."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.bernstein_range_eq",
       "claims": [
-        "c001"
+        "c002"
       ],
       "note": "The admissibility range `t ≤ 2V/c` of Lemma 2 becomes `t ≤ 2` for the projected sampling operator, which is precisely the hypothesis `t < 2` of Lemma 1 of 1111.0853v1."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_pos",
-      "claims": [
-        "c001"
-      ],
-      "note": "The threshold (13) is positive for positive dimension data."
+      "claims": [],
+      "note": "The previous scalar definition extends the square root to n²m. In the source (13) it covers r alone. Only the conditioned calculation below uses the required denominator.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_le_iff",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eq. (13) in cleared form: `µ(C) ≤ 1/(16 √(r n² m))` is equivalent to `16 √(r n² m) µ(C) ≤ 1`, the form in which the Fourier-type hypothesis of Theorem 2 of 1111.0853v1 is used."
+      "claims": [],
+      "note": "The previous scalar definition extends the square root to n²m. In the source (13) it covers r alone. Only the conditioned calculation below uses the required denominator.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound",
-      "claims": [
-        "c001"
-      ],
-      "note": "Restricted-isometry (RIP) Frobenius error bound: from `‖Δ‖₂ ≤ α‖Δ_T^⊥‖₁/√r + βε`, the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and `‖Δ_T‖₁ ≤ √r‖Δ‖₂` with `α < 1`, the Frobenius error obeys `‖Δ‖₂ ≤ (2α‖ρ_T^⊥‖₁ + βε√r)/((1 − α)√r)` (the robust-recovery bound of Section 4 of 1111.0853v1)."
+      "claims": [],
+      "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5).",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound_nat",
-      "claims": [
-        "c001"
-      ],
-      "note": "The RIP Frobenius bound with `s = √r`, the rank scale of the low-rank hypothesis."
+      "claims": [],
+      "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5).",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound",
-      "claims": [
-        "c001"
-      ],
-      "note": "Trace-norm error bound: `‖Δ‖₁ ≤ ‖Δ_T‖₁ + ‖Δ_T^⊥‖₁` together with the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and the rank-`r` inequality `‖Δ_T‖₁ ≤ √r ‖Δ‖₂` gives `‖Δ‖₁ ≤ 2√r ‖Δ‖₂ + 2‖ρ_T^⊥‖₁`."
+      "claims": [],
+      "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5).",
+      "supplemental": "s007"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound_nat",
-      "claims": [
-        "c001"
-      ],
-      "note": "The trace-norm error bound with the rank scale `√r`."
+      "claims": [],
+      "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5).",
+      "supplemental": "s008"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.golfing_contraction",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "Eq. (19) of 1111.0853v1: the golfing scheme contracts the `T`-part error by a factor `1/2` per step, so after `l` steps `e_l · 2^l ≤ e₀`."
+      "note": "Propagates the geometric contraction (19) on its success event."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_add_tailWeight",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "The truncated weight and the discarded tail add up to the norm of `ψ`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fidelity_truncation",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Fidelity truncation inequality (Section 5 of 1111.0853v1): for a normalized state vector `ψ` in the truncated Fock space of dimension `N`, the squared fidelity `1 − tail` of the state with its cut-off at `n` modes is exactly one minus the discarded tail weight."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_le_one",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "The truncated fidelity never exceeds one, `⟨ψ|P_n|ψ⟩ ≤ 1`."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_nonneg",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "The discarded tail weight is non-negative."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_eq_zero",
       "claims": [
-        "c001"
+        "c004"
       ],
       "note": "Truncation at a cut-off beyond the truncation dimension is exact: if `n ≥ N` the tail weight vanishes and the fidelity is one."
     },
@@ -351,7 +353,7 @@
       "claims": [
         "c002"
       ],
-      "note": "**Sec. 3.1.2, Eqs. (25)–(27) Conditioned Approximate Tight Frame Bound (pp. 7–8)**:\nFrom Eq. (13) `μ(C) ≤ 1 / (16 √r n² m)` and a union bound `pBad ≤ m * μ(C)` over `m` samples,\nconditioning on the good event `E` (`P(E) = 1 - pBad`) yields\n`‖n² E(P_α | E) - 1‖ ≤ ((n² + 1) / (1 - pBad)) * pBad ≤ 2 n² pBad ≤ 1 / (8 √r)`\nfor every `n ≥ 2` and `r ≥ 1`."
+      "note": "Gives the conditional bias estimate using the denominator 16√r n²m from (13)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.imperfect_fourier_lemmas4_5_params",
@@ -365,35 +367,35 @@
       "claims": [
         "c002"
       ],
-      "note": "**Sec. 3.2, Eqs. (41)–(45) Conditional Second Moment & Lemma 6 Bound (pp. 10–11)**:\nFrom `(1 - c) M_cond + M_bad = 1 / n` with `0 ≤ M_bad ≤ c` and `c ≤ 1 / (4 n)` (`n ≥ 2`),\nprove `M_cond ≤ (1 / (1 - c)) * (1 / n + c) ≤ 2 / n` (Eqs. 43 & 45), and verify the Lemma 6\nvariance bound `4 ν / (m κ r)` (Eq. 42) and exponent `-t² κ r / (64 ν f²)` (Eq. 41)."
+      "note": "Verifies the conditional scalar moment estimate and parameter inequalities."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma8_probability_inversion",
       "claims": [
-        "c003"
+        "c007"
       ],
-      "note": "**Sec. 3.2 & Appendix, Lemma 8 (Inverting Probabilities, Eqs. 52–53 & 87–90, pp. 12, 21)**:\nLet `(X, μX)` and `(Y, μY)` be probability spaces and `bad ⊆ X × Y` a measurable bad-pair\nrelation (`{(x, y) | x ≁ y}`). If for every `x ∈ X`, `μY {y | (x, y) ∈ bad} ≤ p`, then:\n1. Joint probability bound (Eq. 88): `(μX.prod μY) bad ≤ p`;\n2. Inverted probability bound (Eqs. 53, 87): for every `β > 0`,\n   `μY {y : Y | β ≤ μX {x | (x, y) ∈ bad}} ≤ p / β` (and hence the strict set\n   `{y | β < μX {x | (x, y) ∈ bad}}` also has measure `≤ p / β`)."
+      "note": "Fubini and Markov exchange the two probability levels."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay",
       "claims": [
-        "c003"
+        "c007"
       ],
-      "note": "**Sec. 3.3, Theorem 4 Eqs. (57) & (60) Parameter Instantiation (pp. 12–13)**:\nApplying Lemma 8 with `p = 2 n r exp(-ν / 8)` and `β = 1 / (16 √r n² m)` gives\n`p / β = 32 r^(3/2) n³ m exp(-ν / 8)`, which is `≤ 1 / n^k` whenever\n`ν ≥ 8 * ((k + 3) log n + log(32 r^(3/2) m))` (proving polynomial vanishing `O(1 / poly(n))`\nfor `ν = O(polylog(n))`)."
+      "note": "Controls the first exceptional-set probability for the specified ν in terms of r,n,m."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.noisy_low_rank_truncation_eq65_eq67",
       "claims": [
         "c004"
       ],
-      "note": "**Sec. 4.2, Eqs. (65)–(67) Low-Rank Spectral Truncation Stability (pp. 14–15)**:\n1. If `ρ` has rank at most `q` (vanishing on indices `i ≥ q`) and diagonalized `S` satisfies\n   `∑_i (S i - ρ i)² ≤ δ²` (`δ ≥ 0`), then truncating `S` to `S_q` (zeroing indices `i ≥ q`)\n   satisfies `√(∑_i (S_q i - S i)²) ≤ δ` and `√(∑_i (S_q i - ρ i)²) ≤ 2 δ` (Eq. 66);\n2. Norm equivalence lift for Eq. (67): if `‖Δ‖₂ ≤ (8 √((2 + p) n / p) + 4) δ` and\n   `‖Δ‖₁ ≤ √n ‖Δ‖₂`, then `‖Δ‖₁ ≤ √n (8 √((2 + p) n / p) + 4) δ`."
+      "note": "Proves the noisy rank-q distance comparison for the supplied spectral bounds."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98",
       "claims": [
         "c004"
       ],
-      "note": "**Valid Fock-Diagonal Markov Energy Truncation Bound (Sec. 4.2 & Appendix Eqs. 97–98)**:\nWhen `ρ` is diagonal in the Fock basis with photon-number probabilities `p : Fin M → ℝ`\n(`p n ≥ 0`, `∑ p = 1`, mean photon number `N_mean = ∑ n * p n`), the truncated operator\n`ρ - P_N ρ P_N` IS positive semidefinite and its trace norm equals the discarded tail mass\n`∑_{n > N} p n ≤ N_mean / (N + 1)`."
+      "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.erratum_e001_fock_truncation_coherent_counterexample",
@@ -406,6 +408,53 @@
       "claims": [],
       "note": "**Confirmed Erratum `e002` & Repaired SDP Schur-Complement Certificate\n(Appendix Eqs. 94–96, pp. 21–22)**:\n1. **Refutation of printed Eq. (96)**: The Appendix prints the SDP constraint\n   `[[B, A], [A, 1]] ≥ 0` with `B = P_T Y - sgn ρ` (and one-sided `P_{T^⊥} Y ≤ c₂ 1`).\n   For `B = -1` (an admissible Hermitian error matrix, e.g., `P_T Y = 0`, `sgn ρ = 1`),\n   `Matrix.fromBlocks (-1) A A 1` is **NEVER** positive semidefinite for any `A`!\n   Moreover, `M = -(c₂ + 1) • 1` satisfies the one-sided inequality `(c₂ • 1 - M).PosSemidef`\n   despite having spectral norm `c₂ + 1 > c₂`.\n2. **Repaired Schur-Complement SDP Theorem**: Swapping `A` and `B` to `Matrix.fromBlocks A B B 1`,\n   for any Hermitian `A, B : Matrix I I ℂ`:\n   `(Matrix.fromBlocks A B B 1).PosSemidef ↔ (A - B * B).PosSemidef`,\n   which guarantees `(B * B).trace.re ≤ A.trace.re` (certifying `‖P_T Y - sgn ρ‖₂² ≤ Tr(A)`).\n   And two-sided `((c₂ : ℂ) • 1 - M).PosSemidef ∧ (M + (c₂ : ℂ) • 1).PosSemidef` holds iff\n   every eigenvalue of Hermitian `M` satisfies `|λ_i| ≤ c₂`.",
       "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.certify",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves strict uniqueness using the sampling range, the two energy bounds and the pinching and dual estimates on a real Hilbert space."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.candidate",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the sampling-range and tangent projection identities for (61) with the actual Moore–Penrose pseudoinverse."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere.coordinate_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "Derives the bound 2 exp(−ν/8) using equal projection laws and unit norm without assuming independence of coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.wigner_fails",
+      "claims": [],
+      "supplemental": "s009",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.homodyne_fails",
+      "claims": [],
+      "supplemental": "s010",
+      "note": "Counterexample e004 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -429,6 +478,94 @@
       "basis": {
         "locator": "Fixed PDF pp. 21–22, Appendix Eqs. (94)–(96)",
         "note": "Confirmed erratum witness e002 (and Schur-complement SDP repair); excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "The alternative scalar threshold 1/(16√(rn²m)) is positive.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 5, (13)",
+        "note": "The previous scalar definition extends the square root to n²m. In the source (13) it covers r alone. Only the conditioned calculation below uses the required denominator."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "The alternative scalar inequality is equivalent to its cleared denominator form.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 5, (13)",
+        "note": "The previous scalar definition extends the square root to n²m. In the source (13) it covers r alone. Only the conditioned calculation below uses the required denominator."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Restricted-isometry (RIP) Frobenius error bound: from `‖Δ‖₂ ≤ α‖Δ_T^⊥‖₁/√r + βε`, the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and `‖Δ_T‖₁ ≤ √r‖Δ‖₂` with `α < 1`, the Frobenius error obeys `‖Δ‖₂ ≤ (2α‖ρ_T^⊥‖₁ + βε√r)/((1 − α)√r)` (the robust-recovery bound of Section 4 of 1111.0853v1).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.2, pp. 3–4",
+        "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5)."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "The RIP Frobenius bound with `s = √r`, the rank scale of the low-rank hypothesis.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.2, pp. 3–4",
+        "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5)."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "Trace-norm error bound: `‖Δ‖₁ ≤ ‖Δ_T‖₁ + ‖Δ_T^⊥‖₁` together with the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and the rank-`r` inequality `‖Δ_T‖₁ ≤ √r ‖Δ‖₂` gives `‖Δ‖₁ ≤ 2√r ‖Δ‖₂ + 2‖ρ_T^⊥‖₁`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.2, pp. 3–4",
+        "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5)."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "The trace-norm error bound with the rank scale `√r`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.2, pp. 3–4",
+        "note": "This generic scalar RIP implication is not the tight-frame certificate criterion (5)."
+      }
+    },
+    {
+      "id": "s009",
+      "statement": "The Wigner density and frame scaling are inconsistent with probability normalization and (3).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 15–16, (70)–(74) and p. 3, Definition 1",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s010",
+      "statement": "The unweighted radial integral does not give the generalized frame identity (80).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 16–17, (76)–(80)",
+        "note": "Counterexample e004 to the printed assertion. It supplies no positive proof coverage."
       }
     }
   ],
@@ -486,714 +623,303 @@
           "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/CertificationAndTruncation.lean"
         }
       ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The Wigner density and frame scaling are inconsistent with probability normalization and (3).",
+      "source": {
+        "locator": "pp. 15–16, (70)–(74) and p. 3, Definition 1",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=16"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For N=0 the density mass is 1/π². The moment ∫f w² is 1/4 in place of one. For any n≥1 put S=Σ|Wᵢⱼ|². Wherever S>0 the squared Hilbert–Schmidt norm in (74) is π²n⁴/4>1. This problem concerns the stated constants, independently of sampling algorithms."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.wigner_fails",
+          "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Vacuum.lean"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "The unweighted radial integral does not give the generalized frame identity (80).",
+      "source": {
+        "locator": "pp. 16–17, (76)–(80)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=17"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The vacuum matrix element exists at every cutoff. The two-dimensional Gaussian transform yields exp(−ζ²/4) on each direction. Integrating the square over the full line gives √(2π) before and after angle averaging. The claimed value 1/n² is impossible in every positive dimension."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.homodyne_fails",
+          "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Vacuum.lean"
+        }
+      ]
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The range in the first sentence of Theorem 1 is printed as the range of ρ. The proof needs the range of the sampling map.",
+      "source": {
+        "locator": "p. 4, Theorem 1 and (11), compared with (61) on p. 14",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The pairing in (11) drops the term (Y,Δ) using RΔ=0. This follows for Y=RZ by self-adjointness of R, as in (61). The range of ρ is a subspace of state vectors and does not imply this operator orthogonality."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e006",
+      "claims": [
+        "c001"
+      ],
+      "classification": "boundary",
+      "summary": "The claimed lower bound on the squared sampling operator does not hold for arbitrary nonorthogonal samples.",
+      "source": {
+        "locator": "p. 4, first inequality of (7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In dimension two take four unit Hermitian directions E₁₁, diag(3/5,4/5), X/√2 and Y/√2, where X,Y are Pauli matrices. They can be drawn from a mixture of orthonormal frames. The difference of the first two directions is an eigenvector of the sampling sum with eigenvalue 2/5. For a full-rank target T is the entire space. Equation (7) would require (2/5)²≥2/5. The kernel comparison avoids this step."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e007",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "The random sampling operator is absent on the left of (33).",
+      "source": {
+        "locator": "p. 9, Lemma 5, (33) compared with (31)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=9"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For F in T the printed P_T⊥ F is identically zero. The preceding line (31) and the proof require P_T⊥ R F. The latter is the nontrivial quantity controlled by the centered deviation and bias."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e008",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "The lower-tail inequality in the definition of ξ(F) does not measure the upper exceptional set used in the proof.",
+      "source": {
+        "locator": "p. 11, Lemma 7, (46)–(47)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=11"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For nonnegative squared overlaps the lower-tail probability at threshold zero is zero. Over unrestricted real thresholds there is no smallest admissible threshold. Over nonnegative thresholds the smallest is zero for every F, making division by ξ(F) in (46) invalid. This obstructs the stated non-Fourier iteration."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e009",
+      "claims": [
+        "c007"
+      ],
+      "classification": "boundary",
+      "summary": "Absorbing the additional rank factor into a polylogarithmic parameter requires a growth condition.",
+      "source": {
+        "locator": "p. 13, transition from (59)–(60) to Theorem 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1111.0853v1#page=13"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The overlap threshold in (59) is proportional to r²ν‖w‖₁²/n² and (39) permits only rν′/n². Thus this comparison requires ν′ at least rν‖w‖₁². It does not give a polylogarithmic ν′ for arbitrary growing rank. The coordinate tail and probability inversion are independent of this step."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Tight-frame compressed sensing Theorem 1, conditioned frames & Lemmas 4–6, measure-theoretic probability inversion Lemma 8 & Theorem 4, noisy/Fock truncation, SDP certification, matrix-Bernstein Lemma 2, and infinite-dimensional phase-space frames.",
-      "boundary": "Proves 46 claim-bound theorems closing Theorem 1, Lemma 1→2 parameter reduction, RIP/golfing bounds, conditioned tight frames Eqs. (25)–(27), Lemmas 4–6, full measure-theoretic Lemma 8 & Theorem 4, noisy truncation Eqs. (65)–(67), and Fock-diagonal Markov truncation Eqs. (97)–(98), plus two major confirmed errata & repairs e001–e002. Matrix-Bernstein Lemma 2 itself, Haar spherical concentration, and infinite-dimensional Wigner/heterodyne tight frames remain open.",
+      "rank": "C",
+      "target": "Trace minimization, tight-frame recovery and certification, spherical incoherence, noisy truncation and the proposed Wigner and homodyne frames.",
+      "boundary": "The kernel estimate uses the range of the sampling operator and the cited pinching and dual norm estimates. The two matrix tails apply to finite iid records under the one-draw bounds. The spherical estimate assumes unit length and equal laws for directions of equal length. General golfing success and the arbitrary-rank incoherence claim remain incomplete. Both optical normalizations fail.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.abs_eigSign_le_one",
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere.coordinate_bound",
           "coverage": "partial_support",
-          "note": "The sign function is bounded by one in absolute value, `|sgn(λᵢ)| ≤ 1`, so that `‖sgn ρ‖₂ ≤ √r` for a rank-`r` state (Section 2.2 of 1111.0853v1)."
+          "note": "Derives the bound 2 exp(−ν/8) using equal projection laws and unit norm without assuming independence of coordinates."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.bernstein_range_eq",
-          "coverage": "full",
-          "note": "The admissibility range `t ≤ 2V/c` of Lemma 2 becomes `t ≤ 2` for the projected sampling operator, which is precisely the hypothesis `t < 2` of Lemma 1 of 1111.0853v1."
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.candidate",
+          "coverage": "restricted",
+          "note": "Proves the sampling-range and tangent projection identities for (61) with the actual Moore–Penrose pseudoinverse."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.certify",
+          "coverage": "partial_support",
+          "note": "Proves strict uniqueness using the sampling range, the two energy bounds and the pinching and dual estimates on a real Hilbert space."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.conditioned_tight_frame_bound_eq25_eq27",
-          "coverage": "full",
-          "note": "**Sec. 3.1.2, Eqs. (25)–(27) Conditioned Approximate Tight Frame Bound (pp. 7–8)**:\nFrom Eq. (13) `μ(C) ≤ 1 / (16 √r n² m)` and a union bound `pBad ≤ m * μ(C)` over `m` samples,\nconditioning on the good event `E` (`P(E) = 1 - pBad`) yields\n`‖n² E(P_α | E) - 1‖ ≤ ((n² + 1) / (1 - pBad)) * pBad ≤ 2 n² pBad ≤ 1 / (8 √r)`\nfor every `n ≥ 2` and `r ≥ 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.deviation_exponent_eq",
-          "coverage": "full",
-          "note": "Lemma 1 from Lemma 2: inserting the variance bound (17), `V = mV₀² = 2nνr/m`, and the oversampling factor `κ = m/(nr)` into the exponent of (15) reproduces the exponent of (14), as asserted after Eq. (18) of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobNorm_nonneg",
           "coverage": "partial_support",
-          "note": "The Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobNorm_sq",
-          "coverage": "partial_support",
-          "note": "Squaring the Frobenius norm recovers the squared norm, `(‖X‖₂)² = ‖X‖₂²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobSq_nonneg",
-          "coverage": "partial_support",
-          "note": "The squared Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigSign_mul",
-          "coverage": "partial_support",
-          "note": "`sgn X` times `X` is the absolute value: `sgn(λᵢ) λᵢ = |λᵢ|`, the eigenvalue-wise form of `sgn ρ · ρ = |ρ|` used after Eq. (10) of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_le_rankScale_mul_eigFrobNorm",
-          "coverage": "partial_support",
-          "note": "The rank-`r` cone inequality `‖X‖₁ ≤ √r ‖X‖₂` of compressed sensing: a Hermitian matrix whose spectrum is carried by at most `r` modes obeys the bound with the rank, not the dimension (used after Eq. (12) of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_le_sqrt_card_mul_eigFrobNorm",
-          "coverage": "partial_support",
-          "note": "Hilbert-Schmidt/Frobenius inequality: `‖X‖₁ ≤ √(dim) ‖X‖₂` for a Hermitian matrix in dimension `dim`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The trace norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fidelity_truncation",
-          "coverage": "full",
-          "note": "Fidelity truncation inequality (Section 5 of 1111.0853v1): for a normalized state vector `ψ` in the truncated Fock space of dimension `N`, the squared fidelity `1 − tail` of the state with its cut-off at `n` modes is exactly one minus the discarded tail weight."
+          "note": "Gives the conditional bias estimate using the denominator 16√r n²m from (13)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98",
-          "coverage": "full",
-          "note": "**Valid Fock-Diagonal Markov Energy Truncation Bound (Sec. 4.2 & Appendix Eqs. 97–98)**:\nWhen `ρ` is diagonal in the Fock basis with photon-number probabilities `p : Fin M → ℝ`\n(`p n ≥ 0`, `∑ p = 1`, mean photon number `N_mean = ∑ n * p n`), the truncated operator\n`ρ - P_N ρ P_N` IS positive semidefinite and its trace norm equals the discarded tail mass\n`∑_{n > N} p n ≤ N_mean / (N + 1)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_le_iff",
-          "coverage": "partial_support",
-          "note": "Eq. (13) in cleared form: `µ(C) ≤ 1/(16 √(r n² m))` is equivalent to `16 √(r n² m) µ(C) ≤ 1`, the form in which the Fourier-type hypothesis of Theorem 2 of 1111.0853v1 is used."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_pos",
-          "coverage": "partial_support",
-          "note": "The threshold (13) is positive for positive dimension data."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobNorm_sq",
-          "coverage": "partial_support",
-          "note": "Squaring the Frobenius norm recovers the squared norm, `(‖A‖₂)² = ‖A‖₂²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobSq_nonneg",
-          "coverage": "partial_support",
-          "note": "The squared Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.golfing_contraction",
-          "coverage": "full",
-          "note": "Eq. (19) of 1111.0853v1: the golfing scheme contracts the `T`-part error by a factor `1/2` per step, so after `l` steps `e_l · 2^l ≤ e₀`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_add_right",
-          "coverage": "partial_support",
-          "note": "Additivity of the Hilbert-Schmidt product in its second argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_comm",
-          "coverage": "partial_support",
-          "note": "The Hilbert-Schmidt product is symmetric."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_smul_right",
-          "coverage": "partial_support",
-          "note": "Homogeneity of the Hilbert-Schmidt product in its second argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.imperfect_fourier_lemmas4_5_params",
-          "coverage": "full",
-          "note": "**Sec. 3.1.2, Lemmas 4–5 Variance & Operator-Bernstein Exponents (Eqs. 29–33, pp. 8–9)**:\n1. Eq. (29) & Lemma 4 Eq. (30): `(2 n ν r + (1 / (8 √r) + 1)²) / m² ≤ 4 n ν r / m²` whenever\n   `1 ≤ n ν r` and `1 ≤ r`; shifting `t' = t - 1/(8 √r) ≥ t / 2` (for `t ≥ 1/(4 √r)`) into\n   Operator-Bernstein with `V = 4 n ν r / m` and `κ = m / (n r)` reproduces `-t² κ / (64 ν)`;\n2. Eq. (32) & Lemma 5 Eq. (33): `(n ν + 1 / (64 r)) / m² ≤ 2 ν / (m κ r)` whenever `1 ≤ n ν r`;\n   shifting `t' = t - 1/(8 √r) ≥ t / 2` with `V = 2 ν / (κ r)` reproduces `-t² κ r / (32 ν)`."
+          "coverage": "restricted",
+          "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma6_conditional_second_moment_eq41_eq45",
-          "coverage": "full",
-          "note": "**Sec. 3.2, Eqs. (41)–(45) Conditional Second Moment & Lemma 6 Bound (pp. 10–11)**:\nFrom `(1 - c) M_cond + M_bad = 1 / n` with `0 ≤ M_bad ≤ c` and `c ≤ 1 / (4 n)` (`n ≥ 2`),\nprove `M_cond ≤ (1 / (1 - c)) * (1 / n + c) ≤ 2 / n` (Eqs. 43 & 45), and verify the Lemma 6\nvariance bound `4 ν / (m κ r)` (Eq. 42) and exponent `-t² κ r / (64 ν f²)` (Eq. 41)."
+          "coverage": "partial_support",
+          "note": "Verifies the conditional scalar moment estimate and parameter inequalities."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma8_probability_inversion",
-          "coverage": "full",
-          "note": "**Sec. 3.2 & Appendix, Lemma 8 (Inverting Probabilities, Eqs. 52–53 & 87–90, pp. 12, 21)**:\nLet `(X, μX)` and `(Y, μY)` be probability spaces and `bad ⊆ X × Y` a measurable bad-pair\nrelation (`{(x, y) | x ≁ y}`). If for every `x ∈ X`, `μY {y | (x, y) ∈ bad} ≤ p`, then:\n1. Joint probability bound (Eq. 88): `(μX.prod μY) bad ≤ p`;\n2. Inverted probability bound (Eqs. 53, 87): for every `β > 0`,\n   `μY {y : Y | β ≤ μX {x | (x, y) ∈ bad}} ≤ p / β` (and hence the strict set\n   `{y | β < μX {x | (x, y) ∈ bad}}` also has measure `≤ p / β`)."
+          "coverage": "partial_support",
+          "note": "Fubini and Markov exchange the two probability levels."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.noisy_low_rank_truncation_eq65_eq67",
-          "coverage": "full",
-          "note": "**Sec. 4.2, Eqs. (65)–(67) Low-Rank Spectral Truncation Stability (pp. 14–15)**:\n1. If `ρ` has rank at most `q` (vanishing on indices `i ≥ q`) and diagonalized `S` satisfies\n   `∑_i (S i - ρ i)² ≤ δ²` (`δ ≥ 0`), then truncating `S` to `S_q` (zeroing indices `i ≥ q`)\n   satisfies `√(∑_i (S_q i - S i)²) ≤ δ` and `√(∑_i (S_q i - ρ i)²) ≤ 2 δ` (Eq. 66);\n2. Norm equivalence lift for Eq. (67): if `‖Δ‖₂ ≤ (8 √((2 + p) n / p) + 4) δ` and\n   `‖Δ‖₁ ≤ √n ‖Δ‖₂`, then `‖Δ‖₁ ≤ √n (8 √((2 + p) n / p) + 4) δ`."
+          "coverage": "restricted",
+          "note": "Proves the noisy rank-q distance comparison for the supplied spectral bounds."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale_pos",
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail",
           "coverage": "partial_support",
-          "note": "`√r` is positive for every positive rank cut-off."
+          "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound",
-          "coverage": "full",
-          "note": "Restricted-isometry (RIP) Frobenius error bound: from `‖Δ‖₂ ≤ α‖Δ_T^⊥‖₁/√r + βε`, the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and `‖Δ_T‖₁ ≤ √r‖Δ‖₂` with `α < 1`, the Frobenius error obeys `‖Δ‖₂ ≤ (2α‖ρ_T^⊥‖₁ + βε√r)/((1 − α)√r)` (the robust-recovery bound of Section 4 of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound_nat",
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail",
           "coverage": "partial_support",
-          "note": "The RIP Frobenius bound with `s = √r`, the rank scale of the low-rank hypothesis."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound",
-          "coverage": "full",
-          "note": "Trace-norm error bound: `‖Δ‖₁ ≤ ‖Δ_T‖₁ + ‖Δ_T^⊥‖₁` together with the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and the rank-`r` inequality `‖Δ_T‖₁ ≤ √r ‖Δ‖₂` gives `‖Δ‖₁ ≤ 2√r ‖Δ‖₂ + 2‖ρ_T^⊥‖₁`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound_nat",
-          "coverage": "partial_support",
-          "note": "The trace-norm error bound with the rank scale `√r`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_add",
-          "coverage": "partial_support",
-          "note": "Linearity of the sampling operator (1) in its argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_smul",
-          "coverage": "partial_support",
-          "note": "Homogeneity of the sampling operator (1) in its argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_tightFrame",
-          "coverage": "full",
-          "note": "Eq. (3) implies exact reconstruction from a full tight frame: with all `m = |S|` settings of a tight frame, the sampling operator (1) reproduces the state, `R σ = σ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sum_abs_le_sqrt_card_mul_sqrt_sum_sq",
-          "coverage": "partial_support",
-          "note": "Cauchy-Schwarz on a support `T`: `∑ᵢ∈T |fᵢ| ≤ √|T| · √(∑ᵢ∈T fᵢ²)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_eq_zero",
-          "coverage": "partial_support",
-          "note": "Truncation at a cut-off beyond the truncation dimension is exact: if `n ≥ N` the tail weight vanishes and the fidelity is one."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_nonneg",
-          "coverage": "partial_support",
-          "note": "The discarded tail weight is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay",
-          "coverage": "full",
-          "note": "**Sec. 3.3, Theorem 4 Eqs. (57) & (60) Parameter Instantiation (pp. 12–13)**:\nApplying Lemma 8 with `p = 2 n r exp(-ν / 8)` and `β = 1 / (16 √r n² m)` gives\n`p / β = 32 r^(3/2) n³ m exp(-ν / 8)`, which is `≤ 1 / n^k` whenever\n`ν ≥ 8 * ((k + 3) log n + log(32 r^(3/2) m))` (proving polynomial vanishing `O(1 / poly(n))`\nfor `ν = O(polylog(n))`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1Condition_c1_lt",
-          "coverage": "partial_support",
-          "note": "Condition (5) unfolded: it says exactly `c₁ < K (1 − c₂)` with `K` the threshold `(1/n) √((1 − c₃)/m)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_infeasible",
-          "coverage": "partial_support",
-          "note": "Eqs. (6)-(9) of 1111.0853v1: the lower bound (7) on `‖RΔ_T‖₂²`, the upper bound `‖RΔ_T^⊥‖₂² ≤ n⁴‖Δ_T^⊥‖₂²` and the domination (9) give (6), so a feasible deviation `R Δ = 0` is impossible; this is the infeasibility alternative of Theorem 1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_of_condition",
-          "coverage": "partial_support",
-          "note": "Theorem 1 of 1111.0853v1 assembled: under condition (5), in the case `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` complementary to (9), the deviation strictly increases the trace norm."
+          "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_pair_gap",
           "coverage": "partial_support",
-          "note": "The comparison behind (12) of 1111.0853v1: if `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` (the complement of (9)) and `c₁ < K(1 − c₂)`, then `c₁‖Δ_T‖₂ < (1 − c₂)‖Δ_T^⊥‖₂`, so the pairing estimate (12) is strictly positive."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_trace_norm_increase",
-          "coverage": "partial_support",
-          "note": "Theorem 1, trace-norm half of the proof, Eqs. (10)-(12) of 1111.0853v1: the pinching bound `‖ρ+Δ‖₁ ≥ ‖ρ‖₁ + (sgn ρ + sgn Δ_T^⊥, Δ)` combined with the pairing estimate `(sgn ρ + sgn Δ_T^⊥, Δ) ≥ (1 − c₂)‖Δ_T^⊥‖₂ − c₁‖Δ_T‖₂` makes every deviation strictly trace-norm increasing."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_unique_minimiser",
-          "coverage": "full",
-          "note": "Theorem 1 of 1111.0853v1 (uniqueness of the solution of (2)): if every non-zero feasible deviation strictly increases the trace norm — which is what condition (5) establishes through (6)-(12) — then `ρ` is the unique minimiser of the trace-minimization program (2)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_add_tailWeight",
-          "coverage": "partial_support",
-          "note": "The truncated weight and the discarded tail add up to the norm of `ψ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_le_one",
-          "coverage": "partial_support",
-          "note": "The truncated fidelity never exceeds one, `⟨ψ|P_n|ψ⟩ ≤ 1`."
+          "note": "The scalar comparison makes the trace-norm increase strict."
         }
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Theorem 4 polynomial certification failure decay ≤ n^{-k}, golfing exponential contraction 2^{-l}, Fock truncation O(1/N) / repaired O(1/√N) scaling, and asymptotic m = O(r n log² n) concentration.",
-      "boundary": "Proves Theorem 4 polynomial failure decay n^{-k}, golfing 2^{-l} contraction, and Fock-diagonal O(N_mean/(N+1)) truncation scaling (plus coherent counterexample e001); noncommutative matrix-Bernstein concentration for m = O(r n log² n) remains open.",
+      "rank": "C",
+      "target": "The efficient-recovery probability, spherical tail and polynomial decay, and dependence of the Fock cutoff on the error.",
+      "boundary": "Individual deviation estimates, probability inversion and the polynomial tail comparison do not establish all events required in the golfing construction. The Fock estimate in trace norm is restricted to diagonal truncations.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.abs_eigSign_le_one",
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere.coordinate_bound",
           "coverage": "partial_support",
-          "note": "The sign function is bounded by one in absolute value, `|sgn(λᵢ)| ≤ 1`, so that `‖sgn ρ‖₂ ≤ √r` for a rank-`r` state (Section 2.2 of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.bernstein_range_eq",
-          "coverage": "full",
-          "note": "The admissibility range `t ≤ 2V/c` of Lemma 2 becomes `t ≤ 2` for the projected sampling operator, which is precisely the hypothesis `t < 2` of Lemma 1 of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.deviation_exponent_eq",
-          "coverage": "full",
-          "note": "Lemma 1 from Lemma 2: inserting the variance bound (17), `V = mV₀² = 2nνr/m`, and the oversampling factor `κ = m/(nr)` into the exponent of (15) reproduces the exponent of (14), as asserted after Eq. (18) of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobNorm_sq",
-          "coverage": "partial_support",
-          "note": "Squaring the Frobenius norm recovers the squared norm, `(‖X‖₂)² = ‖X‖₂²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobSq_nonneg",
-          "coverage": "partial_support",
-          "note": "The squared Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigSign_mul",
-          "coverage": "partial_support",
-          "note": "`sgn X` times `X` is the absolute value: `sgn(λᵢ) λᵢ = |λᵢ|`, the eigenvalue-wise form of `sgn ρ · ρ = |ρ|` used after Eq. (10) of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_le_rankScale_mul_eigFrobNorm",
-          "coverage": "partial_support",
-          "note": "The rank-`r` cone inequality `‖X‖₁ ≤ √r ‖X‖₂` of compressed sensing: a Hermitian matrix whose spectrum is carried by at most `r` modes obeys the bound with the rank, not the dimension (used after Eq. (12) of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_le_sqrt_card_mul_eigFrobNorm",
-          "coverage": "partial_support",
-          "note": "Hilbert-Schmidt/Frobenius inequality: `‖X‖₁ ≤ √(dim) ‖X‖₂` for a Hermitian matrix in dimension `dim`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The trace norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fidelity_truncation",
-          "coverage": "full",
-          "note": "Fidelity truncation inequality (Section 5 of 1111.0853v1): for a normalized state vector `ψ` in the truncated Fock space of dimension `N`, the squared fidelity `1 − tail` of the state with its cut-off at `n` modes is exactly one minus the discarded tail weight."
+          "note": "Derives the bound 2 exp(−ν/8) using equal projection laws and unit norm without assuming independence of coordinates."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98",
-          "coverage": "full",
-          "note": "**Valid Fock-Diagonal Markov Energy Truncation Bound (Sec. 4.2 & Appendix Eqs. 97–98)**:\nWhen `ρ` is diagonal in the Fock basis with photon-number probabilities `p : Fin M → ℝ`\n(`p n ≥ 0`, `∑ p = 1`, mean photon number `N_mean = ∑ n * p n`), the truncated operator\n`ρ - P_N ρ P_N` IS positive semidefinite and its trace norm equals the discarded tail mass\n`∑_{n > N} p n ≤ N_mean / (N + 1)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_le_iff",
-          "coverage": "partial_support",
-          "note": "Eq. (13) in cleared form: `µ(C) ≤ 1/(16 √(r n² m))` is equivalent to `16 √(r n² m) µ(C) ≤ 1`, the form in which the Fourier-type hypothesis of Theorem 2 of 1111.0853v1 is used."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_pos",
-          "coverage": "partial_support",
-          "note": "The threshold (13) is positive for positive dimension data."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobNorm_sq",
-          "coverage": "partial_support",
-          "note": "Squaring the Frobenius norm recovers the squared norm, `(‖A‖₂)² = ‖A‖₂²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobSq_nonneg",
-          "coverage": "partial_support",
-          "note": "The squared Frobenius norm is non-negative."
+          "coverage": "restricted",
+          "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.golfing_contraction",
-          "coverage": "full",
-          "note": "Eq. (19) of 1111.0853v1: the golfing scheme contracts the `T`-part error by a factor `1/2` per step, so after `l` steps `e_l · 2^l ≤ e₀`."
+          "coverage": "restricted",
+          "note": "Propagates the geometric contraction (19) on its success event."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_add_right",
-          "coverage": "partial_support",
-          "note": "Additivity of the Hilbert-Schmidt product in its second argument."
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail",
+          "coverage": "restricted",
+          "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_comm",
-          "coverage": "partial_support",
-          "note": "The Hilbert-Schmidt product is symmetric."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_smul_right",
-          "coverage": "partial_support",
-          "note": "Homogeneity of the Hilbert-Schmidt product in its second argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma8_probability_inversion",
-          "coverage": "full",
-          "note": "**Sec. 3.2 & Appendix, Lemma 8 (Inverting Probabilities, Eqs. 52–53 & 87–90, pp. 12, 21)**:\nLet `(X, μX)` and `(Y, μY)` be probability spaces and `bad ⊆ X × Y` a measurable bad-pair\nrelation (`{(x, y) | x ≁ y}`). If for every `x ∈ X`, `μY {y | (x, y) ∈ bad} ≤ p`, then:\n1. Joint probability bound (Eq. 88): `(μX.prod μY) bad ≤ p`;\n2. Inverted probability bound (Eqs. 53, 87): for every `β > 0`,\n   `μY {y : Y | β ≤ μX {x | (x, y) ∈ bad}} ≤ p / β` (and hence the strict set\n   `{y | β < μX {x | (x, y) ∈ bad}}` also has measure `≤ p / β`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.noisy_low_rank_truncation_eq65_eq67",
-          "coverage": "full",
-          "note": "**Sec. 4.2, Eqs. (65)–(67) Low-Rank Spectral Truncation Stability (pp. 14–15)**:\n1. If `ρ` has rank at most `q` (vanishing on indices `i ≥ q`) and diagonalized `S` satisfies\n   `∑_i (S i - ρ i)² ≤ δ²` (`δ ≥ 0`), then truncating `S` to `S_q` (zeroing indices `i ≥ q`)\n   satisfies `√(∑_i (S_q i - S i)²) ≤ δ` and `√(∑_i (S_q i - ρ i)²) ≤ 2 δ` (Eq. 66);\n2. Norm equivalence lift for Eq. (67): if `‖Δ‖₂ ≤ (8 √((2 + p) n / p) + 4) δ` and\n   `‖Δ‖₁ ≤ √n ‖Δ‖₂`, then `‖Δ‖₁ ≤ √n (8 √((2 + p) n / p) + 4) δ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale_pos",
-          "coverage": "partial_support",
-          "note": "`√r` is positive for every positive rank cut-off."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound",
-          "coverage": "full",
-          "note": "Restricted-isometry (RIP) Frobenius error bound: from `‖Δ‖₂ ≤ α‖Δ_T^⊥‖₁/√r + βε`, the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and `‖Δ_T‖₁ ≤ √r‖Δ‖₂` with `α < 1`, the Frobenius error obeys `‖Δ‖₂ ≤ (2α‖ρ_T^⊥‖₁ + βε√r)/((1 − α)√r)` (the robust-recovery bound of Section 4 of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound_nat",
-          "coverage": "partial_support",
-          "note": "The RIP Frobenius bound with `s = √r`, the rank scale of the low-rank hypothesis."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound",
-          "coverage": "full",
-          "note": "Trace-norm error bound: `‖Δ‖₁ ≤ ‖Δ_T‖₁ + ‖Δ_T^⊥‖₁` together with the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and the rank-`r` inequality `‖Δ_T‖₁ ≤ √r ‖Δ‖₂` gives `‖Δ‖₁ ≤ 2√r ‖Δ‖₂ + 2‖ρ_T^⊥‖₁`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound_nat",
-          "coverage": "partial_support",
-          "note": "The trace-norm error bound with the rank scale `√r`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_add",
-          "coverage": "partial_support",
-          "note": "Linearity of the sampling operator (1) in its argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_smul",
-          "coverage": "partial_support",
-          "note": "Homogeneity of the sampling operator (1) in its argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_tightFrame",
-          "coverage": "full",
-          "note": "Eq. (3) implies exact reconstruction from a full tight frame: with all `m = |S|` settings of a tight frame, the sampling operator (1) reproduces the state, `R σ = σ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sum_abs_le_sqrt_card_mul_sqrt_sum_sq",
-          "coverage": "partial_support",
-          "note": "Cauchy-Schwarz on a support `T`: `∑ᵢ∈T |fᵢ| ≤ √|T| · √(∑ᵢ∈T fᵢ²)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_eq_zero",
-          "coverage": "partial_support",
-          "note": "Truncation at a cut-off beyond the truncation dimension is exact: if `n ≥ N` the tail weight vanishes and the fidelity is one."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_nonneg",
-          "coverage": "partial_support",
-          "note": "The discarded tail weight is non-negative."
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail",
+          "coverage": "restricted",
+          "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay",
-          "coverage": "full",
-          "note": "**Sec. 3.3, Theorem 4 Eqs. (57) & (60) Parameter Instantiation (pp. 12–13)**:\nApplying Lemma 8 with `p = 2 n r exp(-ν / 8)` and `β = 1 / (16 √r n² m)` gives\n`p / β = 32 r^(3/2) n³ m exp(-ν / 8)`, which is `≤ 1 / n^k` whenever\n`ν ≥ 8 * ((k + 3) log n + log(32 r^(3/2) m))` (proving polynomial vanishing `O(1 / poly(n))`\nfor `ν = O(polylog(n))`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1Condition_c1_lt",
           "coverage": "partial_support",
-          "note": "Condition (5) unfolded: it says exactly `c₁ < K (1 − c₂)` with `K` the threshold `(1/n) √((1 − c₃)/m)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_infeasible",
-          "coverage": "partial_support",
-          "note": "Eqs. (6)-(9) of 1111.0853v1: the lower bound (7) on `‖RΔ_T‖₂²`, the upper bound `‖RΔ_T^⊥‖₂² ≤ n⁴‖Δ_T^⊥‖₂²` and the domination (9) give (6), so a feasible deviation `R Δ = 0` is impossible; this is the infeasibility alternative of Theorem 1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_of_condition",
-          "coverage": "partial_support",
-          "note": "Theorem 1 of 1111.0853v1 assembled: under condition (5), in the case `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` complementary to (9), the deviation strictly increases the trace norm."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_pair_gap",
-          "coverage": "partial_support",
-          "note": "The comparison behind (12) of 1111.0853v1: if `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` (the complement of (9)) and `c₁ < K(1 − c₂)`, then `c₁‖Δ_T‖₂ < (1 − c₂)‖Δ_T^⊥‖₂`, so the pairing estimate (12) is strictly positive."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_trace_norm_increase",
-          "coverage": "partial_support",
-          "note": "Theorem 1, trace-norm half of the proof, Eqs. (10)-(12) of 1111.0853v1: the pinching bound `‖ρ+Δ‖₁ ≥ ‖ρ‖₁ + (sgn ρ + sgn Δ_T^⊥, Δ)` combined with the pairing estimate `(sgn ρ + sgn Δ_T^⊥, Δ) ≥ (1 − c₂)‖Δ_T^⊥‖₂ − c₁‖Δ_T‖₂` makes every deviation strictly trace-norm increasing."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_unique_minimiser",
-          "coverage": "full",
-          "note": "Theorem 1 of 1111.0853v1 (uniqueness of the solution of (2)): if every non-zero feasible deviation strictly increases the trace norm — which is what condition (5) establishes through (6)-(12) — then `ρ` is the unique minimiser of the trace-minimization program (2)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_add_tailWeight",
-          "coverage": "partial_support",
-          "note": "The truncated weight and the discarded tail add up to the norm of `ψ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_le_one",
-          "coverage": "partial_support",
-          "note": "The truncated fidelity never exceeds one, `⟨ψ|P_n|ψ⟩ ≤ 1`."
+          "note": "Controls the first exceptional-set probability for the specified ν in terms of r,n,m."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "Continuous-variable phase-space measurements and trace-minimization recovery are analyzed without gate-level circuit decompositions."
+      "reason": "The optical measurement definitions involve phase-space integrals. No gate-level construction or circuit cost theorem is claimed."
     },
     "resource": {
-      "rank": "B",
-      "target": "Oversampling parameter relations κ = m/(n r), Theorem 4 certification copy/failure trade-off, Fock cutoff N vs mean photon number N_mean, and end-to-end sample complexity via matrix-Bernstein.",
-      "boundary": "Proves explicit oversampling variance/exponent reductions (Lemmas 1, 4–6), Theorem 4 sample/failure trade-off, and Fock cutoff N vs N_mean bounds; full end-to-end sample complexity via Ahlswede–Winter Lemma 2 remains open.",
+      "rank": "C",
+      "target": "The sample bounds for the two frame classes, the probability of an exceptional set and the finite photon cutoff.",
+      "boundary": "Constants in the finite-record bounds use κ=m/(nr). The full O(n polylog n) guarantee under every stated hypothesis remains open. The cutoff proof applies to diagonal Fock data.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.abs_eigSign_le_one",
-          "coverage": "partial_support",
-          "note": "The sign function is bounded by one in absolute value, `|sgn(λᵢ)| ≤ 1`, so that `‖sgn ρ‖₂ ≤ √r` for a rank-`r` state (Section 2.2 of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.bernstein_range_eq",
-          "coverage": "full",
-          "note": "The admissibility range `t ≤ 2V/c` of Lemma 2 becomes `t ≤ 2` for the projected sampling operator, which is precisely the hypothesis `t < 2` of Lemma 1 of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.conditioned_tight_frame_bound_eq25_eq27",
-          "coverage": "full",
-          "note": "**Sec. 3.1.2, Eqs. (25)–(27) Conditioned Approximate Tight Frame Bound (pp. 7–8)**:\nFrom Eq. (13) `μ(C) ≤ 1 / (16 √r n² m)` and a union bound `pBad ≤ m * μ(C)` over `m` samples,\nconditioning on the good event `E` (`P(E) = 1 - pBad`) yields\n`‖n² E(P_α | E) - 1‖ ≤ ((n² + 1) / (1 - pBad)) * pBad ≤ 2 n² pBad ≤ 1 / (8 √r)`\nfor every `n ≥ 2` and `r ≥ 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.deviation_exponent_eq",
-          "coverage": "full",
-          "note": "Lemma 1 from Lemma 2: inserting the variance bound (17), `V = mV₀² = 2nνr/m`, and the oversampling factor `κ = m/(nr)` into the exponent of (15) reproduces the exponent of (14), as asserted after Eq. (18) of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobNorm_sq",
-          "coverage": "partial_support",
-          "note": "Squaring the Frobenius norm recovers the squared norm, `(‖X‖₂)² = ‖X‖₂²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigFrobSq_nonneg",
-          "coverage": "partial_support",
-          "note": "The squared Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigSign_mul",
-          "coverage": "partial_support",
-          "note": "`sgn X` times `X` is the absolute value: `sgn(λᵢ) λᵢ = |λᵢ|`, the eigenvalue-wise form of `sgn ρ · ρ = |ρ|` used after Eq. (10) of 1111.0853v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_le_rankScale_mul_eigFrobNorm",
-          "coverage": "partial_support",
-          "note": "The rank-`r` cone inequality `‖X‖₁ ≤ √r ‖X‖₂` of compressed sensing: a Hermitian matrix whose spectrum is carried by at most `r` modes obeys the bound with the rank, not the dimension (used after Eq. (12) of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_le_sqrt_card_mul_eigFrobNorm",
-          "coverage": "partial_support",
-          "note": "Hilbert-Schmidt/Frobenius inequality: `‖X‖₁ ≤ √(dim) ‖X‖₂` for a Hermitian matrix in dimension `dim`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.eigTraceNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The trace norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fidelity_truncation",
-          "coverage": "full",
-          "note": "Fidelity truncation inequality (Section 5 of 1111.0853v1): for a normalized state vector `ψ` in the truncated Fock space of dimension `N`, the squared fidelity `1 − tail` of the state with its cut-off at `n` modes is exactly one minus the discarded tail weight."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98",
-          "coverage": "full",
-          "note": "**Valid Fock-Diagonal Markov Energy Truncation Bound (Sec. 4.2 & Appendix Eqs. 97–98)**:\nWhen `ρ` is diagonal in the Fock basis with photon-number probabilities `p : Fin M → ℝ`\n(`p n ≥ 0`, `∑ p = 1`, mean photon number `N_mean = ∑ n * p n`), the truncated operator\n`ρ - P_N ρ P_N` IS positive semidefinite and its trace norm equals the discarded tail mass\n`∑_{n > N} p n ≤ N_mean / (N + 1)`."
+          "coverage": "restricted",
+          "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_le_iff",
-          "coverage": "partial_support",
-          "note": "Eq. (13) in cleared form: `µ(C) ≤ 1/(16 √(r n² m))` is equivalent to `16 √(r n² m) µ(C) ≤ 1`, the form in which the Fourier-type hypothesis of Theorem 2 of 1111.0853v1 is used."
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail",
+          "coverage": "restricted",
+          "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold_pos",
-          "coverage": "partial_support",
-          "note": "The threshold (13) is positive for positive dimension data."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobNorm_nonneg",
-          "coverage": "partial_support",
-          "note": "The Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobNorm_sq",
-          "coverage": "partial_support",
-          "note": "Squaring the Frobenius norm recovers the squared norm, `(‖A‖₂)² = ‖A‖₂²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.frobSq_nonneg",
-          "coverage": "partial_support",
-          "note": "The squared Frobenius norm is non-negative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.golfing_contraction",
-          "coverage": "full",
-          "note": "Eq. (19) of 1111.0853v1: the golfing scheme contracts the `T`-part error by a factor `1/2` per step, so after `l` steps `e_l · 2^l ≤ e₀`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_add_right",
-          "coverage": "partial_support",
-          "note": "Additivity of the Hilbert-Schmidt product in its second argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_comm",
-          "coverage": "partial_support",
-          "note": "The Hilbert-Schmidt product is symmetric."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.hsInner_smul_right",
-          "coverage": "partial_support",
-          "note": "Homogeneity of the Hilbert-Schmidt product in its second argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.imperfect_fourier_lemmas4_5_params",
-          "coverage": "full",
-          "note": "**Sec. 3.1.2, Lemmas 4–5 Variance & Operator-Bernstein Exponents (Eqs. 29–33, pp. 8–9)**:\n1. Eq. (29) & Lemma 4 Eq. (30): `(2 n ν r + (1 / (8 √r) + 1)²) / m² ≤ 4 n ν r / m²` whenever\n   `1 ≤ n ν r` and `1 ≤ r`; shifting `t' = t - 1/(8 √r) ≥ t / 2` (for `t ≥ 1/(4 √r)`) into\n   Operator-Bernstein with `V = 4 n ν r / m` and `κ = m / (n r)` reproduces `-t² κ / (64 ν)`;\n2. Eq. (32) & Lemma 5 Eq. (33): `(n ν + 1 / (64 r)) / m² ≤ 2 ν / (m κ r)` whenever `1 ≤ n ν r`;\n   shifting `t' = t - 1/(8 √r) ≥ t / 2` with `V = 2 ν / (κ r)` reproduces `-t² κ r / (32 ν)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma6_conditional_second_moment_eq41_eq45",
-          "coverage": "full",
-          "note": "**Sec. 3.2, Eqs. (41)–(45) Conditional Second Moment & Lemma 6 Bound (pp. 10–11)**:\nFrom `(1 - c) M_cond + M_bad = 1 / n` with `0 ≤ M_bad ≤ c` and `c ≤ 1 / (4 n)` (`n ≥ 2`),\nprove `M_cond ≤ (1 / (1 - c)) * (1 / n + c) ≤ 2 / n` (Eqs. 43 & 45), and verify the Lemma 6\nvariance bound `4 ν / (m κ r)` (Eq. 42) and exponent `-t² κ r / (64 ν f²)` (Eq. 41)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma8_probability_inversion",
-          "coverage": "full",
-          "note": "**Sec. 3.2 & Appendix, Lemma 8 (Inverting Probabilities, Eqs. 52–53 & 87–90, pp. 12, 21)**:\nLet `(X, μX)` and `(Y, μY)` be probability spaces and `bad ⊆ X × Y` a measurable bad-pair\nrelation (`{(x, y) | x ≁ y}`). If for every `x ∈ X`, `μY {y | (x, y) ∈ bad} ≤ p`, then:\n1. Joint probability bound (Eq. 88): `(μX.prod μY) bad ≤ p`;\n2. Inverted probability bound (Eqs. 53, 87): for every `β > 0`,\n   `μY {y : Y | β ≤ μX {x | (x, y) ∈ bad}} ≤ p / β` (and hence the strict set\n   `{y | β < μX {x | (x, y) ∈ bad}}` also has measure `≤ p / β`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.noisy_low_rank_truncation_eq65_eq67",
-          "coverage": "full",
-          "note": "**Sec. 4.2, Eqs. (65)–(67) Low-Rank Spectral Truncation Stability (pp. 14–15)**:\n1. If `ρ` has rank at most `q` (vanishing on indices `i ≥ q`) and diagonalized `S` satisfies\n   `∑_i (S i - ρ i)² ≤ δ²` (`δ ≥ 0`), then truncating `S` to `S_q` (zeroing indices `i ≥ q`)\n   satisfies `√(∑_i (S_q i - S i)²) ≤ δ` and `√(∑_i (S_q i - ρ i)²) ≤ 2 δ` (Eq. 66);\n2. Norm equivalence lift for Eq. (67): if `‖Δ‖₂ ≤ (8 √((2 + p) n / p) + 4) δ` and\n   `‖Δ‖₁ ≤ √n ‖Δ‖₂`, then `‖Δ‖₁ ≤ √n (8 √((2 + p) n / p) + 4) δ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale_pos",
-          "coverage": "partial_support",
-          "note": "`√r` is positive for every positive rank cut-off."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound",
-          "coverage": "full",
-          "note": "Restricted-isometry (RIP) Frobenius error bound: from `‖Δ‖₂ ≤ α‖Δ_T^⊥‖₁/√r + βε`, the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and `‖Δ_T‖₁ ≤ √r‖Δ‖₂` with `α < 1`, the Frobenius error obeys `‖Δ‖₂ ≤ (2α‖ρ_T^⊥‖₁ + βε√r)/((1 − α)√r)` (the robust-recovery bound of Section 4 of 1111.0853v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_frob_bound_nat",
-          "coverage": "partial_support",
-          "note": "The RIP Frobenius bound with `s = √r`, the rank scale of the low-rank hypothesis."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound",
-          "coverage": "full",
-          "note": "Trace-norm error bound: `‖Δ‖₁ ≤ ‖Δ_T‖₁ + ‖Δ_T^⊥‖₁` together with the cone condition `‖Δ_T^⊥‖₁ ≤ ‖Δ_T‖₁ + 2‖ρ_T^⊥‖₁` and the rank-`r` inequality `‖Δ_T‖₁ ≤ √r ‖Δ‖₂` gives `‖Δ‖₁ ≤ 2√r ‖Δ‖₂ + 2‖ρ_T^⊥‖₁`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.rip_trace_bound_nat",
-          "coverage": "partial_support",
-          "note": "The trace-norm error bound with the rank scale `√r`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_add",
-          "coverage": "partial_support",
-          "note": "Linearity of the sampling operator (1) in its argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_smul",
-          "coverage": "partial_support",
-          "note": "Homogeneity of the sampling operator (1) in its argument."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sampling_tightFrame",
-          "coverage": "full",
-          "note": "Eq. (3) implies exact reconstruction from a full tight frame: with all `m = |S|` settings of a tight frame, the sampling operator (1) reproduces the state, `R σ = σ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.sum_abs_le_sqrt_card_mul_sqrt_sum_sq",
-          "coverage": "partial_support",
-          "note": "Cauchy-Schwarz on a support `T`: `∑ᵢ∈T |fᵢ| ≤ √|T| · √(∑ᵢ∈T fᵢ²)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_eq_zero",
-          "coverage": "partial_support",
-          "note": "Truncation at a cut-off beyond the truncation dimension is exact: if `n ≥ N` the tail weight vanishes and the fidelity is one."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight_nonneg",
-          "coverage": "partial_support",
-          "note": "The discarded tail weight is non-negative."
+          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail",
+          "coverage": "restricted",
+          "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay",
-          "coverage": "full",
-          "note": "**Sec. 3.3, Theorem 4 Eqs. (57) & (60) Parameter Instantiation (pp. 12–13)**:\nApplying Lemma 8 with `p = 2 n r exp(-ν / 8)` and `β = 1 / (16 √r n² m)` gives\n`p / β = 32 r^(3/2) n³ m exp(-ν / 8)`, which is `≤ 1 / n^k` whenever\n`ν ≥ 8 * ((k + 3) log n + log(32 r^(3/2) m))` (proving polynomial vanishing `O(1 / poly(n))`\nfor `ν = O(polylog(n))`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1Condition_c1_lt",
-          "coverage": "partial_support",
-          "note": "Condition (5) unfolded: it says exactly `c₁ < K (1 − c₂)` with `K` the threshold `(1/n) √((1 − c₃)/m)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_infeasible",
-          "coverage": "partial_support",
-          "note": "Eqs. (6)-(9) of 1111.0853v1: the lower bound (7) on `‖RΔ_T‖₂²`, the upper bound `‖RΔ_T^⊥‖₂² ≤ n⁴‖Δ_T^⊥‖₂²` and the domination (9) give (6), so a feasible deviation `R Δ = 0` is impossible; this is the infeasibility alternative of Theorem 1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_of_condition",
-          "coverage": "partial_support",
-          "note": "Theorem 1 of 1111.0853v1 assembled: under condition (5), in the case `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` complementary to (9), the deviation strictly increases the trace norm."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_pair_gap",
-          "coverage": "partial_support",
-          "note": "The comparison behind (12) of 1111.0853v1: if `K‖Δ_T‖₂ ≤ ‖Δ_T^⊥‖₂` (the complement of (9)) and `c₁ < K(1 − c₂)`, then `c₁‖Δ_T‖₂ < (1 − c₂)‖Δ_T^⊥‖₂`, so the pairing estimate (12) is strictly positive."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_trace_norm_increase",
-          "coverage": "partial_support",
-          "note": "Theorem 1, trace-norm half of the proof, Eqs. (10)-(12) of 1111.0853v1: the pinching bound `‖ρ+Δ‖₁ ≥ ‖ρ‖₁ + (sgn ρ + sgn Δ_T^⊥, Δ)` combined with the pairing estimate `(sgn ρ + sgn Δ_T^⊥, Δ) ≥ (1 − c₂)‖Δ_T^⊥‖₂ − c₁‖Δ_T‖₂` makes every deviation strictly trace-norm increasing."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_unique_minimiser",
-          "coverage": "full",
-          "note": "Theorem 1 of 1111.0853v1 (uniqueness of the solution of (2)): if every non-zero feasible deviation strictly increases the trace norm — which is what condition (5) establishes through (6)-(12) — then `ρ` is the unique minimiser of the trace-minimization program (2)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_add_tailWeight",
-          "coverage": "partial_support",
-          "note": "The truncated weight and the discarded tail add up to the norm of `ψ`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CVCompSens11.truncWeight_le_one",
-          "coverage": "partial_support",
-          "note": "The truncated fidelity never exceeds one, `⟨ψ|P_n|ψ⟩ ≤ 1`."
+          "coverage": "restricted",
+          "note": "Controls the first exceptional-set probability for the specified ν in terms of r,n,m."
         }
       ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
-    "note": "Proves 46 claim-bound theorems (CVCompressedSensing + CertificationAndTruncation) closing Theorem 1, conditioned frames & Lemmas 4–6, full measure-theoretic Lemma 8 & Theorem 4, noisy/Fock-diagonal truncation, plus two major confirmed errata e001 (coherent Fock truncation) & e002 (SDP Schur complement); Ahlswede–Winter Lemma 2, Haar concentration, and infinite-dimensional Wigner/heterodyne tight frames remain open."
-  }
+    "library_commit": "e02f5ebbcb090eb55ceab204aa62e6314b6ddd78",
+    "status": "reviewed"
+  },
+  "summary": "Finite-record deviation bounds, spherical concentration and the dual kernel test support the conditional recovery argument. The optical Wigner and homodyne normalizations both fail for the vacuum. The stated general non-Fourier guarantee, rank dependence, coherent cutoff and certificate SDP have separate limitations."
 }

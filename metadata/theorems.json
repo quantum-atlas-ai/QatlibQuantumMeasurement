@@ -21430,6 +21430,52 @@
     "statement": "theorem variance_bernstein_eq9 : ∀ {d : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (X : α → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : α), (X i).IsHermitian) →\n    ∑ i, p.prob i • X i = 0 →\n      ∀ (m : ℕ),\n        0 < m →\n          ∀ (t : ℝ),\n            0 < t →\n              ∀ (V : ℝ),\n                0 < V →\n                  ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖ ≤ V →\n                    (∀ (i : α), t * ‖X i‖ ≤ 2 * ↑m * V) →\n                      (p.probEvent fun z => t ≤ ‖∑ j, X (z j)‖) ≤ 2 * ↑d * Real.exp (-t ^ 2 / (4 * ↑m * V))",
     "statement_sha256": "5faf9143c7070caa8d08d3eb554890ebaa1ff19cab7817a14231fccb946baed5"
   },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere.coordinate_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Sphere.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere",
+    "note": "Equation (55). The distributional assumption is rotational symmetry\nfor projections with the same squared length n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "CVCompSens11"
+      }
+    ],
+    "statement": "theorem coordinate_bound : ∀ {n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (X : Ω → Fin n → ℂ),\n  (∀ (i : Fin n), Measurable fun ω => X ω i) →\n    (∀ᵐ (ω : Ω) ∂μ, ∑ i, ‖X ω i‖ ^ 2 = 1) →\n      ∀ (i : Fin n),\n        (∀ (u : Fin n → ℂ),\n            ∑ j, ‖u j‖ ^ 2 = ↑n →\n              ProbabilityTheory.IdentDistrib (fun ω => ↑√↑n * X ω i) (fun ω => ∑ j, u j * X ω j) μ μ) →\n          ∀ (ν : ℝ), 0 ≤ ν → μ.real {ω | ν / ↑n < ‖X ω i‖ ^ 2} ≤ 2 * Real.exp (-ν / 8)",
+    "statement_sha256": "01b172bb733efd207507c997c228fbf73c394b680d1d92ac0e485af6389da251"
+  },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.homodyne_fails": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Vacuum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum",
+    "note": "The unweighted radial integral in (79) gives the same nonunit\nvacuum frame moment at every angle, hence also in (80).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem homodyne_fails : (∀ (θ : ℝ),\n    ∫ (t : ℝ), ‖QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.transform (t * Real.cos θ) (t * Real.sin θ)‖ ^ 2 =\n      √(2 * Real.pi)) ∧\n  ∀ (n : ℕ),\n    0 < n →\n      1 / Real.pi *\n          ∫ (θ : ℝ) in Set.Icc 0 Real.pi,\n            ∫ (t : ℝ),\n              ‖QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.transform (t * Real.cos θ) (t * Real.sin θ)‖ ^ 2 ≠\n        1 / ↑n ^ 2",
+    "statement_sha256": "b0b802f2a5e7064fddac76df0583b6f4f5c1e67bfb4e8d9dcce831f1ce7d3478"
+  },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.wigner_fails": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Vacuum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum",
+    "note": "Equations (73)–(74) do not give a probability law or an identity\nframe moment. The norm also differs from one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem wigner_fails : ∫ (z : ℝ × ℝ), QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.density z = 1 / Real.pi ^ 2 ∧\n  ∫ (z : ℝ × ℝ), QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.density z ≠ 1 ∧\n    (∀ (z : ℝ × ℝ), QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.symbol z ^ 2 = Real.pi ^ 2 / 4) ∧\n      ∫ (z : ℝ × ℝ),\n            QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.density z *\n              QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.symbol z ^ 2 =\n          1 / 4 ∧\n        ∫ (z : ℝ × ℝ),\n              QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.density z *\n                QatlibQuantumMeasurement.Papers.CVCompSens11.Vacuum.symbol z ^ 2 ≠\n            1 ∧\n          ∀ (n : ℕ) (S : ℝ),\n            1 ≤ n →\n              0 < S →\n                have f := 2 / (Real.pi * ↑n ^ 2) * S;\n                1 < √(Real.pi * ↑n ^ 2 / (2 * f)) ^ 2 * S",
+    "statement_sha256": "a6c817584e5d01bec1436595fc2b30d2f4fbc0e4ef8faaa63a4d91c9567ccb5d"
+  },
   "QatlibQuantumMeasurement.Papers.CVCompSens11.abs_eigSign_le_one": {
     "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/CVCompressedSensing.lean",
     "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing",
@@ -21454,13 +21500,45 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "CVCompSens11"
       }
     ],
     "statement": "theorem bernstein_range_eq : ∀ {kap nu n r m : ℝ}, 0 < n → 0 < r → 0 < m → 0 < nu → kap = m / (n * r) → 2 * (2 * n * nu * r / m) / (2 * nu / kap) = 2",
     "statement_sha256": "61fa32597d4bfb9d7a6538cbf1d14fdf76ebd27bced2c2f7a02d29f4092b38c1"
+  },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.candidate": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Certificate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Certificate",
+    "note": "Equation (61). The certificate has the required tangent projection\nwhenever the sign belongs to the compressed range.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CVCompSens11"
+      }
+    ],
+    "statement": "theorem candidate : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]\n  (R P : E →ₗ[ℝ] E),\n  ∀ sgn ∈ (P ∘ₗ R ∘ₗ P).range,\n    have Y := R (P ((QatlibQuantumMeasurement.Concepts.MoorePenrose.pinv (P ∘ₗ R ∘ₗ P)) sgn));\n    Y ∈ R.range ∧ P Y = sgn",
+    "statement_sha256": "baf7285f1917d15bc2eea4f7519e9c147492dde07560f4360bb44e252960fd1d"
+  },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.certify": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Certificate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Certificate",
+    "note": "The trace-norm conclusion of (5) in the Hilbert space of Hermitian\nmatrices. The assumptions are the two sampling energy bounds,\nthe pinching estimate (10) and the Holder bounds for the two dual\nblocks. The strict conclusion includes purely off-tangent changes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CVCompSens11"
+      }
+    ],
+    "statement": "theorem certify : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {n m : ℝ},\n  0 < n →\n    1 ≤ m →\n      ∀ (R P : E →ₗ[ℝ] E),\n        (∀ (v w : E), inner ℝ (R v) w = inner ℝ v (R w)) →\n          ∀ (Y sgn ρ : E),\n            Y ∈ R.range →\n              ∀ (cost : E → ℝ) (c : QatlibQuantumMeasurement.Papers.CVCompSens11.Cert),\n                c.c3 < 1 →\n                  c.c2 < 1 →\n                    QatlibQuantumMeasurement.Papers.CVCompSens11.thm1Condition n m c →\n                      (∀ (v : E), (1 - c.c3) * ‖P v‖ ^ 2 ≤ inner ℝ (P v) (R (P v))) →\n                        (∀ (v : E), inner ℝ v (R v) ≤ n ^ 2 * ‖v‖ ^ 2) →\n                          (∀ (v : E), cost ρ + inner ℝ sgn (P v) + cost (v - P v) ≤ cost (ρ + v)) →\n                            (∀ (v : E), inner ℝ (Y - sgn) (P v) ≤ c.c1 * ‖P v‖) →\n                              (∀ (v : E), inner ℝ Y (v - P v) ≤ c.c2 * cost (v - P v)) →\n                                (∀ (v : E), ‖v‖ ≤ cost v) → ∀ (σ : E), R σ = R ρ → σ ≠ ρ → cost ρ < cost σ",
+    "statement_sha256": "dfbef909f8b3bdafa89bc14b619995a35374617caabe709e1d324630dbfd90a4"
   },
   "QatlibQuantumMeasurement.Papers.CVCompSens11.conditioned_tight_frame_bound_eq25_eq27": {
     "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/CertificationAndTruncation.lean",
@@ -21486,7 +21564,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -21644,7 +21722,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -21675,10 +21753,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "CVCompSens11"
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem fourierThreshold_le_iff : ∀ {mu n r m : ℝ},\n  0 < n →\n    0 < r →\n      0 < m →\n        (mu ≤ QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold n r m ↔ mu * (16 * √(r * n ^ 2 * m)) ≤ 1)",
@@ -21691,10 +21768,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "CVCompSens11"
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem fourierThreshold_pos : ∀ {n r m : ℝ}, 0 < n → 0 < r → 0 < m → 0 < QatlibQuantumMeasurement.Papers.CVCompSens11.fourierThreshold n r m",
@@ -21756,7 +21832,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -21852,7 +21928,7 @@
     "paper_links": [
       {
         "claims": [
-          "c003"
+          "c007"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -21875,6 +21951,22 @@
     ],
     "statement": "theorem noisy_low_rank_truncation_eq65_eq67 : ∀ {n q : ℕ} (S rho : Fin n → ℝ),\n  (∀ (i : Fin n), q ≤ ↑i → rho i = 0) →\n    ∀ {δ : ℝ},\n      0 ≤ δ →\n        ∑ i, (S i - rho i) ^ 2 ≤ δ ^ 2 →\n          have Sq := fun i => if ↑i < q then S i else 0;\n          √(∑ i, (Sq i - S i) ^ 2) ≤ δ ∧ √(∑ i, (Sq i - rho i) ^ 2) ≤ 2 * δ",
     "statement_sha256": "386755f7a2def079d273df0621e68635f406a4680cd9745daf295058790c4f29"
+  },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Deviations.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Deviations",
+    "note": "Equation (33) on unit-norm input as in the proof. The random\noperator here is the centered off-tangent sum plus its bias (31).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CVCompSens11"
+      }
+    ],
+    "statement": "theorem orthogonal_tail : ∀ {d m : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (X : α → Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (a : α), (X a).IsHermitian) →\n    ∑ i, p.prob i • X i = 0 →\n      0 < m →\n        ∀ {r κ ν t : ℝ},\n          0 < r →\n            0 < κ →\n              0 < ν →\n                1 / (2 * √r) ≤ t →\n                  t ≤ 2 * √(2 / r) →\n                    ‖B‖ ≤ 1 / (8 * √r) →\n                      ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖ ≤ 2 * ν / (↑m * κ * r) →\n                        (∀ (i : α), ‖X i‖ ≤ 2 * √2 * ν / (√r * κ)) →\n                          (p.probEvent fun z => t < ‖∑ j, X (z j) + B‖) ≤\n                            2 * ↑d * Real.exp (-(t ^ 2 * κ * r) / (32 * ν))",
+    "statement_sha256": "5d58a018ba57ea0414a4302d87379731d941de849c8dd09bceea715f01f459a4"
   },
   "QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale_pos": {
     "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/CVCompressedSensing.lean",
@@ -21899,10 +21991,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "CVCompSens11"
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem rip_frob_bound : ∀ {al be eps rtperp nT nPerp u s : ℝ},\n  0 ≤ al →\n    al < 1 →\n      0 < s →\n        u ≤ al * nPerp + be * eps * s →\n          nPerp ≤ nT + 2 * rtperp → nT ≤ u → u ≤ (2 * al * rtperp + be * eps * s) / (1 - al)",
@@ -21915,10 +22006,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "CVCompSens11"
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem rip_frob_bound_nat : ∀ {al be eps rtperp nT nPerp u : ℝ} {r : ℕ},\n  0 ≤ al →\n    al < 1 →\n      0 < r →\n        u ≤ al * nPerp + be * eps * QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale r →\n          nPerp ≤ nT + 2 * rtperp →\n            nT ≤ u →\n              u ≤ (2 * al * rtperp + be * eps * QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale r) / (1 - al)",
@@ -21931,10 +22021,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "CVCompSens11"
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem rip_trace_bound : ∀ {nTot1 nT1 nP1 nTot rtperp s : ℝ},\n  nTot1 ≤ nT1 + nP1 → nP1 ≤ nT1 + 2 * rtperp → nT1 ≤ s * nTot → nTot1 ≤ 2 * s * nTot + 2 * rtperp",
@@ -21947,10 +22036,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "CVCompSens11"
+        "claims": [],
+        "paper_id": "CVCompSens11",
+        "supplemental": "s008"
       }
     ],
     "statement": "theorem rip_trace_bound_nat : ∀ {nTot1 nT1 nP1 nTot rtperp : ℝ} {r : ℕ},\n  nTot1 ≤ nT1 + nP1 →\n    nP1 ≤ nT1 + 2 * rtperp →\n      nT1 ≤ QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale r * nTot →\n        nTot1 ≤ 2 * QatlibQuantumMeasurement.Papers.CVCompSens11.rankScale r * nTot + 2 * rtperp",
@@ -22028,7 +22116,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -22044,13 +22132,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "CVCompSens11"
       }
     ],
     "statement": "theorem tailWeight_nonneg : ∀ {N : ℕ} (psi : Fin N → ℝ) (n : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.CVCompSens11.tailWeight psi n",
     "statement_sha256": "55f3b37948ede0f0fcc5f265e5d4fbe98fedd2fa29693fdfe7e94d815303abc8"
+  },
+  "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/Deviations.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CVCompSens11.Deviations",
+    "note": "Equation (30) for any finite projected design obeying the given\none-draw bounds, with projected dimension d ≤ 2nr.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CVCompSens11"
+      }
+    ],
+    "statement": "theorem tangent_tail : ∀ {d m : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (X : α → Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (a : α), (X a).IsHermitian) →\n    ∑ i, p.prob i • X i = 0 →\n      0 < m →\n        ∀ {n r κ ν t : ℝ},\n          0 < r →\n            0 < κ →\n              0 < ν →\n                ↑d ≤ 2 * n * r →\n                  1 / (4 * √r) ≤ t →\n                    t ≤ 4 →\n                      ‖B‖ ≤ 1 / (8 * √r) →\n                        ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖ ≤ 4 * ν / (↑m * κ) →\n                          (∀ (i : α), ‖X i‖ ≤ 2 * ν / κ) →\n                            (p.probEvent fun z => t < ‖∑ j, X (z j) + B‖) ≤\n                              4 * n * r * Real.exp (-(t ^ 2 * κ) / (64 * ν))",
+    "statement_sha256": "c4a2c2518f4246813789afc6d5e40fbcf8e708dbb5b14bc1f3aefb03af7aa783"
   },
   "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay": {
     "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/CertificationAndTruncation.lean",
@@ -22060,7 +22164,7 @@
     "paper_links": [
       {
         "claims": [
-          "c003"
+          "c007"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -22172,7 +22276,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "CVCompSens11"
       }
@@ -22188,7 +22292,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "CVCompSens11"
       }

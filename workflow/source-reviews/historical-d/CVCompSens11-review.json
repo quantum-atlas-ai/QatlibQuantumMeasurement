@@ -1,0 +1,317 @@
+{
+  "paper_id": "CVCompSens11",
+  "source_sha256": "51c78deda677bca608fd958e984ce2051643eea50ecae9512844c72186157094",
+  "dimensions": {
+    "math": {
+      "target": "Trace minimization, tight-frame recovery and certification, spherical incoherence, noisy truncation and the proposed Wigner and homodyne frames.",
+      "boundary": "The kernel estimate uses the range of the sampling operator and the cited pinching and dual norm estimates. The two matrix tails apply to finite iid records under the one-draw bounds. The spherical estimate assumes unit length and equal laws for directions of equal length. General golfing success and the arbitrary-rank incoherence claim remain incomplete. Both optical normalizations fail.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.certify": {
+              "coverage": "partial_support",
+              "note": "Proves strict uniqueness using the sampling range, the two energy bounds and the pinching and dual estimates on a real Hilbert space."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.thm1_pair_gap": {
+              "coverage": "partial_support",
+              "note": "The scalar comparison makes the trace-norm increase strict."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail": {
+              "coverage": "partial_support",
+              "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail": {
+              "coverage": "partial_support",
+              "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.conditioned_tight_frame_bound_eq25_eq27": {
+              "coverage": "partial_support",
+              "note": "Gives the conditional bias estimate using the denominator 16√r n²m from (13)."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma6_conditional_second_moment_eq41_eq45": {
+              "coverage": "partial_support",
+              "note": "Verifies the conditional scalar moment estimate and parameter inequalities."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.candidate": {
+              "coverage": "restricted",
+              "note": "Proves the sampling-range and tangent projection identities for (61) with the actual Moore–Penrose pseudoinverse."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98": {
+              "coverage": "restricted",
+              "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.noisy_low_rank_truncation_eq65_eq67": {
+              "coverage": "restricted",
+              "note": "Proves the noisy rank-q distance comparison for the supplied spectral bounds."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere.coordinate_bound": {
+              "coverage": "partial_support",
+              "note": "Derives the bound 2 exp(−ν/8) using equal projection laws and unit norm without assuming independence of coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.lemma8_probability_inversion": {
+              "coverage": "partial_support",
+              "note": "Fubini and Markov exchange the two probability levels."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The efficient-recovery probability, spherical tail and polynomial decay, and dependence of the Fock cutoff on the error.",
+      "boundary": "Individual deviation estimates, probability inversion and the polynomial tail comparison do not establish all events required in the golfing construction. The Fock estimate in trace norm is restricted to diagonal truncations.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail": {
+              "coverage": "restricted",
+              "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail": {
+              "coverage": "restricted",
+              "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.golfing_contraction": {
+              "coverage": "restricted",
+              "note": "Propagates the geometric contraction (19) on its success event."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98": {
+              "coverage": "restricted",
+              "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.Sphere.coordinate_bound": {
+              "coverage": "partial_support",
+              "note": "Derives the bound 2 exp(−ν/8) using equal projection laws and unit norm without assuming independence of coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay": {
+              "coverage": "partial_support",
+              "note": "Controls the first exceptional-set probability for the specified ν in terms of r,n,m."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The optical measurement definitions involve phase-space integrals. No gate-level construction or circuit cost theorem is claimed."
+    },
+    "resource": {
+      "target": "The sample bounds for the two frame classes, the probability of an exceptional set and the finite photon cutoff.",
+      "boundary": "Constants in the finite-record bounds use κ=m/(nr). The full O(n polylog n) guarantee under every stated hypothesis remains open. The cutoff proof applies to diagonal Fock data.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.tangent_tail": {
+              "coverage": "restricted",
+              "note": "Proves the deviation probability in (30) under the projected dimension, variance, norm and conditioning bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.orthogonal_tail": {
+              "coverage": "restricted",
+              "note": "Proves the normalized off-tangent random deviation bound with exponent in (33) using (31)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.fock_diagonal_markov_truncation_eq97_eq98": {
+              "coverage": "restricted",
+              "note": "The Markov cutoff bound holds on diagonal finite Fock distributions."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CVCompSens11.theorem4_lemma8_polynomial_decay": {
+              "coverage": "restricted",
+              "note": "Controls the first exceptional-set probability for the specified ν in terms of r,n,m."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For a feasible perturbation the two block energies are equal by self-adjointness. Their upper and lower bounds imply (9) in the required direction for the kernel argument. The positive gap then follows from the dual inequalities even for a purely off-tangent change. This avoids the need for (7) and uses the intended certificate range.",
+        "errata": [
+          "e005",
+          "e006"
+        ]
+      },
+      "c002": {
+        "test": "For the tangent block subtract a bias at most t/2 from the threshold and apply the finite matrix inequality at t/2. For the orthogonal block the radius constraint uses t≤2√(2/r) on normalized input. This recovers both exponential constants. The uniform exceptional-set propagation for the non-Fourier case is not proved.",
+        "errata": [
+          "e007",
+          "e008"
+        ]
+      },
+      "c003": {
+        "test": "Multiplying the compressed map by its pseudoinverse projects onto its range. Thus (61) gives the correct tangent sign for a sign in that range. The printed SDP does not implement the stated norm constraint as recorded in e002.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "For diagonal Fock populations the omitted tail is bounded by the first moment divided by N+1. Coherent terms need not yield a positive residual and the same trace-norm assertion fails in e001. The separate low-rank estimate uses the spectral tail and triangle inequality.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "At cutoff zero (70) gives W=exp(−x²−p²)/π. Its squared integral is 1/(2π). The proposed density integrates to 1/π² and the frame moment is 1/4. The normalization also fails in larger dimensions.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c006": {
+        "test": "The Fourier vacuum slice is exp(−ζ²/4) at every angle. Its squared-modulus integral is √(2π), which is greater than one, whereas the claimed diagonal entry is 1/n².",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c007": {
+        "test": "Averaging over signed directions and bounding their exponential moments gives the tail of a spherical coordinate. The existing product-measure inversion and polynomial estimate control a fixed incoherence event. Transition to (39) retains an additional rank dependence in (59)–(60).",
+        "errata": [
+          "e009"
+        ]
+      }
+    },
+    "contributions": {
+      "§2, pp. 3–5, (2)–(12) and Theorem 1": [
+        "c001"
+      ],
+      "§§3.1–3.2, pp. 5–12, Theorems 2 and 3, (13)–(53)": [
+        "c002"
+      ],
+      "§4.1, pp. 13–14, and Appendix, pp. 21–22, (94)–(96)": [
+        "c003"
+      ],
+      "§4.2, pp. 14–15, (62)–(67) and Appendix, p. 22, (97)–(99)": [
+        "c004"
+      ],
+      "§5.1, pp. 15–16, (68)–(74) and Definition 1": [
+        "c005"
+      ],
+      "§5.2, pp. 16–17, (75)–(80)": [
+        "c006"
+      ],
+      "§3.3, pp. 12–13, Theorem 4, (54)–(60) and Appendix, pp. 19–20, (83)–(86)": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§2, pp. 3–5, (2)–(12) and Theorem 1 — Theorem 1 asserts a unique minimum under (5). The proof uses a certificate orthogonal to every feasible change in (11)."
+      },
+      "c002": {
+        "math": "§§3.1–3.2, pp. 5–12, Theorems 2 and 3, (13)–(53) — Theorems 2 and 3 use contraction and two deviation bounds with a conditioned frame.",
+        "asymptotic": "§§3.1–3.2, pp. 5–12, Theorems 2 and 3, (13)–(53) — The failure probability in Definition 3 is required to be less than one half.",
+        "resource": "§§3.1–3.2, pp. 5–12, Theorems 2 and 3, (13)–(53) — The claimed number of observables is O(n logᶜn) for efficient recovery, with κ=m/(nr) in the bounds."
+      },
+      "c003": {
+        "math": "§4.1, pp. 13–14, and Appendix, pp. 21–22, (94)–(96) — Section 4.1 proposes the pseudoinverse candidate (61) and the Appendix gives a search SDP."
+      },
+      "c004": {
+        "math": "§4.2, pp. 14–15, (62)–(67) and Appendix, p. 22, (97)–(99) — Section 4.2 gives a truncation estimate for noisy certification and claims a trace-norm Fock bound.",
+        "asymptotic": "§4.2, pp. 14–15, (62)–(67) and Appendix, p. 22, (97)–(99) — The Appendix scales the Fock error inversely with the cutoff.",
+        "resource": "§4.2, pp. 14–15, (62)–(67) and Appendix, p. 22, (97)–(99) — Equations (97)–(99) specify the photon cutoff needed for a given tolerance."
+      },
+      "c005": {
+        "math": "§5.1, pp. 15–16, (68)–(74) and Definition 1 — Section 5.1 explicitly states that the density and operators of (73)–(74) fulfill (3)."
+      },
+      "c006": {
+        "math": "§5.2, pp. 16–17, (75)–(80) — Section 5.2 asserts the averaged slice identity (80) for the unweighted radial integral in (79)."
+      },
+      "c007": {
+        "math": "§3.3, pp. 12–13, Theorem 4, (54)–(60) and Appendix, pp. 19–20, (83)–(86) — Theorem 4 derives generic reconstruction from high-probability control of the spherical coordinates.",
+        "asymptotic": "§3.3, pp. 12–13, Theorem 4, (54)–(60) and Appendix, pp. 19–20, (83)–(86) — The authors claim polynomial failure decay using (55)–(60).",
+        "resource": "§3.3, pp. 12–13, Theorem 4, (54)–(60) and Appendix, pp. 19–20, (83)–(86) — The proof sets the exceptional-set tolerance using r,n,m to apply Theorem 3."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004",
+    "e005",
+    "e006",
+    "e007",
+    "e008",
+    "e009"
+  ],
+  "scope_revision": {
+    "previous_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C01-Batch8-CVCompSens11-score.json",
+    "locator": "§§2–5 and Appendix, pp. 3–22, (2)–(80), (83)–(86) and (94)–(99)",
+    "disposition": "Scope the open work to the authors’ frame guarantees and optical applications, distinguish the two optical formulas, and evaluate the actual exceptional-set and error conditions.",
+    "reason": "The authors label the operator Bernstein bound a result of [19] on p. 6. The homodyne sample-count discussion cites [9,10]. Neither is a new standalone theorem. Section 5 treats finite Fock cutoff and homodyne detection, not an infinite-dimensional heterodyne theorem. The asserted normalizations of the two optical frames are distinct and testable. Section 6 reports numerical performance only."
+  },
+  "library_commit": "e02f5ebbcb090eb55ceab204aa62e6314b6ddd78"
+}
