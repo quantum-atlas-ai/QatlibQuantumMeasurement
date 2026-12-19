@@ -1,5 +1,6 @@
 module
 
+public import QatlibQuantumMeasurement.Concepts.AssignmentMatrix
 public import QatlibQuantumMeasurement.Concepts.DualFrameTomography
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Concepts.MoorePenrose
@@ -111,6 +112,10 @@ public import QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer
 public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity
+public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration
+public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction
+public import QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance
+public import QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
@@ -194,6 +199,8 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
 public import QatlibQuantumMeasurement.Papers.GenModelQST18.ProductPOVM
 public import QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature
 public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
+public import QatlibQuantumMeasurement.Papers.GenTomoMap12.ResonantQuantizer
+public import QatlibQuantumMeasurement.Papers.GenTomoMap12.SharpQuadratic
 public import QatlibQuantumMeasurement.Papers.GenTomoMap12.ThickAndStarTomography
 public import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
 public import QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel
@@ -534,6 +541,10 @@ public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal
+public import QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration
+public import QatlibQuantumMeasurement.Papers.ScalReadout21.PairCost
+public import QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem
+public import QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty
 public import QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction
 public import QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates
