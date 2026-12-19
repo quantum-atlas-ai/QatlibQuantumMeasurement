@@ -1,0 +1,8 @@
+{
+  "paper_id": "DetectorMitig19",
+  "source_sha256": "e3f7e76540090bbcc3858e756082da2e5ee9afc70cf516b7643f976a601b757b",
+  "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422",
+  "scope": "e001",
+  "passed": true,
+  "assessment": "confirmed"
+}

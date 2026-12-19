@@ -1,0 +1,78 @@
+{
+  "paper_id": "ScalReadout21",
+  "source_sha256": "70b49440f26ed9a35d4d4d67d7a9bf5aa49471cc08340b3589df6437f9a661ba",
+  "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "B"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007"
+  ],
+  "passed": true
+}

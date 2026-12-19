@@ -13,17 +13,18 @@
         "math"
       ],
       "id": "c001",
-      "locator": "§ I, Eqs. (1)–(2), fixed PDF p. 1",
-      "statement": "The full column-stochastic assignment matrix maps a fixed ideal computational-basis probability vector to the observed distribution. Solving the inverse problem retains normalization and may yield finite-sample quasi-probabilities; projecting to the simplex is a distinct extra operation."
+      "locator": "§I, Eq. (1) and paragraph after it, p. 1, and §II, Eq. (5)",
+      "statement": "An invertible column-stochastic assignment preserves total mass under direct inversion. The paper also states that direct inversion necessarily generates negative values at finite sample size."
     },
     {
       "aspects": [
         "math",
-        "circuit"
+        "asymptotic",
+        "resource"
       ],
       "id": "c002",
-      "locator": "§ II, Eqs. (3)–(4), Appendix B, fixed PDF pp. 2, 6–7",
-      "statement": "Under independent readout, each assignment entry is the product of simultaneously calibrated one-qubit conditional frequencies. The appendix also constructs entries with calibrated pair factors and explicit overlap handling for a structured correlated model."
+      "locator": "§II, Eqs. (3)–(4), Appendix B, Eq. (B1) and text after Fig. 7, pp. 2, 6–7",
+      "statement": "An independent assignment entry is the product of the selected binary entries. The pairwise model averages a calibrated four-outcome factor times the remaining single-site factors over unordered pairs. Entry evaluation uses N local factors in (4) and O(N²) arithmetic in (B1)."
     },
     {
       "aspects": [
@@ -31,16 +32,16 @@
         "resource"
       ],
       "id": "c003",
-      "locator": "§ II, Fig. 1, Eq. (5) and source note [38], fixed PDF pp. 2–3, 9",
-      "statement": "Restrict rows and columns to the distinct observed bitstrings; set entries with Hamming distance greater than D to zero; normalize surviving entries separately in each surviving column. With positive normalizers this gives a column-stochastic matrix of order at most the shot count; D=0 yields identity when diagonals exist."
+      "locator": "§II, Fig. 1 and Eq. (5), pp. 2–3, note [38], p. 9",
+      "statement": "Keep rows and columns indexed by distinct observed strings. Truncate transitions above distance D and renormalize each remaining column. Positive column sums give a stochastic matrix. D=0 gives identity for nonzero diagonals and D=N keeps all selected entries. The dimension is bounded by the number of shots and by 2^N."
     },
     {
       "aspects": [
         "math"
       ],
       "id": "c004",
-      "locator": "§ II closing paragraph, fixed PDF p. 3",
-      "statement": "The reduced model cannot return ideal bitstrings absent from the observed support. This limitation persists even without a Hamming cutoff and the claimed practical smallness is accompanied by numerical evidence."
+      "locator": "§II, last paragraph, p. 3",
+      "statement": "A solution supported on the observed strings omits every ideal string that has disappeared from the noisy counts, even without a Hamming cutoff."
     },
     {
       "aspects": [
@@ -48,8 +49,8 @@
         "resource"
       ],
       "id": "c005",
-      "locator": "§ III, Eq. (6), fixed PDF p. 3",
-      "statement": "When the reduced diagonal is nonzero, a diagonal Jacobi preconditioner yields an equivalent reduced linear system. GMRES or BiCGSTAB can consume products with the system without materializing the dense matrix; those products use the same selected entries."
+      "locator": "§III, Eq. (6), p. 3",
+      "statement": "With a nonzero reduced diagonal the left Jacobi scaling yields an equivalent system. Its matrix-vector product can be evaluated from the selected and normalized entries without storing the full matrix."
     },
     {
       "aspects": [
@@ -58,8 +59,8 @@
         "resource"
       ],
       "id": "c006",
-      "locator": "§ IV, fixed PDF p. 3",
-      "statement": "For an invertible assignment matrix and bounded diagonal observable, the induced one-norm of the inverse yields mitigation overhead M=‖A⁻¹‖₁² and fresh-shot standard deviation at most sqrt(M/s) for a norm-one observable. Hager–Higham estimates the reduced inverse norm from linear solves with Ã and Ãᵀ, yielding an estimate from below."
+      "locator": "§IV, p. 3, and Eq. (2), use of Refs. [11,43,44]",
+      "statement": "The paper applies the inverse one-norm overhead M=‖A⁻¹‖₁² and σ≤√(M/s) for a bounded diagonal observable. It estimates the overhead from below using systems involving the chosen reduced matrix and its transpose."
     },
     {
       "aspects": [
@@ -68,40 +69,166 @@
       ],
       "id": "c007",
       "kind": "bound",
-      "locator": "PDF pp. 1–2, §§I–II, Eqs. (3)–(4)",
-      "statement": "Full N-qubit assignment calibration needs 2^N circuits. Under the structured readout model described in the introduction it can be approximated with at most O(N) calibration circuits. For uncorrelated readout the assignment entry is computed from N two-by-two calibration matrices."
+      "locator": "§§I–II, Eqs. (3)–(4), pp. 1–2",
+      "statement": "Complete calibration uses one basis input for each of 2^N columns. Under independent binary readout, at most a linear number of basis settings suffices to determine the N local matrices used in each product entry."
     }
   ],
   "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Assignment models, reduction to the observed strings, matrix-free Jacobi scaling, and fixed-matrix uncertainty.",
+      "boundary": "Inversion preserves mass. Finite counts do not force negativity (e001). Truncated columns need positive normalizers, and the diagonal preconditioner requires nonzero diagonal entries. The uncertainty proof uses an invertible matrix fixed before the shots being averaged.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation",
+          "coverage": "partial_support",
+          "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.cutoff_endpoints",
+          "coverage": "full",
+          "note": "At zero cutoff the normalized system is the identity and at full cutoff the raw retained entries are unchanged."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_preserves_total",
+          "coverage": "partial_support",
+          "note": "The exact solve preserves mass even when some coordinates of the solution are negative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_probe_le_overhead",
+          "coverage": "partial_support",
+          "note": "A one-norm probe from a unit-norm solve gives a lower bound. This does not certify convergence or accuracy of the Hager–Higham estimate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.jacobi_equivalence_eq6",
+          "coverage": "full",
+          "note": "Equivalence of both solves and an entrywise formula for the preconditioned product. No convergence guarantee is assumed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.local_column_eq4",
+          "coverage": "full",
+          "note": "Summing the full product column over strings with one fixed output bit recovers the local calibration."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.missing_bitstring",
+          "coverage": "full",
+          "note": "A nonzero ideal component outside the selected support cannot be recovered by a vector on that support."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost",
+          "coverage": "full",
+          "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_mixture_eqB1",
+          "coverage": "full",
+          "note": "Every nonempty average over distinct-site pairs is stochastic, including the complete set of unordered pairs in (B1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.reduced_stochastic_eq5",
+          "coverage": "full",
+          "note": "Nonnegativity and unit column sums after the specified Hamming cutoff."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.uncorrelated_pair_eq4",
+          "coverage": "full",
+          "note": "A factored pair channel recovers the independent product, including zero entries."
+        }
+      ]
+    },
     "asymptotic": {
-      "boundary": "The support cardinality bound is deterministic and the calibration scaling depends on the noise model. The O(1) preconditioned iteration observation is empirical. No matching proof of these size or precision bounds has been identified.",
-      "rank": "D",
-      "target": "Under the stated readout model, account for at most O(N) calibration circuits and an observed-support dimension bounded by min(s, 2^N) for s shots. Track the inverse-norm-dependent statistical precision of the sample mean in §IV."
+      "rank": "B",
+      "target": "Scaling of entry evaluation, calibration and uncertainty in §§I–IV and Appendix B.",
+      "boundary": "Linear local calibration suffices for independent readout. The pair formula takes one pass and at most N² bounded-cost terms. The 1/√s bound uses a fixed reduction. The timings and iteration counts are experimental.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.calibration_settings_eq4",
+          "coverage": "full",
+          "note": "The observed marginals from at most two settings per site determine every entry of the independent channel. There are 2^N full input columns."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation",
+          "coverage": "partial_support",
+          "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost",
+          "coverage": "full",
+          "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+        }
+      ]
     },
     "circuit": {
-      "boundary": "无电路级形式化：校准态制备、测量采样与赋值元素构造均停留在实验流程描述，未建模为形式化电路或协议。",
-      "covered_by": [],
-      "rank": "D",
-      "target": "同时制备用于 0/1 读出校准的计算基态，对同一目标电路测量产生位串支撑，并按单比特（及可选相关对）校准频率计算赋值矩阵元素。"
-    },
-    "math": {
-      "boundary": "论文为应用型方法文，未形式化任何定义或定理；缩减矩阵的列随机性、D=0 时退化为恒等、M=‖A⁻¹‖₁² 的方差上界等结论均无入库数学证明。",
-      "covered_by": [],
-      "rank": "D",
-      "target": "列随机赋值矩阵及其求逆、子空间缩减（仅取观测位串、Hamming 距离截断、逐列归一化）、Jacobi 预条件等价的缩减线性系统，以及由 ‖A⁻¹‖₁ 给出的采样不确定度框架。"
+      "rank": "not_applicable",
+      "reason": "Sections I–II count basis preparations and use calibrated probabilities. The authors do not require the simultaneous schedule in the previous extraction or establish a separate gate-level circuit theorem."
     },
     "resource": {
-      "boundary": "The source compares 2^N complete assignment settings with at most O(N) calibration circuits in the structured setting, and reports memory and iteration benchmarks. No source-specific protocol cost, storage or iteration theorem has been identified.",
-      "rank": "D",
-      "target": "Count target shots and calibration settings in the independent and specified correlated models, and account for storage and matrix-vector products in the matrix-free implementation (Sections I–V and Appendix B)."
+      "rank": "B",
+      "target": "Calibration settings, arithmetic for a selected entry, dimension of the reduced solve, and shot dependence.",
+      "boundary": "The reduced dimension is at most min(s,2^N). The preconditioned product can be computed from selected entries. No worst-case iteration count or wall-clock advantage is proved. The norm estimate from solves is a lower bound, so it need not certify the actual uncertainty.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.calibration_settings_eq4",
+          "coverage": "full",
+          "note": "The observed marginals from at most two settings per site determine every entry of the independent channel. There are 2^N full input columns."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation",
+          "coverage": "partial_support",
+          "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.jacobi_equivalence_eq6",
+          "coverage": "full",
+          "note": "Equivalence of both solves and an entrywise formula for the preconditioned product. No convergence guarantee is assumed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.observed_dimension",
+          "coverage": "full",
+          "note": "The image of the shot record has cardinality at most min(s,2^N)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost",
+          "coverage": "full",
+          "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422"
   },
   "doi": "10.1103/prxquantum.2.040326",
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Immediately after Eq. (1), finite sampling is said to force negative entries. A strictly positive inverse can occur even for nonzero readout noise.",
+      "source": {
+        "locator": "§I, p. 1, text between Eqs. (1) and (2)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2108.12518v1#page=1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Use two independent shots, the symmetric binary assignment with flip probability 1/4 and a balanced ideal law. The observed law is also balanced. With probability 1/2 the frequencies are (1/2,1/2), and inversion gives (1/2,1/2). Two equal first outcomes instead give (3/2,−1/2). Negative entries are possible but are not necessary. The mass identity and the reduced-system construction are unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.erratum_e001_two_shots",
+          "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/Uncertainty.lean"
+        }
+      ]
+    }
+  ],
   "id": "ScalReadout21",
   "relations": [
     {
@@ -361,9 +488,119 @@
     "url": "https://arxiv.org/pdf/2108.12518v1",
     "version": "v1"
   },
-  "summary": "论文研究量子计算读出（测量赋值）误差的可扩展缓解。完整赋值矩阵 A 的维度为 2^N×2^N，直接构造与求逆在比特数稍大时即不可行。作者提出 M3 方法：把线性系统限制在含噪输入位串张成的子空间内，仅取观测位串对应的行与列，按 Hamming 距离 D 截断，并逐列重新归一化得到缩减矩阵 Ã；其元素由与量子比特数呈线性关系的单比特校准矩阵（或显式处理重叠的相关对模型）直接算出，无需构造全 A。求解采用 Jacobi 预条件与矩阵-free 的 GMRES/BiCGSTAB 迭代，经验上以 O(1) 步达到 10⁻⁵ 容差，并可借助 Hager–Higham 仅用与 Ã、Ãᵀ 的线性求解从下方估计 ‖Ã⁻¹‖₁，从而给出缓解开销 M=‖Ã⁻¹‖₁² 与 fresh-shot 标准差上界 sqrt(M/s)。实验上，在 27 比特 IBM Quantum Kolkata 上，12 比特电路的结果与全维 Qiskit Ignis 一致而单电路耗时从约 3 s 降至至多约 7 ms；在 65 比特 Brooklyn 上把 GHZ 态缓解扩展到 42 比特，总耗时不超过约 1.2 s、存储约 1 MiB。方法的主要边界是缩减模型无法恢复未出现在观测支撑中的理想位串，且输出为需另行投影的准概率；论文的结论以数值与实验验证为主，未给出形式化证明。",
-  "supplemental_results": [],
-  "theorem_bindings": [],
+  "summary": "Independent and pairwise calibration, zero-safe quadratic entry evaluation, Hamming truncation and matrix-free scaling are verified. Inverse-norm uncertainty is proved for fixed matrices. Balanced counts refute necessary negativity.",
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Immediately after Eq. (1), finite sampling is said to force negative entries. A strictly positive inverse can occur even for nonzero readout noise.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§I, p. 1, text between Eqs. (1) and (2)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_preserves_total",
+      "claims": [
+        "c001"
+      ],
+      "note": "The exact solve preserves mass even when some coordinates of the solution are negative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.erratum_e001_two_shots",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.local_column_eq4",
+      "claims": [
+        "c002"
+      ],
+      "note": "Summing the full product column over strings with one fixed output bit recovers the local calibration."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_mixture_eqB1",
+      "claims": [
+        "c002"
+      ],
+      "note": "Every nonempty average over distinct-site pairs is stochastic, including the complete set of unordered pairs in (B1)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.uncorrelated_pair_eq4",
+      "claims": [
+        "c002"
+      ],
+      "note": "A factored pair channel recovers the independent product, including zero entries."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.reduced_stochastic_eq5",
+      "claims": [
+        "c003"
+      ],
+      "note": "Nonnegativity and unit column sums after the specified Hamming cutoff."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.cutoff_endpoints",
+      "claims": [
+        "c003"
+      ],
+      "note": "At zero cutoff the normalized system is the identity and at full cutoff the raw retained entries are unchanged."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.observed_dimension",
+      "claims": [
+        "c003"
+      ],
+      "note": "The image of the shot record has cardinality at most min(s,2^N)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.missing_bitstring",
+      "claims": [
+        "c004"
+      ],
+      "note": "A nonzero ideal component outside the selected support cannot be recovered by a vector on that support."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.jacobi_equivalence_eq6",
+      "claims": [
+        "c005"
+      ],
+      "note": "Equivalence of both solves and an entrywise formula for the preconditioned product. No convergence guarantee is assumed."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation",
+      "claims": [
+        "c006"
+      ],
+      "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_probe_le_overhead",
+      "claims": [
+        "c006"
+      ],
+      "note": "A one-norm probe from a unit-norm solve gives a lower bound. This does not certify convergence or accuracy of the Hager–Higham estimate."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalReadout21.calibration_settings_eq4",
+      "claims": [
+        "c007"
+      ],
+      "note": "The observed marginals from at most two settings per site determine every entry of the independent channel. There are 2^N full input columns."
+    }
+  ],
   "title": "Scalable mitigation of measurement errors on quantum computers",
   "venue": "PRX Quantum 2, 040326 (2021)",
   "year": "2021"

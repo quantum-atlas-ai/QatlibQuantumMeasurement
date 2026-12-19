@@ -1,0 +1,293 @@
+{
+  "paper_id": "DetectorMitig19",
+  "source_sha256": "e3f7e76540090bbcc3858e756082da2e5ee9afc70cf516b7643f976a601b757b",
+  "dimensions": {
+    "math": {
+      "target": "Classical readout correction, the operational distance in (16) and finite-statistics certificates through (32). The tensor subadditivity in Eq. (38) allows entangled inputs.",
+      "boundary": "Exact detector model throughout. Calibration uses spanning probe data. The inverse must exist. Equation (23) is the input from Ref. [42]. The quantitative results exclude uncertainty in the detector tomography itself.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.detector_identifiable": {
+              "coverage": "full",
+              "note": "Probe responses in a spanning family determine each effect, even when probes are redundant."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.detector_calibration": {
+              "coverage": "full",
+              "note": "Fig. 4 in the exact-data basis model. Dual-frame reconstruction recovers the detector. Its diagonal response is stochastic."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.born_assignment_eq19": {
+              "coverage": "full",
+              "note": "Equation (19) by linearity of the Born pairing, including Eq. (8) for zero residual."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.inverse_assignment_eq9_20": {
+              "coverage": "full",
+              "note": "An invertible assignment exactly cancels the classical part and leaves the inverse applied to the residual."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.binary_correction_eq13": {
+              "coverage": "full",
+              "note": "The explicit two-by-two determinant, singularity condition and inverse."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.operational_distance_eq16": {
+              "coverage": "full",
+              "note": "All input distributions satisfy the upper bound. The point mass at the selected bit string attains it and is a computational basis state."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.correction_certificate_eq24": {
+              "coverage": "full",
+              "note": "The empirical error and residual are propagated by the induced one-norm of the inverse."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.binary_norm_eq31": {
+              "coverage": "full",
+              "note": "The maximum absolute column sum of the binary inverse is the first expression in Eq. (31)."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.coherent_distance_eq31": {
+              "coverage": "full",
+              "note": "The residual maximum is taken over all positive trace-one qubit matrices, with an explicit maximizer."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.binary_certificate_eq32": {
+              "coverage": "full",
+              "note": "Equation (32) follows for the distribution in (30) before projection."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.corrected_confidence_eq23_24": {
+              "coverage": "full",
+              "note": "The probability of the corrected event is no smaller than the supplied empirical confidence. The printed radius is substituted explicitly."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.projected_certificate_eq25_28": {
+              "coverage": "full",
+              "note": "Compactness yields a Euclidean minimizer. Its actual displacement and the uncorrected error enter separate triangle inequalities."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.operational_distance_subadditive_eq38": {
+              "coverage": "full",
+              "note": "Any two uniform single-site TV bounds add on all joint states. The argument uses the intermediate detector M₁⊗N₂ and products with arbitrary local effects."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "First-order expansion (17) and the scaling of detector calibration in §3.3.",
+      "boundary": "The expansion differentiates the exact product formula at zero noise. The cost comparison counts probes and local channel columns under independent binary noise.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.operational_distance_first_order_eq17": {
+              "coverage": "full",
+              "note": "Scaling the local errors by t gives derivative equal to their sum at t=0."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.full_detector_probe_count": {
+              "coverage": "full",
+              "note": "Any spanning family in matrix dimension 2^K has at least 4^K members."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.independent_calibration_count": {
+              "coverage": "full",
+              "note": "K binary channels with 2K local columns determine the full product action on all 2^K basis inputs."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "§5 and Fig. 4 describe an experimental workflow followed by classical processing. No circuit synthesis, gate cost or depth bound is asserted."
+    },
+    "resource": {
+      "target": "Shot dependence in (23)–(24) and the general versus independent calibration cost.",
+      "boundary": "The empirical radius depends on shots, outcomes and confidence. Full spanning probe tomography requires at least 4^K settings. The local classical channels require two input columns per site. There is no end-to-end QDT shot budget.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.corrected_confidence_eq23_24": {
+              "coverage": "full",
+              "note": "The probability of the corrected event is no smaller than the supplied empirical confidence. The printed radius is substituted explicitly."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.full_detector_probe_count": {
+              "coverage": "full",
+              "note": "Any spanning family in matrix dimension 2^K has at least 4^K members."
+            },
+            "QatlibQuantumMeasurement.Papers.DetectorMitig19.independent_calibration_count": {
+              "coverage": "full",
+              "note": "K binary channels with 2K local columns determine the full product action on all 2^K basis inputs."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The matrix-unit expansion proves uniqueness for redundant probes. A basis with an invertible Gram matrix gives the explicit reconstruction, and the POVM sum rule gives one in each column.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At p+q=1 the two columns coincide and the inverse is undefined. At p=q=0 the correction is the identity.",
+        "errata": []
+      },
+      "c003": {
+        "test": "For two equal local errors e the expression is 2e−e². The maximizer selects the worse of the two flips at each site, also when the two rates coincide.",
+        "errata": []
+      },
+      "c004": {
+        "test": "For a qubit the complementary residuals have opposite signs. An equatorial pure state aligned with z attains |z|. The absolute column sums of the inverse have numerators 1±(p−q).",
+        "errata": []
+      },
+      "c005": {
+        "test": "For n=2 the logarithm is log 2 and quadrupling N halves the radius. The proof transfers the stated event by inclusion. It does not count Ref. [42] as an original result.",
+        "errata": []
+      },
+      "c006": {
+        "test": "If the corrected vector is already physical, a nearest point has zero displacement. The comparison concerns certificates and need not order the two realized losses.",
+        "errata": []
+      },
+      "c007": {
+        "test": "For K=2 the full operator space has dimension 16. Four binary input columns describe the two classical channels. These count distinct objects and do not give the number of shots per preparation.",
+        "errata": []
+      },
+      "c008": {
+        "test": "Subnormalized conditional states handle zero-probability branches of Eq. (43). Taking M₁=N₁ and distinct second detectors exposes the printed error in Eqs. (40)–(41). The two-term bound in Eq. (38) survives the correction.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§§2.2, 2.4 and 4.1, Eqs. (7)–(8), (18)–(19), Fig. 4, steps 1–2": [
+        "c001"
+      ],
+      "§§3.1–3.3 and 4.1, Eqs. (9), (12)–(13), (20)": [
+        "c002"
+      ],
+      "§3.3, Eqs. (14)–(17) and Appendix A": [
+        "c003"
+      ],
+      "§§4.1–4.2, Eqs. (18)–(22), (24) and qubit example (30)–(32)": [
+        "c004"
+      ],
+      "§4.2, Eqs. (23)–(24), pp. 6–7": [
+        "c005"
+      ],
+      "§§4.3–4.4, Eqs. (25)–(29), Fig. 4": [
+        "c006"
+      ],
+      "§§2.2, 3.3, Eq. (15), pp. 3 and 5, §5 and Fig. 4": [
+        "c007"
+      ],
+      "Appendix A, pp. 20–21, Eqs. (38)–(46)": [
+        "c008"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§2.2, 2.4 and 4.1, Eqs. (7)–(8), (18)–(19), Fig. 4, steps 1–2 — The authors obtain the noisy distribution by applying the assignment matrix and adding the residual term. Their projective procedure determines this matrix by retaining diagonals."
+      },
+      "c002": {
+        "math": "§§3.1–3.3 and 4.1, Eqs. (9), (12)–(13), (20) — The authors give a general inverse and its binary specialization."
+      },
+      "c003": {
+        "math": "§3.3, Eqs. (14)–(17) and Appendix A — The maximum TV deviation is the complement of the product of the minimum local retention probabilities.",
+        "asymptotic": "§3.3, Eqs. (14)–(17) and Appendix A — Eq. (17) is the first-order expansion in small local error probabilities."
+      },
+      "c004": {
+        "math": "§§4.1–4.2, Eqs. (18)–(22), (24) and qubit example (30)–(32) — Eq. (24) propagates both errors. Eqs. (31)–(32) evaluate the bound for a coherent binary detector."
+      },
+      "c005": {
+        "math": "§4.2, Eqs. (23)–(24), pp. 6–7 — The authors apply the cited concentration event to the inverse correction at unchanged confidence.",
+        "resource": "§4.2, Eqs. (23)–(24), pp. 6–7 — The applied radius in (24) depends explicitly on the outcome count, N shots and tolerated failure probability."
+      },
+      "c006": {
+        "math": "§§4.3–4.4, Eqs. (25)–(29), Fig. 4 — The authors establish the projected and raw error bounds (27)–(28) and compare them as their success criterion."
+      },
+      "c007": {
+        "asymptotic": "§§2.2, 3.3, Eq. (15), pp. 3 and 5, §5 and Fig. 4 — Section 3.3 explicitly compares exponential probe growth with a linear number of one-qubit calibrations.",
+        "resource": "§§2.2, 3.3, Eq. (15), pp. 3 and 5, §5 and Fig. 4 — The comparison counts spanning preparations for a general detector and separately calibrated local channels."
+      },
+      "c008": {
+        "math": "Appendix A, pp. 20–21, Eqs. (38)–(46) — The authors state the general subadditivity inequality in Eq. (38) independently of their exact result for bit flips."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "b652de1eb3dab9031856fdcdc1ae903813a3c113",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c006",
+      "c007"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "circuit",
+      "math",
+      "resource"
+    ],
+    "new_proof": true,
+    "disposition": "proved with stated inputs",
+    "locator": "§§2–5 and Appendix A, Eqs. (7)–(32), (35)–(46), Fig. 4",
+    "reason": "The authors propagate the empirical event from Ref. [42] through their readout correction. Their own guarantees include the exact product distance, projected and unprojected errors, coherent qubit case and independent calibration comparison. The QDT method is recalled from Ref. [18]. Its use to identify the classical part of the detector belongs to Fig. 4. The six experimental steps give no gate circuit claim.",
+    "added_from_source": {
+      "c008": "Appendix A states subadditivity as a second technical result and proves it separately. The previous inventory covered only the product formula for diagonal readout."
+    }
+  },
+  "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422"
+}

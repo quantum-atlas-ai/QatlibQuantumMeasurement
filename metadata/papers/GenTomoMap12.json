@@ -21,24 +21,24 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. II–IV, Eqs. (1)–(8), (20), (26), and (31)–(33)",
-      "statement": "Generalized tomographic symbol (dequantizer) and quantizer reconstruction maps, biorthogonality implying symbol left-inverse and exact operator reconstruction under informational completeness Eqs. (31)–(33), quadratic phase-space tomograms Eq. (20), and quadratic Hamiltonian operator reduction Eq. (26).",
+      "locator": "§III, Eqs. (23)–(26) and §IV, Eqs. (31)–(33)",
+      "statement": "The paper specifies the shifted quadratic Hamiltonian and expresses tomographic reconstruction through an operator quantizer and dequantizer with a duality relation.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Continuous-variable delta-distribution Radon/quadric tomograms and infinite-dimensional Hilbert-space integral inversion",
-      "statement": "Distributional Radon and quadric-surface integral transforms for infinite-dimensional quantum systems.",
+      "locator": "§III, pp. 3–4, Eqs. (25)–(30), and §IV, p. 4, Eqs. (37)–(40)",
+      "statement": "The proposed quadratic tomogram with shifted Hamiltonian Hᵣ reconstructs the state through the operator factor exp(i(XI−Hᵣ)) |det B|/(2π)^N. The authors also give a product version and an observable reconstruction with the same quantizer.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c003",
-      "locator": "Sec. IV, Eqs. (34)–(36)",
-      "statement": "The tomographic star product is a homomorphism for operator products, with the corrected f_B(x₂) integrand.",
+      "locator": "§IV, p. 4, Eqs. (34)–(36)",
+      "statement": "The tomographic star product represents operator multiplication. The kernel displayed in Eq. (36) uses f_A at both arguments.",
       "aspects": [
         "math"
       ]
@@ -53,8 +53,8 @@
     },
     {
       "id": "c005",
-      "locator": "Sec. VI, Eqs. (58)–(77)",
-      "statement": "Gaussian-window, coherent-state and quadratic thick tomograms have exact closed forms and symplectic/Fourier inversion with the repaired (2π)^N normalization.",
+      "locator": "§VI, Eqs. (58)–(77)",
+      "statement": "The authors give the Gaussian window and coherent-state tomograms, the thick symplectic inversion and the thick quadratic operator and phase-space inversions. Eqs. (70) and (72) print a power N+1 of 2π in the denominator.",
       "aspects": [
         "math"
       ]
@@ -248,6 +248,18 @@
         "c001"
       ],
       "note": "Eq. (33): the trace pairing is linear in a reconstructed quantizer sum."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.erratum_e003_resonant_quantizer",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.sharp_quadric_wigner_inversion_eq27_28",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "The phase-space step explicitly used by the authors, without replacing its scalar phase by the operator exponential in (28)."
     }
   ],
   "supplemental_results": [
@@ -271,6 +283,28 @@
       "basis": {
         "locator": "Fixed PDF p. 4, Sec. IV, Eq. (36)",
         "note": "Confirmed erratum e002; excluded from positive coverage grades."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "For one mode with B=4πI₂ and C=0 the operator quantizer is scalar at every shift, so Eq. (28) cannot reconstruct the vacuum projector.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, Eqs. (26)–(28) and (30), §IV, Eqs. (38)–(40), and §VI, Eq. (70)",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "The classical inverse applied to (27) recovers a continuous integrable Wigner function with integrable chirped Fourier transform, for every nonsingular symmetric B and every linear part C. The Dirac mass acts by evaluation.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, Eqs. (22), (26)–(27) and text immediately before (28)",
+        "note": "The phase-space step explicitly used by the authors, without replacing its scalar phase by the operator exponential in (28)."
       }
     }
   ],
@@ -328,14 +362,44 @@
           "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/ThickAndStarTomography.lean"
         }
       ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c002",
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "For one mode with B=4πI₂ and C=0 the operator quantizer is scalar at every shift, so Eq. (28) cannot reconstruct the vacuum projector.",
+      "source": {
+        "locator": "§III, Eqs. (26)–(28) and (30), §IV, Eqs. (38)–(40), and §VI, Eq. (70)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1203.5833v1#page=4",
+          "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Quantum_Mechanics_III_(Chong)/06%3A_Appendices/6.05%3A_E-_Coherent_States",
+          "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Quantum_Mechanics_(Fowler)/03%3A_Mostly_1-D_Quantum_Mechanics/3.04%3A_The_Simple_Harmonic_Oscillator"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In units ℏ=1, translating the usual oscillator in position and momentum is a unitary conjugation. In the displaced number basis the energies are 4π(n+1/2), so exp(i(XI−Hᵣ))=exp(iX)I for every r. The determinant is nonzero. In this standard spectral representation Lean proves that the two diagonal integrands on number states 0 and 1 agree identically for every common scalar weight and any choice of shifted orthonormal basis. They cannot integrate to 1 and 0 as the vacuum projector requires. This also obstructs the same factor in (30), (38)–(40) and (70). A scalar normalization change cannot resolve it. This does not contradict the phase-space inversion of (27) or other nonresonant transforms."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.erratum_e003_resonant_quantizer",
+          "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/ResonantQuantizer.lean"
+        }
+      ]
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Star products, symplectic maps, thick Gaussian/quadratic tomograms and inversion.",
-      "boundary": "Proves the finite star-product algebra, Bertrand/symplectic identities, explicit Gaussian and quadratic thick inversion, and Radon/symplectic separation. The printed normalization is refuted and repaired; fully general distributional infinite-dimensional inversion remains in c002.",
+      "rank": "C",
+      "target": "Generalized tomographic duality, the proposed quadratic operator quantizer, star products and thick tomography.",
+      "boundary": "The finite duality and star-product algebra, symplectic identities and Gaussian calculations have proofs. The printed operator reconstruction in (28) fails by e003. Its classical Wigner step is verified separately under Fourier integrability. The print errors e001 and e002 are kept separate from the corrected formulas.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.bertrandMap_bijection_and_jacobian_eq43_44",
@@ -419,8 +483,8 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct_algebra_eq34_36",
-          "coverage": "full",
-          "note": "Star-product operator homomorphism and corrected Eq. (36) f_B integrand."
+          "coverage": "partial_support",
+          "note": "Operator multiplication and the star-product identity in (34)–(35). The corrected integrand in (36) does not prove its printed form."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.sum_mul_single",
@@ -435,7 +499,7 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.thick_quadratic_and_symplectic_inversion_eq59_72_77",
           "coverage": "partial_support",
-          "note": "Quadratic thick tomogram and symplectic/Fourier inversion with repaired normalization."
+          "note": "Symplectic and one-mode inversion. Only the corrected Wigner prefactor works for (72). No operator reconstruction follows from this identity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.GenTomoMap12.thick_radon_vs_symplectic_separation_sec7",
@@ -473,9 +537,8 @@
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
-    "note": "Proves the finite star-product algebra, Bertrand/symplectic identities, explicit Gaussian and quadratic thick inversion, and Radon/symplectic separation. The printed normalization is refuted and repaired; fully general distributional infinite-dimensional inversion remains in c002."
+    "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422",
+    "status": "reviewed"
   },
-  "summary": "Proves the finite star-product algebra, Bertrand/symplectic identities, explicit Gaussian and quadratic thick inversion, and Radon/symplectic separation. The printed normalization is refuted and repaired; fully general distributional infinite-dimensional inversion remains in c002."
+  "summary": "Classical inversion of the sharp quadratic Wigner transform is verified, including the linear term. The proposed operator reconstruction fails at a resonant nonsingular oscillator. The two claims are assessed separately."
 }

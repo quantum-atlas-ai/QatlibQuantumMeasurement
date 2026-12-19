@@ -1,0 +1,8 @@
+{
+  "paper_id": "GenTomoMap12",
+  "source_sha256": "62b94eda34aec40956eeb16ac5b90009172c2e40919a3a49082374f52721afc3",
+  "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422",
+  "scope": "e003",
+  "passed": true,
+  "assessment": "confirmed"
+}

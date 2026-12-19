@@ -1,0 +1,302 @@
+{
+  "paper_id": "ScalReadout21",
+  "source_sha256": "70b49440f26ed9a35d4d4d67d7a9bf5aa49471cc08340b3589df6437f9a661ba",
+  "dimensions": {
+    "math": {
+      "target": "Assignment models, reduction to the observed strings, matrix-free Jacobi scaling, and fixed-matrix uncertainty.",
+      "boundary": "Inversion preserves mass. Finite counts do not force negativity (e001). Truncated columns need positive normalizers, and the diagonal preconditioner requires nonzero diagonal entries. The uncertainty proof uses an invertible matrix fixed before the shots being averaged.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_preserves_total": {
+              "coverage": "partial_support",
+              "note": "The exact solve preserves mass even when some coordinates of the solution are negative."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.local_column_eq4": {
+              "coverage": "full",
+              "note": "Summing the full product column over strings with one fixed output bit recovers the local calibration."
+            },
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_mixture_eqB1": {
+              "coverage": "full",
+              "note": "Every nonempty average over distinct-site pairs is stochastic, including the complete set of unordered pairs in (B1)."
+            },
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.uncorrelated_pair_eq4": {
+              "coverage": "full",
+              "note": "A factored pair channel recovers the independent product, including zero entries."
+            },
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost": {
+              "coverage": "full",
+              "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.reduced_stochastic_eq5": {
+              "coverage": "full",
+              "note": "Nonnegativity and unit column sums after the specified Hamming cutoff."
+            },
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.cutoff_endpoints": {
+              "coverage": "full",
+              "note": "At zero cutoff the normalized system is the identity and at full cutoff the raw retained entries are unchanged."
+            }
+          }
+        },
+        "c004": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.missing_bitstring": {
+              "coverage": "full",
+              "note": "A nonzero ideal component outside the selected support cannot be recovered by a vector on that support."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.jacobi_equivalence_eq6": {
+              "coverage": "full",
+              "note": "Equivalence of both solves and an entrywise formula for the preconditioned product. No convergence guarantee is assumed."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation": {
+              "coverage": "partial_support",
+              "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+            },
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_probe_le_overhead": {
+              "coverage": "partial_support",
+              "note": "A one-norm probe from a unit-norm solve gives a lower bound. This does not certify convergence or accuracy of the Hager–Higham estimate."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Scaling of entry evaluation, calibration and uncertainty in §§I–IV and Appendix B.",
+      "boundary": "Linear local calibration suffices for independent readout. The pair formula takes one pass and at most N² bounded-cost terms. The 1/√s bound uses a fixed reduction. The timings and iteration counts are experimental.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost": {
+              "coverage": "full",
+              "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation": {
+              "coverage": "partial_support",
+              "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.calibration_settings_eq4": {
+              "coverage": "full",
+              "note": "The observed marginals from at most two settings per site determine every entry of the independent channel. There are 2^N full input columns."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Sections I–II count basis preparations and use calibrated probabilities. The authors do not require the simultaneous schedule in the previous extraction or establish a separate gate-level circuit theorem."
+    },
+    "resource": {
+      "target": "Calibration settings, arithmetic for a selected entry, dimension of the reduced solve, and shot dependence.",
+      "boundary": "The reduced dimension is at most min(s,2^N). The preconditioned product can be computed from selected entries. No worst-case iteration count or wall-clock advantage is proved. The norm estimate from solves is a lower bound, so it need not certify the actual uncertainty.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost": {
+              "coverage": "full",
+              "note": "Exact entry formula using one product of nonzero local values, one zero count and at most N² constant-size pair terms."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.observed_dimension": {
+              "coverage": "full",
+              "note": "The image of the shot record has cardinality at most min(s,2^N)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.jacobi_equivalence_eq6": {
+              "coverage": "full",
+              "note": "Equivalence of both solves and an entrywise formula for the preconditioned product. No convergence guarantee is assumed."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation": {
+              "coverage": "partial_support",
+              "note": "The variance bound holds for a fixed invertible matrix and fresh pairwise independent shots. Data-dependent re-selection of the matrix is outside this calculation."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ScalReadout21.calibration_settings_eq4": {
+              "coverage": "full",
+              "note": "The observed marginals from at most two settings per site determine every entry of the independent channel. There are 2^N full input columns."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At flip probabilities p=q=1/4, the counts (1,1) yield a strictly positive inverse. The counts (2,0) yield (3/2,−1/2). Both solve the same two-outcome readout problem.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "A pair calibrated as a tensor product gives the independent formula. At N=2 there are no remaining single-site factors. A shared product excluding zeros and a zero count handle transitions with zero probability.",
+        "errata": []
+      },
+      "c003": {
+        "test": "A positive diagonal survives every cutoff, providing a positive column sum. At zero distance two distinct labels cannot both survive in one column. Repeated shots do not increase the support size.",
+        "errata": []
+      },
+      "c004": {
+        "test": "A label outside the selected image has zero mass under every extension by zero, independently of the linear solver.",
+        "errata": []
+      },
+      "c005": {
+        "test": "A zero diagonal would make the reciprocal scaling singular. Each scaled equation is canceled separately. The explicit row formula uses only the cutoff entries and their column sums.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Each inverse column scores an observable in [−‖A⁻¹‖₁,‖A⁻¹‖₁]. Independence makes variances additive for a fixed scoring rule. When the same shots select the matrix, those independence arguments need not apply. A lower estimate of M cannot replace M in an upper certificate.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Choose any basis input carrying the desired bit at a given site. Summing over the other outcomes removes the remaining factors. The resulting at most 2N settings need not be distinct.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§I, Eq. (1) and paragraph after it, p. 1, and §II, Eq. (5)": [
+        "c001"
+      ],
+      "§II, Eqs. (3)–(4), Appendix B, Eq. (B1) and text after Fig. 7, pp. 2, 6–7": [
+        "c002"
+      ],
+      "§II, Fig. 1 and Eq. (5), pp. 2–3, note [38], p. 9": [
+        "c003"
+      ],
+      "§II, last paragraph, p. 3": [
+        "c004"
+      ],
+      "§III, Eq. (6), p. 3": [
+        "c005"
+      ],
+      "§IV, p. 3, and Eq. (2), use of Refs. [11,43,44]": [
+        "c006"
+      ],
+      "§§I–II, Eqs. (3)–(4), pp. 1–2": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§I, Eq. (1) and paragraph after it, p. 1, and §II, Eq. (5) — Normalization is used in the proposed restricted system. The text after (1) contrasts the direct solution with a constrained fit and asserts necessary negativity."
+      },
+      "c002": {
+        "math": "§II, Eqs. (3)–(4), Appendix B, Eq. (B1) and text after Fig. 7, pp. 2, 6–7 — The two formulas give the entry from the input and recorded bit strings.",
+        "asymptotic": "§II, Eqs. (3)–(4), Appendix B, Eq. (B1) and text after Fig. 7, pp. 2, 6–7 — Appendix B explicitly compares linear and quadratic work per matrix element.",
+        "resource": "§II, Eqs. (3)–(4), Appendix B, Eq. (B1) and text after Fig. 7, pp. 2, 6–7 — The costs refer to arithmetic for a single entry, including the correlated model."
+      },
+      "c003": {
+        "math": "§II, Fig. 1 and Eq. (5), pp. 2–3, note [38], p. 9 — Eq. (5) gives the normalized finite subspace assignment and the text specifies the two cutoffs.",
+        "resource": "§II, Fig. 1 and Eq. (5), pp. 2–3, note [38], p. 9 — The dimension of the restricted problem cannot exceed the shot count."
+      },
+      "c004": {
+        "math": "§II, last paragraph, p. 3 — The authors describe the missing-support limitation of their reduction."
+      },
+      "c005": {
+        "math": "§III, Eq. (6), p. 3 — Equation (6) uses reversible row scaling with the reciprocal diagonal.",
+        "resource": "§III, Eq. (6), p. 3 — The authors use individual entries to evaluate a product without assembling the matrix."
+      },
+      "c006": {
+        "math": "§IV, p. 3, and Eq. (2), use of Refs. [11,43,44] — The authors apply the overhead bound in the reduced system and use the norm obtained by linear solves.",
+        "asymptotic": "§IV, p. 3, and Eq. (2), use of Refs. [11,43,44] — The stated standard-deviation bound has s⁻¹ᐟ² dependence for fixed overhead.",
+        "resource": "§IV, p. 3, and Eq. (2), use of Refs. [11,43,44] — The overhead relates the required number of samples to the actual inverse norm."
+      },
+      "c007": {
+        "asymptotic": "§§I–II, Eqs. (3)–(4), pp. 1–2 — The article explicitly compares exponential complete calibration with linear growth in the independent model.",
+        "resource": "§§I–II, Eqs. (3)–(4), pp. 1–2 — The calibration inputs determine the selected entries from the N local response matrices."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c006",
+      "c007"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "circuit",
+      "math",
+      "resource"
+    ],
+    "new_proof": true,
+    "disposition": "proved with a finite-shot counterexample and explicit statistical boundary",
+    "locator": "§§I–IV, Eqs. (1)–(6), Appendix B, Eq. (B1), note [38]",
+    "reason": "The explicit claims are the entry formulas and their cost, support restriction, column normalization, matrix-free solve, and use of the inverse norm. Section III reports constant iteration counts in practice. The overhead inequality is attributed to Ref. [11]. Its application to a fixed reduced system is separated from the reported behavior of a data-dependent truncation. Eq. (4) requires no simultaneous calibration schedule. Earlier wording softened the claim of necessary negativity on p. 1."
+  },
+  "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422"
+}

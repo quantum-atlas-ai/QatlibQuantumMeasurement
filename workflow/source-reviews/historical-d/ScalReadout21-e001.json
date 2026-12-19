@@ -1,0 +1,8 @@
+{
+  "paper_id": "ScalReadout21",
+  "source_sha256": "70b49440f26ed9a35d4d4d67d7a9bf5aa49471cc08340b3589df6437f9a661ba",
+  "library_commit": "5d11f1025883d46ff37a83574a07ff3dad00b422",
+  "scope": "e001",
+  "passed": true,
+  "assessment": "confirmed"
+}

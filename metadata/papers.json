@@ -1165,12 +1165,18 @@
       "ReadoutModel20",
       "ScalReadout21"
     ],
-    "claims": 7,
+    "claims": 8,
     "doi": "10.22331/q-2020-04-24-257",
     "file": "metadata/papers/DetectorMitig19.json",
-    "modules": [],
+    "modules": [
+      "QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration",
+      "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+      "QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance",
+      "QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate",
+      "QatlibQuantumMeasurement.Papers.DetectorMitig19.TensorDistance"
+    ],
     "supplemental_results": 0,
-    "theorems": 0,
+    "theorems": 16,
     "title": "Mitigation of readout noise in near-term quantum devices by classical post-processing based on detector tomography",
     "year": "2019"
   },
@@ -2160,10 +2166,12 @@
     "file": "metadata/papers/GenTomoMap12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram",
+      "QatlibQuantumMeasurement.Papers.GenTomoMap12.ResonantQuantizer",
+      "QatlibQuantumMeasurement.Papers.GenTomoMap12.SharpQuadratic",
       "QatlibQuantumMeasurement.Papers.GenTomoMap12.ThickAndStarTomography"
     ],
-    "supplemental_results": 2,
-    "theorems": 26,
+    "supplemental_results": 4,
+    "theorems": 28,
     "title": "Generalized quantum tomographic maps",
     "year": "2012"
   },
@@ -5331,9 +5339,14 @@
     "claims": 7,
     "doi": "10.1103/prxquantum.2.040326",
     "file": "metadata/papers/ScalReadout21.json",
-    "modules": [],
-    "supplemental_results": 0,
-    "theorems": 0,
+    "modules": [
+      "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration",
+      "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCost",
+      "QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem",
+      "QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty"
+    ],
+    "supplemental_results": 1,
+    "theorems": 14,
     "title": "Scalable mitigation of measurement errors on quantum computers",
     "year": "2021"
   },

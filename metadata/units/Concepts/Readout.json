@@ -1,0 +1,16 @@
+{
+  "id": "Readout",
+  "level": "Concepts",
+  "title": "Finite readout assignment matrices",
+  "summary": "Column-stochastic assignment models for measurement outcomes, including total mass under inversion, total variation of signed vectors, the induced one-norm and independent binary channels.",
+  "domains": [
+    "information-metrology",
+    "linear-algebra"
+  ],
+  "modules": [
+    {
+      "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+      "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean"
+    }
+  ]
+}

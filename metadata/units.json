@@ -41,6 +41,15 @@
     "level": "Concepts",
     "title": "Finite quantum purification"
   },
+  "Readout": {
+    "domains": [
+      "information-metrology",
+      "linear-algebra"
+    ],
+    "file": "metadata/units/Concepts/Readout.json",
+    "level": "Concepts",
+    "title": "Finite readout assignment matrices"
+  },
   "RectTraceNorm": {
     "domains": [
       "information-metrology",

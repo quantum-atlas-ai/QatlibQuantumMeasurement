@@ -8438,6 +8438,69 @@
     "statement": "theorem trajectory_no_jump : ∀ (outcome accepted : Bool),\n  Qatlib.Papers.WmFlipTeleport.MainResults.trajectory outcome false accepted =\n    Qatlib.Papers.WmFlipTeleport.MainResults.reversal outcome accepted *\n      Qatlib.Papers.WmFlipTeleport.MainResults.weakMeasurement outcome",
     "statement_sha256": "15a7058977dc27021a99ee6adf09725f0574691b8c569dbe3aee41b4baa86a01"
   },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm_nonneg": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "Nonnegativity of the induced one-norm.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem columnNorm_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Nonempty ι] (B : Matrix ι ι ℝ),\n  0 ≤ QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm B",
+    "statement_sha256": "640aa0f2d612a2a12d7d0f396f8bd0b33854af0d08818add5245c2434690104b"
+  },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.column_le": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "Each corrected basis vector has one-norm bounded by the largest column sum.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem column_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Nonempty ι] (B : Matrix ι ι ℝ) (j : ι),\n  ∑ i, |B i j| ≤ QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm B",
+    "statement_sha256": "c2b38848505a83489eb4afbc608ccd971c4fe00a5455f51d1d4166ad61cdf40b"
+  },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent_colStochastic": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "Independent readout is a classical channel on bit strings.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem independent_colStochastic : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → Matrix Bool Bool ℝ},\n  (∀ (i : ι), A i ∈ Matrix.colStochastic ℝ Bool) →\n    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A ∈ Matrix.colStochastic ℝ (ι → Bool)",
+    "statement_sha256": "1e9bbbb56fda7f7a0a9ed5bbe47350a98e78ba7eb757cee2587354f76e4aff30"
+  },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.l1_mulVec_le": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "Worst-case amplification of a signed vector under classical post-processing.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem l1_mulVec_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Nonempty ι] (B : Matrix ι ι ℝ) (x : ι → ℝ),\n  ∑ i, |B.mulVec x i| ≤ QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm B * ∑ j, |x j|",
+    "statement_sha256": "7e5c08dafba63b058789469b511dbbe95ce62824d570c60e4cf469e161c21cc4"
+  },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.solve_preserves_mass": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "Exact inversion of assignment noise preserves normalization, including when\nthe preimage of a finite-frequency vector is signed.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem solve_preserves_mass : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℝ},\n  A ∈ Matrix.colStochastic ℝ ι → ∀ {x y : ι → ℝ}, A.mulVec x = y → ∑ i, x i = ∑ i, y i",
+    "statement_sha256": "bfcc90a21b77339a3b7662b805a88f0a42063fdaa56ae6673eab621fa82c38ca"
+  },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv_mulVec_le": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "Variation bound without an assumption that the corrected vectors are physical.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tv_mulVec_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Nonempty ι] (B : Matrix ι ι ℝ) (x y : ι → ℝ),\n  QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (B.mulVec x) (B.mulVec y) ≤\n    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm B *\n      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv x y",
+    "statement_sha256": "526341f00e9b256f808d5880199ef6a217dbb3b0ed8432a980c59c2e0f28c54e"
+  },
+  "QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv_triangle": {
+    "file": "QatlibQuantumMeasurement/Concepts/AssignmentMatrix.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.AssignmentMatrix",
+    "note": "The triangle bound also applies before projecting a corrected vector to the simplex.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tv_triangle : ∀ {ι : Type u_1} [inst : Fintype ι] (p q r : ι → ℝ),\n  QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv p r ≤\n    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv p q +\n      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv q r",
+    "statement_sha256": "4e84c08f96778a85cd6112338a385ad7f9fbd99e65b5b15e490da98d013fc3be"
+  },
   "QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb_add": {
     "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
     "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
@@ -26288,6 +26351,262 @@
     "statement": "theorem two_polar_complete : QatlibQuantumMeasurement.Papers.DerkaFinite97.PolarComplete 2 QatlibQuantumMeasurement.Papers.DerkaFinite97.twoAngles\n    QatlibQuantumMeasurement.Papers.DerkaFinite97.twoWeights ∧\n  ∀ (r : Fin 3), 0 ≤ QatlibQuantumMeasurement.Papers.DerkaFinite97.twoWeights r",
     "statement_sha256": "c7d9c514e1158b75e2a17221e369fe22b4cb8bca68784ad2354460d789beec76"
   },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.binary_certificate_eq32": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/QubitCertificate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate",
+    "note": "The binary error estimate (32) for observed frequencies, before any\noptional projection. The empirical radius is the one used in (24).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem binary_certificate_eq32 : ∀ (p q : ℝ),\n  p ∈ Set.Icc 0 1 →\n    q ∈ Set.Icc 0 1 →\n      1 - p - q ≠ 0 →\n        ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n          ρ.PosSemidef →\n            ρ.trace = 1 →\n              ∀ (z : ℂ) (ideal frequencies : Fin 2 → ℝ) (ε : ℝ),\n                have A := !![1 - p, q; p, 1 - q];\n                QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv frequencies\n                      (A.mulVec ideal + QatlibQuantumMeasurement.Papers.DetectorMitig19.coherentResidual z ρ) ≤\n                    ε →\n                  QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (A⁻¹.mulVec frequencies) ideal ≤\n                    (1 + |p - q|) / |p + q - 1| * (‖z‖ + ε)",
+    "statement_sha256": "f437610fcc16049b821ac89bc785087614e4657aa99388eeb91a9bed8d16681b"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.binary_correction_eq13": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Correction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+    "note": "The binary correction in Eqs. (12)–(13), with the exact singularity test.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem binary_correction_eq13 : ∀ (p q : ℝ),\n  have A := !![1 - p, q; p, 1 - q];\n  A.det = 1 - p - q ∧ (IsUnit A.det ↔ 1 - p - q ≠ 0) ∧ (1 - p - q ≠ 0 → A⁻¹ = (1 - p - q)⁻¹ • !![1 - q, -q; -p, 1 - p])",
+    "statement_sha256": "6f8c112800e58209d459372134b04bf3acbe895ffb5694793e0e0f1a7d3152e7"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.binary_norm_eq31": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/QubitCertificate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate",
+    "note": "The first equality in (31). The two absolute column sums have numerators\n1 + p − q and 1 + q − p before taking their maximum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem binary_norm_eq31 : ∀ (p q : ℝ),\n  p ∈ Set.Icc 0 1 →\n    q ∈ Set.Icc 0 1 →\n      1 - p - q ≠ 0 →\n        have A := !![1 - p, q; p, 1 - q];\n        QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm A⁻¹ = (1 + |p - q|) / |p + q - 1|",
+    "statement_sha256": "207a405048d6c6cda4fafd0e3b7b872b593ea55df81f1bf0f7e31520d3490fb8"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.born_assignment_eq19": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Correction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+    "note": "Eqs. (8), (19). Classical mixing of effects acts on Born probabilities\nby left multiplication, and a residual effect contributes its own trace term.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem born_assignment_eq19 : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype ι] [inst_1 : Fintype d] (ρ : Matrix d d ℂ) (M Δ : ι → Matrix d d ℂ)\n  (A : Matrix ι ι ℝ),\n  (fun i => (ρ * (∑ j, ↑(A i j) • M j + Δ i)).trace.re) =\n    (A.mulVec fun j => (ρ * M j).trace.re) + fun i => (ρ * Δ i).trace.re",
+    "statement_sha256": "049857ab98553006d024ff32dcff3ca33ee08df41f5e294031998dc4fca32d3a"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.coherent_distance_eq31": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/QubitCertificate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate",
+    "note": "Operational distance in Eq. (31). The bound holds over the entire density\nmatrix domain and the displayed maximum is achieved.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem coherent_distance_eq31 : ∀ (z : ℂ),\n  IsGreatest\n    {d |\n      ∃ ρ,\n        ρ.PosSemidef ∧\n          ρ.trace = 1 ∧\n            QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv\n                (QatlibQuantumMeasurement.Papers.DetectorMitig19.coherentResidual z ρ) 0 =\n              d}\n    ‖z‖",
+    "statement_sha256": "b6c3a6c748baacbee05110b7e45d6f9c320a55131acf1461e4cb7ad78ef7b445"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.corrected_confidence_eq23_24": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Correction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+    "note": "Eqs. (23)–(24). Transfer the cited confidence event to inverse-corrected\ndata at the same failure probability. The sample radius is the one printed\nin (23) for `card ι` outcomes and `N` independent repetitions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem corrected_confidence_eq23_24 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {Ω : Type u_3}\n  [inst_3 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A : Matrix ι ι ℝ),\n  IsUnit A.det →\n    ∀ (p observed : ι → ℝ) (frequencies : Ω → ι → ℝ) (η δ : ℝ) (N : ℕ),\n      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv observed (A.mulVec p) ≤ η →\n        have ε := √((Real.log (2 ^ Fintype.card ι - 2) - Real.log δ) / (2 * ↑N));\n        1 - δ ≤ μ.real {ω | QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (frequencies ω) observed ≤ ε} →\n          1 - δ ≤\n            μ.real\n              {ω |\n                QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (A⁻¹.mulVec (frequencies ω)) p ≤\n                  QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm A⁻¹ * (ε + η)}",
+    "statement_sha256": "6f0e7ff443e1d4551b60aa260a127517ef76e964a6259e605e5023f5abc5199f"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.correction_certificate_eq24": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Correction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+    "note": "Eq. (24). A uniform operational-distance bound specializes to the given\ninput state; empirical and coherent errors are amplified by the same norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem correction_certificate_eq24 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] (A : Matrix ι ι ℝ),\n  IsUnit A.det →\n    ∀ (p observed frequencies : ι → ℝ) (η ε : ℝ),\n      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv observed (A.mulVec p) ≤ η →\n        QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv frequencies observed ≤ ε →\n          QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (A⁻¹.mulVec frequencies) p ≤\n            QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm A⁻¹ * (ε + η)",
+    "statement_sha256": "4b80eea63da03fee9e8c6eb8de5e743e80fa390aee798b6fc7556732cfd7c207"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.detector_calibration": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Calibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration",
+    "note": "First two stages of Fig. 4. With exact probe responses, an invertible Gram\nmatrix and a spanning probe family, the reconstructed effects are the actual\neffects. Their diagonal entries give a nonnegative column-stochastic channel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem detector_calibration : ∀ {n : ℕ} {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (R : ι → Matrix (Fin n) (Fin n) ℂ)\n  (G : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix R * G = 1 →\n    (∀ (X : Matrix (Fin n) (Fin n) ℂ), ∃ c, X = ∑ j, c j • R j) →\n      ∀ (M : Fin n → Matrix (Fin n) (Fin n) ℂ),\n        (∀ (i : Fin n), (M i).PosSemidef) →\n          ∑ i, M i = 1 →\n            have recovered := fun i =>\n              QatlibQuantumMeasurement.Concepts.DualFrameTomography.reconstruct\n                (QatlibQuantumMeasurement.Concepts.DualFrameTomography.dualFromInverse G R)\n                (QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb R (M i));\n            have A := Matrix.of fun i j => (recovered i j j).re;\n            recovered = M ∧\n              A ∈ Matrix.colStochastic ℝ (Fin n) ∧ ∀ (j i : Fin n), (Matrix.single j j 1 * M i).trace.re = A i j",
+    "statement_sha256": "bfaaa9069b186dc59f3c1b03660a1288e0bab69b02586e2f9fd59841e3e398ed"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.detector_identifiable": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Calibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration",
+    "note": "Probe data determine each effect uniquely even for redundant spanning\nfamilies. Expanding a transposed matrix unit extracts a single entry.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem detector_identifiable : ∀ {n : ℕ} {ι : Type u_1} [inst : Fintype ι] (R : ι → Matrix (Fin n) (Fin n) ℂ),\n  (∀ (X : Matrix (Fin n) (Fin n) ℂ), ∃ c, X = ∑ j, c j • R j) →\n    ∀ (M N : Matrix (Fin n) (Fin n) ℂ),\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb R M =\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb R N →\n        M = N",
+    "statement_sha256": "74e607847fdc631a11b59667231e0fccd5f55bff82cab9d6c8a2354efa4b9640"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.full_detector_probe_count": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Calibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration",
+    "note": "The exponential part of the QDT comparison in §3.3. A probe family\nspanning the operator space must include at least d² states. In particular\nthe number of states for a full n-qubit detector grows at least as 4^n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem full_detector_probe_count : ∀ {n : ℕ} {ι : Type u_1} [inst : Fintype ι] (R : ι → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n  Submodule.span ℂ (Set.range R) = ⊤ → 4 ^ n ≤ Fintype.card ι",
+    "statement_sha256": "a72c6e0a553e0d72b60a0827aeb61e0e8c2c4cc9a9e36b10262e12c5a8bf0233"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.independent_calibration_count": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Calibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration",
+    "note": "Eq. (15) and §3.3. For independent noise the collection of single-site\ncalibrations determines the action of the full channel on every input. The\nfull assignment table has 2^n columns, while the local table has 2n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem independent_calibration_count : ∀ {n : ℕ} (A : Fin n → Matrix Bool Bool ℝ),\n  (∀ (i : Fin n), A i ∈ Matrix.colStochastic ℝ Bool) →\n    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A ∈ Matrix.colStochastic ℝ (Fin n → Bool) ∧\n      (∀ (x : (Fin n → Bool) → ℝ) (y : Fin n → Bool),\n          (QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A).mulVec x y =\n            ∑ z, (∏ i, A i (y i) (z i)) * x z) ∧\n        Fintype.card (Fin n → Bool) = 2 ^ n ∧ Fintype.card (Fin n × Bool) = n * 2",
+    "statement_sha256": "be68d62336736f0e6cf4320f07f2c915dfb79fb9868187d3bd885082097a96fc"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.inverse_assignment_eq9_20": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Correction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+    "note": "Eqs. (9) and (20), including the noiseless inverse and exact residual.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem inverse_assignment_eq9_20 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℝ),\n  IsUnit A.det → ∀ (p Δ : ι → ℝ), A⁻¹.mulVec (A.mulVec p) = p ∧ A⁻¹.mulVec (A.mulVec p + Δ) = p + A⁻¹.mulVec Δ",
+    "statement_sha256": "32477272dcb487b572cddcaf38f747ed1c8b25c82b8569e57679ca7818b79e54"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.operational_distance_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/OperationalDistance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance",
+    "note": "Eq. (16). The worst-case total variation of independent binary readout is\none minus the product of the smaller diagonal entries. An input choosing the\nlarger local flip probability at each site attains the maximum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem operational_distance_eq16 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : ι → Matrix Bool Bool ℝ),\n  (∀ (i : ι), A i ∈ Matrix.colStochastic ℝ Bool) →\n    have p := fun i => A i true false;\n    have q := fun i => A i false true;\n    have y := fun i => decide (p i < q i);\n    have error := 1 - ∏ i, (1 - max (p i) (q i));\n    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv\n          ((QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A).mulVec (Pi.single y 1)) (Pi.single y 1) =\n        error ∧\n      ∀ (x : (ι → Bool) → ℝ),\n        (∀ (i : ι → Bool), 0 ≤ x i) →\n          ∑ i, x i = 1 →\n            QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv\n                ((QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A).mulVec x) x ≤\n              error",
+    "statement_sha256": "254d2bc0f30663ba6ae51459b410b895a0d475a20a9343b0d5a45ced6de62d1c"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.operational_distance_first_order_eq17": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/OperationalDistance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance",
+    "note": "Eq. (17) in first-order form. Scaling each local error by t gives derivative\nequal to their sum at zero noise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem operational_distance_first_order_eq17 : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (e : ι → ℝ),\n  HasDerivAt (fun t => 1 - ∏ i, (1 - t * e i)) (∑ i, e i) 0",
+    "statement_sha256": "4cad16f1c56fe81c7af8e9dc050e3a6d9300c3dfcfa4de0b3611b4ae8e3f585d"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.operational_distance_subadditive_eq38": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/TensorDistance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.TensorDistance",
+    "note": "Eq. (38) in upper-bound form. Any two bounds valid for every single-site\ninput give their sum as a bound for every joint state. The unchanged first\nand second factors used in the triangle inequality must be POVMs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem operational_distance_subadditive_eq38 : ∀ {a : Type u_1} {b : Type u_2} {i : Type u_3} {j : Type u_4} [inst : Fintype a] [inst_1 : Fintype b]\n  [inst_2 : Fintype i] [inst_3 : Fintype j] [inst_4 : DecidableEq a] [inst_5 : DecidableEq b] (M N : i → Matrix a a ℂ)\n  (P Q : j → Matrix b b ℂ) (D₁ D₂ : ℝ),\n  (∀ (k : i), (M k).PosSemidef) →\n    ∑ k, M k = 1 →\n      (∀ (l : j), (Q l).PosSemidef) →\n        ∑ l, Q l = 1 →\n          QatlibQuantumMeasurement.Papers.DetectorMitig19.OpBound M N D₁ →\n            QatlibQuantumMeasurement.Papers.DetectorMitig19.OpBound P Q D₂ →\n              ∀ (ρ : Matrix (a × b) (a × b) ℂ),\n                ρ.PosSemidef →\n                  ρ.trace = 1 →\n                    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv\n                        (QatlibQuantumMeasurement.Papers.DetectorMitig19.jointOutcomes ρ M P)\n                        (QatlibQuantumMeasurement.Papers.DetectorMitig19.jointOutcomes ρ N Q) ≤\n                      D₁ + D₂",
+    "statement_sha256": "755e015b4c05cd17d6255219b89b9b7dfe0b4b1275ac6be21d207655cd7676f0"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorMitig19.projected_certificate_eq25_28": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorMitig19/Correction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction",
+    "note": "Eqs. (25)–(28). A Euclidean closest probability vector exists, and moving\nto it adds at most the actual total-variation displacement to the certificate.\nThe uncorrected data have the separate comparison bound used in Fig. 4.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DetectorMitig19"
+      }
+    ],
+    "statement": "theorem projected_certificate_eq25_28 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] (A : Matrix ι ι ℝ),\n  IsUnit A.det →\n    ∀ (p observed frequencies : ι → ℝ) (η ε raw : ℝ),\n      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv observed (A.mulVec p) ≤ η →\n        QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv frequencies observed ≤ ε →\n          QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv observed p ≤ raw →\n            have x := A⁻¹.mulVec frequencies;\n            (∃ q,\n                (∀ (y : Convexity.StdSimplex ℝ ι), ∑ i, (x i - q.weights i) ^ 2 ≤ ∑ i, (x i - y.weights i) ^ 2) ∧\n                  QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (⇑q.weights) p ≤\n                    QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm A⁻¹ * (ε + η) +\n                      QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv (⇑q.weights) x) ∧\n              QatlibQuantumMeasurement.Concepts.AssignmentMatrix.tv frequencies p ≤ raw + ε",
+    "statement_sha256": "73da66ba866852dbcb10a6a4d16ac986a8dc05f488a33b4e2c7f5f4f3249cc8f"
+  },
   "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol": {
     "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
     "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
@@ -42987,6 +43306,21 @@
     "statement": "theorem erratum_e002_eq36_fA_fA : (∀ {Op : Type u_1} {M : Type u_2} [inst : Ring Op] [inst_1 : Algebra ℂ Op] [inst_2 : Fintype M] [inst_3 : DecidableEq M]\n    (tr : Op →ₗ[ℂ] ℂ) (D U : M → Op),\n    QatlibQuantumMeasurement.Papers.GenTomoMap12.IsDualPair tr D U →\n      ∀ (A B : Op),\n        QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct tr D U\n              (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U A)\n              (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U A) =\n            QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U (A * A) ∧\n          (QatlibQuantumMeasurement.Papers.GenTomoMap12.Biorthogonal tr D U →\n            A * A ≠ A * B →\n              QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct tr D U\n                  (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U A)\n                  (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U A) ≠\n                QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct tr D U\n                  (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U A)\n                  (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol tr U B))) ∧\n  ∃ D U A B,\n    QatlibQuantumMeasurement.Papers.GenTomoMap12.IsDualPair\n        (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) D U ∧\n      QatlibQuantumMeasurement.Papers.GenTomoMap12.Biorthogonal\n          (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) D U ∧\n        QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct\n            (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) D U\n            (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol\n              (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) U A)\n            (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol\n              (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) U A) ≠\n          QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct\n            (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) D U\n            (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol\n              (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) U A)\n            (QatlibQuantumMeasurement.Papers.GenTomoMap12.tomoSymbol\n              (QatlibQuantumMeasurement.Papers.GenTomoMap12.matrixTrace (Fin 2)) U B)",
     "statement_sha256": "1f309c050268f10825d2e00a487423ec72e4e795030897a2fe5ea7eb3309026e"
   },
+  "QatlibQuantumMeasurement.Papers.GenTomoMap12.erratum_e003_resonant_quantizer": {
+    "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/ResonantQuantizer.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenTomoMap12.ResonantQuantizer",
+    "note": "Counterexample e003. B is nonsingular. In every translated oscillator\nbasis the quantizer has the same diagonal on both test vectors. Even with\narbitrary common scalar weights, the reconstruction cannot agree with the\nvacuum projector on both diagonal entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GenTomoMap12",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_resonant_quantizer : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (fock : HilbertBasis ℕ ℂ H)\n  (shifted : ℝ × ℝ → HilbertBasis ℕ ℂ H) (weight : ℝ × ℝ → ℝ → ℂ) (integrate : (ℝ × ℝ → ℝ → ℂ) → ℂ),\n  ((4 * Real.pi) • 1).det ≠ 0 ∧\n    ¬∀ (v : H),\n        (integrate fun r X =>\n            weight r X * QatlibQuantumMeasurement.Papers.GenTomoMap12.resonantDiagonal (shifted r) X v) =\n          inner ℂ v (fock 0) * inner ℂ (fock 0) v",
+    "statement_sha256": "4184a9ec37a38c4bc4511420a3427d2eb9e7e3a4cc877493f96681da08721fa6"
+  },
   "QatlibQuantumMeasurement.Papers.GenTomoMap12.gaussian_window_and_coherent_tomogram_eq60_66": {
     "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/ThickAndStarTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.GenTomoMap12.ThickAndStarTomography",
@@ -43210,6 +43544,21 @@
     ],
     "statement": "theorem reconstruction_of_biorthogonal : ∀ {Op : Type u_1} {M : Type u_2} [inst : Ring Op] [inst_1 : Algebra ℂ Op] [inst_2 : Fintype M] [inst_3 : DecidableEq M]\n  (tr : Op →ₗ[ℂ] ℂ) (D U : M → Op),\n  QatlibQuantumMeasurement.Papers.GenTomoMap12.Biorthogonal tr D U →\n    QatlibQuantumMeasurement.Papers.GenTomoMap12.InformationalComplete tr U →\n      QatlibQuantumMeasurement.Papers.GenTomoMap12.IsDualPair tr D U",
     "statement_sha256": "39cf61e59a2031f4e2f8dd93e52b1555914d2a5c346251f9b58f39a108f305c1"
+  },
+  "QatlibQuantumMeasurement.Papers.GenTomoMap12.sharp_quadric_wigner_inversion_eq27_28": {
+    "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/SharpQuadratic.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenTomoMap12.SharpQuadratic",
+    "note": "Inverting (27) by the classical inversion (22) invoked immediately before\n(28). This recovers W in phase space. Replacing the phase by an operator\nexponential is a separate assertion.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GenTomoMap12",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem sharp_quadric_wigner_inversion_eq27_28 : ∀ {N : ℕ} (B : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ),\n  B.IsSymm →\n    B.det ≠ 0 →\n      ∀ (C : EuclideanSpace ℝ (Fin (2 * N))) (W : EuclideanSpace ℝ (Fin (2 * N)) → ℝ),\n        Continuous W →\n          MeasureTheory.Integrable W MeasureTheory.volume →\n            MeasureTheory.Integrable\n                (FourierTransform.fourier fun y =>\n                  ↑(W y) * Complex.exp (Complex.I * ↑(1 / 2 * y.ofLp ⬝ᵥ B.mulVec y.ofLp)))\n                MeasureTheory.volume →\n              ∀ (q : EuclideanSpace ℝ (Fin (2 * N))),\n                (↑|B.det| / ↑((2 * Real.pi) ^ N) *\n                    ∫ (r : EuclideanSpace ℝ (Fin (2 * N))),\n                      QatlibQuantumMeasurement.Papers.GenTomoMap12.sharpPair B C W r fun x =>\n                        Complex.exp (Complex.I * ↑(x - QatlibQuantumMeasurement.Papers.GenTomoMap12.energy B C r q))) =\n                  ↑(W q)",
+    "statement_sha256": "2bc54354d4c027e584dd483d6862261f096057d659cd02a415f31e2252ac3ff2"
   },
   "QatlibQuantumMeasurement.Papers.GenTomoMap12.starProduct_algebra_eq34_36": {
     "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/ThickAndStarTomography.lean",
@@ -86169,6 +86518,229 @@
     ],
     "statement": "theorem traceDistance_le_sqrt_two_infidelity : ∀ (delta T : ℝ), 0 ≤ delta → 0 ≤ T → T ^ 2 ≤ 1 - (1 - delta) ^ 2 → T ≤ √(2 * delta)",
     "statement_sha256": "8317e2bc1829e741fb18dd30e860f3efc380b3eb9c7c374c69784145ac1eb733"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.calibration_settings_eq4": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/PairCalibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration",
+    "note": "In the independent model, at most two basis settings per site suffice.\nUse any setting with the requested local input. Its observed marginal is\nindependent of the remaining input bits. The resulting table recovers every\nentry of the full channel, which has one column per input string.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem calibration_settings_eq4 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : ι → Matrix Bool Bool ℝ),\n  (∀ (i : ι), A i ∈ Matrix.colStochastic ℝ Bool) →\n    ∀ (probe : ι × Bool → ι → Bool),\n      (∀ (i : ι) (b : Bool), probe (i, b) i = b) →\n        have table := fun i =>\n          Matrix.of fun a b =>\n            ∑ x,\n              if x i = a then QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A x (probe (i, b)) else 0;\n        (∀ (x y : ι → Bool),\n            QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A x y = ∏ i, table i (x i) (y i)) ∧\n          Fintype.card (ι × Bool) = Fintype.card ι * 2 ∧ Fintype.card (ι → Bool) = 2 ^ Fintype.card ι",
+    "statement_sha256": "d3796382499c19f0d848bfe15cc3db62428b210796f86e26849c0a5704bd5fe6"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.corrected_standard_deviation": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/Uncertainty.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty",
+    "note": "Fixed-matrix standard-deviation bound in §IV. The diagonal observable\nhas entries in [−1,1]. The measured strings need only be pairwise independent.\nThe squared norm here is the actual overhead, not its lower estimate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem corrected_standard_deviation : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] [inst_2 : Nonempty K] {Ω : Type u_2}\n  [inst_3 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  [inst_5 : MeasurableSpace K] [MeasurableSingletonClass K] (A : Matrix K K ℝ),\n  IsUnit A.det →\n    ∀ (obs : K → ℝ),\n      (∀ (i : K), |obs i| ≤ 1) →\n        ∀ {s : ℕ},\n          0 < s →\n            ∀ (shots : Fin s → Ω → K),\n              (∀ (i : Fin s), Measurable (shots i)) →\n                (Pairwise fun i j => ProbabilityTheory.IndepFun (shots i) (shots j) μ) →\n                  have score := fun k => ∑ i, obs i * A⁻¹ i k;\n                  have estimate := fun ω => (↑s)⁻¹ * ∑ j, score (shots j ω);\n                  have M := QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm A⁻¹ ^ 2;\n                  (∀ (k : K), A.mulVec (A⁻¹.mulVec (Pi.single k 1)) = Pi.single k 1) ∧\n                    √(ProbabilityTheory.variance estimate μ) ≤ √(M / ↑s)",
+    "statement_sha256": "178568530aca35c316e33a8111e7e4a4536b8cb93112b686087c1afa6c8fb270"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.cutoff_endpoints": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/ReducedSystem.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem",
+    "note": "At zero cutoff only the diagonal survives. At cutoff n every selected\nentry survives, as stated in note [38].",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem cutoff_endpoints : ∀ {n : ℕ} {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] (A : Matrix (Fin n → Bool) (Fin n → Bool) ℝ)\n  (label : K ↪ Fin n → Bool),\n  (∀ (j : K), A (label j) (label j) ≠ 0) →\n    QatlibQuantumMeasurement.Papers.ScalReadout21.reduced A label 0 = 1 ∧\n      ∀ (i j : K), QatlibQuantumMeasurement.Papers.ScalReadout21.retained A label n i j = A (label i) (label j)",
+    "statement_sha256": "0737365c4f8a3a6958472ccf7ef001abddaf5b77137070003a6b134fac9f7258"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.erratum_e001_two_shots": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/Uncertainty.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty",
+    "note": "Counterexample to the necessity claim after (1). A symmetric error rate\n1/4 and two equally frequent outcomes give a strictly positive solution.\nTwo identical outcomes for the same readout instead give a negative entry.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScalReadout21",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_two_shots : have A := !![3 / 4, 1 / 4; 1 / 4, 3 / 4];\nhave balanced := ![1 / 2, 1 / 2];\nA ∈ Matrix.colStochastic ℝ (Fin 2) ∧\n  IsUnit A.det ∧\n    A⁻¹.mulVec balanced = balanced ∧\n      (∀ (i : Fin 2), 0 < A⁻¹.mulVec balanced i) ∧ A⁻¹.mulVec ![1, 0] = ![3 / 2, -(1 / 2)]",
+    "statement_sha256": "be16ae773683887e7e9908b1d56e18ad59eaeaa316dc4ae1c4bb5fa31b52cff4"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_preserves_total": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/Uncertainty.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty",
+    "note": "The direct solve in §I preserves mass even for signed solutions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem inverse_preserves_total : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] (A : Matrix K K ℝ) (p : K → ℝ),\n  A ∈ Matrix.colStochastic ℝ K → IsUnit A.det → A.mulVec (A⁻¹.mulVec p) = p ∧ ∑ i, A⁻¹.mulVec p i = ∑ i, p i",
+    "statement_sha256": "9c4eb698bbb1659038d1e37f052cbe7f4669e81df05745159452d4b3e64fe1e8"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.inverse_probe_le_overhead": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/Uncertainty.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.Uncertainty",
+    "note": "Each one-norm probe obtained by solving the reduced system on a unit\none-norm input is a lower bound on the overhead after squaring (§IV).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem inverse_probe_le_overhead : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] [inst_2 : Nonempty K] (A : Matrix K K ℝ),\n  IsUnit A.det →\n    ∀ (x y : K → ℝ),\n      ∑ i, |x i| = 1 →\n        A.mulVec y = x → (∑ i, |y i|) ^ 2 ≤ QatlibQuantumMeasurement.Concepts.AssignmentMatrix.columnNorm A⁻¹ ^ 2",
+    "statement_sha256": "98e7c09da53275a16884a65fa292c92e5235ed49239118c348d16568f229236c"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.jacobi_equivalence_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/ReducedSystem.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem",
+    "note": "Eq. (6). Left Jacobi scaling is equivalent to the original solve for\nnonzero diagonal. The second equality evaluates the preconditioned product\nrow by row using only entries selected in Eq. (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem jacobi_equivalence_eq6 : ∀ {n : ℕ} {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] (A : Matrix (Fin n → Bool) (Fin n → Bool) ℝ)\n  (label : K ↪ Fin n → Bool) (D : ℕ) (x y : K → ℝ),\n  have B := QatlibQuantumMeasurement.Papers.ScalReadout21.reduced A label D;\n  have P := Matrix.diagonal fun i => (B i i)⁻¹;\n  (∀ (i : K), B i i ≠ 0) →\n    ((P * B).mulVec x = P.mulVec y ↔ B.mulVec x = y) ∧\n      ∀ (i : K),\n        (P * B).mulVec x i =\n          (B i i)⁻¹ *\n            ∑ j,\n              (QatlibQuantumMeasurement.Papers.ScalReadout21.retained A label D i j /\n                  ∑ k, QatlibQuantumMeasurement.Papers.ScalReadout21.retained A label D k j) *\n                x j",
+    "statement_sha256": "9739cbcd26c061abe07da80cebc23173f175628b613cab12f981bfb2d40fac44"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.local_column_eq4": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/PairCalibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration",
+    "note": "The marginal of the independent assignment column at site i is its\ncalibrated binary column. Thus the same local matrices in Eq. (4) work for\nall 2^n preparations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem local_column_eq4 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : ι → Matrix Bool Bool ℝ),\n  (∀ (i : ι), A i ∈ Matrix.colStochastic ℝ Bool) →\n    ∀ (y : ι → Bool) (i : ι) (b : Bool),\n      (∑ x, if x i = b then QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A x y else 0) = A i b (y i)",
+    "statement_sha256": "b8f6b95886947214a69d6608e28155c06415f9a5d9b876b18fbbda9af765c3d1"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.missing_bitstring": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/ReducedSystem.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem",
+    "note": "A missing ideal bit string has zero reconstructed weight for any vector\non the selected support, including an exact solution without truncation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem missing_bitstring : ∀ {n : ℕ} {K : Type u_1} [inst : Fintype K] (label : K ↪ Fin n → Bool) (x : K → ℝ) (ideal : (Fin n → Bool) → ℝ),\n  ∀ b ∉ Set.range ⇑label,\n    ideal b ≠ 0 → (∑ i, if label i = b then x i else 0) = 0 ∧ (fun y => ∑ i, if label i = y then x i else 0) ≠ ideal",
+    "statement_sha256": "4403758390603948bec60795d2ed7d942021bccc01f9a733519e996c67a331b7"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.observed_dimension": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/ReducedSystem.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem",
+    "note": "Number of distinct observed rows, bounded by both the shot count and\nthe dimension of the full bit-string space (§II).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem observed_dimension : ∀ {n s : ℕ} (shots : Fin s → Fin n → Bool), (Finset.image shots Finset.univ).card ≤ min s (2 ^ n)",
+    "statement_sha256": "415aae76d37e74e1a13200f95c03b377920be0b3582a641f9a241f7ced0bfcc1"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_evaluation_cost": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/PairCost.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCost",
+    "note": "The shared statistics require one pass over n sites. For each of at most\nn² pairs, the summand needs a single two-site lookup and a bounded number\nof scalar operations independent of n. The formula has no positivity premise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem pair_evaluation_cost : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : ι → Matrix Bool Bool ℝ)\n  (C : ι × ι → Matrix (Bool × Bool) (Bool × Bool) ℝ) (pairs : Finset (ι × ι)),\n  (∀ e ∈ pairs, e.1 ≠ e.2) →\n    ∀ (x y : ι → Bool),\n      have a := fun k => A k (x k) (y k);\n      have P := ∏ k, if a k = 0 then 1 else a k;\n      have Z := ∑ k, if a k = 0 then 1 else 0;\n      pairs.card ≤ Fintype.card ι ^ 2 ∧\n        ((↑pairs.card)⁻¹ • ∑ e ∈ pairs, QatlibQuantumMeasurement.Papers.ScalReadout21.pairAssignment A (C e) e.1 e.2) x\n            y =\n          (↑pairs.card)⁻¹ *\n            ∑ e ∈ pairs,\n              C e (x e.1, x e.2) (y e.1, y e.2) *\n                if Z = (if a e.1 = 0 then 1 else 0) + if a e.2 = 0 then 1 else 0 then\n                  P / ((if a e.1 = 0 then 1 else a e.1) * if a e.2 = 0 then 1 else a e.2)\n                else 0",
+    "statement_sha256": "033f2448df0a4e20fa990e2c9624d1deab20249015f2af58d60632deaae80f79"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.pair_mixture_eqB1": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/PairCalibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration",
+    "note": "The pair mixture (B1) is a stochastic assignment matrix. This also\ncovers any nonempty subcollection of pairs, provided each has distinct sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem pair_mixture_eqB1 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : ι → Matrix Bool Bool ℝ),\n  (∀ (i : ι), A i ∈ Matrix.colStochastic ℝ Bool) →\n    ∀ (C : ι × ι → Matrix (Bool × Bool) (Bool × Bool) ℝ) (pairs : Finset (ι × ι)),\n      pairs.Nonempty →\n        (∀ e ∈ pairs, C e ∈ Matrix.colStochastic ℝ (Bool × Bool)) →\n          (∀ e ∈ pairs, e.1 ≠ e.2) →\n            (↑pairs.card)⁻¹ •\n                ∑ e ∈ pairs, QatlibQuantumMeasurement.Papers.ScalReadout21.pairAssignment A (C e) e.1 e.2 ∈\n              Matrix.colStochastic ℝ (ι → Bool)",
+    "statement_sha256": "42c3aaddf9c941872a93ab09cf6d62da13529ddea1cc16d592317c6c10c2bba9"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.reduced_stochastic_eq5": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/ReducedSystem.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.ReducedSystem",
+    "note": "Eq. (5) restores column stochasticity whenever the surviving sums are\npositive. Positive diagonal entries suffice for every Hamming cutoff.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem reduced_stochastic_eq5 : ∀ {n : ℕ} {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K],\n  ∀ A ∈ Matrix.colStochastic ℝ (Fin n → Bool),\n    ∀ (label : K ↪ Fin n → Bool) (D : ℕ),\n      ((∀ (j : K), 0 < A (label j) (label j)) →\n          ∀ (j : K), 0 < ∑ k, QatlibQuantumMeasurement.Papers.ScalReadout21.retained A label D k j) ∧\n        ((∀ (j : K), 0 < ∑ k, QatlibQuantumMeasurement.Papers.ScalReadout21.retained A label D k j) →\n          QatlibQuantumMeasurement.Papers.ScalReadout21.reduced A label D ∈ Matrix.colStochastic ℝ K)",
+    "statement_sha256": "ca630569a716157f2d621504334e9bc7b7047956e278dd81702b48de726e8fb7"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalReadout21.uncorrelated_pair_eq4": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalReadout21/PairCalibration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration",
+    "note": "If the pair calibration itself factors, the corresponding (B1) term\ncoincides with Eq. (4) for every entry, including zero entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalReadout21"
+      }
+    ],
+    "statement": "theorem uncorrelated_pair_eq4 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : ι → Matrix Bool Bool ℝ)\n  (C : Matrix (Bool × Bool) (Bool × Bool) ℝ) (i j : ι),\n  i ≠ j →\n    (∀ (a b c d : Bool), C (a, b) (c, d) = A i a c * A j b d) →\n      QatlibQuantumMeasurement.Papers.ScalReadout21.pairAssignment A C i j =\n        QatlibQuantumMeasurement.Concepts.AssignmentMatrix.independent A",
+    "statement_sha256": "dc61c25e367c0195e09a2062bc50dc4639b879af682c4e2899cc6f4aea0ec50a"
   },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hD0": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
