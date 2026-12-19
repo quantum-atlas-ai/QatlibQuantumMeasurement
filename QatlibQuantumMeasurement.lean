@@ -406,8 +406,10 @@ public import QatlibQuantumMeasurement.Papers.NonConvexQST17.FactoredGradientDes
 public import QatlibQuantumMeasurement.Papers.NonGaussEnt24.NonGaussianEntanglement
 public import QatlibQuantumMeasurement.Papers.NonRwaDisc23.MainResults.ConditionalFailure
 public import QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError
+public import QatlibQuantumMeasurement.Papers.Nunn09.DesignDerivatives
 public import QatlibQuantumMeasurement.Papers.Nunn09.DesignFisher
 public import QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging
+public import QatlibQuantumMeasurement.Papers.Nunn09.RoundedDesign
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
@@ -448,6 +450,7 @@ public import QatlibQuantumMeasurement.Papers.PACChannel18.ProductAmplification
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
 public import QatlibQuantumMeasurement.Papers.ParamQST24.InducedNormsAndRecovery
 public import QatlibQuantumMeasurement.Papers.ParamQST24.SupportAndApplications
+public import QatlibQuantumMeasurement.Papers.PartialMUB08.ContinuousProjection
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.GaloisFieldMUB
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks
@@ -545,6 +548,9 @@ public import QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography
 public import QatlibQuantumMeasurement.Papers.RotorDiffract20.TwoLevelBlock
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
+public import QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode
+public import QatlibQuantumMeasurement.Papers.SDistRecon09.DerivativeInverse
+public import QatlibQuantumMeasurement.Papers.SDistRecon09.RadialInverse
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal
@@ -568,6 +574,10 @@ public import QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery
 public import QatlibQuantumMeasurement.Papers.SelfCalib12.MultiDimSelfCalib
 public import QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact
 public import QatlibQuantumMeasurement.Papers.SelfConsProc12.MainResults.TripleObservation
+public import QatlibQuantumMeasurement.Papers.SelfTelep07.FailureRate
+public import QatlibQuantumMeasurement.Papers.SelfTelep07.ProductInformation
+public import QatlibQuantumMeasurement.Papers.SelfTelep07.QubitSectors
+public import QatlibQuantumMeasurement.Papers.SelfTelep07.Recovery
 public import QatlibQuantumMeasurement.Papers.SelfTelep07.SelfTeleportation
 public import QatlibQuantumMeasurement.Papers.SemiAlgQST15.SemialgebraicTomography
 public import QatlibQuantumMeasurement.Papers.SeqConj12.SequentialConjugate
