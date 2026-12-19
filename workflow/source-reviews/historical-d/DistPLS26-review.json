@@ -1,0 +1,192 @@
+{
+  "paper_id": "DistPLS26",
+  "source_sha256": "ef80d2e9f3d0169d3cb4e910c0a99684b482a7a082becd606f309df88bc189e0",
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+  "dimensions": {
+    "math": {
+      "target": "Distributed least-squares inversion, error estimates, negativity and the noisy GHZ state.",
+      "boundary": "The LS construction and projection comparison are covered. The concentration calculation assumes the operator-norm tail and the tail comparison. The second-moment factorization and dimension-free negativity step fail. Corrected results are distinct from the printed identities.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.node_two_design_ls_estimator_eq3_eq6_appA": {
+              "coverage": "partial_support",
+              "note": "The two-design inverse, optimality and unbiasedness hold with the estimator parenthesized as in Appendix A. The literal Eq. (6) has the defect e002."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.single_shot_operator_norm_and_second_moment_eqB6_eqB18": {
+              "coverage": "partial_support",
+              "note": "The final single-shot bound is verified by an alternative calculation. The displayed lower eigenvalue bound and product moment formula fail by e003 and e004."
+            },
+            "QatlibQuantumMeasurement.Papers.DistPLS26.pls_projection_traceNorm_le_four_r_opNorm_prop1": {
+              "coverage": "partial_support",
+              "note": "First-principles proof of Proposition 1: ‖ρ - ρ̂‖₁ ≤ 4 r ‖ρ - L‖_∞."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2": {
+              "coverage": "partial_support",
+              "note": "The tail and budgets follow for ε≤1 from hbern and hmon. The exact operator-norm tail for the paper’s independent shots and its transfer to trace-norm events are hypotheses."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.negativity_lip_repaired_thm2": {
+              "coverage": "restricted",
+              "note": "Only the first conjunct, the reverse triangle inequality (13), supports the original statement. The subsequent dimension-dependent estimates change (12) and (14)."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.noisyGHZ_density_and_rank8_appD": {
+              "coverage": "full",
+              "note": "Noisy distributed n-qubit GHZ density validity and exact rank 8 for all n ≥ 3."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Theorem 1 and the effective-dimension scaling in (8)–(10).",
+      "boundary": "The Lean proof propagates a supplied tail with the printed prefactor. Ref. [24] bounds a maximum eigenvalue. Applied separately to both signs it supplies a factor 2d. The exact prefactor for these shots is unresolved.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2": {
+              "coverage": "partial_support",
+              "note": "The tail and budgets follow for ε≤1 from hbern and hmon. The exact operator-norm tail for the paper’s independent shots and its transfer to trace-norm events are hypotheses."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The paper implements node projective 2-designs by citing [30] for O(n²) MUB circuits without deriving or proving any circuit-compilation or circuit-depth theorems.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Samples for the stated trace error and negativity error guarantees.",
+      "boundary": "The trace-error budget follows conditionally from the required tail estimates. Eq. (14) uses the refuted dimension-free inequality. The replacement with a subsystem dimension factor is outside the original guarantee.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2": {
+              "coverage": "partial_support",
+              "note": "The tail and budgets follow for ε≤1 from hbern and hmon. The exact operator-norm tail for the paper’s independent shots and its transfer to trace-norm events are hypotheses."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Summing the tensor POVM normalizes the experiment. The single-qubit case checks that the parentheses in (6) affect the estimator.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "Compared with the Bell-state moment and the two-qubit lower eigenvalue witness, and kept Proposition 1 independent of (B14).",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      },
+      "c003": {
+        "test": "Substitution t=ε/(4r) gives the denominator 128. Comparing (B2) to the upper-tail statement of [24] exposes the missing negative tail.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c004": {
+        "test": "The reverse triangle inequality in (13) is valid. Partial transpose does not preserve the trace norm for the example in e001. The resulting budget in (14) has no independent proof here.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "The noisy GHZ rank computation requires 0<λ<1 and n≥3. Endpoints need not have rank eight.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§II, Eqs. (1)–(6), Appendix A, Eqs. (A1)–(A13)": [
+        "c001"
+      ],
+      "Appendix B, pp. 14–16, Eqs. (B4)–(B22) and Proposition 1": [
+        "c002"
+      ],
+      "§III, p. 5, Theorem 1 and Corollaries 1–2, Eqs. (8)–(10), Appendix B, pp. 14–16": [
+        "c003"
+      ],
+      "§IV, p. 6, Theorem 2 and Eqs. (11)–(14)": [
+        "c004"
+      ],
+      "Appendix D (PDF p. 19): Eqs. (D1)–(D3)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II, Eqs. (1)–(6), Appendix A, Eqs. (A1)–(A13) — The paper derives the nodewise inversion and distributed estimator."
+      },
+      "c002": {
+        "math": "Appendix B, pp. 14–16, Eqs. (B4)–(B22) and Proposition 1 — The shot estimates and the projection inequality are used to bound distributed reconstruction error."
+      },
+      "c003": {
+        "math": "§III, p. 5, Theorem 1 and Corollaries 1–2, Eqs. (8)–(10), Appendix B, pp. 14–16 — Theorem 1 gives a probability bound for the actual distributed estimator.",
+        "asymptotic": "§III, p. 5, Theorem 1 and Corollaries 1–2, Eqs. (8)–(10), Appendix B, pp. 14–16 — The authors specialize the exponential dependence to local qubit measurements.",
+        "resource": "§III, p. 5, Theorem 1 and Corollaries 1–2, Eqs. (8)–(10), Appendix B, pp. 14–16 — The two corollaries state a radius and a sufficient number of shots."
+      },
+      "c004": {
+        "math": "§IV, p. 6, Theorem 2 and Eqs. (11)–(14) — The authors use partial transposition to infer a negativity bound from trace error.",
+        "resource": "§IV, p. 6, Theorem 2 and Eqs. (11)–(14) — Eq. (14) specializes the claimed guarantee to a sample-dependent bound."
+      },
+      "c005": {
+        "math": "Appendix D (PDF p. 19): Eqs. (D1)–(D3) — The noisy circuit example in Appendix D has an explicit density matrix and rank."
+      }
+    }
+  },
+  "verify_findings": [
+    "e005"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch9-DistPLS26-score.json",
+    "previous_ids": [
+      "c006"
+    ],
+    "new_proof": false,
+    "locator": "Theorem 1 and Corollaries 1–2, §III, p. 5. Appendix B, p. 14, Theorem 3, Eqs. (B1)–(B4).",
+    "disposition": "cited input removed, application retained in c003",
+    "reason": "Theorem 3 is expressly attributed to Ref. [24]. The independent proof of that theorem is outside this paper. Application to the actual shot distribution belongs to Theorem 1 and is not proved by a bound conditional on two tail inequalities. The earlier assessment also credited the repaired negativity constants to the original sample guarantee. That credit is withdrawn."
+  }
+}

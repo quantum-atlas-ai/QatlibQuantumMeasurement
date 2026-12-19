@@ -1,0 +1,61 @@
+{
+  "paper_id": "FerrieMLE18",
+  "source_sha256": "3bfa23a611b6386fc7a40af594a25a6e8352ef1e909f530c844df7e072043bd0",
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+  "scope": "c005",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c002": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "verified_scope": [
+    "c005"
+  ],
+  "passed": true
+}

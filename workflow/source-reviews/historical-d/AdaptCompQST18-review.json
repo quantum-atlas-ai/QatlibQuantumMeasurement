@@ -1,0 +1,190 @@
+{
+  "paper_id": "AdaptCompQST18",
+  "source_sha256": "c9a8fc40b295e1eb30af982a68782804f471079c1efce839790ccd5700f4a9d0",
+  "dimensions": {
+    "math": {
+      "target": "Support of positive estimates, uniqueness from basis data, monotonicity and completeness certification.",
+      "boundary": "Zero measured probabilities remove the corresponding rows and columns. Pure-state uniqueness and monotonicity under nested data are verified. In higher rank, uniqueness follows from injectivity on supported perturbations. The setting count, a single witness and the uncentered overlap matrix do not by themselves imply the printed uniqueness claims. The Hermitian parametrization in (A2) misses cross terms before positivity.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptCompQST18.support_reduction_eqA2": {
+              "coverage": "full",
+              "note": "The row and column at every zero eigenbasis probability vanish."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptCompQST18.pure_eigenbasis_unique": {
+              "coverage": "full",
+              "note": "The only positive matrix with the point-mass diagonal is the corresponding pure-state projector."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptCompQST18.supported_equations_unique": {
+              "coverage": "restricted",
+              "note": "Injectivity on hollow Hermitian perturbations within the support suffices. Independence on the entire space does not give this hypothesis."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptCompQST18.width_on_nested_data": {
+              "coverage": "full",
+              "note": "For nested nonempty feasible sets with attained extrema the normalized widths lie in [0,1] and a strict width drop implies strict inclusion."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The guarantee in Appendix A concerns an exact finite count. The performance scaling in Figs. 3–4 is empirical and the ML probability limit on p. 3 is cited from earlier work."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The ACT and pACT procedures select bases. The optical demonstration does not state a gate synthesis or circuit complexity theorem."
+    },
+    "resource": {
+      "target": "The k₀ basis count in Appendix A when the eigenbasis is known.",
+      "boundary": "The count is the exact threshold for the number of scalar equations. It is sufficient for a pure state. For rank two in dimension three it may hold without injectivity, even for independent bases. The experiments do not specify a universal adaptive stopping bound.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptCompQST18.setting_count_iff": {
+              "coverage": "restricted",
+              "note": "The stated ceiling is equivalent to having at least r(r−1) equation slots after the eigenbasis. This verifies capacity only."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For a positive matrix, a zero diagonal entry annihilates its basis vector by the zero quadratic-form criterion. At rank one all remaining entries are fixed, including the surviving diagonal.",
+        "errata": []
+      },
+      "c002": {
+        "test": "For d=3 and r=2 the formula gives k₀=2. A real second basis can have all entries nonzero and still miss imaginary coherence on the target support. This tests independence of the full bases separately from injectivity of their restrictions.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "The maxima can only decrease and the minima can only increase. Equality of the two sets would give equal extrema. A positive initial width is required.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Measure Z then X with balanced outcomes. A positive definite witness in the span of I and the X projectors is constant on the second set, which still contains both Y states. The first width is positive.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c005": {
+        "test": "For X eigenstates and a Z measurement the two overlap columns coincide. The retained entry is 1/2, whereas the correct centered coefficient is zero.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c006": {
+        "test": "A nonzero matrix element between the support and its complement is invisible to the diagonal constraints. It is missing from (A2). Positivity rules it out later.",
+        "errata": [
+          "e004"
+        ]
+      }
+    },
+    "contributions": {
+      "Appendix A, pp. 4–5, Eqs. (A1)–(A2) and the discussion of positivity": [
+        "c001"
+      ],
+      "Introduction, p. 1 and Appendix A, p. 5, paragraphs following (A2)": [
+        "c002"
+      ],
+      "Informational completeness certification, p. 2 and Appendix B, pp. 5–6": [
+        "c003"
+      ],
+      "Informational completeness certification, pp. 2–3, and Appendix B, p. 5": [
+        "c004"
+      ],
+      "Adaptive selection of measurement bases, p. 3, Appendix C, pp. 5–6, Eqs. (C1)–(C2)": [
+        "c005"
+      ],
+      "Appendix A, p. 4, Eq. (A2) before imposing positivity": [
+        "c006"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Appendix A, pp. 4–5, Eqs. (A1)–(A2) and the discussion of positivity — Appendix A removes degrees of freedom outside the measured support and concludes uniqueness for the rank-one target."
+      },
+      "c002": {
+        "math": "Introduction, p. 1 and Appendix A, p. 5, paragraphs following (A2) — The paper infers a unique supported solution from the number and independence of the additional bases.",
+        "resource": "Introduction, p. 1 and Appendix A, p. 5, paragraphs following (A2) — The paper gives the ceiling formula k₀ and asserts that its basis budget suffices."
+      },
+      "c003": {
+        "math": "Informational completeness certification, p. 2 and Appendix B, pp. 5–6 — Appendix B derives normalized width bounds and monotonicity for successively nested sets of compatible states."
+      },
+      "c004": {
+        "math": "Informational completeness certification, pp. 2–3, and Appendix B, p. 5 — The authors conclude that zero witness width precludes premature termination, including on a convex likelihood plateau."
+      },
+      "c005": {
+        "math": "Adaptive selection of measurement bases, p. 3, Appendix C, pp. 5–6, Eqs. (C1)–(C2) — Appendix C claims an eigenbasis separation result after eliminating the zeroth eigenvalue."
+      },
+      "c006": {
+        "math": "Appendix A, p. 4, Eq. (A2) before imposing positivity — Equation (A2) is claimed to describe the general Hermitian solution prior to requiring positivity."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "Introduction, pp. 1–3, results pp. 4–5, Appendices A–C, pp. 4–6",
+    "disposition": "separate the setting count, support reduction and width monotonicity from three invalid uniqueness arguments",
+    "reason": "Figs. 3–4 report sample averages for adaptive designs. No worst-case guarantee on the stopping time of ACT is asserted there. The count k₀ in Appendix A is explicit and assumes that the eigenbasis is included. The certification and common-eigenbasis arguments of Appendices B–C are separate claims.",
+    "added_from_source": {
+      "c002": "The setting guarantee behind the previous unassigned resource grade.",
+      "c003": "Width monotonicity.",
+      "c004": "Zero-width completeness criterion.",
+      "c005": "Classification of compatible states.",
+      "c006": "General Hermitian solution before positivity."
+    }
+  },
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0"
+}

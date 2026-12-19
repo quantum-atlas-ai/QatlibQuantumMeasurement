@@ -15,20 +15,20 @@
     "kind": "paper",
     "version": "v1"
   },
-  "summary": "Develops a plug-and-play compressed-sensing framework for tomography of continuously parametrized quantum states and channels under observable-induced norms, proving recovery guarantees, Hoeffding/flatness support-identification bounds, NMR sub-Gaussian Fourier and free-fermionic Chebyshev–Bessel sparsity bounds, and correcting four errors in arXiv:2407.12916v1.",
+  "summary": "Recovery is proved given the RIP and tomography events. The parameter count is still open after checking the substitution in (53). The corrected support, phase and Choi formulas are kept separate.",
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. II–V & App. A (PDF pp. 2–13, 25–26): Definitions 1–7, Lemmas 5, 9–11, A.1–A.2, Theorems 12–13, Eqs. (18)–(79), (A1)–(A6)",
-      "statement": "Observable-induced seminorms (Defs. 1, 3, 4, 6), operator-vector norm bound Eq. (30), general-measure Parseval identity Lemma 5 / Eq. (39), RIP Gram characterization Eq. (51), disjoint cross-Gram Lemma A.1, pseudoinverse spillover Lemma A.2, imperfect-sparsity Lemma 10 (with corrected 2x bound repairing App. A Eq. A6), pseudoinverse norm bound Lemma 11, measure-theoretic union bound Lemma 9 & Eqs. (64)/(66), error decomposition Eq. (62), parametrized-state recovery Theorems 12 & 13 (including 32/3 ≤ 11), and expectation-value prediction Eqs. (78)–(79).",
+      "locator": "§§II–V, Eqs. (30), (39), (51), (62)–(70), (78)–(79), Appendix A",
+      "statement": "The authors derive induced norm and Parseval identities, the RIP and pseudoinverse estimates, and the recovery and observable-prediction error bounds of Theorems 12–13 under the indicated sampling assumptions.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. VI & Apps. B–C (PDF pp. 13–16, 26–28): Lemma 15, Theorems 14, 16 (repaired), 17, Eqs. (86)–(118), (B1)–(C7)",
-      "statement": "Orthonormal Pauli Hilbert–Schmidt identities Eqs. (86)–(89) (with explicit 2^{-n} scaling separation for unit-operator-norm Pauli strings), Parseval/Hölder coefficient bound Lemma 15, support-separation guarantee Theorem 14, square-root perturbation Eq. (B6), two-sided Hoeffding bound on [a, b], repaired support-identification sample-complexity Theorem 16 (L ≥ ((1 + κ)^4 / (2 ε^4)) log(2 D / δ)), flatness-constant bounds Eq. (116), and flatness-parameterized support-identification Theorem 17.",
+      "locator": "§VI, Eqs. (86)–(116), Lemma 15, Theorems 14, 16 and 17 and Appendices B–C",
+      "statement": "The paper derives Pauli coefficient and flatness bounds and support-separation guarantees. Theorem 16 claims a budget L≥(1+κ)² log(2D/δ)/(2ε⁴) and Theorem 17 uses the flatness conditions.",
       "aspects": [
         "math",
         "resource"
@@ -36,8 +36,8 @@
     },
     {
       "id": "c003",
-      "locator": "Sec. VII & Apps. D–E (PDF pp. 16–19, 28–32): Lemmas 18–21, Eqs. (120)–(151), (D1)–(E15)",
-      "statement": "Singularity-free operator proof of orthogonal-projector off-diagonal trace-norm bound Lemma 18, exact NMR Fourier expansion Eq. (120), NMR sub-Gaussian Fourier tail decay Lemma 19 (universal bound, exact Eq. D17 for all σ > 0, R ≥ 2, and cutoff Eq. D18), Chebyshev orthonormality Eqs. (E1)–(E6), Bessel parity Eq. (E13), integral/power-series/Poisson-integral representations Eqs. (E8)–(E15), Stirling lower bound & Bessel decay Lemma 21 (Eq. E14), repaired Jacobi–Anger expansion Lemma 20 (with (-i)^k repairing Eq. 143 / App. E), and fermionic Chebyshev tail bound & cutoff Eqs. (149)–(150).",
+      "locator": "§VII and Appendices D–E, Lemmas 18–21, Eqs. (120)–(151)",
+      "statement": "The authors derive projector, Fourier and Chebyshev estimates and the cutoff bounds for NMR and fermionic examples. Eq. (143) gives the printed Jacobi–Anger phase, which is tested in e003.",
       "aspects": [
         "math",
         "asymptotic",
@@ -46,16 +46,16 @@
     },
     {
       "id": "c004",
-      "locator": "Sec. VIII (PDF pp. 19–20): Eqs. (158)–(162)",
-      "statement": "Quantum-channel induced-norm extension and corrected Choi–Pauli transfer matrix identity d · Tr[(Q ⊗ P) Λ_𝒜] = d⁻¹ Tr[Q 𝒜(Pᵀ)] (repairing Eq. 162 by restoring the omitted transpose on P).",
+      "locator": "§VIII, Eqs. (158)–(162), pp. 19–20",
+      "statement": "For the normalized maximally entangled input Ω and Pauli words P,Q, Eq. (162) identifies Tr[(I⊗𝒜ₖ)(|Ω⟩⟨Ω|)(P⊗Q)] with 2⁻ⁿ Tr[Q𝒜ₖ(P)].",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c005",
-      "locator": "Sec. III (PDF p. 7): Theorem 8 & Corollary 8 (citing Foucart & Rauhut [21, Thm. 12.32]) and end-to-end BOS sample-count instantiation in Sec. V",
-      "statement": "Externally cited bounded orthonormal system (BOS) random-sampling RIP existence theorem (Foucart & Rauhut [21, Thm. 12.32]): drawing M ≥ C K² Δ⁻² s (log³(s) log(|Λ|) + log(1/δ_A)) i.i.d. parameter points guarantees HasRIP (A / √M) s Δ with probability ≥ 1 - δ_A, instantiating the parameter-point sample complexity M in Theorems 12 & 13.",
+      "locator": "§V, pp. 10–11, Theorems 12–13, Eqs. (70)–(72), using Corollary 8 on p. 8",
+      "statement": "Algorithm 1 is claimed to achieve the prescribed recovery confidence with M=(sK²/Δ²)(C₁ log(300s) log(4D)+C₂ log(2/δ)) sampled parameters, giving order s log s log D at fixed K,Δ,δ. The total samples in (72) multiply M by the per-point tomography budget at tolerance ε/√6 and failure δ/(2M).",
       "aspects": [
         "math",
         "asymptotic",
@@ -101,10 +101,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.chebyshev_expansion_lemma20_and_erratum_e003",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Repaired Chebyshev–Bessel (Jacobi–Anger) expansion (Lemma 20, Eq. 143, Eqs. E7–E13) and Confirmed Erratum `e003`**: 1. Repaired expansion for `exp(-i ω t)` on `t ∈ [-1, 1]`: `exp(-i ω t) = ∑_{k=0}^∞ (-i)^k ξ_k J_k(ω) T̃_k(t)` (with `(-i)^k`, NOT `i^k`). 2. The printed series `∑_{k=0}^∞ i^k ξ_k J_k(ω) T̃_k(t)` actually converges to `exp(+i ω t)`. 3. **Confirmed Erratum `e003`**: At `ω = 1, t = 1`, `exp(+i) ≠ exp(..."
+      "claims": [],
+      "note": "Corrected formula, separate from the original assertion.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.chebyshev_orthonormality_eqE2_E6",
@@ -121,10 +120,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.choi_pauli_transfer_identity_corrected_eq162",
-      "claims": [
-        "c004"
-      ],
-      "note": "**Exact Choi / Pauli-transfer-matrix identity (Sec. VIII, corrected Eq. 162, p. 20)**: For every `d > 0`, every linear map `𝒜 : M_d(ℂ) → M_d(ℂ)`, and all `P, Q ∈ M_d(ℂ)`, `Tr[(I ⊗ 𝒜)[|Ω⟩⟨Ω|] · (P ⊗ Q)] = d⁻¹ Tr[Q · 𝒜(Pᵀ)]`."
+      "claims": [],
+      "note": "Corrected formula, separate from the original assertion.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.deviations_const_and_prod_eq64_eq66",
@@ -434,10 +432,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.support_identification_hoeffding_theorem16_repaired",
-      "claims": [
-        "c002"
-      ],
-      "note": "**Repaired Theorem 16 (Support identification sample complexity, Sec. VI & App. B)**: For `D` index coordinates `k : Fin D` and `L` independent samples `Y_{k,l} = |c_k^#(P_l)|² ∈ [0, (1 + κ)²]` with empirical square-root mean `X̂_k = √(L⁻¹ ∑_l Y_{k,l})` and population mean `X_k = √(L⁻¹ ∑_l E[Y_{k,l}])`, taking `L ≥ ((1 + κ)^4 / (2 ε^4)) log(2 D / δ)` guarantees `P(∃ k, |X̂_k - X_k| > ε) ≤ δ`."
+      "claims": [],
+      "note": "Corrected formula, separate from the original assertion.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.support_separation_theorem14",
@@ -600,6 +597,40 @@
         "locator": "PDF p. 20, Sec. VIII, Eq. (162)",
         "note": "Confirmed erratum witness e004; excluded from coverage grades (corrected Eq. 162 with Pᵀ is proved in choi_pauli_transfer_identity_corrected_eq162)."
       }
+    },
+    {
+      "id": "s004",
+      "statement": "The trace formula includes 𝒜(Pᵀ) in place of 𝒜(P).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§VIII, Eq. (162)",
+        "note": "Corrected formula, separate from the original assertion."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "The corrected Hoeffding argument uses the fourth power of 1+κ.",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "§VI, Eq. (106), Appendix B",
+        "note": "Corrected formula, separate from the original assertion."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "The corrected Jacobi–Anger phase is (−i)ᵏ.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§VII, Eq. (143) and Appendix E",
+        "note": "Corrected formula, separate from the original assertion."
+      }
     }
   ],
   "errata": [
@@ -712,150 +743,156 @@
           "file": "QatlibQuantumMeasurement/Papers/ParamQST24/InducedNormsAndRecovery.lean"
         }
       ]
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c005"
+      ],
+      "classification": "boundary",
+      "summary": "The parameter substitution used in the proof changes the sufficient budget of Corollary 8.",
+      "source": {
+        "locator": "§V, proof of Theorem 12, p. 10, Eq. (71), compared with Corollary 8, Eq. (53), p. 8",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.12916v1#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The proof invokes order 3s, tolerance Δ/2 and failure δ/2. In (53) this multiplies sK²/Δ² by 12, replaces log(300s) by log(900s) and log(2/δ) by log(4/δ). Eq. (71) repeats the unmodified expression and the same upper constants. This substitution establishes neither the displayed constants nor a counterexample to the rate. The conditional error estimate given the RIP event is independent of this issue."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Induced-norm parametrized tomography framework (Defs. 1–7, Lemma 5, Eq. 30), RIP sparse-recovery machinery (Lemmas A.1, A.2, 9–11, Theorems 12–13, Eqs. 51–79), support identification (Lemma 15, Theorems 14, 16 [repaired], 17, Eqs. 86–118), NMR and fermionic Hamiltonian-evolution Fourier/Chebyshev–Bessel decay (Lemmas 18–21, Eqs. 120–150, D1–E15), Choi–PTM channel extension (Eq. 162 repaired), and externally cited BOS random-sampling RIP existence (Theorem 8 / Foucart–Rauhut [21, Thm. 12.32]).",
-      "boundary": "Every original theorem and lemma proved in arXiv:2407.12916v1 (69 claim-bound theorems covering Lemmas 5, 9–11, 15, 18–21, A.1–A.2, Theorems 12–14, 16 [repaired], 17, and repaired Eq. 162, plus 3 dedicated erratum-witness theorems and e003 within Lemma 20) is formally proved without sorry. The sole open claim (c005) is the externally cited Foucart–Rauhut [21, Thm. 12.32] BOS random-sampling RIP probability bound, which Theorems 12–13 take as an explicit probability hypothesis.",
+      "rank": "C",
+      "target": "Conditional recovery and support bounds, Fourier examples, channel identity and the sampling guarantee of Algorithm 1.",
+      "boundary": "Theorems 12–13 are conditional on supplied RIP and tomography failure probabilities. The parameter count in (71) is unproved. The support and phase estimates are partial. The transposed Choi formula is a correction and gives no coverage to (162).",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.besselJ_bound_eqE15_and_stirling_lemma21",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (E15), Stirling lower bound, and Lemma 21 (Eq. E14)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.besselJ_hasSum_and_poisson_eq",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Power-series and Poisson-integral Bessel representations Eqs. (E11)–(E15)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.chebyshev_expansion_lemma20_and_erratum_e003",
-          "coverage": "full",
-          "note": "Repaired Jacobi–Anger expansion Lemma 20 (and confirmed erratum e003)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.choi_pauli_transfer_identity_corrected_eq162",
-          "coverage": "full",
-          "note": "Repaired Choi–Pauli transfer matrix identity Eq. (162) with transpose Pᵀ."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.deviations_union_bound_lemma9",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Measure-theoretic union bound Lemma 9."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.disjoint_cross_gram_opNorm_lemmaA1",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Disjoint cross-Gram bound Lemma A.1."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.fermionic_chebyshev_tail_eq149_eq150",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Fermionic Chebyshev tail bound & cutoff Eqs. (149)–(150)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.flatness_support_theorem17",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Flatness-parameterized support-identification Theorem 17."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.full_recovery_theorem13",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Full-support recovery Theorem 13 and Eq. (76) prefactor 32/3 ≤ 11."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.holder_coeff_bound_lemma15",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Parseval/Hölder coefficient bound Lemma 15."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.imperfect_sparsity_lemma10",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Imperfect-sparsity bound Lemma 10 (with corrected 2x bound)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_fourier_expansion_eq120",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Exact NMR Fourier expansion Eq. (120)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_subgaussian_tail_lemma19",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "NMR sub-Gaussian Fourier tail bound Lemma 19 (Eqs. D17–D18)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.parametrized_recovery_theorem12",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Main parametrized-state recovery guarantee Theorem 12."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.parseval_induced_norm_lemma5",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "General-measure Parseval identity Lemma 5 and Eq. (39)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.pauli_hilbert_schmidt_identity_eq89",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Orthonormal Pauli Hilbert–Schmidt identities Eqs. (86)–(89) and 2^{-n} scaling."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.predict_expectation_values_eq78_eq79",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Expectation-value prediction Eqs. (78)–(79)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.projector_offdiag_traceNorm_lemma18",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Singularity-free projector off-diagonal trace-norm bound Lemma 18."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.pseudoinverse_opNorm_lemma11",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Pseudoinverse spectral-norm bound Lemma 11."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.pseudoinverse_spillover_lemmaA2",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Pseudoinverse spillover bound Lemma A.2."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.rip_iff_submatrix_gram_opNorm",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "RIP Gram-matrix characterization Eq. (51)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.support_identification_hoeffding_theorem16_repaired",
-          "coverage": "full",
-          "note": "Repaired Hoeffding support-identification Theorem 16 with (1 + κ)^4."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.support_separation_theorem14",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Support-separation guarantee Theorem 14."
         }
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Asymptotic sparsity/truncation scaling for NMR sub-Gaussian Fourier tails (Lemma 19 Eqs. D17–D18: R = O(σ √(n + log(1/γ)))), fermionic Chebyshev–Bessel tails (Lemma 21 & Eqs. 149–150: R = O(n + ω_max + log(1/γ))), and BOS random-sampling RIP scaling (Theorem 8: M = O(K² s log³(s) log(|Λ|))).",
-      "boundary": "Proves explicit non-asymptotic and asymptotic decay/truncation scaling for NMR (Lemma 19, Eqs. D17–D18) and free-fermionic Hamiltonians (Lemma 21, Eqs. 149–150). The externally cited BOS random-sampling scaling M = O(K² s log³(s) log(|Λ|)) from Foucart–Rauhut [21, Thm. 12.32] remains open (c005).",
+      "rank": "C",
+      "target": "Fourier truncation and the s log s log D parameter scaling in §V.",
+      "boundary": "NMR and fermionic decay estimates have proofs. The sampling argument has not established the claimed RIP probability at the displayed number of points.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.besselJ_bound_eqE15_and_stirling_lemma21",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Super-exponential Bessel decay (e |ω| / (2k))^k (Lemma 21)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.fermionic_chebyshev_tail_eq149_eq150",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Exponential Chebyshev tail decay and linear-in-n, logarithmic-in-1/γ cutoff Eq. (150)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_subgaussian_tail_lemma19",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Explicit sub-Gaussian Fourier tail decay and logarithmic truncation threshold Eq. (D18)."
         }
       ]
@@ -865,31 +902,25 @@
       "reason": "The paper develops an observable-induced parametrized tomography framework, support-identification protocols, and Fourier/Chebyshev truncation bounds without gate-level circuit compilation or circuit-depth complexity claims."
     },
     "resource": {
-      "rank": "B",
-      "target": "Explicit sample and truncation resource bounds: support-identification sample count L ≥ ((1 + κ)^4 / (2 ε^4)) log(2 D / δ) (repaired Theorem 16), NMR and fermionic truncation orders R (Eqs. D18, 150), and BOS random-sampling parameter-point count M (Theorem 8).",
-      "boundary": "Proves the repaired Hoeffding sample-complexity bound L ≥ ((1 + κ)^4 / (2 ε^4)) log(2 D / δ) (Theorem 16) and explicit truncation orders R for NMR (Eq. D18) and free fermions (Eq. 150). The externally cited BOS random-sampling point count M ≥ C K² Δ⁻² s log³(s) log(|Λ|) (Theorem 8 / Foucart–Rauhut [21, Thm. 12.32]) remains open (c005).",
+      "rank": "C",
+      "target": "Parameter samples in (71)–(72), support budget in (106) and application cutoffs.",
+      "boundary": "The Fourier cutoffs have evidence. The exact parameter count is open. The replacement with (1+κ)⁴ does not prove the printed support-identification budget.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.fermionic_chebyshev_tail_eq149_eq150",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Explicit fermionic Chebyshev truncation order R ≥ max(e ω_max - 1, 2n + 1/2 + log_2(1/γ)) (Eq. 150)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_subgaussian_tail_lemma19",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Explicit NMR Fourier truncation order R ≥ 1 + √(8 σ² log(2^{n/2+4} τ π σ² / γ)) (Eq. D18)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ParamQST24.support_identification_hoeffding_theorem16_repaired",
-          "coverage": "full",
-          "note": "Repaired Hoeffding sample-complexity bound L ≥ ((1 + κ)^4 / (2 ε^4)) log(2 D / δ)."
         }
       ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "7cc38a6d17547bc28dc2c6966af5a2ef83bc45c9",
-    "note": "Formalizes 72 compiled public theorems (69 claim-bound + 3 dedicated erratum witnesses) covering every original theorem and lemma proved in arXiv:2407.12916v1 (Lemmas 5, 9–11, 15, 18–21, A.1–A.2; Theorems 12–14, 16 [repaired], 17; repaired Choi–PTM Eq. 162; and confirmed errata e001–e004). Only the externally cited Foucart–Rauhut [21, Thm. 12.32] BOS random-sampling RIP existence bound (c005) remains open."
+    "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+    "status": "reviewed"
   }
 }

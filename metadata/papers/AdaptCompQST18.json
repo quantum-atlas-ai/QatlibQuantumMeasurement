@@ -26,11 +26,52 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 5, Appendix A, Eqs. (A1)–(A2)",
-      "statement": "If the eigenbasis of the target is measured and the reported probabilities outside the support vanish, PSD implies the corresponding rows and columns vanish.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "Appendix A, pp. 4–5, Eqs. (A1)–(A2) and the discussion of positivity",
+      "statement": "In a measured eigenbasis, zero probabilities outside the support of a positive estimator force the corresponding rows and columns to vanish. For a pure target, measuring the eigenbasis alone therefore determines the state."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "Introduction, p. 1 and Appendix A, p. 5, paragraphs following (A2)",
+      "statement": "For a rank-r target in dimension d, Appendix A claims uniqueness from k₀=1+⌈(r²−r)/(d−1)⌉ linearly independent bases including the eigenbasis. It asserts sufficiency of one extra basis when 1<r and r²−r≤d−1, and the d+1 count at full rank."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Informational completeness certification, p. 2 and Appendix B, pp. 5–6",
+      "statement": "On nested noiseless data sets the difference between the maximum and minimum of a fixed linear witness, normalized by its positive initial width, lies in [0,1] and does not increase. Strict decrease of the width implies a strict change of the data set."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Informational completeness certification, pp. 2–3, and Appendix B, p. 5",
+      "statement": "For a full-rank witness Z the paper concludes that zero normalized width of tr(ρZ) certifies a unique compatible state, also for convex maximum-likelihood sets under noise."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Adaptive selection of measurement bases, p. 3, Appendix C, pp. 5–6, Eqs. (C1)–(C2)",
+      "statement": "The paper asserts that distinct states with the same basis probabilities have distinct eigenbases, using invertibility of the reduced matrix of overlaps with the shared eigenbasis after dropping the zeroth eigenvalue."
+    },
+    {
+      "id": "c006",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Appendix A, p. 4, Eq. (A2) before imposing positivity",
+      "statement": "The paper represents the general Hermitian solution of the eigenbasis constraints by the target plus off-diagonal terms within the support and a hollow Hermitian operator W with Wρ=ρW=0."
     }
   ],
   "theorem_bindings": [
@@ -201,6 +242,59 @@
       "claims": [],
       "supplemental": "s028",
       "note": "Main text, ICC steps 1 and 3: the width of `C_k` bounds the spread of every witness\nexpectation `f = tr{ρ Z}` over the data convex set."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.support_reduction_eqA2",
+      "claims": [
+        "c001"
+      ],
+      "note": "The row and column at every zero eigenbasis probability vanish."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.pure_eigenbasis_unique",
+      "claims": [
+        "c001"
+      ],
+      "note": "The only positive matrix with the point-mass diagonal is the corresponding pure-state projector."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.supported_equations_unique",
+      "claims": [
+        "c002"
+      ],
+      "note": "Injectivity on hollow Hermitian perturbations within the support suffices. Independence on the entire space does not give this hypothesis."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.setting_count_iff",
+      "claims": [
+        "c002"
+      ],
+      "note": "The stated ceiling is equivalent to having at least r(r−1) equation slots after the eigenbasis. This verifies capacity only."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.width_on_nested_data",
+      "claims": [
+        "c003"
+      ],
+      "note": "For nested nonempty feasible sets with attained extrema the normalized widths lie in [0,1] and a strict width drop implies strict inclusion."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.erratum_e001_two_bases",
+      "claims": [],
+      "supplemental": "s029",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.erratum_e002_zero_width",
+      "claims": [],
+      "supplemental": "s030",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.erratum_e003_common_eigenbasis",
+      "claims": [],
+      "supplemental": "s031",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -213,7 +307,7 @@
       "basis": {
         "locator": "Normalized certification width"
       },
-      "scope": "Elimination of matrix rows and columns outside a measured support using PSD remains open. The registered result is about the scalar normalized certification width."
+      "scope": "This threshold test for a normalized scalar width is independent of the PSD support theorem and does not imply informational completeness."
     },
     {
       "id": "s002",
@@ -430,40 +524,198 @@
         "math"
       ],
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
+    },
+    {
+      "id": "s029",
+      "statement": "Independence of the full bases and the count k₀ do not guarantee injectivity on the supported perturbations.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix A, p. 5, text following (A2)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s030",
+      "statement": "Zero width of a fixed full-rank witness need not certify a unique state, even for positive initial width.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Informational completeness certification, pp. 2–3, and Appendix B, p. 5",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s031",
+      "statement": "Eliminating the zeroth eigenvalue requires subtracting its overlap column. The uncentered reduced matrix in Appendix C can be invertible for indistinguishable commuting states.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix C, Eqs. (C1)–(C2) and the first paragraph on p. 6",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Independence of the full bases and the count k₀ do not guarantee injectivity on the supported perturbations.",
+      "source": {
+        "locator": "Appendix A, p. 5, text following (A2)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1812.05289v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take d=3,r=2, the computational eigenbasis and U=I−(2/3)J with all-ones J. The two diagonal spaces intersect only in scalars because U has no zero entry. The target diag(1/2,1/2,0) and the projector onto (1,i,0)/√2 are distinct positive trace-one states. Both give the same probabilities in both bases. Thus independence of the basis measurements on the full space cannot justify the claimed restricted left inverse. Assuming the latter separately gives uniqueness. The rank-one result is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.erratum_e001_two_bases",
+          "file": "QatlibQuantumMeasurement/Papers/AdaptCompQST18/BasisCount.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Zero width of a fixed full-rank witness need not certify a unique state, even for positive initial width.",
+      "source": {
+        "locator": "Informational completeness certification, pp. 2–3, and Appendix B, p. 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1812.05289v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Use the Pauli Z then X measurements with balanced probabilities. For the X projectors P and R take the full-rank density witness Z₀=I/4+P/2. P and R satisfy the first data and give values 3/4 and 1/4. After the X measurement every compatible state gives 1/2, including both distinct Y eigenstates. Balanced positive counts also realize this likelihood plateau. Thus the criterion can terminate prematurely. Monotonicity for nested sets survives."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.erratum_e002_zero_width",
+          "file": "QatlibQuantumMeasurement/Papers/AdaptCompQST18/Witness.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Eliminating the zeroth eigenvalue requires subtracting its overlap column. The uncentered reduced matrix in Appendix C can be invertible for indistinguishable commuting states.",
+      "source": {
+        "locator": "Appendix C, Eqs. (C1)–(C2) and the first paragraph on p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1812.05289v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The two X eigenprojectors have a common eigenbasis and identical Z probabilities. The uncentered retained coefficient in dimension two is 1/2. The constraint on the eigenvalue difference has coefficient 1/2−1/2=0 after imposing unit trace. A left inverse for the centered matrix is sufficient, but the displayed matrix is not that matrix."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.erratum_e003_common_eigenbasis",
+          "file": "QatlibQuantumMeasurement/Papers/AdaptCompQST18/Witness.lean"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "The general Hermitian solution of the given diagonal constraints can also couple the support and kernel.",
+      "source": {
+        "locator": "Appendix A, Eq. (A2), p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1812.05289v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take ρ=diag(1,0). The Hermitian trace-one matrix with rows (1,1) and (1,0) has the specified diagonal. At r=1 the supported off-diagonal sum is empty, and Wρ=ρW=0 forbids the nonzero cross terms. This refutes the parametrization before positivity. The example is not positive, so it does not challenge the rank-one PSD uniqueness theorem."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "If the eigenbasis of the target is measured and the reported probabilities outside the support vanish, PSD implies the corresponding rows and columns vanish.",
-      "boundary": "Elimination of matrix rows and columns outside a measured support using PSD remains open. The registered result is about the scalar normalized certification width.",
+      "target": "Support of positive estimates, uniqueness from basis data, monotonicity and completeness certification.",
+      "boundary": "Zero measured probabilities remove the corresponding rows and columns. Pure-state uniqueness and monotonicity under nested data are verified. In higher rank, uniqueness follows from injectivity on supported perturbations. The setting count, a single witness and the uncentered overlap matrix do not by themselves imply the printed uniqueness claims. The Hermitian parametrization in (A2) misses cross terms before positivity.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.sCVX_lt_iff",
-          "note": "For a positive baseline width, the normalized width at step k is less than eps iff the unnormalized width is less than eps times that baseline.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.pure_eigenbasis_unique",
+          "coverage": "full",
+          "note": "The only positive matrix with the point-mass diagonal is the corresponding pure-state projector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.support_reduction_eqA2",
+          "coverage": "full",
+          "note": "The row and column at every zero eigenbasis probability vanish."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.supported_equations_unique",
+          "coverage": "restricted",
+          "note": "Injectivity on hollow Hermitian perturbations within the support suffices. Independence on the entire space does not give this hypothesis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.width_on_nested_data",
+          "coverage": "full",
+          "note": "For nested nonempty feasible sets with attained extrema the normalized widths lie in [0,1] and a strict width drop implies strict inclusion."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns a fixed finite or operator-algebraic statement without an asymptotic rate."
+      "reason": "The guarantee in Appendix A concerns an exact finite count. The performance scaling in Figs. 3–4 is empirical and the ML probability limit on p. 3 is cited from earlier work."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The ACT and pACT procedures select bases. The optical demonstration does not state a gate synthesis or circuit complexity theorem."
     },
     "resource": {
-      "rank": "D",
-      "target": "The adaptive settings needed for compressive tomography without prior rank information.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "C",
+      "target": "The k₀ basis count in Appendix A when the eigenbasis is known.",
+      "boundary": "The count is the exact threshold for the number of scalar equations. It is sufficient for a pure state. For rank two in dimension three it may hold without injectivity, even for independent bases. The experiments do not specify a universal adaptive stopping bound.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptCompQST18.setting_count_iff",
+          "coverage": "restricted",
+          "note": "The stated ceiling is equivalent to having at least r(r−1) equation slots after the eigenbasis. This verifies capacity only."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "Elimination of matrix rows and columns outside a measured support using PSD remains open. The registered result is about the scalar normalized certification width."
-  }
+    "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+    "status": "reviewed"
+  },
+  "summary": "Positive estimators obey support reduction, and the data width is monotone on nested sets. The basis count alone does not give rank-restricted injectivity. Zero width need not certify completeness. Four source defects have separate records."
 }

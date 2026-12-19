@@ -1,0 +1,68 @@
+{
+  "paper_id": "ParamQST24",
+  "source_sha256": "85dff30a1623821d547761652701791e9b024318ea73e5f4dab1afaeae8b8033",
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+  "scope": "c003",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c002": {
+      "rank": "D",
+      "aspects": {
+        "math": "B",
+        "resource": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": [
+        "e005"
+      ]
+    }
+  },
+  "open_claims": [
+    "c002",
+    "c004",
+    "c005"
+  ],
+  "verified_scope": [
+    "c003"
+  ],
+  "passed": true
+}

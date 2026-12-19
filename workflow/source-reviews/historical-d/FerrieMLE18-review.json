@@ -1,0 +1,150 @@
+{
+  "paper_id": "FerrieMLE18",
+  "source_sha256": "3bfa23a611b6386fc7a40af594a25a6e8352ef1e909f530c844df7e072043bd0",
+  "dimensions": {
+    "math": {
+      "target": "The two admissibility criteria, the two root-fidelity lemmas and the uniform risk comparison in Fig. 1.",
+      "boundary": "Theorem 1 fails even for distinct pure reports in an informationally complete experiment. Lemma 1 and Theorem 2 fail with the printed root fidelity. Lemma 2 has a finite-perturbation proof for arbitrary posterior measures on finite-dimensional density matrices. The Fig. 1 comparison covers the whole rebit disk with four shots per axis. No conclusion about all MLE designs follows from the counterexamples.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FerrieMLE18.mixed_support_excludes_pure_bayes": {
+              "coverage": "full",
+              "note": "For an arbitrary posterior probability measure in any finite dimension, a mixed support point gives a strictly better report than every rank-one state. The proof avoids the singular derivative in (7)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FerrieMLE18.hedged_rebit_four_shot_dominance": {
+              "coverage": "full",
+              "note": "The strict risk inequality uses the full binomial weights and the radius √(1−h) only when the unconstrained report reaches or exceeds the unit radius."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The two main criteria are decision-theoretic implications. The rescaled risks in Figs. 2–3 are plotted for selected axes and sample sizes. The paper gives no new general convergence theorem there."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The Pauli experiments specify outcome laws for risk assessment. They do not assert a circuit complexity result."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "Fig. 1 fixes four shots on each measured axis. The paper does not optimize the allocation or give a general accuracy-dependent budget."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Tested a random Pauli measurement with cross probabilities 0 and 1/6. At the negative Z pole any weak improvement is forced on five events. At the positive pole it is forced on the remaining event.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c002": {
+        "test": "Uniform weights on the six Pauli projectors give a unique mixed maximizer for the matrix root reward, as checked in e001.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Both effects in e002 have positive likelihood throughout the qubit state space. A finite prior makes the mixed and pure reports uniquely Bayes.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "For the perturbation (1−dt²)P+t²I the loss on the compressed pure direction is at most quadratic. A mixed state gives positive gain coefficient tr√ρ−1. Continuity turns a support point into a positive posterior average without an atom.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c005": {
+        "test": "Enumerating the two binomial counts gives 25 pairs. The symmetric polynomial in x²+z² and x²z² is strictly positive, using x²z²≤1/4, including the boundary circle.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "Main result on p. 2 and Theorem 1, p. 3": [
+        "c001"
+      ],
+      "Lemma 1, p. 3, with the unsquared fidelity on p. 2": [
+        "c002"
+      ],
+      "Theorem 2, p. 3, with the unsquared fidelity on p. 2": [
+        "c003"
+      ],
+      "Lemma 2, p. 3, with the unsquared fidelity on p. 2": [
+        "c004"
+      ],
+      "Fig. 1, p. 1 and example on p. 4, Eqs. (8)–(11)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Main result on p. 2 and Theorem 1, p. 3 — On p. 2 and in Theorem 1 the authors claim inadmissibility from two pure reports and at least one positive cross likelihood."
+      },
+      "c002": {
+        "math": "Lemma 1, p. 3, with the unsquared fidelity on p. 2 — The authors claim purity of the report for every dataset."
+      },
+      "c003": {
+        "math": "Theorem 2, p. 3, with the unsquared fidelity on p. 2 — The authors claim inadmissibility under an identical-zero-set condition."
+      },
+      "c004": {
+        "math": "Lemma 2, p. 3, with the unsquared fidelity on p. 2 — The authors rule out every pure Bayes report under a mixed-support hypothesis."
+      },
+      "c005": {
+        "math": "Fig. 1, p. 1 and example on p. 4, Eqs. (8)–(11) — The text and caption claim lower risk everywhere for this fully specified N=4 example."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_commit": "d8df5fdc84c21dac4b383e1027072418c80f791f",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "previous_dimensions": [
+      "math"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–4, Theorems 1–2, Lemmas 1–2, Fig. 1 and Eqs. (8)–(11)",
+    "disposition": "verified Lemma 2 and the pointwise four-shot rebit comparison, refuted Theorem 1",
+    "reason": "The authors explicitly state domination throughout the rebit disk in Fig. 1 and the text on p. 4. The formulas determine all 25 pairs of counts. Figures 2–3 give numerical tests along two axes. They are not taken to assert a uniform rate for all states and sample sizes. The theorem statements are tested separately from claims about particular MLE designs."
+  },
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0"
+}

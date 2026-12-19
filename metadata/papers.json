@@ -75,13 +75,16 @@
       "L. L. Sánchez-Soto"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 6,
     "file": "metadata/papers/AdaptCompQST18.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedTomography"
+      "QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedTomography",
+      "QatlibQuantumMeasurement.Papers.AdaptCompQST18.BasisCount",
+      "QatlibQuantumMeasurement.Papers.AdaptCompQST18.Support",
+      "QatlibQuantumMeasurement.Papers.AdaptCompQST18.Witness"
     ],
-    "supplemental_results": 28,
-    "theorems": 28,
+    "supplemental_results": 31,
+    "theorems": 36,
     "title": "Adaptive compressive tomography with no a priori information",
     "year": "2018"
   },
@@ -1260,12 +1263,12 @@
       "Luciano Pereira"
     ],
     "cited_by": [],
-    "claims": 6,
+    "claims": 5,
     "file": "metadata/papers/DistPLS26.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS"
     ],
-    "supplemental_results": 4,
+    "supplemental_results": 5,
     "theorems": 11,
     "title": "Rigorous quantum state tomography for distributed quantum computing",
     "year": "2026"
@@ -1681,13 +1684,16 @@
     "doi": "10.48550/arXiv.1808.01072",
     "file": "metadata/papers/FerrieMLE18.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.FerrieMLE18.CrossLikelihood",
       "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+      "QatlibQuantumMeasurement.Papers.FerrieMLE18.MixedPosterior",
       "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility",
       "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior",
+      "QatlibQuantumMeasurement.Papers.FerrieMLE18.RebitRisk",
       "QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior"
     ],
-    "supplemental_results": 22,
-    "theorems": 22,
+    "supplemental_results": 23,
+    "theorems": 25,
     "title": "Maximum likelihood quantum state tomography is inadmissible",
     "year": "2018"
   },
@@ -4153,7 +4159,7 @@
       "QatlibQuantumMeasurement.Papers.ParamQST24.InducedNormsAndRecovery",
       "QatlibQuantumMeasurement.Papers.ParamQST24.SupportAndApplications"
     ],
-    "supplemental_results": 3,
+    "supplemental_results": 6,
     "theorems": 72,
     "title": "Tomography of parametrized quantum states",
     "year": "2024"

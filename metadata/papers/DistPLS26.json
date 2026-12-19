@@ -15,28 +15,28 @@
     "kind": "paper",
     "version": "v1"
   },
-  "summary": "Develops projected least-squares (PLS) tomography for distributed quantum computers using tensor products of node-local projective 2-designs: proves exact channel inversion, closed-form LS estimation and unbiasedness, repaired operator-norm and entangled second-moment variance bounds, Proposition 1, Theorem 1 and Corollaries 1–2 concentration assembly, sharp partial-transpose trace-norm bound and repaired negativity bound Theorem 2, noisy GHZ rank 8, and four confirmed errata (including major counterexample e001 refuting Theorem 2 for all d ≥ 3).",
+  "summary": "The LS and projection results have Lean evidence. Theorem 1 still needs the actual two-sided concentration event. The dimension-free negativity bound is refuted and the corrected factor does not close the original sample claim.",
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II (PDF pp. 3–4, Eqs. 1–6) & Appendix A (PDF pp. 13–14, Eqs. A1–A13)",
-      "statement": "Multi-node tensor-product projective 2-design POVM validity, single-node and multi-node channel factorization (M† M)⁻¹ = ⊗_j (M_j† M_j)⁻¹, closed-form least-squares estimator L̂ (repairing missing parentheses in Eq. 6), unique global LS optimality, and exact unbiasedness ∑_k Tr(E_k ρ) X_k = ρ on arbitrary entangled states.",
+      "locator": "§II, Eqs. (1)–(6), Appendix A, Eqs. (A1)–(A13)",
+      "statement": "Local projective 2-designs give a product POVM and a factorized least-squares inverse. The paper gives the estimator in (6) and asserts its unbiasedness for entangled states.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Appendix B (PDF pp. 14–16): Eqs. (B4)–(B22), Proposition 1",
-      "statement": "Single-shot operator-norm bound R = d/N (repairing Eqs. B9–B10), exact entangled second-moment subset expansion E[X_k²] = ∑_S (∏_{j∈S}(d_j - 1))(∏_{j∉S} d_j)(ρ_S ⊗ I_{Sᶜ}) (repairing Eq. B14), repaired matrix variance bound σ² = 2^M d̃ / N with 2^M d̃ = ∏_j (2 d_j - 1) and σ²/R ≥ (3/2)^M ≥ 1, and first-principles proof of Proposition 1 (‖ρ - ρ̂‖₁ ≤ 4 r ‖ρ - L̂‖_∞).",
+      "locator": "Appendix B, pp. 14–16, Eqs. (B4)–(B22) and Proposition 1",
+      "statement": "The single-shot argument uses λ_min((Xₖ−ρ)/N)≥−2/N, a tensor-product expression for the second moment in (B14) and the resulting variance proxy 2^M d̃/N. Proposition 1 bounds trace-norm error of the projected estimator by 4r times the operator-norm error before projection.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c003",
-      "locator": "Sec. III (PDF p. 5, Theorem 1 Eq. 8, Corollaries 1–2 Eqs. 9–10) & App. B (p. 16)",
-      "statement": "Given the Matrix Bernstein operator-norm tail (Theorem 3 / Eq. B2) with parameters R = d/N and σ² = 2^M d̃ / N and Proposition 1, derivation of Theorem 1 trace-norm concentration P[‖ρ - ρ̂‖₁ ≥ ε] ≤ d exp(-3 ε² N / (128 · 2^M r² d̃)), Corollary 1 error radius ε₀ = √((128 · 2^M r² d̃ / (3N)) log(d/δ)), Corollary 2 sample complexity N ≥ (128 · 2^M r² d̃ / (3 ε²)) log(d/δ), and scaling regimes d̃ ≤ d and local Pauli 2^M d̃ = 3^M.",
+      "locator": "§III, p. 5, Theorem 1 and Corollaries 1–2, Eqs. (8)–(10), Appendix B, pp. 14–16",
+      "statement": "For the distributed sampling protocol the trace-norm failure probability at tolerance ε is at most d exp(−3 ε²N/(128·2^M r²d̃)). The paper gives the associated confidence radius and sufficient sample count, with effective dimension at most d and 2^M d̃=3^M for local qubit measurements.",
       "aspects": [
         "math",
         "asymptotic",
@@ -45,8 +45,8 @@
     },
     {
       "id": "c004",
-      "locator": "Sec. IV (PDF p. 6): Eqs. (11)–(14), repaired Theorem 2",
-      "statement": "Sharp partial-transpose trace-norm bound ‖X^{T_B}‖₁ ≤ min(d_A, d_B) ‖X‖₁, reverse triangle inequality |N(ρ) - N(σ)| ≤ (1/2) ‖(ρ - σ)^{T_B}‖₁ (Eq. 13), repaired Theorem 2 negativity Lipschitz bound |N(ρ) - N(σ)| ≤ (min(d_A, d_B) / 2) ‖ρ - σ‖₁ (fixing major erratum e001 in Eq. 12), and repaired quadratic negativity error bound Eq. (14).",
+      "locator": "§IV, p. 6, Theorem 2 and Eqs. (11)–(14)",
+      "statement": "The reverse triangle inequality bounds the negativity difference by half the trace norm of the partially transposed difference. The paper claims a bound ε/2 from trace error ε and substitutes the projected least-squares radius into this estimate.",
       "aspects": [
         "math",
         "resource"
@@ -58,16 +58,6 @@
       "statement": "Density-matrix validity and exact rank 8 of the noisy distributed n-qubit GHZ state under remote CNOT depolarizing noise λ ∈ (0, 1) for all n ≥ 3 (K = 2^{n-2} ≥ 2).",
       "aspects": [
         "math"
-      ]
-    },
-    {
-      "id": "c006",
-      "locator": "Appendix B (PDF p. 14): Theorem 3 / Eq. (B2) (citing Tropp [24] Matrix Bernstein) & N-shot product probability space",
-      "statement": "Externally cited Matrix Bernstein operator-norm concentration inequality P[‖∑ A_j‖_∞ ≥ t] ≤ d exp(-3 t² / (8 σ²)) for t ≤ σ²/R (Tropp [24]) and its end-to-end measure-theoretic instantiation on the N-shot multinomial product space for Theorems 1–2.",
-      "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
       ]
     }
   ],
@@ -126,10 +116,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB_traceNorm_le",
-      "claims": [
-        "c004"
-      ],
-      "note": "Sharp partial-transpose trace-norm bound `‖X^{T_B}‖₁ ≤ min(d_A, d_B) ‖X‖₁` proved via SVD and rectangular trace-norm factorization."
+      "claims": [],
+      "note": "A dimension-dependent replacement for the isometry used after (13).",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.pls_projection_traceNorm_le_four_r_opNorm_prop1",
@@ -190,6 +179,17 @@
       "basis": {
         "locator": "PDF p. 15, Appendix B, Eqs. (B9)–(B10)",
         "note": "Confirmed erratum witness e004; excluded from coverage grades (repaired single-shot spectral bound R = d/N is proved in single_shot_operator_norm_and_second_moment_eqB6_eqB18)."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "The trace norm of a partial transpose is bounded by min(d_A,d_B) times the original trace norm.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, proof of Theorem 2",
+        "note": "A dimension-dependent replacement for the isometry used after (13)."
       }
     }
   ],
@@ -301,29 +301,51 @@
           "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean"
         }
       ]
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "summary": "The cited one-sided Bernstein inequality does not directly supply the displayed two-sided operator-norm tail with prefactor d.",
+      "source": {
+        "locator": "Appendix B, Theorem 3, Eq. (B2), p. 14, applied in Theorem 1",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2604.09775v1#page=14",
+          "https://arxiv.org/pdf/1004.4389#page=24"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Tropp [24], Theorem 6.1(iii), bounds λ_max of the sum. The spectral norm of a Hermitian sum also involves λ_max of its negative. A union bound at the same R and variance proxy yields 2d times the exponential, corresponding to log(2d/δ) in place of log(d/δ). This identifies a gap in the cited derivation of (8)–(10). It does not rule out a sharper argument for this estimator."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Multi-node 2-design POVM, channel inverse, closed-form LS estimator and unbiasedness (Sec. II Eqs. 1–6, App. A), single-shot operator-norm bound R = d/N, exact entangled second moment and variance σ² = 2^M d̃/N (App. B Eqs. B4–B18), Proposition 1 projection bound (Eq. B20), Theorem 1 and Corollaries 1–2 concentration assembly (Sec. III Eqs. 8–10), sharp partial-transpose trace-norm bound and repaired negativity bound Theorem 2 (Sec. IV Eqs. 11–14), noisy GHZ rank 8 (App. D), and externally cited Matrix Bernstein inequality (Theorem 3 / Tropp [24]).",
-      "boundary": "Every original analytical theorem and lemma of arXiv:2604.09775v1 (c001–c005, 7 claim-bound theorems) is formally proved without sorry, together with 4 dedicated confirmed-errata witnesses (e001 refuting Theorem 2 for all d ≥ 3, e002 Eq. 6 missing parentheses, e003 Eq. B14 Bell-state second-moment failure, e004 Eqs. B9–B10 eigenvalue lower bound) and their full repairs. The sole open claim (c006) is the externally cited Tropp [24] Matrix Bernstein inequality (Theorem 3 / Eq. B2) and its N-shot product-space instantiation, taken as an explicit tail hypothesis in distributed_pls_concentration_thm1_cor1_cor2.",
+      "rank": "C",
+      "target": "Distributed least-squares inversion, error estimates, negativity and the noisy GHZ state.",
+      "boundary": "The LS construction and projection comparison are covered. The concentration calculation assumes the operator-norm tail and the tail comparison. The second-moment factorization and dimension-free negativity step fail. Corrected results are distinct from the printed identities.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2",
-          "coverage": "full",
-          "note": "Theorem 1 trace-norm concentration, Corollaries 1–2 error/sample bounds, d̃ ≤ d, and local Pauli 3^M scaling."
+          "coverage": "partial_support",
+          "note": "The tail and budgets follow for ε≤1 from hbern and hmon. The exact operator-norm tail for the paper’s independent shots and its transfer to trace-norm events are hypotheses."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.negativity_lip_repaired_thm2",
-          "coverage": "full",
-          "note": "Repaired Theorem 2 negativity Lipschitz bound and quadratic bound Eq. (14)."
+          "coverage": "restricted",
+          "note": "Only the first conjunct, the reverse triangle inequality (13), supports the original statement. The subsequent dimension-dependent estimates change (12) and (14)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.node_two_design_ls_estimator_eq3_eq6_appA",
-          "coverage": "full",
-          "note": "Node 2-design POVM validity, single/multi-node channel inverse, closed-form LS estimator, Pythagorean optimality, and unbiasedness."
+          "coverage": "partial_support",
+          "note": "The two-design inverse, optimality and unbiasedness hold with the estimator parenthesized as in Appendix A. The literal Eq. (6) has the defect e002."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.noisyGHZ_density_and_rank8_appD",
@@ -331,31 +353,26 @@
           "note": "Noisy distributed n-qubit GHZ density validity and exact rank 8 for all n ≥ 3."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB_traceNorm_le",
-          "coverage": "full",
-          "note": "Sharp partial-transpose trace-norm bound ‖X^{T_B}‖₁ ≤ min(d_A, d_B) ‖X‖₁."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.pls_projection_traceNorm_le_four_r_opNorm_prop1",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "First-principles proof of Proposition 1: ‖ρ - ρ̂‖₁ ≤ 4 r ‖ρ - L‖_∞."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.single_shot_operator_norm_and_second_moment_eqB6_eqB18",
-          "coverage": "full",
-          "note": "Repaired single-shot bound R = d/N, exact entangled second-moment expansion, variance bound σ² = 2^M d̃ / N, and σ²/R ≥ (3/2)^M."
+          "coverage": "partial_support",
+          "note": "The final single-shot bound is verified by an alternative calculation. The displayed lower eigenvalue bound and product moment formula fail by e003 and e004."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Scaling of distributed PLS sample complexity O(2^M r² d̃ log(d/δ) / ε²) with node count M, local dimensions d_j, rank r, effective dimension d̃ ≤ d, and interpolation between global 2-design (M = 1) and local Pauli (3^M) regimes (Sec. III Eqs. 8–10, App. B p. 16).",
-      "boundary": "Proves the exact non-asymptotic and scaling formulas of Theorem 1, Corollaries 1–2, d̃ ≤ d, and 2^M d̃ = 3^M conditional on Matrix Bernstein; the externally cited Matrix Bernstein inequality (Theorem 3 / Tropp [24], c006) remains open.",
+      "target": "Theorem 1 and the effective-dimension scaling in (8)–(10).",
+      "boundary": "The Lean proof propagates a supplied tail with the printed prefactor. Ref. [24] bounds a maximum eigenvalue. Applied separately to both signs it supplies a factor 2d. The exact prefactor for these shots is unresolved.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2",
-          "coverage": "full",
-          "note": "Exact 2^M r² d̃ log(d/δ) / ε² scaling, d̃ ≤ d, and local Pauli 3^M regime."
+          "coverage": "partial_support",
+          "note": "The tail and budgets follow for ε≤1 from hbern and hmon. The exact operator-norm tail for the paper’s independent shots and its transfer to trace-norm events are hypotheses."
         }
       ]
     },
@@ -364,26 +381,20 @@
       "reason": "The paper implements node projective 2-designs by citing [30] for O(n²) MUB circuits without deriving or proving any circuit-compilation or circuit-depth theorems."
     },
     "resource": {
-      "rank": "B",
-      "target": "Explicit sample complexity N ≥ (128 · 2^M r² d̃ / (3 ε²)) log(d/δ) (Corollary 2 Eq. 10), error-vs-shots radius ε₀ (Corollary 1 Eq. 9), repaired certified negativity sample/error trade-off (repaired Theorem 2 / Eq. 14), and N-shot Matrix Bernstein instantiation (Theorem 3).",
-      "boundary": "Proves explicit sample-count and error-radius bounds in Corollaries 1–2 and repaired negativity error trade-off Eq. (14) (c003, c004); the externally cited Matrix Bernstein N-shot concentration step (c006) remains open.",
+      "rank": "C",
+      "target": "Samples for the stated trace error and negativity error guarantees.",
+      "boundary": "The trace-error budget follows conditionally from the required tail estimates. Eq. (14) uses the refuted dimension-free inequality. The replacement with a subsystem dimension factor is outside the original guarantee.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2",
-          "coverage": "full",
-          "note": "Explicit sample-complexity bound Corollary 2 Eq. (10) and accuracy radius Corollary 1 Eq. (9)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DistPLS26.negativity_lip_repaired_thm2",
-          "coverage": "full",
-          "note": "Repaired certified negativity error-vs-samples trade-off Eq. (14) with min(d_A, d_B)² factor."
+          "coverage": "partial_support",
+          "note": "The tail and budgets follow for ε≤1 from hbern and hmon. The exact operator-norm tail for the paper’s independent shots and its transfer to trace-norm events are hypotheses."
         }
       ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "8ebd9726c04c1c8a09afe83dfcfdd27dd87b5fc9",
-    "note": "Formalizes 11 compiled public theorems (7 claim-bound + 4 dedicated errata witnesses) covering every original analytical theorem and lemma of arXiv:2604.09775v1 (Sec. II & App. A, App. B Eqs. B4–B22 & Prop. 1, Sec. III Thm. 1 & Cors. 1–2, sharp partial-transpose bound & repaired Sec. IV Thm. 2, App. D noisy GHZ rank 8, and confirmed errata e001–e004). Only the externally cited Tropp [24] Matrix Bernstein inequality (Theorem 3 / Eq. B2) and its N-shot product-space instantiation (c006) remain open (B / B / N/A / B)."
+    "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+    "status": "reviewed"
   }
 }

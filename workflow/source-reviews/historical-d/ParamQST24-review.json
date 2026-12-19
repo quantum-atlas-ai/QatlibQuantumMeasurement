@@ -1,0 +1,271 @@
+{
+  "paper_id": "ParamQST24",
+  "source_sha256": "85dff30a1623821d547761652701791e9b024318ea73e5f4dab1afaeae8b8033",
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+  "dimensions": {
+    "math": {
+      "target": "Conditional recovery and support bounds, Fourier examples, channel identity and the sampling guarantee of Algorithm 1.",
+      "boundary": "Theorems 12–13 are conditional on supplied RIP and tomography failure probabilities. The parameter count in (71) is unproved. The support and phase estimates are partial. The transposed Choi formula is a correction and gives no coverage to (162).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ParamQST24.parseval_induced_norm_lemma5": {
+              "coverage": "partial_support",
+              "note": "General-measure Parseval identity Lemma 5 and Eq. (39)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.rip_iff_submatrix_gram_opNorm": {
+              "coverage": "partial_support",
+              "note": "RIP Gram-matrix characterization Eq. (51)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.disjoint_cross_gram_opNorm_lemmaA1": {
+              "coverage": "partial_support",
+              "note": "Disjoint cross-Gram bound Lemma A.1."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.pseudoinverse_spillover_lemmaA2": {
+              "coverage": "partial_support",
+              "note": "Pseudoinverse spillover bound Lemma A.2."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.imperfect_sparsity_lemma10": {
+              "coverage": "partial_support",
+              "note": "Imperfect-sparsity bound Lemma 10 (with corrected 2x bound)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.pseudoinverse_opNorm_lemma11": {
+              "coverage": "partial_support",
+              "note": "Pseudoinverse spectral-norm bound Lemma 11."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.deviations_union_bound_lemma9": {
+              "coverage": "partial_support",
+              "note": "Measure-theoretic union bound Lemma 9."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.parametrized_recovery_theorem12": {
+              "coverage": "partial_support",
+              "note": "Main parametrized-state recovery guarantee Theorem 12."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.full_recovery_theorem13": {
+              "coverage": "partial_support",
+              "note": "Full-support recovery Theorem 13 and Eq. (76) prefactor 32/3 ≤ 11."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.predict_expectation_values_eq78_eq79": {
+              "coverage": "partial_support",
+              "note": "Expectation-value prediction Eqs. (78)–(79)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ParamQST24.pauli_hilbert_schmidt_identity_eq89": {
+              "coverage": "partial_support",
+              "note": "Orthonormal Pauli Hilbert–Schmidt identities Eqs. (86)–(89) and 2^{-n} scaling."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.holder_coeff_bound_lemma15": {
+              "coverage": "partial_support",
+              "note": "Parseval/Hölder coefficient bound Lemma 15."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.support_separation_theorem14": {
+              "coverage": "partial_support",
+              "note": "Support-separation guarantee Theorem 14."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.flatness_support_theorem17": {
+              "coverage": "partial_support",
+              "note": "Flatness-parameterized support-identification Theorem 17."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ParamQST24.projector_offdiag_traceNorm_lemma18": {
+              "coverage": "partial_support",
+              "note": "Singularity-free projector off-diagonal trace-norm bound Lemma 18."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_fourier_expansion_eq120": {
+              "coverage": "partial_support",
+              "note": "Exact NMR Fourier expansion Eq. (120)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_subgaussian_tail_lemma19": {
+              "coverage": "partial_support",
+              "note": "NMR sub-Gaussian Fourier tail bound Lemma 19 (Eqs. D17–D18)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.besselJ_hasSum_and_poisson_eq": {
+              "coverage": "partial_support",
+              "note": "Power-series and Poisson-integral Bessel representations Eqs. (E11)–(E15)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.besselJ_bound_eqE15_and_stirling_lemma21": {
+              "coverage": "partial_support",
+              "note": "Eq. (E15), Stirling lower bound, and Lemma 21 (Eq. E14)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.fermionic_chebyshev_tail_eq149_eq150": {
+              "coverage": "partial_support",
+              "note": "Fermionic Chebyshev tail bound & cutoff Eqs. (149)–(150)."
+            }
+          }
+        },
+        "c004": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Fourier truncation and the s log s log D parameter scaling in §V.",
+      "boundary": "NMR and fermionic decay estimates have proofs. The sampling argument has not established the claimed RIP probability at the displayed number of points.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_subgaussian_tail_lemma19": {
+              "coverage": "partial_support",
+              "note": "Explicit sub-Gaussian Fourier tail decay and logarithmic truncation threshold Eq. (D18)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.besselJ_bound_eqE15_and_stirling_lemma21": {
+              "coverage": "partial_support",
+              "note": "Super-exponential Bessel decay (e |ω| / (2k))^k (Lemma 21)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.fermionic_chebyshev_tail_eq149_eq150": {
+              "coverage": "partial_support",
+              "note": "Exponential Chebyshev tail decay and linear-in-n, logarithmic-in-1/γ cutoff Eq. (150)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The paper develops an observable-induced parametrized tomography framework, support-identification protocols, and Fourier/Chebyshev truncation bounds without gate-level circuit compilation or circuit-depth complexity claims.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Parameter samples in (71)–(72), support budget in (106) and application cutoffs.",
+      "boundary": "The Fourier cutoffs have evidence. The exact parameter count is open. The replacement with (1+κ)⁴ does not prove the printed support-identification budget.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ParamQST24.nmr_subgaussian_tail_lemma19": {
+              "coverage": "partial_support",
+              "note": "Explicit NMR Fourier truncation order R ≥ 1 + √(8 σ² log(2^{n/2+4} τ π σ² / γ)) (Eq. D18)."
+            },
+            "QatlibQuantumMeasurement.Papers.ParamQST24.fermionic_chebyshev_tail_eq149_eq150": {
+              "coverage": "partial_support",
+              "note": "Explicit fermionic Chebyshev truncation order R ≥ max(e ω_max - 1, 2n + 1/2 + log_2(1/γ)) (Eq. 150)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Checked that the two recovery theorems take the failure events as hypotheses. The pseudoinverse estimate uses the corrected inequality recorded in e001.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "The bound on a squared magnitude ranges over an interval of length (1+κ)². Squaring that range accounts for the fourth power in the corrected argument.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "For an odd index the sign reversal in the complex phase changes the coefficient. Absolute tail estimates do not by themselves determine its sign.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "For the identity channel and P=Q=Y the normalized entangled expectation is −1 and the printed right side is +1.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c005": {
+        "test": "Directly substituted the sparsity, tolerance and failure parameters of the proof into (53). The outer factor changes by 12 before either logarithm is considered.",
+        "errata": [
+          "e005"
+        ]
+      }
+    },
+    "contributions": {
+      "§§II–V, Eqs. (30), (39), (51), (62)–(70), (78)–(79), Appendix A": [
+        "c001"
+      ],
+      "§VI, Eqs. (86)–(116), Lemma 15, Theorems 14, 16 and 17 and Appendices B–C": [
+        "c002"
+      ],
+      "§VII and Appendices D–E, Lemmas 18–21, Eqs. (120)–(151)": [
+        "c003"
+      ],
+      "§VIII, Eqs. (158)–(162), pp. 19–20": [
+        "c004"
+      ],
+      "§V, pp. 10–11, Theorems 12–13, Eqs. (70)–(72), using Corollary 8 on p. 8": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§II–V, Eqs. (30), (39), (51), (62)–(70), (78)–(79), Appendix A — The authors give a reconstruction guarantee for sparse and full parameter families and their observable expectations."
+      },
+      "c002": {
+        "math": "§VI, Eqs. (86)–(116), Lemma 15, Theorems 14, 16 and 17 and Appendices B–C — The paper establishes support conditions in the Pauli representation.",
+        "resource": "§VI, Eqs. (86)–(116), Lemma 15, Theorems 14, 16 and 17 and Appendices B–C — Theorem 16 gives a sufficient number of samples for support identification."
+      },
+      "c003": {
+        "math": "§VII and Appendices D–E, Lemmas 18–21, Eqs. (120)–(151) — The paper treats the projector and expansion steps for its two applications.",
+        "asymptotic": "§VII and Appendices D–E, Lemmas 18–21, Eqs. (120)–(151) — The application sections give decay bounds for the discarded tails.",
+        "resource": "§VII and Appendices D–E, Lemmas 18–21, Eqs. (120)–(151) — The authors give mode cutoffs sufficient for the prescribed tail error."
+      },
+      "c004": {
+        "math": "§VIII, Eqs. (158)–(162), pp. 19–20 — Equation (162) is the paper’s extension from channel measurements to transfer coefficients."
+      },
+      "c005": {
+        "math": "§V, pp. 10–11, Theorems 12–13, Eqs. (70)–(72), using Corollary 8 on p. 8 — Theorem 12 specifies the parameter budget intended to imply the required RIP event.",
+        "asymptotic": "§V, pp. 10–11, Theorems 12–13, Eqs. (70)–(72), using Corollary 8 on p. 8 — The text below (72) states the order of growth.",
+        "resource": "§V, pp. 10–11, Theorems 12–13, Eqs. (70)–(72), using Corollary 8 on p. 8 — Equation (71) counts sampled parameters and (72) counts copies across the measurement points."
+      }
+    }
+  },
+  "verify_findings": [
+    "e005"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch7-ParamQST24-score.json",
+    "previous_ids": [
+      "c005"
+    ],
+    "new_proof": false,
+    "disposition": "retained the authors’ sample-count implication, excluded an independent proof of the cited RIP result",
+    "locator": "Corollary 8, pp. 7–8, Eqs. (52)–(53). Theorem 12, p. 10, Eqs. (70)–(72) and Theorem 13, p. 11.",
+    "reason": "The previous review named Theorem 8 and Ref. [21, Thm. 12.32]. The printed input is Corollary 8 of Rauhut [22, Thm. 8.4]. The paper independently claims a number of parameter samples for Algorithm 1. The probabilistic instantiation with the stated constants is a genuine open obligation, separate from the cited theorem."
+  }
+}

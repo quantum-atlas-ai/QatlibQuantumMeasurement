@@ -1,0 +1,63 @@
+{
+  "paper_id": "DistPLS26",
+  "source_sha256": "ef80d2e9f3d0169d3cb4e910c0a99684b482a7a082becd606f309df88bc189e0",
+  "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+  "scope": "c001",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e003",
+        "e004"
+      ]
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e005"
+      ]
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "math": "C",
+        "resource": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [
+    "c004"
+  ],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}

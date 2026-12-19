@@ -18,40 +18,40 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Theorem 1",
-      "statement": "The stated pure-output and cross-likelihood conditions imply inadmissibility under Bregman losses.",
+      "locator": "Main result on p. 2 and Theorem 1, p. 3",
+      "statement": "If an estimator gives distinct pure reports σ₁ and σ₂ on datasets D₁ and D₂ and at least one of Pr(D₁|σ₂), Pr(D₂|σ₁) is nonzero, the estimator is inadmissible under any Bregman divergence.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Lemma 1 and root-infidelity definition",
-      "statement": "A prior supported on pure states gives a pure Bayes estimate for root-infidelity loss.",
+      "locator": "Lemma 1, p. 3, with the unsquared fidelity on p. 2",
+      "statement": "A prior supported on pure states always gives a pure Bayes report for root-infidelity loss.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c003",
-      "locator": "Theorem 2 and root-infidelity definition",
-      "statement": "An estimator is inadmissible for root-infidelity loss if it has a pure and a mixed output on two datasets that rule out identical sets of states.",
+      "locator": "Theorem 2, p. 3, with the unsquared fidelity on p. 2",
+      "statement": "If two datasets rule out the same states and give one pure and one mixed estimate, the estimator is inadmissible for infidelity loss.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c004",
-      "locator": "Lemma 2",
-      "statement": "A posterior having a mixed state in its support cannot have a pure Bayes estimate for root-infidelity loss.",
+      "locator": "Lemma 2, p. 3, with the unsquared fidelity on p. 2",
+      "statement": "If a mixed state belongs to the posterior support, no pure report can maximize the posterior mean root fidelity.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c005",
-      "locator": "Fig. 1 and Examples",
-      "statement": "Under the concrete qubit experiment and Hilbert–Schmidt risk, the stated hedged estimator improves the constrained linear inversion estimate.",
+      "locator": "Fig. 1, p. 1 and example on p. 4, Eqs. (8)–(11)",
+      "statement": "For every rebit with Bloch coordinates x²+z²≤1, four independent X measurements and four independent Z measurements give strictly lower squared Hilbert–Schmidt risk for the hedged report with h=1/4−1/16 than for constrained linear inversion.",
       "aspects": [
         "math"
       ]
@@ -189,6 +189,26 @@
       "claims": [],
       "supplemental": "s022",
       "note": "For uniformly tilted Pauli weights, the body-diagonal pure state uniquely maximizes mean root fidelity over the entire Bloch ball."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.mixed_support_excludes_pure_bayes",
+      "claims": [
+        "c004"
+      ],
+      "note": "For an arbitrary posterior probability measure in any finite dimension, a mixed support point gives a strictly better report than every rank-one state. The proof avoids the singular derivative in (7)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.hedged_rebit_four_shot_dominance",
+      "claims": [
+        "c005"
+      ],
+      "note": "The strict risk inequality uses the full binomial weights and the radius √(1−h) only when the unconstrained report reaches or exceeds the unit radius."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.erratum_e003_theorem_one",
+      "claims": [],
+      "supplemental": "s023",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -345,6 +365,17 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s023",
+      "statement": "The one-sided cross-likelihood condition of Theorem 1 allows an admissible estimator under squared Hilbert–Schmidt loss.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Theorem 1 on p. 3 and the distinctness requirement on p. 2",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
   "relations": [],
@@ -412,30 +443,90 @@
           "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/PauliAdmissibility.lean"
         }
       ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "The one-sided cross-likelihood condition of Theorem 1 allows an admissible estimator under squared Hilbert–Schmidt loss.",
+      "source": {
+        "locator": "Theorem 1 on p. 3 and the distinctness requirement on p. 2",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1808.01072v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Measure a uniformly random Pauli axis once. Report the positive Z state only on +Z and the negative Z state otherwise. The +Z and +X reports are distinct and pure. Their cross probabilities are 0 and 1/6. At the negative pole the risk vanishes, forcing every weakly dominating estimator to agree on all five outcomes of positive probability. At the positive pole the remaining report already gives zero conditional loss, so it is forced as well. The six-effect measurement is informationally complete. This contradicts the stated sufficient condition for Bregman losses. It does not decide inadmissibility of any particular MLE rule."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.erratum_e003_theorem_one",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/CrossLikelihood.lean"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "At a pure report the inverse square root in (7) may be singular. The finite change in reward need not be linear in the perturbation.",
+      "source": {
+        "locator": "Proof of Lemma 2, Eq. (7), p. 3",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1808.01072v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a posterior concentrated on I/2 and a pure report P, replacing P by (1−x)P+xI/2 gives reward (√(1−x/2)+√(x/2))/√2. The increment has order √x, and the inverse square root of P/2 is undefined on its kernel. This affects the derivative argument. The conclusion of Lemma 2 is valid by the separate finite-perturbation proof."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "coverage_claims": {
     "math": {
-      "rank": "D",
-      "target": "Proof coverage of the paper’s estimator inadmissibility statements.",
-      "boundary": "The fixed version uses unsquared root fidelity. Its Lemma 1 and the stated sufficient condition in Theorem 2 have checked qubit counterexamples. The proof of Theorem 1, Lemma 2, the Hilbert–Schmidt comparisons, and MLE-specific claims remain open."
+      "rank": "C",
+      "target": "The two admissibility criteria, the two root-fidelity lemmas and the uniform risk comparison in Fig. 1.",
+      "boundary": "Theorem 1 fails even for distinct pure reports in an informationally complete experiment. Lemma 1 and Theorem 2 fail with the printed root fidelity. Lemma 2 has a finite-perturbation proof for arbitrary posterior measures on finite-dimensional density matrices. The Fig. 1 comparison covers the whole rebit disk with four shots per axis. No conclusion about all MLE designs follows from the counterexamples.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.hedged_rebit_four_shot_dominance",
+          "coverage": "full",
+          "note": "The strict risk inequality uses the full binomial weights and the radius √(1−h) only when the unconstrained report reaches or exceeds the unit radius."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.mixed_support_excludes_pure_bayes",
+          "coverage": "full",
+          "note": "For an arbitrary posterior probability measure in any finite dimension, a mixed support point gives a strictly better report than every rank-one state. The proof avoids the singular derivative in (7)."
+        }
+      ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The two audited statements are finite-data decision-theoretic results. The examples do not establish a general rate."
+      "reason": "The two main criteria are decision-theoretic implications. The rescaled risks in Figs. 2–3 are plotted for selected axes and sample sizes. The paper gives no new general convergence theorem there."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The claims concern estimator risk and do not synthesize circuits."
+      "reason": "The Pauli experiments specify outcome laws for risk assessment. They do not assert a circuit complexity result."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The selected results give no general quantitative training, sample, or implementation bound."
+      "reason": "Fig. 1 fixes four shots on each measured axis. The paper does not optimize the allocation or give a general accuracy-dependent budget."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "d8df5fdc84c21dac4b383e1027072418c80f791f",
-    "note": "The fixed version uses unsquared root fidelity. Its Lemma 1 and the stated sufficient condition in Theorem 2 have checked qubit counterexamples. The proof of Theorem 1, Lemma 2, the Hilbert–Schmidt comparisons, and MLE-specific claims remain open."
-  }
+    "library_commit": "3e35dafc5e7c1541adb42180ffc55b42c85cafa0",
+    "status": "reviewed"
+  },
+  "summary": "Lemma 2 holds for general posterior measures and the exact four-shot rebit comparison holds throughout the disk. Theorem 1 admits an informationally complete counterexample. The two existing counterexamples use the root fidelity actually defined in the paper."
 }
