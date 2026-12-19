@@ -16,11 +16,43 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2 and 9, Theorem I.1, Eqs. (5)–(6), Proposition IV.2",
-      "statement": "The Holevo bound has a piecewise closed form under the stated regularity and positive weight assumptions.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2 and 7–9, Theorem I.1, Eqs. (5)–(6), (51) and (57)–(60)",
+      "statement": "For regular two-parameter mixed-qubit models and positive weights, the minimum Holevo objective is CR above the midpoint of CS and CZ and CR plus the correction S below it."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 8, Lemma III.3, Eqs. (54)–(56), Appendix B.3 p. 16",
+      "statement": "For a positive matrix A the authors give the piecewise minimum and an optimizer of the quadratic form plus twice the absolute affine term. The proof handles b=0 separately."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§IV.A, p. 9, Propositions IV.1 and IV.2, Eqs. (63)–(66)",
+      "statement": "The bounds CH and CS coincide for one positive weight exactly when the imaginary SLD overlap vanishes and then coincide for all. Agreement with CR for every positive weight characterizes D-invariance."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "asymptotic"
+      ],
+      "locator": "§IV.A, p. 9, Eq. (67) and the sentence immediately following",
+      "statement": "When the SLD and Holevo weighted bounds coincide for every positive weight, limiting scaled covariances dominate the inverse SLD information as matrices. The paper asserts that some sequence attains matrix equality."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 5, Theorem II.5, Eq. (26), Appendix C.2 pp. 16–17",
+      "statement": "For arbitrary parameter count the paper asserts that agreement of CH with CZ at every positive weight is equivalent to invariance of the real SLD tangent space under the commutation operator. It also asserts an equivalence with agreement of CH and CR."
     }
   ],
   "theorem_bindings": [
@@ -119,6 +151,60 @@
       "claims": [],
       "supplemental": "s016",
       "note": "Eq. (3): the `TrAbs` term is a nonnegative correction, so `Tr {W Re Z_theta}`\nalone is a lower bound for `C^Z_theta[W]`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.holevo_minimum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Starting from (51) with the two trace identities in Lemma III.1, the infimum is attained and equals the piecewise expression (5)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.quadratic_minimum",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full (54)–(56) for every real positive definite two by two matrix, including a vanishing affine direction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.sld_equality",
+      "claims": [
+        "c003"
+      ],
+      "note": "Given the imaginary-part expression in III.1 and the cost inequality, one positive weight and all positive weights give the same vanishing test."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.rld_equality",
+      "claims": [
+        "c003"
+      ],
+      "note": "Given the Appendix B rank-one information gap, equality for every positive weight is equivalent to the vanishing of both normalized components."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.scaled_covariance_lower",
+      "claims": [
+        "c004"
+      ],
+      "note": "All strict positive weight lower bounds imply a positive semidefinite difference of the limiting matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.trace_attainment",
+      "claims": [
+        "c004"
+      ],
+      "note": "A sequence attaining the asymptotic trace bound also attains the full matrix, without a prior convergence assumption for its entries."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.all_weights_without_invariance",
+      "claims": [],
+      "supplemental": "s017",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.transverse_regular",
+      "claims": [],
+      "supplemental": "s018",
+      "note": "Regularity check for e001, with nonzero Fisher information at the origin."
     }
   ],
   "supplemental_results": [
@@ -252,40 +338,122 @@
         "math"
       ],
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
+    },
+    {
+      "id": "s017",
+      "statement": "Agreement with CZ for every positive weight need not imply D-invariance. This invalidates the CZ converse of Theorem II.5, without refuting the two-parameter RLD criterion or the forward implication.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 5, last equivalence of (26), Appendix C.2, last paragraph after (C15), p. 17",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s018",
+      "statement": "The affine qubit family is positive definite and normalized for |t|<1/2 with derivative X/2 at every point.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 2 and 5, regularity hypotheses of Theorem II.5",
+        "note": "Regularity check for e001, with nonzero Fisher information at the origin."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Agreement with CZ for every positive weight need not imply D-invariance. This invalidates the CZ converse of Theorem II.5, without refuting the two-parameter RLD criterion or the forward implication.",
+      "source": {
+        "locator": "p. 5, last equivalence of (26), Appendix C.2, last paragraph after (C15), p. 17",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1505.06437v1#page=5",
+          "https://arxiv.org/pdf/1505.06437v1#page=17"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the line of Bloch vectors (t,0,1/2) with |t|<1/2 the state is faithful and the parameter derivative is X/2. At zero the SLD and its dual are X and the scalar cost at X is one. Every admissible observable has cost at least one, for equality of CH and CZ at all weights. But the left side of (24) tested on Y with any real multiple of X is zero and the right side is −1/2. Thus the tangent is not invariant. The final inference after (C15) from positivity to complex orthogonality fails."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.all_weights_without_invariance",
+          "file": "QatlibQuantumMeasurement/Papers/HolevoQubit15/OneParameter.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.transverse_regular",
+          "file": "QatlibQuantumMeasurement/Papers/HolevoQubit15/OneParameter.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "The Holevo bound has a piecewise closed form under the stated regularity and positive weight assumptions.",
-      "boundary": "The piecewise scalar formula is defined as input to the Lean branch analysis. Identification of that formula with the optimization-defined Holevo bound for a regular full-rank two-parameter qubit model remains open.",
+      "target": "The piecewise minimum and equality criteria for two parameters, and the general equivalence in Theorem II.5.",
+      "boundary": "The quadratic optimization is verified with its optimizer and linked to the three scalar costs via Lemma III.1. The proof uses the reduced objective and the trace identities as inputs. It does not derive them from arbitrary qubit derivatives. The claimed converse involving CZ for general parameter count fails already on a regular one-parameter family.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.CH_eq_CR_iff",
-          "note": "For the defined scalar branches and cS ≤ cZ, the bound expression equals cR exactly on the branch cR ≥ (cZ+cS)/2.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.holevo_minimum",
+          "coverage": "partial_support",
+          "note": "Starting from (51) with the two trace identities in Lemma III.1, the infimum is attained and equals the piecewise expression (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.quadratic_minimum",
+          "coverage": "full",
+          "note": "Full (54)–(56) for every real positive definite two by two matrix, including a vanishing affine direction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.rld_equality",
+          "coverage": "partial_support",
+          "note": "Given the Appendix B rank-one information gap, equality for every positive weight is equivalent to the vanishing of both normalized components."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.sld_equality",
+          "coverage": "partial_support",
+          "note": "Given the imaginary-part expression in III.1 and the cost inequality, one positive weight and all positive weights give the same vanishing test."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Attainability and optimality of the quantum precision bound in the asymptotic estimation model.",
-      "boundary": "The registered results do not establish a bound or limit in the stated asymptotic model."
+      "rank": "B",
+      "target": "The matrix lower bound and joint attainment under SLD equality in (67).",
+      "boundary": "Scalar asymptotic risk inequalities at positive weights imply the matrix inequality for each existing covariance limit. Scalar attainment at trace weight forces convergence of all four entries. The external attainability theorem is an input. The code does not construct a sequence of physical measurements.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.scaled_covariance_lower",
+          "coverage": "partial_support",
+          "note": "All strict positive weight lower bounds imply a positive semidefinite difference of the limiting matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HolevoQubit15.trace_attainment",
+          "coverage": "partial_support",
+          "note": "A sequence attaining the asymptotic trace bound also attains the full matrix, without a prior convergence assumption for its entries."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The measurement class is unrestricted. No synthesis or gate complexity statement is made."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation gives a mathematical identity or algebraic implication without a resource guarantee."
+      "reason": "The paper identifies an asymptotic cost via Fisher information, with no independent finite sample budget, runtime, or number of settings guarantee."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The piecewise scalar formula is defined as input to the Lean branch analysis. Identification of that formula with the optimization-defined Holevo bound for a regular full-rank two-parameter qubit model remains open."
-  }
+    "library_commit": "3e7cd15e204e5c0b2eb092e147f735bbdd3071dd",
+    "status": "reviewed"
+  },
+  "summary": "The absolute-affine quadratic minimization yields the two branches of the Holevo formula and the positive-weight equality tests under the given trace identities. Scalar asymptotic inequalities imply the matrix comparison. A one-parameter family disproves the general CZ converse."
 }

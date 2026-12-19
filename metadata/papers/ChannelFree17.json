@@ -36,20 +36,20 @@
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 2–3, Theorem after Eq. (7) and Eqs. (8)–(12); pp. 9–10, Eqs. (26)–(39)",
-      "statement": "Extend the optimal average and universal fidelity characterizations and the symmetric moment necessity to general pure-copy count M and dimension d, including the full class of measurements.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–3, Theorem after (7), Eqs. (8)–(12), Supplement pp. 9–10, Eqs. (26)–(39)",
+      "statement": "The optimal mean fidelity (M+1)/(M+d) requires a measurement formed from weighted M-fold power projectors. For the matched pure-state guesses this optimum holds at every pure input exactly when the (M+1)-copy moment is the normalized identity on the symmetric subspace. The resulting one-site output has the form (12)."
     },
     {
       "id": "c004",
-      "locator": "PDF pp. 3–4, Examples A–B, Eqs. (13)–(17), and final discussion of finite CSS construction",
-      "statement": "Establish the prime-dimensional MUB and two-input-qubit three-copy constructions and the general finite resource and reconstruction claims for the measure-broadcast-prepare protocol.",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "locator": "Examples A–B, pp. 3–4, Eqs. (13)–(17), supplementary calculations pp. 5–8",
+      "statement": "The d+1 mutually unbiased bases constitute a two-copy CSS. For the qubit the six Pauli eigenstates also form a three-copy CSS. The paper gives explicit single-receiver states and fidelities for each example and uses one finite measurement outcome for any number of receivers."
     }
   ],
   "theorem_bindings": [
@@ -58,108 +58,369 @@
       "claims": [
         "c001"
       ],
-      "note": "The actual qubit Born trace and prepared-state fidelity reduce to the exact squared-overlap polynomial."
+      "note": "The matched one-copy channel has a quadratic fidelity on Bloch vectors."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_qubit_moments",
       "claims": [
         "c001"
       ],
-      "note": "Scalar fidelities on opposite axes and normalized pair directions recover the complete first and second Bloch moments."
+      "note": "Constant pure-input fidelity fixes the first and second moments."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_qubit_css",
       "claims": [
         "c001"
       ],
-      "note": "These moments yield equality of the actual two-copy density sum and the normalized symmetric projector."
+      "note": "The moments give the two-copy symmetric projector divided by three."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliEffectsComplete",
       "claims": [
         "c002"
       ],
-      "note": "The actual six matched qubit measurement effects sum to the identity."
+      "note": "The six effects at weight 1/3 sum to the identity."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliUniversal",
       "claims": [
         "c002"
       ],
-      "note": "For every pure single-qubit input, the concrete protocol has exact fidelity 2/3."
+      "note": "Every unit Bloch vector has matched one-copy fidelity 2/3."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliTwoCopyMoment",
       "claims": [
         "c002"
       ],
-      "note": "The six Pauli state projectors give the source two-copy CSS in dimension two."
+      "note": "The uniform six-state two-copy moment is the symmetric projector divided by three."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.mean_optimal_effects",
+      "claims": [
+        "c003"
+      ],
+      "note": "From the occupation spectrum (9) and total POVM trace, the bound and its equality condition hold for positive effects in each aligned frame."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.copy_ratio",
+      "claims": [
+        "c003"
+      ],
+      "note": "Consecutive symmetric dimensions have ratio (M+1)/(M+d)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.power_inner",
+      "claims": [
+        "c003"
+      ],
+      "note": "The overlap of two identical-copy tensors is the corresponding power of the original inner product."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.power_moment_eval",
+      "claims": [
+        "c003"
+      ],
+      "note": "The diagonal moment is the finite weighted sum of powered transition probabilities."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.css_iff_diagonal",
+      "claims": [
+        "c003"
+      ],
+      "note": "An operator is the normalized moment in (4) exactly when the power expectations have the prescribed constant value."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_iff_css",
+      "claims": [
+        "c003"
+      ],
+      "note": "For matched product effects, optimal scalar fidelity on every pure state is equivalent to the (M+1)-copy moment identity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.receiver_dyad_eq12",
+      "claims": [
+        "c003"
+      ],
+      "note": "Differentiating both arguments of the moment kernel gives (12) on every coherent dyad, including non-diagonal inputs."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.lower_css",
+      "claims": [
+        "c003"
+      ],
+      "note": "Tracing the identity gives the one-step lowering in Lemma 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.complete_bases_two_copy",
+      "claims": [
+        "c004"
+      ],
+      "note": "For any complete family of unbiased bases, the unnormalized two-copy sum is identity plus swap."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.six_three_copy",
+      "claims": [
+        "c004"
+      ],
+      "note": "The actual six vectors have normalized third moment equal to the identity on the symmetric cube divided by four."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.six_universal_two",
+      "claims": [
+        "c004"
+      ],
+      "note": "At the correct POVM normalization, two copies have fidelity 3/4 for every pure input."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.broadcast_marginal",
+      "claims": [
+        "c004"
+      ],
+      "note": "Tracing out any number of unit-norm product guesses leaves the same single-site expectation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.unnormalized_examples",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.eq14_trace",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "General calculation for the first part of e001."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.complete_bases_receiver",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Corrected normalization, separate from the literal expression."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The example channels confuse ensemble and POVM weights. At a pure qubit north pole the three printed traces are 1/2, 1/3 (one receiver), and 3/2, respectively.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, Eq. (14), and p. 4, Eqs. (16)–(17)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The trace of the displayed weighted sum is 1/d for arbitrary complete MUBs and trace-one input.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, Eq. (14)",
+        "note": "General calculation for the first part of e001."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Using the POVM weight 1/(d+1) yields (ρ+I)/(d+1).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, Eq. (14)",
+        "note": "Corrected normalization, separate from the literal expression."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "The example channels confuse ensemble and POVM weights. At a pure qubit north pole the three printed traces are 1/2, 1/3 (one receiver), and 3/2, respectively.",
+      "source": {
+        "locator": "p. 3, Eq. (14), and p. 4, Eqs. (16)–(17)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1710.02296v1#page=4",
+          "https://arxiv.org/pdf/1710.02296v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The prefactors of the sums in (14) and (16) need the symmetric input dimension. In (14) this gives weight 1/(d+1), and in (16) the correct weight is 1/2. Eq. (12) gives ρ/2+I/4 for (17). The design identities and the correctly normalized fidelity are unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.unnormalized_examples",
+          "file": "QatlibQuantumMeasurement/Papers/ChannelFree17/ExampleTraces.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.eq14_trace",
+          "file": "QatlibQuantumMeasurement/Papers/ChannelFree17/CompleteBases.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "The assertion that the MUB set fails to be an (M+1)-copy CSS for M≥1 includes the valid cases M=1 and, for qubits, M=2.",
+      "source": {
+        "locator": "p. 4, opening paragraph before Example B",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1710.02296v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Equation (13) gives the first case and Example B, Eq. (15), gives the second. The sentence cannot be read as a universal exclusion."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Universal measure-and-prepare fidelity and its two-copy qubit design condition.",
-      "boundary": "The exact v1 PDF is titled Quantum information distribution without quantum channel. The necessity of the normalized symmetric moment is checked for M=1 and d=2 with the actual matched measure-and-prepare fidelity, independently of the stronger output premise in the appendix. The six-state qubit construction is checked. General copy count and dimension, optimality over arbitrary POVMs and general finite CSS constructions remain open.",
+      "rank": "B",
+      "target": "Optimality and its equality case, the moment criterion for universal fidelity, reduction to one receiver and the explicit designs.",
+      "boundary": "The average calculation takes the diagonal Haar score in (9) as input. The matched universal criterion is proved for arbitrary finite dimension and copy count. Eq. (12) is verified on all dyads of pure powers. The full expansion of a general operator in those dyads is not included. Both design identities hold, but the printed weights in the example channels do not preserve trace.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity_polynomial",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.complete_bases_two_copy",
           "coverage": "partial_support",
-          "note": "The actual qubit Born trace and prepared-state fidelity reduce to the exact squared-overlap polynomial."
+          "note": "For any complete family of unbiased bases, the unnormalized two-copy sum is identity plus swap."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.copy_ratio",
+          "coverage": "partial_support",
+          "note": "Consecutive symmetric dimensions have ratio (M+1)/(M+d)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.css_iff_diagonal",
+          "coverage": "partial_support",
+          "note": "An operator is the normalized moment in (4) exactly when the power expectations have the prescribed constant value."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity_polynomial",
+          "coverage": "full",
+          "note": "The matched one-copy channel has a quadratic fidelity on Bloch vectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.lower_css",
+          "coverage": "partial_support",
+          "note": "Tracing the identity gives the one-step lowering in Lemma 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.mean_optimal_effects",
+          "coverage": "partial_support",
+          "note": "From the occupation spectrum (9) and total POVM trace, the bound and its equality condition hold for positive effects in each aligned frame."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.power_inner",
+          "coverage": "partial_support",
+          "note": "The overlap of two identical-copy tensors is the corresponding power of the original inner product."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.power_moment_eval",
+          "coverage": "partial_support",
+          "note": "The diagonal moment is the finite weighted sum of powered transition probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.receiver_dyad_eq12",
+          "coverage": "partial_support",
+          "note": "Differentiating both arguments of the moment kernel gives (12) on every coherent dyad, including non-diagonal inputs."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliEffectsComplete",
           "coverage": "full",
-          "note": "The actual six matched qubit measurement effects sum to the identity."
+          "note": "The six effects at weight 1/3 sum to the identity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliTwoCopyMoment",
           "coverage": "full",
-          "note": "The six Pauli state projectors give the source two-copy CSS in dimension two."
+          "note": "The uniform six-state two-copy moment is the symmetric projector divided by three."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliUniversal",
           "coverage": "full",
-          "note": "For every pure single-qubit input, the concrete protocol has exact fidelity 2/3."
+          "note": "Every unit Bloch vector has matched one-copy fidelity 2/3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.six_three_copy",
+          "coverage": "partial_support",
+          "note": "The actual six vectors have normalized third moment equal to the identity on the symmetric cube divided by four."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.six_universal_two",
+          "coverage": "partial_support",
+          "note": "At the correct POVM normalization, two copies have fidelity 3/4 for every pure input."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_iff_css",
+          "coverage": "full",
+          "note": "For matched product effects, optimal scalar fidelity on every pure state is equivalent to the (M+1)-copy moment identity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_qubit_css",
           "coverage": "full",
-          "note": "These moments yield equality of the actual two-copy density sum and the normalized symmetric projector."
+          "note": "The moments give the two-copy symmetric projector divided by three."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_qubit_moments",
           "coverage": "full",
-          "note": "Scalar fidelities on opposite axes and normalized pair directions recover the complete first and second Bloch moments."
+          "note": "Constant pure-input fidelity fixes the first and second moments."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source mathematical targets are exact finite-copy fidelity and finite design identities."
+      "reason": "The comparison with the M-to-infinite-copy cloning limit refers to earlier work. The authors give exact finite-copy moment and fidelity statements."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The protocol is defined at the level of POVM effects and prepared states without a compilation claim."
+      "reason": "The operations are a measurement, classical broadcast and local preparation. The paper states no synthesis or circuit-depth theorem."
     },
     "resource": {
-      "rank": "C",
-      "target": "Finite outcome ensembles for the measure-broadcast-prepare protocol.",
-      "boundary": "The explicit six-outcome one-qubit scheme is verified. General finite-design resources and distributed multi-copy implementations remain open.",
+      "rank": "B",
+      "target": "The finite sets of outcomes and the absence of dependence of the one-site result on the number of other recipients.",
+      "boundary": "The complete bases use d(d+1) states and the Pauli ensemble uses six. The marginal is unchanged by any number of additional recipients when the transmitted states are normalized. The claim is about the classical broadcast and locally prepared product state.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.broadcast_marginal",
+          "coverage": "full",
+          "note": "Tracing out any number of unit-norm product guesses leaves the same single-site expectation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.complete_bases_two_copy",
+          "coverage": "partial_support",
+          "note": "For any complete family of unbiased bases, the unnormalized two-copy sum is identity plus swap."
+        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliEffectsComplete",
           "coverage": "full",
-          "note": "The concrete matched qubit protocol closes the completeness condition with six specified outcomes."
+          "note": "The six effects at weight 1/3 sum to the identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.six_three_copy",
+          "coverage": "partial_support",
+          "note": "The actual six vectors have normalized third moment equal to the identity on the symmetric cube divided by four."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22"
-  }
+    "library_commit": "3e7cd15e204e5c0b2eb092e147f735bbdd3071dd"
+  },
+  "summary": "Optimal fidelity for matched pure-state guesses is equivalent to a higher symmetric moment. The moment contracts to lower copy counts and gives the one-receiver output. The complete unbiased bases and the qubit three-copy example work with the appropriate POVM normalization."
 }

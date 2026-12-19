@@ -1,0 +1,163 @@
+{
+  "paper_id": "HolevoQubit15",
+  "source_sha256": "75b66b325e23aa065178e7e8ba3dcd993397f526cff7bc397d121cbd54736c87",
+  "dimensions": {
+    "math": {
+      "target": "The piecewise minimum and equality criteria for two parameters, and the general equivalence in Theorem II.5.",
+      "boundary": "The quadratic optimization is verified with its optimizer and linked to the three scalar costs via Lemma III.1. The proof uses the reduced objective and the trace identities as inputs. It does not derive them from arbitrary qubit derivatives. The claimed converse involving CZ for general parameter count fails already on a regular one-parameter family.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HolevoQubit15.holevo_minimum": {
+              "coverage": "partial_support",
+              "note": "Starting from (51) with the two trace identities in Lemma III.1, the infimum is attained and equals the piecewise expression (5)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HolevoQubit15.quadratic_minimum": {
+              "coverage": "full",
+              "note": "Full (54)–(56) for every real positive definite two by two matrix, including a vanishing affine direction."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HolevoQubit15.sld_equality": {
+              "coverage": "partial_support",
+              "note": "Given the imaginary-part expression in III.1 and the cost inequality, one positive weight and all positive weights give the same vanishing test."
+            },
+            "QatlibQuantumMeasurement.Papers.HolevoQubit15.rld_equality": {
+              "coverage": "partial_support",
+              "note": "Given the Appendix B rank-one information gap, equality for every positive weight is equivalent to the vanishing of both normalized components."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The matrix lower bound and joint attainment under SLD equality in (67).",
+      "boundary": "Scalar asymptotic risk inequalities at positive weights imply the matrix inequality for each existing covariance limit. Scalar attainment at trace weight forces convergence of all four entries. The external attainability theorem is an input. The code does not construct a sequence of physical measurements.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.HolevoQubit15.scaled_covariance_lower": {
+              "coverage": "partial_support",
+              "note": "All strict positive weight lower bounds imply a positive semidefinite difference of the limiting matrices."
+            },
+            "QatlibQuantumMeasurement.Papers.HolevoQubit15.trace_attainment": {
+              "coverage": "partial_support",
+              "note": "A sequence attaining the asymptotic trace bound also attains the full matrix, without a prior convergence assumption for its entries."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The measurement class is unrestricted. No synthesis or gate complexity statement is made."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper identifies an asymptotic cost via Fisher information, with no independent finite sample budget, runtime, or number of settings guarantee."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The earlier CH declaration encodes the right hand side and does not by itself show minimality. The new proof gives an attained least value of the unreduced quadratic-plus-absolute objective after the affine qubit parametrization. At the switch the correction vanishes.",
+        "errata": []
+      },
+      "c002": {
+        "test": "When b=0 the first branch gives optimizer zero. When |c| equals the positive transition threshold, the two optimizers and values agree. The derivation uses positivity without assuming an invertible change of basis built out of b.",
+        "errata": []
+      },
+      "c003": {
+        "test": "For a rank-one nonzero information gap, varying just the two diagonal weights forces a strict inequality somewhere. This avoids inverting the singular gap. For the SLD criterion the determinant factor is strictly positive at every allowed weight.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Rank-one weights need not be strictly positive. Adding tI with t>0 and taking t down to zero tests each direction. For attainment, opposite perturbations of twice the identity bound each entry using just the scalar trace limit.",
+        "errata": []
+      },
+      "c005": {
+        "test": "In dimension two use ρ(t) with diagonal 3/4,1/4 and both off-diagonals t/2. At zero the one-dimensional SLD tangent is spanned by X. The minimum equals the cost at X for all positive weights. Testing the commutation operator against Y excludes every multiple of X.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "pp. 2 and 7–9, Theorem I.1, Eqs. (5)–(6), (51) and (57)–(60)": [
+        "c001"
+      ],
+      "p. 8, Lemma III.3, Eqs. (54)–(56), Appendix B.3 p. 16": [
+        "c002"
+      ],
+      "§IV.A, p. 9, Propositions IV.1 and IV.2, Eqs. (63)–(66)": [
+        "c003"
+      ],
+      "§IV.A, p. 9, Eq. (67) and the sentence immediately following": [
+        "c004"
+      ],
+      "p. 5, Theorem II.5, Eq. (26), Appendix C.2 pp. 16–17": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2 and 7–9, Theorem I.1, Eqs. (5)–(6), (51) and (57)–(60) — Theorem I.1 computes the minimum of (51) using the SLD, RLD and Z costs."
+      },
+      "c002": {
+        "math": "p. 8, Lemma III.3, Eqs. (54)–(56), Appendix B.3 p. 16 — Lemma III.3 gives the two minima and the optimizing multiple of A⁻¹b."
+      },
+      "c003": {
+        "math": "§IV.A, p. 9, Propositions IV.1 and IV.2, Eqs. (63)–(66) — The SLD equality criterion tests one or all weights. The all-weight RLD criterion amounts to the vanishing of the two scaled derivative components."
+      },
+      "c004": {
+        "asymptotic": "§IV.A, p. 9, Eq. (67) and the sentence immediately following — Under coincidence of the scalar SLD and Holevo bounds the authors give a limiting matrix inequality and state simultaneous attainability."
+      },
+      "c005": {
+        "math": "p. 5, Theorem II.5, Eq. (26), Appendix C.2 pp. 16–17 — The paper asserts both all-weight equivalences for every regular parameter count."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "asymptotic"
+    ],
+    "new_proof": true,
+    "locator": "pp. 4–5, Theorems II.1 and II.5. pp. 7–9, Eqs. (51)–(67). Appendices B and C.",
+    "disposition": "proved the minimization instead of assuming the piecewise answer, derived the two weight tests and Eq. (67) from scalar bounds, and tested the additional general converse.",
+    "reason": "Theorem II.1 credits the general asymptotic attainability theory to [9]–[12]. The matrix conclusion for the SLD case in Eq. (67) is an explicit application. Theorem II.5 is separately highlighted as an original equivalence. Its arbitrary-parameter converse involving CZ is distinct from the two-parameter RLD criterion.",
+    "added_from_source": {
+      "c002": "The optimization lemma and its optimizer.",
+      "c003": "Both equality criteria from §IV.A.",
+      "c004": "The actual asymptotic matrix statement.",
+      "c005": "The general equivalence in (26)."
+    }
+  },
+  "library_commit": "3e7cd15e204e5c0b2eb092e147f735bbdd3071dd"
+}

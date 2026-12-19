@@ -1,0 +1,53 @@
+{
+  "paper_id": "HolevoQubit15",
+  "source_sha256": "75b66b325e23aa065178e7e8ba3dcd993397f526cff7bc397d121cbd54736c87",
+  "library_commit": "3e7cd15e204e5c0b2eb092e147f735bbdd3071dd",
+  "scope": "c002",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "B",
+      "aspects": {
+        "asymptotic": "B"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [
+    "c005"
+  ],
+  "verified_scope": [
+    "c002"
+  ],
+  "passed": true
+}

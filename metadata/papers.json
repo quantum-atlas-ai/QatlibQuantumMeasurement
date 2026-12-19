@@ -807,12 +807,19 @@
     "claims": 4,
     "file": "metadata/papers/ChannelFree17.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.CompleteBases",
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.ExampleTraces",
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.LowerMoments",
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.MeanOptimum",
       "QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol",
       "QatlibQuantumMeasurement.Papers.ChannelFree17.QubitFidelity",
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.Receiver",
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.SixStates",
+      "QatlibQuantumMeasurement.Papers.ChannelFree17.SymmetricMoments",
       "QatlibQuantumMeasurement.Papers.ChannelFree17.TwoCopyMoment"
     ],
-    "supplemental_results": 0,
-    "theorems": 6,
+    "supplemental_results": 3,
+    "theorems": 21,
     "title": "Quantum information distribution without quantum channel",
     "year": "2017"
   },
@@ -2442,13 +2449,17 @@
       "Jun Suzuki"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 5,
     "file": "metadata/papers/HolevoQubit15.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound"
+      "QatlibQuantumMeasurement.Papers.HolevoQubit15.AsymptoticCovariance",
+      "QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound",
+      "QatlibQuantumMeasurement.Papers.HolevoQubit15.OneParameter",
+      "QatlibQuantumMeasurement.Papers.HolevoQubit15.QuadraticMinimum",
+      "QatlibQuantumMeasurement.Papers.HolevoQubit15.WeightCriteria"
     ],
-    "supplemental_results": 16,
-    "theorems": 16,
+    "supplemental_results": 18,
+    "theorems": 24,
     "title": "Explicit formula for the Holevo bound for two-parameter qubit estimation problem",
     "year": "2015"
   },
