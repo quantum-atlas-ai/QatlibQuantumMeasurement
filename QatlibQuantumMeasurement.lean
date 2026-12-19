@@ -147,7 +147,9 @@ public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.QubitCertificate
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.TensorDistance
+public import QatlibQuantumMeasurement.Papers.DetectorNoise26.NoisyFisher
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
+public import QatlibQuantumMeasurement.Papers.DetectorNoise26.RadialRisk
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
@@ -218,6 +220,11 @@ public import QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior
 public import QatlibQuantumMeasurement.Papers.FewBasisQST20.CoherenceReconstruction
 public import QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound
 public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.DensityDerivative
+public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.RootLimit
+public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.SpectralSLD
+public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.Susceptibility
+public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.XSpectrum
+public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.XState
 public import QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence
 public import QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
