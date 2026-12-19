@@ -1,0 +1,42 @@
+{
+  "paper_id": "IterState07",
+  "source_sha256": "41dd5749a9f0d7f19cd01a875d85ed82c8c2934dbd464edae84bb221727ba862",
+  "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

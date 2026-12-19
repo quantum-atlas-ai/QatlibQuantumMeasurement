@@ -571,11 +571,13 @@
     "doi": "10.1103/PhysRevLett.105.200504",
     "file": "metadata/papers/BlumeKohout10.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.BlumeKohout10.AddBetaPoints",
       "QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge",
-      "QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds"
+      "QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds",
+      "QatlibQuantumMeasurement.Papers.BlumeKohout10.UniqueHedge"
     ],
-    "supplemental_results": 2,
-    "theorems": 12,
+    "supplemental_results": 6,
+    "theorems": 16,
     "title": "Hedged maximum likelihood estimation",
     "year": "2010"
   },
@@ -1658,13 +1660,18 @@
       "Dardo Goyeneche"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "file": "metadata/papers/FastSimple19.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection"
+      "QatlibQuantumMeasurement.Papers.FastSimple19.CompositionCheck",
+      "QatlibQuantumMeasurement.Papers.FastSimple19.Convergence",
+      "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+      "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+      "QatlibQuantumMeasurement.Papers.FastSimple19.OneSweep",
+      "QatlibQuantumMeasurement.Papers.FastSimple19.Projections"
     ],
-    "supplemental_results": 0,
-    "theorems": 20,
+    "supplemental_results": 7,
+    "theorems": 35,
     "title": "Fast and simple quantum state estimation",
     "year": "2019"
   },
@@ -2602,13 +2609,13 @@
       "Alberto C. de la Torre"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 3,
     "file": "metadata/papers/IterState07.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
       "QatlibQuantumMeasurement.Papers.IterState07.RayImposition"
     ],
-    "supplemental_results": 2,
+    "supplemental_results": 23,
     "theorems": 69,
     "title": "State determination: an iterative algorithm",
     "year": "2007"

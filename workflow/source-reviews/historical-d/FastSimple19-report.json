@@ -1,0 +1,52 @@
+{
+  "paper_id": "FastSimple19",
+  "source_sha256": "1da43fa43f7f82413fa49c1d23aa6b666201e699ed6a71073151b97d1b258ac5",
+  "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e003"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004"
+  ],
+  "passed": true
+}

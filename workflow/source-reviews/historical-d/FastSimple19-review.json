@@ -1,0 +1,209 @@
+{
+  "paper_id": "FastSimple19",
+  "source_sha256": "1da43fa43f7f82413fa49c1d23aa6b666201e699ed6a71073151b97d1b258ac5",
+  "dimensions": {
+    "math": {
+      "target": "Hyperplane imposition, exact-data convergence and full-basis imposition for unbiased measurements.",
+      "boundary": "Every nonzero Hermitian effect update imposes its measured trace and is nonexpansive. The printed composition term needs the two self-pairings. The convergence proof uses injectivity on matrices and a complete sweep. Unbiased basis updates commute on equal-trace inputs. One pass suffices under the stated trace conditions.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FastSimple19.pio_residual": {
+              "coverage": "partial_support",
+              "note": "The squared Hilbert–Schmidt error decomposes exactly into the retained and removed pieces."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.pio_nonexpansive": {
+              "coverage": "partial_support",
+              "note": "The stated distance is nonincreasing. Equality keeps the whole difference unchanged."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.basis_update_eq": {
+              "coverage": "partial_support",
+              "note": "An ordered sweep of orthogonal rank-one projectors equals the input plus the sum of its increments."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.pio_imposes": {
+              "coverage": "partial_support",
+              "note": "A nonzero measured effect with nonzero trace square sets its expectation exactly."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.pio_idem": {
+              "coverage": "partial_support",
+              "note": "Imposing the same datum twice has no further effect."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp_of_trace_mul_eq_zero": {
+              "coverage": "partial_support",
+              "note": "For orthogonal directions the cross correction vanishes."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.pio_eq_self": {
+              "coverage": "partial_support",
+              "note": "Any input with the given expectation is fixed."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FastSimple19.sweep_strict": {
+              "coverage": "partial_support",
+              "note": "Every complete sweep strictly decreases the distance of distinct inputs, independently of ordering."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.exact_convergence": {
+              "coverage": "full",
+              "note": "The compatible generator is the unique fixed point and all seeds converge to it in the Frobenius metric."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FastSimple19.unbiased_eq6": {
+              "coverage": "full",
+              "note": "Eq. (6) follows from the projector identities and constant cross overlap. The trace of the seed equals the generator trace."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_complete": {
+              "coverage": "partial_support",
+              "note": "The complete system of d+1 unbiased bases is proved separating from the projector assumptions."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_one_sweep": {
+              "coverage": "partial_support",
+              "note": "Each previously imposed basis survives all later updates and coverage of all d+1 bases determines the generator."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.orthogonal_one_sweep": {
+              "coverage": "partial_support",
+              "note": "The independent trace-orthogonal case uses informational completeness and nonzero self-pairings. No noisy termination criterion is assumed."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Convergence of the exact Picard sequence (5).",
+      "boundary": "For any compatible generator and any seed, the iterates converge to the unique fixed point. Each fixed order may contain repetitions but must cover the family. Section IV does not give a rate for noisy samples.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FastSimple19.sweep_strict": {
+              "coverage": "partial_support",
+              "note": "Every complete sweep strictly decreases the distance of distinct inputs, independently of ordering."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.exact_convergence": {
+              "coverage": "full",
+              "note": "The compatible generator is the unique fixed point and all seeds converge to it in the Frobenius metric."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The propositions concern the classical reconstruction maps. No measurement synthesis theorem is claimed."
+    },
+    "resource": {
+      "target": "A single full sweep in Proposition III.2.",
+      "boundary": "One pass of the d+1 mutually unbiased bases suffices, using only their projector trace identities. The second proof covers informationally complete trace-orthogonal families with nonzero self-pairings. Non-Hermitian Weyl shifts need a different pairing. No classical runtime or copy bound is inferred.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_one_sweep": {
+              "coverage": "partial_support",
+              "note": "Each previously imposed basis survives all later updates and coverage of all d+1 bases determines the generator."
+            },
+            "QatlibQuantumMeasurement.Papers.FastSimple19.orthogonal_one_sweep": {
+              "coverage": "partial_support",
+              "note": "The independent trace-orthogonal case uses informational completeness and nonzero self-pairings. No noisy termination criterion is assumed."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For a compatible three-outcome POVM split the first coordinate into weights 1/3 and 2/3. The second update fixes the new first population, in contrast with the printed formula. Nonexpansiveness follows directly from orthogonality of the discarded component.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "A sweep preserving the distance must preserve each intermediate difference. The input difference then annihilates the whole list and is zero by completeness. Compactness of the initial closed error ball and monotonicity force the limiting error to vanish.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The individual projectors have nonzero overlap 1/d. The full correction to another basis vanishes by the trace-zero residual, not by termwise orthogonality.",
+        "errata": []
+      },
+      "c004": {
+        "test": "For d+1 unbiased bases the invisible subspace projector has trace d²+d−d(d+1)=0. The Pauli derivation uses nonzero trace self-pairings. These hold for Hermitian Pauli strings but not for every convention for generalized Pauli matrices.",
+        "errata": [
+          "e003"
+        ]
+      }
+    },
+    "contributions": {
+      "§II, pp. 4–5, Eqs. (1)–(4), Prop. II.1, Appendix A, pp. 17–18": [
+        "c001"
+      ],
+      "§III, pp. 8–9, Eq. (5), Thm. III.1, Appendix A, pp. 17–18": [
+        "c002"
+      ],
+      "§III.A, pp. 9–10, Prop. III.1, Eq. (6) and Appendix A, Eqs. (A5)–(A7)": [
+        "c003"
+      ],
+      "§III.A, p. 11, Prop. III.2 and Appendix A, p. 19, Eq. (A8)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II, pp. 4–5, Eqs. (1)–(4), Prop. II.1, Appendix A, pp. 17–18 — The authors assert imposition, idempotence, composition and nonexpansiveness in Prop. II.1 and Eqs. (2)–(4)."
+      },
+      "c002": {
+        "math": "§III, pp. 8–9, Eq. (5), Thm. III.1, Appendix A, pp. 17–18 — Exact compatible data and informational completeness imply the generator is the unique attracting fixed point.",
+        "asymptotic": "§III, pp. 8–9, Eq. (5), Thm. III.1, Appendix A, pp. 17–18 — Theorem III.1 and Eq. (5) assert that the sequence of repeated complete sweeps converges in the infinite iteration limit."
+      },
+      "c003": {
+        "math": "§III.A, pp. 9–10, Prop. III.1, Eq. (6) and Appendix A, Eqs. (A5)–(A7) — Mutually unbiased bases give commuting complete updates with the residual sum in (6)."
+      },
+      "c004": {
+        "math": "§III.A, p. 11, Prop. III.2 and Appendix A, p. 19, Eq. (A8) — Both complete mutually unbiased bases and generalized Pauli operators are asserted to return the generator.",
+        "resource": "§III.A, p. 11, Prop. III.2 and Appendix A, p. 19, Eq. (A8) — Proposition III.2 claims one iteration of (5), including both measurement families."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "1c6b0ca7c2e700fb5ecbd41d52f053bc9e62ce32",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§III, pp. 8–11, Appendix A, pp. 17–19, §IV, pp. 11–15 and open problems on p. 16",
+    "disposition": "replaced the assumed noisy convergence and copy budget by the exact-data limit and the one-sweep guarantee actually stated",
+    "reason": "Theorem III.1 assumes compatible exact probabilities. Proposition III.2 is an explicit one-iteration result. The separate conjecture on 3^N product eigenbases on p. 9 and the noisy simulations in §IV do not supply a finite-noise theorem. The paper explicitly leaves an error bound open on p. 16."
+  },
+  "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1"
+}

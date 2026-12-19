@@ -17761,6 +17761,22 @@
     "statement": "theorem addBetaEst_valid : ∀ {K : ℕ},\n  0 < K →\n    ∀ {n : Fin K → ℝ},\n      (∀ (k : Fin K), 0 ≤ n k) →\n        ∀ {β : ℝ},\n          0 < β →\n            (∀ (k : Fin K), 0 < QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst n β k) ∧\n              ∑ k, QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst n β k = 1 ∧\n                ∀ (k : Fin K), β / (∑ j, n j + ↑K * β) ≤ QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst n β k",
     "statement_sha256": "6b6e9a91e1bf4975069b8546d5ce85569a7ae58ad66cc371d88fae0b007f7b3c"
   },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_dense": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/AddBetaPoints.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout10.AddBetaPoints",
+    "note": "The empirical count vectors in Appendix B are dense after adding\nthe pseudocount and normalizing.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BlumeKohout10"
+      }
+    ],
+    "statement": "theorem addBeta_dense : ∀ {d : ℕ} {x : Fin d → ℝ},\n  QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior x →\n    ∀ (β : ℝ),\n      Filter.Tendsto (fun t => QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst (fun i => ↑⌊x i * t⌋₊) β)\n        Filter.atTop (nhds x)",
+    "statement_sha256": "db9e41e857a848e5131fcd6689bf45f588a86a176bdd9f3a0f5c805b4f592c94"
+  },
   "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_maximizes_classical_hedgedLikelihood": {
     "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/HedgedLikelihoodBounds.lean",
     "module": "QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds",
@@ -17768,10 +17784,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "BlumeKohout10"
+        "claims": [],
+        "paper_id": "BlumeKohout10",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem addBeta_maximizes_classical_hedgedLikelihood : ∀ {K : ℕ},\n  0 < K →\n    ∀ {n : Fin K → ℝ},\n      (∀ (k : Fin K), 0 ≤ n k) →\n        ∀ {β : ℝ},\n          0 < β →\n            ∀ {p : Fin K → ℝ},\n              (∀ (k : Fin K), 0 < p k) →\n                ∑ k, p k = 1 →\n                  ∏ k, p k ^ (n k + β) ≤ ∏ k, QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst n β k ^ (n k + β)",
@@ -17784,10 +17799,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "BlumeKohout10"
+        "claims": [],
+        "paper_id": "BlumeKohout10",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem classicalKL_nonneg : ∀ {K : ℕ} {p q : Fin K → ℝ},\n  (∀ (k : Fin K), 0 < p k) →\n    (∀ (k : Fin K), 0 < q k) →\n      ∑ k, p k = 1 → ∑ k, q k = 1 → 0 ≤ QatlibQuantumMeasurement.Papers.BlumeKohout10.classicalKL p q",
@@ -17800,10 +17814,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "BlumeKohout10"
+        "claims": [],
+        "paper_id": "BlumeKohout10",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem classical_addBeta_likelihood_ratio_ge_exp : ∀ {K : ℕ},\n  0 < K →\n    ∀ {n : Fin K → ℝ},\n      (∀ (k : Fin K), 0 ≤ n k) →\n        ∀ {β : ℝ},\n          0 < β →\n            ∀ {p : Fin K → ℝ},\n              (∀ (k : Fin K), 0 < p k) →\n                ∑ k, p k = 1 →\n                  Real.exp (-(↑K * β)) * ∏ k, p k ^ n k ≤\n                    ∏ k, QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst n β k ^ n k",
@@ -17823,6 +17836,22 @@
     ],
     "statement": "theorem eq6_printed_nk_pow_beta_fails : have n := ![1, 0];\nhave p := ![1 / 2, 1 / 2];\nhave β := 1;\n(∏ k, n k ^ β) * ∏ k, p k ^ n k = 0 ∧\n  ∏ k, p k ^ (n k + β) = 1 / 8 ∧ (∏ k, n k ^ β) * ∏ k, p k ^ n k ≠ ∏ k, p k ^ (n k + β)",
     "statement_sha256": "c8f3f3fd19a703ec4f2001bcb24a408ee00ccb298d7c773ac4db120fd2dafb88"
+  },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedge_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/UniqueHedge.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout10.UniqueHedge",
+    "note": "The measurement-independent smooth positive hedge reproducing Eq. (13)\nequals a single positive constant times det^β on every full-rank state.\nIt suffices to assume the reported optimum beats the diagonal competitors\nin each basis, using the log likelihood of Appendix B.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BlumeKohout10"
+      }
+    ],
+    "statement": "theorem hedge_unique : ∀ {d : ℕ},\n  0 < d →\n    ∀ {β : ℝ},\n      0 < β →\n        ∀ (h : Matrix (Fin d) (Fin d) ℂ → ℝ),\n          (∀ (X : Matrix (Fin d) (Fin d) ℂ), X.PosDef → X.trace = 1 → 0 < h X) →\n            (∀ (U : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) (x : Fin d → ℝ),\n                QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior x →\n                  ContDiffAt ℝ 1 (fun p => Real.log (h (QatlibQuantumMeasurement.Papers.BlumeKohout10.inBasis U p)))\n                    x) →\n              (∀ (U : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) (n : Fin d → ℕ) (x : Fin d → ℝ),\n                  QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior x →\n                    have y := QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst (fun i => ↑(n i)) β;\n                    Real.log (h (QatlibQuantumMeasurement.Papers.BlumeKohout10.inBasis U x)) +\n                        ∑ i, ↑(n i) * Real.log (x i) ≤\n                      Real.log (h (QatlibQuantumMeasurement.Papers.BlumeKohout10.inBasis U y)) +\n                        ∑ i, ↑(n i) * Real.log (y i)) →\n                ∃ c, 0 < c ∧ ∀ (X : Matrix (Fin d) (Fin d) ℂ), X.PosDef → X.trace = 1 → h X = c * X.det.re ^ β",
+    "statement_sha256": "f52bc282b6d12ac5e4de199fcf65d6476d52042f4f1a85e5d59fac42ed230f15"
   },
   "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedged_maximizer_posDef": {
     "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/DeterminantHedge.lean",
@@ -17934,6 +17963,37 @@
     ],
     "statement": "theorem qubit_bloch_radius_sq_formula : ∀ (r : ℝ),\n  have trSq := (1 + r ^ 2) / 2;\n  2 * trSq - 1 = r ^ 2 ∧ (r = 0 → (1 + trSq) / 2 = 3 / 4 ∧ (1 + trSq) / 2 ≠ r ^ 2)",
     "statement_sha256": "2bbdead5e300b9f2c9216d04d90cac181e751c519b1a57b279d2e3d5e94a3508"
+  },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout10.rescaled_hedge": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/UniqueHedge.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout10.UniqueHedge",
+    "note": "Multiplication by a positive constant leaves all likelihood orderings\nunchanged. Absolute equality of hedge functions requires a normalization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BlumeKohout10",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem rescaled_hedge : ∀ {d : ℕ} {β : ℝ} {X : Matrix (Fin d) (Fin d) ℂ},\n  X.PosDef →\n    have h := fun A => A.det.re ^ β;\n    have g := fun A => 2 * h A;\n    g X ≠ h X ∧\n      ∀ (L : Matrix (Fin d) (Fin d) ℂ → ℝ) (A B : Matrix (Fin d) (Fin d) ℂ),\n        g A * L A ≤ g B * L B ↔ h A * L A ≤ h B * L B",
+    "statement_sha256": "0e9c674ca8ade5fbe8d7021504f7d14b718041946e9b8f699ab669c6a4d90d13"
+  },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout10.simplex_constant": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/AddBetaPoints.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout10.AddBetaPoints",
+    "note": "If adding a smooth perturbation g to the log determinant hedge\npreserves all the optimum reports, g is constant on the open simplex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BlumeKohout10"
+      }
+    ],
+    "statement": "theorem simplex_constant : ∀ {d : ℕ},\n  0 < d →\n    ∀ {β : ℝ},\n      0 < β →\n        ∀ {g : (Fin d → ℝ) → ℝ},\n          (∀ (x : Fin d → ℝ), QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior x → ContDiffAt ℝ 1 g x) →\n            (∀ (n : Fin d → ℕ) (x : Fin d → ℝ),\n                QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior x →\n                  g x + ∑ i, (↑(n i) + β) * Real.log (x i) ≤\n                    g (QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst (fun i => ↑(n i)) β) +\n                      ∑ i,\n                        (↑(n i) + β) *\n                          Real.log (QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst (fun i => ↑(n i)) β i)) →\n              ∀ {x y : Fin d → ℝ},\n                QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior x →\n                  QatlibQuantumMeasurement.Papers.BlumeKohout10.Interior y → g x = g y",
+    "statement_sha256": "e4ddf4bdd4a730ed49de0070c3577f92a0a5fd660cbd781d04eef580875585e4"
   },
   "QatlibQuantumMeasurement.Papers.BlumeKohout12.erratum_e001_lemma1_proof_exp_sign": {
     "file": "QatlibQuantumMeasurement/Papers/BlumeKohout12/ConfidenceRegions.lean",
@@ -36561,6 +36621,133 @@
     "statement": "theorem waterfill_variational : ∀ {ι : Type u_1} [inst : Fintype ι] {lam y : ι → ℝ} {x₀ : ℝ},\n  y = QatlibQuantumMeasurement.Papers.FastOptQST18.waterfill lam x₀ →\n    ∑ i, y i = 1 →\n      (∀ (i : ι), QatlibQuantumMeasurement.Papers.FastOptQST18.waterfill lam x₀ i = 0 → lam i ≤ x₀) →\n        ∀ {z : ι → ℝ}, (∀ (i : ι), 0 ≤ z i) → ∑ i, z i = 1 → ∑ i, (lam i - y i) * (z i - y i) ≤ 0",
     "statement_sha256": "78c58d3bf0f217561bb84d9f6205877b6decec182a102d81b81f8dbe8773aa1a"
   },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.BasisData.overlap": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/MutualReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+    "note": "theorem overlap : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E → ∀ (i j : Fin d), (E i * E j).trace = if i = j then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem overlap : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E → ∀ (i j : Fin d), (E i * E j).trace = if i = j then 1 else 0",
+    "statement_sha256": "b56b6b6759b86f422323869e69f876b881b6093134121cfd041afc8e8ea1f503"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.BasisData.resolution": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/MutualReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+    "note": "theorem resolution : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E → ∑ i, E i = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem resolution : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E → ∑ i, E i = 1",
+    "statement_sha256": "b88c63734cfde811980f98de66006acac66e39a99a4aa51d2fe81fab7b36e972"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.BasisData.unitTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/MutualReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+    "note": "theorem unitTrace : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E → ∀ (i : Fin d), (E i).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem unitTrace : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E → ∀ (i : Fin d), (E i).trace = 1",
+    "statement_sha256": "eff3a4592863e909a03a4a62051d62b35c7da715e0a60335f26cb76d69e24322"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.Mutual.basis": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/MutualReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+    "note": "theorem basis : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    ∀ (a : Fin (d + 1)), QatlibQuantumMeasurement.Papers.FastSimple19.BasisData (E a)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem basis : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    ∀ (a : Fin (d + 1)), QatlibQuantumMeasurement.Papers.FastSimple19.BasisData (E a)",
+    "statement_sha256": "5a8b34b6a620d094cdc9cacabab344819441c070ee1f777c55e6f5ec97cadc3e"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.Mutual.cross": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/MutualReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+    "note": "theorem cross : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    ∀ (a b : Fin (d + 1)), a ≠ b → ∀ (i j : Fin d), (E a i * E b j).trace = (↑d)⁻¹",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem cross : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    ∀ (a b : Fin (d + 1)), a ≠ b → ∀ (i j : Fin d), (E a i * E b j).trace = (↑d)⁻¹",
+    "statement_sha256": "bdae2ec821d7e8684a27b556ed4ef885e7ea1955a724cf46944345fc8406cfe5"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.basis_update_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/OneSweep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.OneSweep",
+    "note": "Full composition in Eq. (3). The sum of update increments in Eq. (4)\nis exact when the repeated copies of the input are removed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem basis_update_eq : ∀ {d : ℕ} {E : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E →\n    ∀ (T X : Matrix (Fin d) (Fin d) ℂ) {l : List (Fin d)},\n      l.Nodup →\n        (∀ (i : Fin d), i ∈ l) →\n          QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E (fun i => (T * E i).trace) l X =\n            QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate E T X",
+    "statement_sha256": "b5e00b06bf2613c7a0f1370ace9064e33b9c56ed289d689d9f6a013e97a98509"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.composition_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/CompositionCheck.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.CompositionCheck",
+    "note": "The denominator printed on page 5 fails for non-projective effects\nof a single POVM, even when the probabilities come from a physical state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem composition_counterexample : ∃ E F G T X,\n  E.PosSemidef ∧\n    F.PosSemidef ∧\n      G.PosSemidef ∧\n        E + F + G = 1 ∧\n          QatlibQuantumMeasurement.Papers.FastSimple19.IsPhysical T ∧\n            QatlibQuantumMeasurement.Papers.FastSimple19.IsPhysical X ∧\n              have p := (T * E).trace;\n              have q := (T * F).trace;\n              QatlibQuantumMeasurement.Papers.FastSimple19.pio F q\n                  (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X) ≠\n                QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X +\n                      QatlibQuantumMeasurement.Papers.FastSimple19.pio F q X -\n                    X -\n                  ((p - (X * E).trace) * (E * F).trace / F.trace ^ 2) • F",
+    "statement_sha256": "bc57256b54033a00ee2e8a7bb181e6ab840f01381f9741098ed275d45d6bd583"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.exact_convergence": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/Convergence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.Convergence",
+    "note": "Theorem III.1. Informational completeness is expressed as injectivity\nof the list of expectation functionals. The seed may be arbitrary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem exact_convergence : ∀ {d : ℕ} {ι : Type u_1} {E : ι → Matrix (Fin d) (Fin d) ℂ} {p : ι → ℂ},\n  (∀ (i : ι), (E i).IsHermitian) →\n    (∀ (i : ι), (E i * E i).trace ≠ 0) →\n      (Function.Injective fun X i => (X * E i).trace) →\n        ∀ {l : List ι},\n          (∀ (i : ι), i ∈ l) →\n            ∀ {T : Matrix (Fin d) (Fin d) ℂ},\n              QatlibQuantumMeasurement.Papers.FastSimple19.IsGeneratorState E p T →\n                (∀ (X : Matrix (Fin d) (Fin d) ℂ),\n                    QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E p l X = X ↔ X = T) ∧\n                  ∀ (X : Matrix (Fin d) (Fin d) ℂ),\n                    Filter.Tendsto (fun n => (QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E p l)^[n] X)\n                      Filter.atTop (nhds T)",
+    "statement_sha256": "ec79a03fd0a60ae41f6a890eb09e506c9829d6aab97daeb4502f56d48f52b926"
+  },
   "QatlibQuantumMeasurement.Papers.FastSimple19.generatorState_fixed": {
     "file": "QatlibQuantumMeasurement/Papers/FastSimple19/FastSimpleProjection.lean",
     "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
@@ -36584,14 +36771,61 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FastSimple19"
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem linearInversionEstimator_unbiased : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (E : ι → Matrix (Fin d) (Fin d) ℂ) (p : ι → ℂ)\n  (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i j : ι), i ≠ j → E i * E j = 0) →\n    (∀ (i : ι), E i * E i = E i) →\n      (∀ (i : ι), (E i).trace = 1) →\n        (∀ (i : ι), p i = (ρ * E i).trace) →\n          ∀ (j : ι), (QatlibQuantumMeasurement.Papers.FastSimple19.linearInversionEstimator E p * E j).trace = p j",
     "statement_sha256": "83ce7beb874349c2e56dfb2a8cede6491466cce8658123066ae6098a7a9ca2b3"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_complete": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/MutualReadout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.MutualReadout",
+    "note": "The d+1 mutually unbiased blocks separate every matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem mutual_complete : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    0 < d →\n      ∀ {X Y : Matrix (Fin d) (Fin d) ℂ},\n        (∀ (a : Fin (d + 1)) (i : Fin d), (X * E a i).trace = (Y * E a i).trace) → X = Y",
+    "statement_sha256": "e1f499d59f99fc084539113cb056815bec5f6b6af37d2f303a976b143dfde210"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_one_sweep": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/OneSweep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.OneSweep",
+    "note": "Proposition III.2. A sweep of all d+1 unbiased bases exactly\nreconstructs the generator in any order from a seed of equal trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem mutual_one_sweep : ∀ {d : ℕ} {E : Fin (d + 1) → Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.Mutual E →\n    0 < d →\n      ∀ {T X : Matrix (Fin d) (Fin d) ℂ},\n        X.trace = T.trace →\n          ∀ (l : List (Fin (d + 1))),\n            (∀ (a : Fin (d + 1)), a ∈ l) →\n              List.foldr (fun a => QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate (E a) T) X l = T",
+    "statement_sha256": "95ebcc618f7795acc63b61cc1014eabc424cac063b4daac32cbaa576e2bfa1a0"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.orthogonal_one_sweep": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/OneSweep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.OneSweep",
+    "note": "Eq. (A8) for any informationally complete trace-orthogonal family\nwith nonzero self-pairings, including orthogonal Hermitian Pauli strings.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem orthogonal_one_sweep : ∀ {d : ℕ} {ι : Type u_1} {E : ι → Matrix (Fin d) (Fin d) ℂ},\n  (∀ (i : ι), (E i * E i).trace ≠ 0) →\n    (∀ (i j : ι), i ≠ j → (E i * E j).trace = 0) →\n      (Function.Injective fun X i => (X * E i).trace) →\n        ∀ (T X : Matrix (Fin d) (Fin d) ℂ) (l : List ι),\n          (∀ (i : ι), i ∈ l) → QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E (fun i => (T * E i).trace) l X = T",
+    "statement_sha256": "082a4eef68eda47dcce9ef3bd0f60143d8a96df375604467632338f099c28c96"
   },
   "QatlibQuantumMeasurement.Papers.FastSimple19.physicalState_pio_fixed": {
     "file": "QatlibQuantumMeasurement/Papers/FastSimple19/FastSimpleProjection.lean",
@@ -36728,10 +36962,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FastSimple19"
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem pio_comp : ∀ {d : ℕ} (Ei Ej : Matrix (Fin d) (Fin d) ℂ) (pi pj : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (Ei * Ei).trace ≠ 0 →\n    (Ej * Ej).trace ≠ 0 →\n      QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj\n          (QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ) =\n        QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ +\n              QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj ρ -\n            ρ -\n          ((pi - (ρ * Ei).trace) * (Ei * Ej).trace / ((Ei * Ei).trace * (Ej * Ej).trace)) • Ej",
@@ -36801,6 +37034,38 @@
     "statement": "theorem pio_imposes : ∀ {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ) (p : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 → (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p ρ * E).trace = p",
     "statement_sha256": "8c0380ae29b8e330d25216d7ca848eaffbc40f982cb0036e405edbcffdca5fc7"
   },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.pio_nonexpansive": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/Projections.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.Projections",
+    "note": "The update is nonexpansive and equality forces the difference\nbetween the inputs to be unchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem pio_nonexpansive : ∀ {d : ℕ} {E : Matrix (Fin d) (Fin d) ℂ},\n  E.IsHermitian →\n    (E * E).trace ≠ 0 →\n      ∀ (p : ℂ) (X Y : Matrix (Fin d) (Fin d) ℂ),\n        dist (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X)\n              (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p Y) ≤\n            dist X Y ∧\n          (dist (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X)\n                (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p Y) =\n              dist X Y →\n            QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X -\n                QatlibQuantumMeasurement.Papers.FastSimple19.pio E p Y =\n              X - Y)",
+    "statement_sha256": "46fd3c05ce4c31f1a41d8b9cbf119c1ea1098497f6ef8d9c2472a5fe7ddea80e"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.pio_residual": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/Projections.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.Projections",
+    "note": "Proposition II.1(3), with the exact Pythagorean residual.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem pio_residual : ∀ {d : ℕ} {E : Matrix (Fin d) (Fin d) ℂ},\n  E.IsHermitian →\n    (E * E).trace ≠ 0 →\n      ∀ (p : ℂ) (X Y : Matrix (Fin d) (Fin d) ℂ),\n        ‖X - Y‖ ^ 2 =\n          ‖QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X -\n                  QatlibQuantumMeasurement.Papers.FastSimple19.pio E p Y‖ ^\n              2 +\n            ‖X - Y -\n                  (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p X -\n                    QatlibQuantumMeasurement.Papers.FastSimple19.pio E p Y)‖ ^\n              2",
+    "statement_sha256": "c3deefbf1c1d38eb63982c52b5a1ba444f28248551b931c93ac3426129d6975b"
+  },
   "QatlibQuantumMeasurement.Papers.FastSimple19.pio_unbiased": {
     "file": "QatlibQuantumMeasurement/Papers/FastSimple19/FastSimpleProjection.lean",
     "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
@@ -36824,10 +37089,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FastSimple19"
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem sampleVariance_identity : ∀ {N : ℕ},\n  ↑N ≠ 0 →\n    ∀ (x : Fin N → ℝ),\n      ∑ k, (x k - QatlibQuantumMeasurement.Papers.FastSimple19.sampleMean x) ^ 2 =\n        ∑ k, x k ^ 2 - ↑N * QatlibQuantumMeasurement.Papers.FastSimple19.sampleMean x ^ 2",
@@ -36840,14 +37104,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FastSimple19"
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem sum_sq_sub : ∀ {N : ℕ} (x : Fin N → ℝ) (m : ℝ), ∑ k, (x k - m) ^ 2 = ∑ k, x k ^ 2 - 2 * m * ∑ k, x k + ↑N * m ^ 2",
     "statement_sha256": "944ab5a918401a441f6c6919ad51ff610867477557a50c41f4e706d2422b8e01"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.sweep_strict": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/Projections.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.Projections",
+    "note": "No nontrivial error direction survives a sweep of an informationally\ncomplete family. The order may be arbitrary and repetitions are allowed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem sweep_strict : ∀ {d : ℕ} {ι : Type u_1} {E : ι → Matrix (Fin d) (Fin d) ℂ},\n  (∀ (i : ι), (E i).IsHermitian) →\n    (∀ (i : ι), (E i * E i).trace ≠ 0) →\n      (Function.Injective fun X i => (X * E i).trace) →\n        ∀ (p : ι → ℂ) {l : List ι},\n          (∀ (i : ι), i ∈ l) →\n            ∀ {X Y : Matrix (Fin d) (Fin d) ℂ},\n              X ≠ Y →\n                dist (QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E p l X)\n                    (QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E p l Y) <\n                  dist X Y",
+    "statement_sha256": "0bacbb0224916a56699b4903356790f10450c6e94829df59983fe7234cbf8b14"
   },
   "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_le_sqrt_rank_mul_frobenius": {
     "file": "QatlibQuantumMeasurement/Papers/FastSimple19/FastSimpleProjection.lean",
@@ -36856,10 +37135,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FastSimple19"
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem traceNorm_le_sqrt_rank_mul_frobenius : ∀ {r : ℕ} (σ : Fin r → ℝ), (∀ (i : Fin r), 0 ≤ σ i) → ∑ i, σ i ≤ √↑r * √(∑ i, σ i ^ 2)",
@@ -36872,14 +37150,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FastSimple19"
+        "claims": [],
+        "paper_id": "FastSimple19",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem traceNorm_sq_le_rank_mul_frobenius_sq : ∀ {r : ℕ} (σ : Fin r → ℝ), (∑ i, σ i) ^ 2 ≤ ↑r * ∑ i, σ i ^ 2",
     "statement_sha256": "558a8a9e602eef9aca2c0f86990fa433693804248419f4858b2ef4c56893b934"
+  },
+  "QatlibQuantumMeasurement.Papers.FastSimple19.unbiased_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/FastSimple19/OneSweep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FastSimple19.OneSweep",
+    "note": "Proposition III.1, for entire bases (rather than individual pairs\nwith zero overlap). Trace equality is what cancels the constant overlap.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FastSimple19"
+      }
+    ],
+    "statement": "theorem unbiased_eq6 : ∀ {d : ℕ} {E F : Fin d → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.FastSimple19.BasisData E →\n    QatlibQuantumMeasurement.Papers.FastSimple19.BasisData F →\n      ∀ {T X : Matrix (Fin d) (Fin d) ℂ},\n        X.trace = T.trace →\n          (∀ (i j : Fin d), (E i * F j).trace = (↑d)⁻¹) →\n            QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate F T\n                  (QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate E T X) =\n                QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate E T\n                  (QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate F T X) ∧\n              QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate F T\n                  (QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate E T X) =\n                QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate E T X +\n                    QatlibQuantumMeasurement.Papers.FastSimple19.basisUpdate F T X -\n                  X",
+    "statement_sha256": "622fb6240bfc7a52247679425acc74f05a58d7ec2247421dccb83b57e5d55e2f"
   },
   "QatlibQuantumMeasurement.Papers.FerrieKueng15.converse_two": {
     "file": "QatlibQuantumMeasurement/Papers/FerrieKueng15/Simplex.lean",
@@ -49743,10 +50036,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s016"
       }
     ],
     "statement": "theorem fixedPoint_diag : ∀ {n : ℕ} {r : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint r ρ → ∀ (i : Fin n), ↑(r i) * ρ i i * ↑(r i) = ρ i i",
@@ -49759,10 +50051,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s017"
       }
     ],
     "statement": "theorem fixedPoint_distribution_eq : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      (∀ (i : Fin n), ρ i i = ↑(q i)) →\n        QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint\n            (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ →\n          ∀ (i : Fin n), p i = q i",
@@ -49775,10 +50066,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s019"
       }
     ],
     "statement": "theorem fixedPoint_iff_distribution_eq : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      (∀ (i : Fin n), ρ i i = ↑(q i)) →\n        (QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint\n            (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ ↔\n          ∀ (i : Fin n), p i = q i)",
@@ -49791,10 +50081,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s018"
       }
     ],
     "statement": "theorem fixedPoint_of_distribution_eq : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), q i ≠ 0) →\n    (∀ (i : Fin n), p i = q i) →\n      QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint\n        (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ",
@@ -49807,10 +50096,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem imposeMap_apply : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) (i j : Fin n),\n  QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ i j = ↑(r i) * ρ i j * ↑(r j)",
@@ -49823,10 +50111,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem imposeMap_conjTranspose : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n  ρ.conjTranspose = ρ →\n    (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ).conjTranspose =\n      QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ",
@@ -49839,10 +50126,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s008"
       }
     ],
     "statement": "theorem imposeMap_isHermitian : ∀ {n : ℕ} (r : Fin n → ℝ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix\n      (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ)",
@@ -49855,10 +50141,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s015"
       }
     ],
     "statement": "theorem imposeMap_one : ∀ {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ), QatlibQuantumMeasurement.Papers.IterState07.imposeMap (fun x => 1) ρ = ρ",
@@ -49871,10 +50156,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s010"
       }
     ],
     "statement": "theorem imposeMap_quadFormNonneg : ∀ {n : ℕ} (r : Fin n → ℝ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg\n      (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ)",
@@ -49951,10 +50235,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s020"
       }
     ],
     "statement": "theorem iterateImpose_isHermitian : ∀ {n : ℕ} (r : Fin n → ℝ) (k : ℕ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix\n      (QatlibQuantumMeasurement.Papers.IterState07.iterateImpose r k ρ)",
@@ -49967,10 +50250,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s021"
       }
     ],
     "statement": "theorem iterateImpose_quadFormNonneg : ∀ {n : ℕ} (r : Fin n → ℝ) (k : ℕ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg\n      (QatlibQuantumMeasurement.Papers.IterState07.iterateImpose r k ρ)",
@@ -49983,10 +50265,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s013"
       }
     ],
     "statement": "theorem measureScaling_sq_mul : ∀ {n : ℕ} {p q : Fin n → ℝ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      ∀ (i : Fin n), QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q i ^ 2 * q i = p i",
@@ -50191,10 +50472,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s022"
       }
     ],
     "statement": "theorem pauliPartnerA_sub : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c - a =\n      -2 * Complex.I * ↑(a * c).im / ((starRingEnd ℂ) a + c)",
@@ -50366,10 +50646,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s009"
       }
     ],
     "statement": "theorem quadForm_imposeMap : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) (x : Fin n → ℂ),\n  QatlibQuantumMeasurement.Papers.IterState07.quadForm (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ) x =\n    QatlibQuantumMeasurement.Papers.IterState07.quadForm ρ fun i => ↑(r i) * x i",
@@ -50495,8 +50774,7 @@
     "paper_links": [
       {
         "claims": [
-          "c002",
-          "c004"
+          "c002"
         ],
         "paper_id": "IterState07"
       }
@@ -50544,8 +50822,7 @@
     "paper_links": [
       {
         "claims": [
-          "c002",
-          "c004"
+          "c002"
         ],
         "paper_id": "IterState07"
       }
@@ -50608,10 +50885,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem scaleMatrix_apply : ∀ {n : ℕ} (r : Fin n → ℝ) (i j : Fin n),\n  QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix r i j = if i = j then ↑(r i) else 0",
@@ -50624,10 +50900,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem scaleMatrix_conjTranspose : ∀ {n : ℕ} (r : Fin n → ℝ),\n  (QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix r).conjTranspose =\n    QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix r",
@@ -50687,10 +50962,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s023"
       }
     ],
     "statement": "theorem spin1_pauli_partner_zero_denom_neg : ∀ (a : ℂ) (b : ℝ),\n  QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs (-a) (-(starRingEnd ℂ) (-a)) b =\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs a (-(starRingEnd ℂ) a) b ∧\n    QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs (-a) (-(starRingEnd ℂ) (-a)) b =\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs a (-(starRingEnd ℂ) a) b ∧\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs (-a) (-(starRingEnd ℂ) (-a)) b =\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs a (-(starRingEnd ℂ) a) b",
@@ -50703,10 +50977,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem star_ofReal_eq : ∀ (x : ℝ), star ↑x = ↑x",
@@ -50735,10 +51008,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s011"
       }
     ],
     "statement": "theorem trace_imposeMap : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n  (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ).trace = ∑ i, ↑(r i) * ρ i i * ↑(r i)",
@@ -50751,10 +51023,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s012"
       }
     ],
     "statement": "theorem trace_imposeMap_eq_one : ∀ {n : ℕ} {r : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ} {p : Fin n → ℝ},\n  (∀ (i : Fin n), ↑(r i) * ρ i i * ↑(r i) = ↑(p i)) →\n    ∑ i, ↑(p i) = 1 → (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ).trace = 1",
@@ -50767,10 +51038,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "IterState07"
+        "claims": [],
+        "paper_id": "IterState07",
+        "supplemental": "s014"
       }
     ],
     "statement": "theorem trace_measureScaling_imposeMap : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      (∀ (i : Fin n), ρ i i = ↑(q i)) →\n        ∑ i, ↑(p i) = 1 →\n          (QatlibQuantumMeasurement.Papers.IterState07.imposeMap\n                (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ).trace =\n            1",

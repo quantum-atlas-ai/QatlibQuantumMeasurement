@@ -16,23 +16,19 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2–5, Eqs. (3)–(4), (6), (10)–(13), and Appendices A–B",
-      "statement": "Determinant hedging eliminates singular maximizers whenever a positive definite competitor has positive likelihood; classical KL nonnegativity Eq. (3), Lidstone add-β optimality and β/(N + Kβ) probability floor Eqs. (4)/(6), complex Hadamard inequality det ρ ≤ ∏ ρ_{kk}, single-basis quantum add-β optimality Eqs. (10)/(13), POVM likelihood log-concavity, and classical e^{-Kβ} & general quantum e^{-dβ} likelihood-ratio lower bounds Eq. (12) / Appendix A.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
-      ]
+        "math"
+      ],
+      "locator": "pp. 2–3, Eqs. (1), (10)–(12), pp. 4–6, Appendices A–B",
+      "statement": "Multiplying the likelihood by det(ρ)^β for β>0 yields full-rank estimates when a positive definite competitor has positive likelihood. For measurements in a single orthonormal basis the add-β diagonal state is optimal. The likelihood at the hedged optimum is at least exp(−dβ) times the maximum likelihood."
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 3–5, Appendix B uniqueness of det(ρ)^β, asymptotic expected risk, and numerical comparisons (Figs. 1–2)",
-      "statement": "Uniqueness of the product-invariant hedging function h(ρ) = c · det(ρ)^β (Appendix B), asymptotic O(1/N) expected KL/operational risk expansions, and Monte Carlo risk comparisons across β values (Figs. 1–2).",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
-      ]
+        "math"
+      ],
+      "locator": "p. 2 after Eq. (10) and pp. 5–6, Appendix B, Eq. (13)",
+      "statement": "The paper asserts uniqueness of the smooth measurement-independent hedge that reproduces the add-β estimator in every single-basis experiment. The proof compares derivatives at add-β frequency points and concludes equality of hedges."
     }
   ],
   "theorem_bindings": [
@@ -45,24 +41,21 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_maximizes_classical_hedgedLikelihood",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eqs. (4) & (6) of `1001.2029v1`: the add-β distribution `addBetaEst n β` globally maximizes the classical hedged likelihood `∏_k p_k^{n_k + β}` over the open probability simplex."
+      "claims": [],
+      "note": "The classical comparison motivates the quantum result. It does not establish a separate original estimation guarantee here.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.classicalKL_nonneg",
-      "claims": [
-        "c001"
-      ],
-      "note": "Gibbs' inequality for Eq. (3): for strictly positive distributions summing to `1`, `D(p ‖ q) ≥ 0`, with equality iff `p = q`."
+      "claims": [],
+      "note": "The classical comparison motivates the quantum result. It does not establish a separate original estimation guarantee here.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.classical_addBeta_likelihood_ratio_ge_exp",
-      "claims": [
-        "c001"
-      ],
-      "note": "Classical Eq. (11) plausibility lower bound: for any counts `n_k ≥ 0` and any probability distribution `p` (including `p_MLE`), `∏_k (addBetaEst n β k)^{n_k} ≥ exp(-K β) ∏_k p_k^{n_k}`."
+      "claims": [],
+      "note": "The classical comparison motivates the quantum result. It does not establish a separate original estimation guarantee here.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.eq6_printed_nk_pow_beta_fails",
@@ -75,7 +68,7 @@
       "claims": [
         "c001"
       ],
-      "note": "A positive determinant hedge excludes a singular maximizing state as soon as a positive definite feasible competitor has positive likelihood."
+      "note": "The determinant factor forces strict positivity whenever a strictly positive competitor achieves positive likelihood."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.posDef_convex_det_ge",
@@ -103,20 +96,47 @@
       "claims": [
         "c001"
       ],
-      "note": "Appendix A & Main Eq. (12) of `1001.2029v1` (pp. 4–5): for ANY dimension `d`, ANY hedging parameter `β > 0`, ANY POVM `{E_i}` with counts `n_i ≥ 0`, and ANY HMLE maximizer `ρ̂_H > 0` achieving `L(ρ̂_H) > 0`, every feasible competitor state `σ ≥ 0` (in particular `σ = ρ̂_MLE`) obeys the universal likelihood-ratio lower bound `exp(-d * β) * L(σ) ≤ L(ρ̂_H)`."
+      "note": "The quantum likelihood ratio is bounded below by exp(−dβ) for the common sample."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_singleBasis_addBeta_optimal",
       "claims": [
         "c001"
       ],
-      "note": "Eqs. (10), (13) and Appendix B of `1001.2029v1`: when all `N` copies are measured in a single orthonormal basis `{|k⟩}`, the diagonal add-β density matrix `ρ̂_H = diag((n_k + β) / (N + d β))` globally maximizes `hedgedLikelihood β (singleBasisLikelihood n)` over ALL positive definite unit-trace density matrices `ρ`."
+      "note": "The single-basis diagonal solution globally maximizes the determinant-hedged likelihood among positive definite states."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.qubit_bloch_radius_sq_formula",
       "claims": [],
       "note": "Exact single-qubit identity r² = 2 Tr(ρ²) - 1 and maximally mixed witness r = 0 where the printed Fig. 1 / p. 3 expression (1 + Tr ρ²)/2 equals 3/4 ≠ 0.",
       "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_dense",
+      "claims": [
+        "c002"
+      ],
+      "note": "Floor counts on increasing scales give a dense family of interior add-β estimates for fixed β."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.simplex_constant",
+      "claims": [
+        "c002"
+      ],
+      "note": "A smooth perturbation of the log hedge preserving all optima is constant on a simplex by tangent differentiation and density."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedge_unique",
+      "claims": [
+        "c002"
+      ],
+      "note": "For every full-rank state, a single positive constant multiplies the determinant power. This uses smoothness on the basis simplices and only the stated optimality versus diagonal competitors."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.rescaled_hedge",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -140,6 +160,50 @@
       "basis": {
         "locator": "PDF p. 3, Fig. 1 caption and right-column text",
         "note": "Confirmed erratum witness e002; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Eqs. (4) & (6) of `1001.2029v1`: the add-β distribution `addBetaEst n β` globally maximizes the classical hedged likelihood `∏_k p_k^{n_k + β}` over the open probability simplex.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–2, classical add-β discussion",
+        "note": "The classical comparison motivates the quantum result. It does not establish a separate original estimation guarantee here."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Gibbs' inequality for Eq. (3): for strictly positive distributions summing to `1`, `D(p ‖ q) ≥ 0`, with equality iff `p = q`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–2, classical add-β discussion",
+        "note": "The classical comparison motivates the quantum result. It does not establish a separate original estimation guarantee here."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Classical Eq. (11) plausibility lower bound: for any counts `n_k ≥ 0` and any probability distribution `p` (including `p_MLE`), `∏_k (addBetaEst n β k)^{n_k} ≥ exp(-K β) ∏_k p_k^{n_k}`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–2, classical add-β discussion",
+        "note": "The classical comparison motivates the quantum result. It does not establish a separate original estimation guarantee here."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Equality of the derivatives does not establish literal equality of hedging functions.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B, p. 6, final sentence on equality of smooth hedges",
+        "note": "Counterexample e003 to the printed assertion. It supplies no positive proof coverage."
       }
     }
   ],
@@ -197,6 +261,54 @@
           "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/HedgedLikelihoodBounds.lean"
         }
       ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Equality of the derivatives does not establish literal equality of hedging functions.",
+      "source": {
+        "locator": "Appendix B, p. 6, final sentence on equality of smooth hedges",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1001.2029v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The positive smooth interior hedge 2 det(ρ)^β is different from det(ρ)^β at every full-rank state but orders all likelihoods in exactly the same way, for every basis and sample. The uniqueness proof recovers a scalar multiple. Agreement at one full-rank state fixes the constant."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.rescaled_hedge",
+          "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/UniqueHedge.lean"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "The add-β point has denominator N+dβ as in (13), and the stationary gradient condition is tangential.",
+      "source": {
+        "locator": "p. 6, Appendix B, frequency formula and optimality condition",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1001.2029v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Using N alone would give probabilities summing to 1+dβ/N. The unrestricted score at the correct point is the common value N+dβ in each coordinate. Pairing it with a zero-sum direction gives zero, as required for a constrained optimum."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [],
@@ -205,78 +317,57 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Full-rank HMLE positivity, classical and single-basis quantum add-β optimality, Hadamard inequality, general POVM likelihood-ratio bound Eq. (12) / Appendix A, and Appendix B hedging uniqueness.",
-      "boundary": "Proves 10 claim-bound public theorems plus 2 supplemental erratum witnesses covering full-rank positivity, classical KL nonnegativity, classical & single-basis quantum add-β global optimality via the complex Hadamard inequality, POVM likelihood log-concavity, classical e^{-Kβ} and general quantum e^{-dβ} likelihood-ratio lower bounds (Appendix A / Eq. 12), and confirmed errata e001 (Eq. 6) and e002 (Fig. 1). Appendix B functional-equation uniqueness of det(ρ)^β and numerical Monte Carlo risk curves remain open.",
+      "target": "Determinant hedging, its likelihood ratio, and the smooth uniqueness argument for single-basis add-β reports.",
+      "boundary": "The optimizer properties and likelihood comparison hold with positive β and a feasible positive-likelihood competitor. On full-rank trace-one states a positive hedge with a smooth log restriction on each simplex reproducing the rule for every integer data set must be c det(ρ)^β. The absolute equality claimed at the end of Appendix B needs one normalization. The numerical risk comparisons are separate.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_maximizes_classical_hedgedLikelihood",
-          "coverage": "full",
-          "note": "Eqs. (4), (6): global optimality of add-β."
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_dense",
+          "coverage": "partial_support",
+          "note": "Floor counts on increasing scales give a dense family of interior add-β estimates for fixed β."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedge_unique",
+          "coverage": "partial_support",
+          "note": "For every full-rank state, a single positive constant multiplies the determinant power. This uses smoothness on the basis simplices and only the stated optimality versus diagonal competitors."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedged_maximizer_posDef",
           "coverage": "full",
-          "note": "Strict full-rank positivity of HMLE maximizer."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.posDef_det_le_prod_diag",
-          "coverage": "partial_support",
-          "note": "Complex Hadamard inequality det ρ ≤ ∏ ρ_{kk}."
+          "note": "The determinant factor forces strict positivity whenever a strictly positive competitor achieves positive likelihood."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
           "coverage": "full",
-          "note": "Eq. (12) & Appendix A: general POVM bound L(ρ̂_H) ≥ e^{-dβ} L(σ)."
+          "note": "The quantum likelihood ratio is bounded below by exp(−dβ) for the common sample."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_singleBasis_addBeta_optimal",
           "coverage": "full",
-          "note": "Eqs. (10), (13): single-basis quantum add-β optimality."
+          "note": "The single-basis diagonal solution globally maximizes the determinant-hedged likelihood among positive definite states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.simplex_constant",
+          "coverage": "partial_support",
+          "note": "A smooth perturbation of the log hedge preserving all optima is constant on a simplex by tangent differentiation and density."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Sample-size-independent likelihood-ratio penalty e^{-dβ} (vanishing per-sample O(dβ/N) overhead), probability floor β/(N+Kβ), and asymptotic O(1/N) expected KL risk convergence.",
-      "boundary": "Proves the N-independent likelihood-ratio lower bounds e^{-Kβ} and e^{-dβ} and the β/(N + Kβ) floor; full asymptotic O(1/N) expected KL risk convergence remains open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst_valid",
-          "coverage": "partial_support",
-          "note": "Probability floor β/(N + Kβ) = O(1/N)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
-          "coverage": "restricted",
-          "note": "N-independent multiplicative likelihood ratio ≥ e^{-dβ}."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "Appendix A gives the finite inequality exp(−dβ). Figures 1–2 are simulations. The discussion on p. 4 distinguishes the known classical result from the observed quantum risk."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper develops statistical hedged maximum-likelihood estimators without gate-level circuit claims."
+      "reason": "Both appendices concern a statistical objective without a circuit construction claim."
     },
     "resource": {
-      "rank": "C",
-      "target": "Dimension-dependent likelihood penalty dβ, finite-sample probability floor β/(N+Kβ), and finite-sample minimax risk / optimal β calibration.",
-      "boundary": "Proves the exact dimension-dependent likelihood penalty e^{-dβ} and per-outcome floor β/(N + Kβ); finite-sample numerical risk calibration and optimal β ≈ 0.5 remain open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst_valid",
-          "coverage": "partial_support",
-          "note": "Exact finite-sample probability floor β/(N + Kβ)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
-          "coverage": "restricted",
-          "note": "Exact dimension-dependent likelihood-ratio budget e^{-dβ}."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "Neither the probability floor nor the ratio of likelihoods claims a number of preparations, measurements or computational steps. The author leaves measurement choice open."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "7cec06897e58e778887d8a0c9ea425c8d63cb257",
-    "note": "Proves 10 claim-bound public theorems plus 2 supplemental erratum witnesses covering full-rank positivity, classical KL nonnegativity, classical & single-basis quantum add-β global optimality via the complex Hadamard inequality, POVM likelihood log-concavity, classical e^{-Kβ} and general quantum e^{-dβ} likelihood-ratio lower bounds (Appendix A / Eq. 12), and confirmed errata e001 (Eq. 6) and e002 (Fig. 1). Appendix B functional-equation uniqueness of det(ρ)^β and numerical Monte Carlo risk curves remain open."
-  }
+    "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1"
+  },
+  "summary": "Determinant hedging gives full-rank estimates, the single-basis add-β rule and a finite likelihood-ratio guarantee. On full-rank states its smooth uniqueness holds up to multiplication by a positive constant."
 }

@@ -18,19 +18,37 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. II–III, hyperplane projection operator (PIO), sequential projections, and linear-inversion variance/error bounds",
-      "statement": "Hyperplane projection operator (PIO) expectation imposition, unbiasedness, idempotence, fixed-point characterization on physical states, composition and commutativity under Hilbert–Schmidt orthogonality Tr(E_1 E_2) = 0, orthogonal linear projection properties, sample-variance algebraic identity, and rank-r Schatten trace-to-Frobenius norm bound.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§II, pp. 4–5, Eqs. (1)–(4), Prop. II.1, Appendix A, pp. 17–18",
+      "statement": "A nonzero POVM effect defines an affine hyperplane update. It imposes its datum, fixes compatible inputs, is idempotent and nonexpansive in Hilbert–Schmidt distance. The authors give the composition rule and the simplification for orthogonal projectors."
     },
     {
       "id": "c002",
-      "locator": "Sec. IV numerical alternating-projection convergence and empirical multi-qubit fidelity benchmarks",
-      "statement": "Convergence rates of alternating PIO and positive-semidefinite cone projections under finite-sample noise.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "locator": "§III, pp. 8–9, Eq. (5), Thm. III.1, Appendix A, pp. 17–18",
+      "statement": "For an informationally complete list and exact probabilities compatible with a generator, the Picard iterates converge to that generator as their unique fixed point, for any ordering covering the data."
+    },
+    {
+      "id": "c003",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§III.A, pp. 9–10, Prop. III.1, Eq. (6) and Appendix A, Eqs. (A5)–(A7)",
+      "statement": "For a pair of mutually unbiased bases the complete updates commute and their composition is the sum of the two maps minus the identity on trace-one inputs."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§III.A, p. 11, Prop. III.2 and Appendix A, p. 19, Eq. (A8)",
+      "statement": "One sweep suffices for a complete family of d+1 mutually unbiased bases and for the orthogonal generalized Pauli measurements discussed in the proof."
     }
   ],
   "theorem_bindings": [
@@ -39,7 +57,7 @@
       "claims": [
         "c001"
       ],
-      "note": "Proposition II.1(1) (imposition of physical information): the operator of Eq. (1) imposes the Born probability `p` on the outcome `E`, `Tr[T_E^p(ρ) E] = p`."
+      "note": "A nonzero measured effect with nonzero trace square sets its expectation exactly."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_unbiased",
@@ -53,35 +71,34 @@
       "claims": [
         "c001"
       ],
-      "note": "Fixed-point property following Eq. (2): an operator that already carries the Born probability `p` for `E` is left unchanged by `T_E^p`."
+      "note": "Any input with the given expectation is fixed."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_idem",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (2): the physical imposition operator is an orthogonal projection, `T_E^2 = T_E`."
+      "note": "Imposing the same datum twice has no further effect."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp",
-      "claims": [
-        "c001"
-      ],
-      "note": "Proposition II.1(2) (composition of two physical imposition operators), in the general POVM form with denominators `Tr(E_i^2)` and `Tr(E_j^2)`."
+      "claims": [],
+      "note": "Corrected formula for e001, separate from the printed composition identity.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp_of_trace_mul_eq_zero",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (3)–(4), orthogonal case: when the two POVM elements have vanishing cross trace, the composition of their imposition operators is additive up to the identity, `T_j ∘ T_i = T_i + T_j − id`."
+      "note": "For orthogonal directions the cross correction vanishes."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_commute_of_trace_mul_eq_zero",
       "claims": [
         "c001"
       ],
-      "note": "Proposition III.1 / Eq. (6), pairwise core: physical imposition operators with mutually orthogonal directions commute."
+      "note": "Two trace-orthogonal directions commute. This alone does not cover mutually unbiased bases."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.generatorState_fixed",
@@ -99,38 +116,33 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.linearInversionEstimator_unbiased",
-      "claims": [
-        "c001"
-      ],
-      "note": "Linear-inversion unbiasedness for Pauli/MUB data: for a family of orthogonal rank-one projectors, the estimator `∑ i, p i • E i` reproduces every measured Born probability exactly, `Tr[ρ̂ E_j] = p_j`."
+      "claims": [],
+      "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sum_sq_sub",
-      "claims": [
-        "c001"
-      ],
-      "note": "Expansion of the sum of squared deviations about an arbitrary center `m`, the algebraic form of the exact variance identity."
+      "claims": [],
+      "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sampleVariance_identity",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact variance identity for the empirical Pauli estimator: at the empirical mean, the sum of squared deviations equals the mean of squares minus `N` times the squared mean."
+      "claims": [],
+      "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_sq_le_rank_mul_frobenius_sq",
-      "claims": [
-        "c001"
-      ],
-      "note": "Rank-`r` Frobenius-to-trace-norm conversion in squared form: for singular values `σ`, `(∑ σ)^2 ≤ r ∑ σ^2`, the algebraic core of `‖A‖_tr ≤ √rank(A) ‖A‖_F`."
+      "claims": [],
+      "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_le_sqrt_rank_mul_frobenius",
-      "claims": [
-        "c001"
-      ],
-      "note": "Rank-`r` Frobenius-to-trace-norm conversion: for nonnegative singular values `σ`, `∑ σ ≤ √r √(∑ σ^2)`, i.e. `‖A‖_tr ≤ √rank(A) ‖A‖_F`."
+      "claims": [],
+      "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_trace_mul",
@@ -173,137 +185,378 @@
         "c001"
       ],
       "note": "The physical imposition operator fixes every physical state that already reproduces the measured Born probability, i.e. the projection onto the physical state space `D(H_d)` of Algorithm 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.BasisData.overlap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Projection of a hypothesis for the basis or unbiased overlap identities. No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.BasisData.resolution",
+      "claims": [
+        "c003"
+      ],
+      "note": "Projection of a hypothesis for the basis or unbiased overlap identities. No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.BasisData.unitTrace",
+      "claims": [
+        "c003"
+      ],
+      "note": "Projection of a hypothesis for the basis or unbiased overlap identities. No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.Mutual.basis",
+      "claims": [
+        "c003"
+      ],
+      "note": "Projection of a hypothesis for the basis or unbiased overlap identities. No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.Mutual.cross",
+      "claims": [
+        "c003"
+      ],
+      "note": "Projection of a hypothesis for the basis or unbiased overlap identities. No independent proof credit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_residual",
+      "claims": [
+        "c001"
+      ],
+      "note": "The squared Hilbert–Schmidt error decomposes exactly into the retained and removed pieces."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_nonexpansive",
+      "claims": [
+        "c001"
+      ],
+      "note": "The stated distance is nonincreasing. Equality keeps the whole difference unchanged."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.basis_update_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "An ordered sweep of orthogonal rank-one projectors equals the input plus the sum of its increments."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sweep_strict",
+      "claims": [
+        "c002"
+      ],
+      "note": "Every complete sweep strictly decreases the distance of distinct inputs, independently of ordering."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.exact_convergence",
+      "claims": [
+        "c002"
+      ],
+      "note": "The compatible generator is the unique fixed point and all seeds converge to it in the Frobenius metric."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.unbiased_eq6",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (6) follows from the projector identities and constant cross overlap. The trace of the seed equals the generator trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_complete",
+      "claims": [
+        "c004"
+      ],
+      "note": "The complete system of d+1 unbiased bases is proved separating from the projector assumptions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_one_sweep",
+      "claims": [
+        "c004"
+      ],
+      "note": "Each previously imposed basis survives all later updates and coverage of all d+1 bases determines the generator."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.orthogonal_one_sweep",
+      "claims": [
+        "c004"
+      ],
+      "note": "The independent trace-orthogonal case uses informational completeness and nonzero self-pairings. No noisy termination criterion is assumed."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.composition_counterexample",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The general two-effect composition correction uses the product tr(Eᵢ²)tr(Eⱼ²) in the denominator.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5, Prop. II.1",
+        "note": "Corrected formula for e001, separate from the printed composition identity."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Combining coefficients in an orthonormal projector family recovers the coefficients.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 11–15",
+        "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Expansion of the centered empirical sum of squares.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 11–15",
+        "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Centered empirical quadratic loss equals the second moment minus the square of the mean.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 11–15",
+        "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Scalar squared trace-norm bound for a singular value list.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 11–15",
+        "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Scalar trace-norm bound for a nonnegative singular value list.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 11–15",
+        "note": "A separate algebraic fact in the earlier inventory. The paper does not state it as a new statistical result."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "The printed correction uses tr(Eⱼ)². The two-update expansion requires tr(Eᵢ²)tr(Eⱼ²).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Prop. II.1(2), p. 5, and its proof on p. 17",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "The printed correction uses tr(Eⱼ)². The two-update expansion requires tr(Eᵢ²)tr(Eⱼ²).",
+      "source": {
+        "locator": "Prop. II.1(2), p. 5, and its proof on p. 17",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1912.05754v2#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For E=diag(1/3,0), F=diag(2/3,0), G=diag(0,1), use target diag(1,0) and seed G. The first population after both updates is one. The printed expression gives 17/9. All probabilities are compatible. The orthogonal case and the convergence theorem are unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.composition_counterexample",
+          "file": "QatlibQuantumMeasurement/Papers/FastSimple19/CompositionCheck.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The update is affine for a nonzero datum, and summing m updates double-counts the input m−1 times.",
+      "source": {
+        "locator": "Definition II.1 and discussion pp. 4–5, Eq. (4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1912.05754v2#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At zero input Eq. (1) returns pE/tr(E²), which can be nonzero. For a PVM the full update is the sum of the individual updates minus (m−1)ρ. This is generally not a constant multiple of the identity. Item 1 of Prop. II.1 also holds for nonprojective nonzero effects."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "The generalized Pauli claim uses orthogonality with the bilinear trace pairing and nonzero self-pairings.",
+      "source": {
+        "locator": "p. 10 after Eq. (6), Proposition III.2, p. 11 and Eq. (A8) on p. 19",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1912.05754v2#page=11"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the cyclic shift X on three labels, tr(X²)=0 although tr(X†X)=3. Eq. (1) cannot be used on that Weyl direction as written. The Hermitian orthogonal version and the complete MUB argument do not have this obstruction."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Hyperplane projection operator idempotence, unbiasedness, orthogonal commutativity, linear orthogonal projection, and Schatten norm inequality.",
-      "boundary": "Proves algebraic properties of PIO, orthogonal commutativity, physical fixed points, linear-inversion unbiasedness, sample-variance identity, and Schatten inequality; alternating-projection convergence onto the PSD cone remains open.",
+      "target": "Hyperplane imposition, exact-data convergence and full-basis imposition for unbiased measurements.",
+      "boundary": "Every nonzero Hermitian effect update imposes its measured trace and is nonexpansive. The printed composition term needs the two self-pairings. The convergence proof uses injectivity on matrices and a complete sweep. Unbiased basis updates commute on equal-trace inputs. One pass suffices under the stated trace conditions.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_imposes",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.basis_update_eq",
           "coverage": "partial_support",
-          "note": "Proposition II.1(1) (imposition of physical information): the operator of Eq. (1) imposes the Born probability `p` on the outcome `E`, `Tr[T_E^p(ρ) E] = p`."
+          "note": "An ordered sweep of orthogonal rank-one projectors equals the input plus the sum of its increments."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_unbiased",
-          "coverage": "partial_support",
-          "note": "Linear-inversion unbiasedness of the PIO update: if the target probability is the Born probability of a state `ρ`, then the updated operator reproduces it, whatever the input `ρ'` is."
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.exact_convergence",
+          "coverage": "full",
+          "note": "The compatible generator is the unique fixed point and all seeds converge to it in the Frobenius metric."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_eq_self",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_complete",
           "coverage": "partial_support",
-          "note": "Fixed-point property following Eq. (2): an operator that already carries the Born probability `p` for `E` is left unchanged by `T_E^p`."
+          "note": "The complete system of d+1 unbiased bases is proved separating from the projector assumptions."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_idem",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_one_sweep",
           "coverage": "partial_support",
-          "note": "Eq. (2): the physical imposition operator is an orthogonal projection, `T_E^2 = T_E`."
+          "note": "Each previously imposed basis survives all later updates and coverage of all d+1 bases determines the generator."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.orthogonal_one_sweep",
           "coverage": "partial_support",
-          "note": "Proposition II.1(2) (composition of two physical imposition operators), in the general POVM form with denominators `Tr(E_i^2)` and `Tr(E_j^2)`."
+          "note": "The independent trace-orthogonal case uses informational completeness and nonzero self-pairings. No noisy termination criterion is assumed."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp_of_trace_mul_eq_zero",
           "coverage": "partial_support",
-          "note": "Eq. (3)–(4), orthogonal case: when the two POVM elements have vanishing cross trace, the composition of their imposition operators is additive up to the identity, `T_j ∘ T_i = T_i + T_j − id`."
+          "note": "For orthogonal directions the cross correction vanishes."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_commute_of_trace_mul_eq_zero",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_eq_self",
           "coverage": "partial_support",
-          "note": "Proposition III.1 / Eq. (6), pairwise core: physical imposition operators with mutually orthogonal directions commute."
+          "note": "Any input with the given expectation is fixed."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.generatorState_fixed",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_idem",
           "coverage": "partial_support",
-          "note": "Definition II.2 and Eq. (2): every generator state is a fixed point of each individual physical imposition operator."
+          "note": "Imposing the same datum twice has no further effect."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq_fixed",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_imposes",
           "coverage": "partial_support",
-          "note": "Eq. (3) and Definition II.2: the composite map `T_{A_ℓ} ∘ ⋯ ∘ T_{A_1}` fixes every generator state, so the Picard iteration of Algorithm 1 returns `ρ_gen`."
+          "note": "A nonzero measured effect with nonzero trace square sets its expectation exactly."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.linearInversionEstimator_unbiased",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_nonexpansive",
           "coverage": "partial_support",
-          "note": "Linear-inversion unbiasedness for Pauli/MUB data: for a family of orthogonal rank-one projectors, the estimator `∑ i, p i • E i` reproduces every measured Born probability exactly, `Tr[ρ̂ E_j] = p_j`."
+          "note": "The stated distance is nonincreasing. Equality keeps the whole difference unchanged."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sum_sq_sub",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_residual",
           "coverage": "partial_support",
-          "note": "Expansion of the sum of squared deviations about an arbitrary center `m`, the algebraic form of the exact variance identity."
+          "note": "The squared Hilbert–Schmidt error decomposes exactly into the retained and removed pieces."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sampleVariance_identity",
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sweep_strict",
           "coverage": "partial_support",
-          "note": "Exact variance identity for the empirical Pauli estimator: at the empirical mean, the sum of squared deviations equals the mean of squares minus `N` times the squared mean."
+          "note": "Every complete sweep strictly decreases the distance of distinct inputs, independently of ordering."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_sq_le_rank_mul_frobenius_sq",
-          "coverage": "partial_support",
-          "note": "Rank-`r` Frobenius-to-trace-norm conversion in squared form: for singular values `σ`, `(∑ σ)^2 ≤ r ∑ σ^2`, the algebraic core of `‖A‖_tr ≤ √rank(A) ‖A‖_F`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_le_sqrt_rank_mul_frobenius",
-          "coverage": "partial_support",
-          "note": "Rank-`r` Frobenius-to-trace-norm conversion: for nonnegative singular values `σ`, `∑ σ ≤ √r √(∑ σ^2)`, i.e. `‖A‖_tr ≤ √rank(A) ‖A‖_F`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_trace_mul",
-          "coverage": "partial_support",
-          "note": "The linear part of the PIO annihilates the constraint direction: `Tr[pioLin_E(ρ) E] = 0`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_eq_self_iff",
-          "coverage": "partial_support",
-          "note": "`pioLin_E` fixes exactly the hyperplane of operators already satisfying the Born constraint `Tr(ρ E) = 0`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_idem",
-          "coverage": "partial_support",
-          "note": "The linear part of the PIO is idempotent, the projection identity of Eq. (2) for `p = 0`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_hsInner_self",
-          "coverage": "partial_support",
-          "note": "The linear part of the PIO is self-adjoint with respect to the Hilbert–Schmidt inner product `(ρ, σ) ↦ Tr(ρ σ)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_isOrthogonalProjection",
-          "coverage": "partial_support",
-          "note": "Proposition II.1(3), projection form: the linear part of the physical imposition operator is the orthogonal projection onto the physical-information hyperplane `{ρ | Tr(ρ E) = 0}`. The conjunction records idempotence, self-adjointness for the Hilbert–Schmidt inner product, and vanishing on the constraint direction."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.physicalState_pio_fixed",
-          "coverage": "partial_support",
-          "note": "The physical imposition operator fixes every physical state that already reproduces the measured Born probability, i.e. the projection onto the physical state space `D(H_d)` of Algorithm 1."
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.unbiased_eq6",
+          "coverage": "full",
+          "note": "Eq. (6) follows from the projector identities and constant cross overlap. The trace of the seed equals the generator trace."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
-      "boundary": "Asymptotic convergence rates of alternating projections remain open."
+      "rank": "A",
+      "target": "Convergence of the exact Picard sequence (5).",
+      "boundary": "For any compatible generator and any seed, the iterates converge to the unique fixed point. Each fixed order may contain repetitions but must cover the family. Section IV does not give a rate for noisy samples.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.exact_convergence",
+          "coverage": "full",
+          "note": "The compatible generator is the unique fixed point and all seeds converge to it in the Frobenius metric."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sweep_strict",
+          "coverage": "partial_support",
+          "note": "Every complete sweep strictly decreases the distance of distinct inputs, independently of ordering."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper studies classical iterative projection estimators without quantum circuit bounds."
+      "reason": "The propositions concern the classical reconstruction maps. No measurement synthesis theorem is claimed."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Iteration complexity and finite-copy error scaling remain open."
+      "rank": "B",
+      "target": "A single full sweep in Proposition III.2.",
+      "boundary": "One pass of the d+1 mutually unbiased bases suffices, using only their projector trace identities. The second proof covers informationally complete trace-orthogonal families with nonzero self-pairings. Non-Hermitian Weyl shifts need a different pairing. No classical runtime or copy bound is inferred.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.mutual_one_sweep",
+          "coverage": "partial_support",
+          "note": "Each previously imposed basis survives all later updates and coverage of all d+1 bases determines the generator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.orthogonal_one_sweep",
+          "coverage": "partial_support",
+          "note": "The independent trace-orthogonal case uses informational completeness and nonzero self-pairings. No noisy termination criterion is assumed."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1c6b0ca7c2e700fb5ecbd41d52f053bc9e62ce32",
-    "note": "Proves algebraic properties of PIO, orthogonal commutativity, physical fixed points, linear-inversion unbiasedness, sample-variance identity, and Schatten inequality; alternating-projection convergence onto the PSD cone remains open."
-  }
+    "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1"
+  },
+  "summary": "Compatible, informationally complete data make the exact reconstruction iterates converge to the generator. A complete set of mutually unbiased bases gives one-sweep recovery, as do trace-orthogonal data with nonzero self-pairings. The noisy performance study is numerical."
 }

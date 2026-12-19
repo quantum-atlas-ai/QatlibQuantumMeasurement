@@ -1,0 +1,160 @@
+{
+  "paper_id": "IterState07",
+  "source_sha256": "41dd5749a9f0d7f19cd01a875d85ed82c8c2934dbd464edae84bb221727ba862",
+  "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1",
+  "dimensions": {
+    "math": {
+      "target": "The metric on rays, the two single-step impositions and the spin-one partner formulas.",
+      "boundary": "The distance and Hausdorff characterizations are established. Physical imposition bounds displacement and can increase target error. Phase imposition bounds target error. The scalar phase law needs the support condition in e003. The main spin-one transformation preserves the listed distributions under (14)–(16), with the exceptional cases qualified by e001 and e002.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IterState07.one_sub_overlap_and_sq_not_metrics": {
+              "coverage": "full",
+              "note": "Both alternate expressions fail the triangle inequality."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_hausdorff": {
+              "coverage": "full",
+              "note": "On unit vectors the Hausdorff comparison holds for both directions."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_isLeast": {
+              "coverage": "full",
+              "note": "Minimization over the two phases gives the stated ray metric."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_triangle": {
+              "coverage": "full",
+              "note": "The ray metric satisfies the triangle inequality."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_zero_iff": {
+              "coverage": "full",
+              "note": "Zero distance means equality up to a phase."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_le": {
+              "coverage": "partial_support",
+              "note": "Eq. (8) bounds d(TΨ,Ψ) by d(Ψ,Φ)."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phaseImpose_le": {
+              "coverage": "partial_support",
+              "note": "Phase imposition does bound d(PΨ,Φ) by d(Ψ,Φ)."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_basis": {
+              "coverage": "partial_support",
+              "note": "Basis-distance identity in (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_target_le": {
+              "coverage": "partial_support",
+              "note": "Target bound in (10) via the best basis vector."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.physImpose_eq_self_iff": {
+              "coverage": "partial_support",
+              "note": "Fixed points match the target distribution."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.physImpose_smul": {
+              "coverage": "partial_support",
+              "note": "The scalar relation requires support containment or an equivalent choice of phases at zeros."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.physImpose_idem": {
+              "coverage": "partial_support",
+              "note": "The vector update is idempotent."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.norm_physImpose": {
+              "coverage": "partial_support",
+              "note": "The output norm equals the target norm."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_same_distributions": {
+              "coverage": "partial_support",
+              "note": "For a nonzero denominator the alternatives (14)–(16) give identical spin distributions."
+            },
+            "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_b_zero": {
+              "coverage": "partial_support",
+              "note": "The b=0 conjugation branch preserves all three distributions."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Pages 7–11 report numerical convergence tests, failures and order effects. Eq. (8) supplies no monotonicity of the physical iteration toward the target."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The imposition operators are mathematical reconstruction steps without a gate implementation guarantee."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "Iterations and timings on p. 11 describe particular runs. There is no asserted worst-case or high-probability cost theorem."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Representatives differing by a global phase have zero distance. The registered three-ray examples separately test failure of the two alternative overlap formulas.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The left side of (8) ends at Ψ, not Φ. The phase update has a different target-distance bound. The zero-phase convention breaks the asserted scalar law if the input is missing an occupied coordinate of the target.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c003": {
+        "test": "When Im(ac)=0 the transformation is the identity, while at a*+c=0 the proposed imaginary branches can change probabilities. The other algebraic branches can be tested independently.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 3–4, Sec. II, Eqs. (1)–(5)": [
+        "c001"
+      ],
+      "§III, pp. 5–6, Eqs. (6)–(12)": [
+        "c002"
+      ],
+      "§IV, pp. 9–10, Eqs. (13)–(19) and the exceptional branches": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 3–4, Sec. II, Eqs. (1)–(5) — The paper relates phase-minimized distance to the distance of the two rays and checks the metric properties."
+      },
+      "c002": {
+        "math": "§III, pp. 5–6, Eqs. (6)–(12) — The two vector updates preserve the indicated component data, obey the displacement and phase bounds in (8)–(12), and have the fixed-point properties on p. 5."
+      },
+      "c003": {
+        "math": "§IV, pp. 9–10, Eqs. (13)–(19) and the exceptional branches — The authors exhibit the spin-one partner transformation and analyze special choices of a, b and c."
+      }
+    }
+  },
+  "verify_findings": [
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch2-IterState07-score.json",
+    "previous_ids": [
+      "c004"
+    ],
+    "new_proof": false,
+    "locator": "§III pp. 5–7, §IV pp. 8–11 and §V p. 11, Figs. 1 and 3",
+    "disposition": "withdraw c004 as an inferred convergence theorem. Correct the reading of Eq. (8) and remove the separate mixed-state model from the positive evidence",
+    "reason": "Eq. (8) compares displacement with initial error and is already covered by c002. Page 5 describes increases of target distance. Page 7 reports failing initial states. Pages 8–11 identify the convergence study as numerical. The experiments and conclusion do not assert an almost-everywhere theorem or uniform exponential rate. The operators of (6) and (11) act on vectors, not arbitrary mixed matrices."
+  }
+}

@@ -14,7 +14,7 @@
     "kind": "paper",
     "version": "v1"
   },
-  "summary": "Develops an iterative pure-state reconstruction algorithm using physical imposition operators on rays. Defines the ray metric d(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) and proves its equivalence to the Hausdorff distance, shows that physical and phase imposition operators satisfy exact no-overshoot contraction inequalities Eqs. (7)–(12), and characterizes spin-1 J_x, J_y, J_z Pauli partners analytically in Eqs. (13)–(19).",
+  "summary": "Physical imposition limits the step size. Phase imposition limits the distance to the target ray. The paper reports numerical tests of repeated physical imposition and gives explicit spin-one partners with exceptional branches.",
   "claims": [
     {
       "id": "c001",
@@ -26,163 +26,135 @@
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 4–7, Sec. III, Eqs. (6)–(12)",
-      "statement": "The physical imposition operator T_A^Φ and phase imposition operator P_A^Φ preserve unit norm, are idempotent, increase overlap with Φ, satisfy no-overshoot ray contraction d(T_A^Φ Ψ, Φ) ≤ d(Ψ, Φ) (Eq. 8) and d(P_A^Φ Ψ, Φ) ≤ d(Ψ, Φ) (Eq. 12), mirror identity Eq. (9), peaked-target bound Eq. (10), and preserve Hermiticity, positivity, trace normalization, and fixed points in density-matrix form.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§III, pp. 5–6, Eqs. (6)–(12)",
+      "statement": "Physical imposition preserves the target norm, is idempotent and has fixed points with the target distribution. Its displacement d(TΨ,Ψ) is bounded by d(Ψ,Φ). It gives the basis-distance identity (9) and bound (10). Phase imposition satisfies d(PΨ,Φ)≤d(Ψ,Φ). The paper also discusses scaling the input of T."
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 9–10, Sec. IV, Eqs. (13)–(19)",
-      "statement": "For spin-1 states (a, b, c) with b ∈ ℝ, the partner transformation Eq. (19) preserves all J_x, J_y, J_z eigenvalue probability distributions whenever the condition in Eqs. (14)–(16) holds (including the special cases b = 0 and a* + c = 0 with a' = -a).",
       "aspects": [
         "math"
-      ]
-    },
-    {
-      "id": "c004",
-      "locator": "PDF pp. 5, 7–10, Secs. III–IV (iterative convergence Ψ_n → Φ)",
-      "statement": "Iteratively applying physical imposition across a complete set of observables yields monotone single-step ray-distance contraction Eq. (8) and converges from generic initial states Ψ_0 to the target state Φ (or a Pauli partner).",
-      "aspects": [
-        "math",
-        "asymptotic"
-      ]
+      ],
+      "locator": "§IV, pp. 9–10, Eqs. (13)–(19) and the exceptional branches",
+      "statement": "For spin one with real middle coefficient the authors give the transformation (19) and conditions (14)–(17) for equal Jₓ, Jᵧ and J_z probabilities. They discuss the b=0 and zero-denominator cases and claim three choices in the latter case."
     }
   ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix_apply",
-      "claims": [
-        "c002"
-      ],
-      "note": "Eq. (6): entrywise real diagonal rescaling matrix."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_apply",
-      "claims": [
-        "c002"
-      ],
-      "note": "Eq. (6): matrix imposition step (R ρ R)_{ij} = r_i ρ_{ij} r_j."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.star_ofReal_eq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Real diagonal moduli are self-adjoint."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix_conjTranspose",
-      "claims": [
-        "c002"
-      ],
-      "note": "Diagonal rescaling matrix R is Hermitian."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_conjTranspose",
-      "claims": [
-        "c002"
-      ],
-      "note": "Imposition step preserves conjugate-transpose symmetry."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s007"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_isHermitian",
-      "claims": [
-        "c002"
-      ],
-      "note": "Imposition step preserves Hermiticity."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s008"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.quadForm_imposeMap",
-      "claims": [
-        "c002"
-      ],
-      "note": "Quadratic form identity for R ρ R."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s009"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_quadFormNonneg",
-      "claims": [
-        "c002"
-      ],
-      "note": "Imposition step preserves quadratic-form positivity."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s010"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.trace_imposeMap",
-      "claims": [
-        "c002"
-      ],
-      "note": "Trace formula for R ρ R."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s011"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.trace_imposeMap_eq_one",
-      "claims": [
-        "c002"
-      ],
-      "note": "Unit trace preservation under normalized target diagonals."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s012"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.measureScaling_sq_mul",
-      "claims": [
-        "c002"
-      ],
-      "note": "Measured rescaling reproduces target diagonal r_i² q_i = p_i."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s013"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.trace_measureScaling_imposeMap",
-      "claims": [
-        "c002"
-      ],
-      "note": "Measured-rescaling imposition preserves unit trace."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s014"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_one",
-      "claims": [
-        "c002"
-      ],
-      "note": "Identity rescaling fixes every state."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s015"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_diag",
-      "claims": [
-        "c002"
-      ],
-      "note": "Fixed-point diagonal invariance."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s016"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_distribution_eq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Fixed points match the measured diagonal distribution."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s017"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_of_distribution_eq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Matching distributions are fixed points."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s018"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_iff_distribution_eq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Exact fixed-point characterization for density-matrix imposition."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s019"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.iterateImpose_isHermitian",
-      "claims": [
-        "c002"
-      ],
-      "note": "All iterates remain Hermitian."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s020"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.iterateImpose_quadFormNonneg",
-      "claims": [
-        "c002"
-      ],
-      "note": "All iterates preserve quadratic-form positivity."
+      "claims": [],
+      "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit.",
+      "supplemental": "s021"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_unitPhase",
@@ -266,7 +238,7 @@
       "claims": [
         "c001"
       ],
-      "note": "Eqs. (3)–(4): rayDist(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) is the exact minimum over phases."
+      "note": "Minimization over the two phases gives the stated ray metric."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_le_norm_sub",
@@ -308,28 +280,28 @@
       "claims": [
         "c001"
       ],
-      "note": "Definiteness of the ray metric on unit rays."
+      "note": "Zero distance means equality up to a phase."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_triangle",
       "claims": [
         "c001"
       ],
-      "note": "Triangle inequality for the ray metric."
+      "note": "The ray metric satisfies the triangle inequality."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_hausdorff",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (5): exact equality of rayDist and Hausdorff distance between unit rays."
+      "note": "On unit vectors the Hausdorff comparison holds for both directions."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.one_sub_overlap_and_sq_not_metrics",
       "claims": [
         "c001"
       ],
-      "note": "PDF p. 4: explicit counterexample showing 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|² violate the triangle inequality."
+      "note": "Both alternate expressions fail the triangle inequality."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.inner_basis_physImpose",
@@ -364,7 +336,7 @@
       "claims": [
         "c002"
       ],
-      "note": "Eq. (6): physical imposition preserves unit norm."
+      "note": "The output norm equals the target norm."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_phaseImpose",
@@ -378,7 +350,7 @@
       "claims": [
         "c002"
       ],
-      "note": "Sec. III: idempotence T_A^Φ(T_A^Φ Ψ) = T_A^Φ Ψ."
+      "note": "The vector update is idempotent."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.phaseImpose_idem",
@@ -392,14 +364,14 @@
       "claims": [
         "c002"
       ],
-      "note": "Sec. III: phase equivariance of T_A^Φ under unit complex scalars."
+      "note": "The scalar relation requires support containment or an equivalent choice of phases at zeros."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_eq_self_iff",
       "claims": [
         "c002"
       ],
-      "note": "Sec. III: exact fixed-point characterization of T_A^Φ."
+      "note": "Fixed points match the target distribution."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.inner_physImpose_eq_sum",
@@ -418,24 +390,23 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_le",
       "claims": [
-        "c002",
-        "c004"
+        "c002"
       ],
-      "note": "Eq. (8): exact no-overshoot contraction d(T_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
+      "note": "Eq. (8) bounds d(TΨ,Ψ) by d(Ψ,Φ)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_basis",
       "claims": [
         "c002"
       ],
-      "note": "Eq. (9): mirror distance identity d(T_A^Φ Ψ, a_k) = d(Φ, a_k)."
+      "note": "Basis-distance identity in (9)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_target_le",
       "claims": [
         "c002"
       ],
-      "note": "Eq. (10): peaked-target distance upper bound after physical imposition."
+      "note": "Target bound in (10) via the best basis vector."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.peaked_bound_lt_sqrt_two",
@@ -461,17 +432,15 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phaseImpose_le",
       "claims": [
-        "c002",
-        "c004"
+        "c002"
       ],
-      "note": "Eq. (12): monotone ray contraction d(P_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
+      "note": "Phase imposition does bound d(PΨ,Φ) by d(Ψ,Φ)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA_sub",
-      "claims": [
-        "c003"
-      ],
-      "note": "Eq. (19): exact algebraic difference a' - a = -2i Im(ac)/(a* + c)."
+      "claims": [],
+      "note": "Part of the prior evidence assessing the printed exceptional branches. Excluded from positive coverage.",
+      "supplemental": "s022"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC_sub",
@@ -512,21 +481,20 @@
       "claims": [
         "c003"
       ],
-      "note": "Eqs. (14)–(19): partner state matches all J_x, J_y, J_z eigenvalue probabilities."
+      "note": "For a nonzero denominator the alternatives (14)–(16) give identical spin distributions."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_b_zero",
       "claims": [
         "c003"
       ],
-      "note": "PDF p. 10: special Pauli partner for b = 0."
+      "note": "The b=0 conjugation branch preserves all three distributions."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_zero_denom_neg",
-      "claims": [
-        "c003"
-      ],
-      "note": "PDF p. 10: special Pauli partner a' = -a when a* + c = 0."
+      "claims": [],
+      "note": "Part of the prior evidence assessing the printed exceptional branches. Excluded from positive coverage.",
+      "supplemental": "s023"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_zero_denom_imag_iff",
@@ -556,6 +524,237 @@
       "basis": {
         "locator": "PDF p. 10, degenerate case a* + c = 0",
         "note": "Confirmed erratum witness e002; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Entrywise real diagonal rescaling matrix.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Matrix imposition step (R ρ R)_{ij} = r_i ρ_{ij} r_j.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Real diagonal moduli are self-adjoint.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Diagonal rescaling matrix R is Hermitian.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "Imposition step preserves conjugate-transpose symmetry.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "Imposition step preserves Hermiticity.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s009",
+      "statement": "Quadratic form identity for R ρ R.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s010",
+      "statement": "Imposition step preserves quadratic-form positivity.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s011",
+      "statement": "Trace formula for R ρ R.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s012",
+      "statement": "Unit trace preservation under normalized target diagonals.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s013",
+      "statement": "Measured rescaling reproduces target diagonal r_i² q_i = p_i.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s014",
+      "statement": "Measured-rescaling imposition preserves unit trace.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s015",
+      "statement": "Identity rescaling fixes every state.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s016",
+      "statement": "Fixed-point diagonal invariance.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s017",
+      "statement": "Fixed points match the measured diagonal distribution.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s018",
+      "statement": "Matching distributions are fixed points.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s019",
+      "statement": "Exact fixed-point characterization for density-matrix imposition.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s020",
+      "statement": "All iterates remain Hermitian.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s021",
+      "statement": "All iterates preserve quadratic-form positivity.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§III, p. 5, comparison with Eq. (6)",
+        "note": "A diagonal rescaling of a density matrix extends beyond the pure-vector update (6). No claim credit."
+      }
+    },
+    {
+      "id": "s022",
+      "statement": "Eq. (19): exact algebraic difference a' - a = -2i Im(ac)/(a* + c).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 9–10, Eqs. (17)–(19)",
+        "note": "Part of the prior evidence assessing the printed exceptional branches. Excluded from positive coverage."
+      }
+    },
+    {
+      "id": "s023",
+      "statement": "PDF p. 10: special Pauli partner a' = -a when a* + c = 0.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§IV, pp. 9–10, Eqs. (17)–(19)",
+        "note": "Part of the prior evidence assessing the printed exceptional branches. Excluded from positive coverage."
       }
     }
   ],
@@ -622,106 +821,128 @@
           "file": "QatlibQuantumMeasurement/Papers/IterState07/RayImposition.lean"
         }
       ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "The scalar phase relation requires compatible support when undefined component phases are set to one.",
+      "source": {
+        "locator": "p. 5, scaling law after (6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/0712.4018v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take Ψ=(1,0), Φ=(1,1)/√2 and scalar −1. The output on −Ψ is (−1,1)/√2 whereas negating the output on Ψ gives (−1,−1)/√2. The printed convention resets the second phase to 1. The overlap and displacement estimates do not require this scaling law."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Ray metric Eqs. (1)–(5), physical/phase imposition operators Eqs. (6)–(12), spin-1 Pauli-partner equations Eqs. (13)–(19), and iterative convergence.",
-      "boundary": "Proves the entire analytical apparatus of Secs. II–IV (69 compiled public theorems): the ray metric d(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) (Eqs. 1–5) including Hausdorff equivalence and triangle-inequality counterexamples for 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|²; the physical and phase imposition operators T_A^Φ, P_A^Φ (Eqs. 6–12) including idempotence, norm preservation, overlap increase, no-overshoot contraction Eq. (8), mirror distance Eq. (9), peaked-target bound Eq. (10), and density-matrix diagonal imposition invariants; and the spin-1 Pauli-partner analytical family (Eqs. 13–19), plus two confirmed errata (e001 on Eq. 17 triviality and e002 on p. 10 imaginary branches). Global multi-basis convergence Ψ_n → Φ from generic initializations (studied numerically in Sec. IV) remains open.",
+      "target": "The metric on rays, the two single-step impositions and the spin-one partner formulas.",
+      "boundary": "The distance and Hausdorff characterizations are established. Physical imposition bounds displacement and can increase target error. Phase imposition bounds target error. The scalar phase law needs the support condition in e003. The main spin-one transformation preserves the listed distributions under (14)–(16), with the exceptional cases qualified by e001 and e002.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_iff_distribution_eq",
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_physImpose",
           "coverage": "partial_support",
-          "note": "Sec. III: exact density-matrix fixed-point characterization."
+          "note": "The output norm equals the target norm."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.one_sub_overlap_and_sq_not_metrics",
           "coverage": "full",
-          "note": "PDF p. 4: triangle-inequality counterexamples for 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|²."
+          "note": "Both alternate expressions fail the triangle inequality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_eq_self_iff",
+          "coverage": "partial_support",
+          "note": "Fixed points match the target distribution."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_idem",
+          "coverage": "partial_support",
+          "note": "The vector update is idempotent."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_smul",
+          "coverage": "partial_support",
+          "note": "The scalar relation requires support containment or an equivalent choice of phases at zeros."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_hausdorff",
           "coverage": "full",
-          "note": "Eq. (5): exact Hausdorff-distance equivalence."
+          "note": "On unit vectors the Hausdorff comparison holds for both directions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_zero_iff",
+          "coverage": "full",
+          "note": "Zero distance means equality up to a phase."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_isLeast",
           "coverage": "full",
-          "note": "Eqs. (3)–(4): exact phase-minimization characterization of rayDist."
+          "note": "Minimization over the two phases gives the stated ray metric."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phaseImpose_le",
-          "coverage": "full",
-          "note": "Eq. (12): phase imposition monotone contraction."
+          "coverage": "partial_support",
+          "note": "Phase imposition does bound d(PΨ,Φ) by d(Ψ,Φ)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_basis",
-          "coverage": "full",
-          "note": "Eq. (9): mirror distance identity."
+          "coverage": "partial_support",
+          "note": "Basis-distance identity in (9)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_le",
-          "coverage": "full",
-          "note": "Eq. (8): no-overshoot contraction d(T_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
+          "coverage": "partial_support",
+          "note": "Eq. (8) bounds d(TΨ,Ψ) by d(Ψ,Φ)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_target_le",
-          "coverage": "full",
-          "note": "Eq. (10): peaked-target distance upper bound."
+          "coverage": "partial_support",
+          "note": "Target bound in (10) via the best basis vector."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_triangle",
-          "coverage": "partial_support",
-          "note": "Sec. II: triangle inequality for rayDist."
+          "coverage": "full",
+          "note": "The ray metric satisfies the triangle inequality."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_b_zero",
           "coverage": "partial_support",
-          "note": "PDF p. 10: b = 0 Pauli-partner theorem."
+          "note": "The b=0 conjugation branch preserves all three distributions."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_same_distributions",
-          "coverage": "full",
-          "note": "Eqs. (14)–(19): exact spin-1 Pauli-partner probability invariance."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_zero_denom_neg",
           "coverage": "partial_support",
-          "note": "PDF p. 10: a* + c = 0 Pauli partner a' = -a."
+          "note": "For a nonzero denominator the alternatives (14)–(16) give identical spin distributions."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Asymptotic convergence Ψ_n → Φ of the multi-basis iterative algorithm.",
-      "boundary": "Proves the entire analytical apparatus of Secs. II–IV (69 compiled public theorems): the ray metric d(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) (Eqs. 1–5) including Hausdorff equivalence and triangle-inequality counterexamples for 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|²; the physical and phase imposition operators T_A^Φ, P_A^Φ (Eqs. 6–12) including idempotence, norm preservation, overlap increase, no-overshoot contraction Eq. (8), mirror distance Eq. (9), peaked-target bound Eq. (10), and density-matrix diagonal imposition invariants; and the spin-1 Pauli-partner analytical family (Eqs. 13–19), plus two confirmed errata (e001 on Eq. 17 triviality and e002 on p. 10 imaginary branches). Global multi-basis convergence Ψ_n → Φ from generic initializations (studied numerically in Sec. IV) remains open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phaseImpose_le",
-          "coverage": "partial_support",
-          "note": "Eq. (12): proves single-step phase-imposition contraction toward Φ."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_le",
-          "coverage": "partial_support",
-          "note": "Eq. (8): proves single-step non-expansive contraction toward Φ; full multi-basis asymptotic convergence lim Ψ_n = Φ remains open."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "Pages 7–11 report numerical convergence tests, failures and order effects. Eq. (8) supplies no monotonicity of the physical iteration toward the target."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper defines a classical state-reconstruction iteration without gate-level circuits."
+      "reason": "The imposition operators are mathematical reconstruction steps without a gate implementation guarantee."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The paper takes exact probability distributions ρ(a_k) as input and makes no finite-shot sample-complexity or circuit-resource claim."
+      "reason": "Iterations and timings on p. 11 describe particular runs. There is no asserted worst-case or high-probability cost theorem."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c33c2f637351add770a97cafa717f7fe47dd90bd",
-    "note": "Proves the entire analytical apparatus of Secs. II–IV (69 compiled public theorems): the ray metric d(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) (Eqs. 1–5) including Hausdorff equivalence and triangle-inequality counterexamples for 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|²; the physical and phase imposition operators T_A^Φ, P_A^Φ (Eqs. 6–12) including idempotence, norm preservation, overlap increase, no-overshoot contraction Eq. (8), mirror distance Eq. (9), peaked-target bound Eq. (10), and density-matrix diagonal imposition invariants; and the spin-1 Pauli-partner analytical family (Eqs. 13–19), plus two confirmed errata (e001 on Eq. 17 triviality and e002 on p. 10 imaginary branches). Global multi-basis convergence Ψ_n → Φ from generic initializations (studied numerically in Sec. IV) remains open."
+    "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1"
   }
 }

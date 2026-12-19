@@ -1,0 +1,110 @@
+{
+  "paper_id": "BlumeKohout10",
+  "source_sha256": "6a61779bbacff14a2455f601f77bbe04ded18a7db913f598e11a03b99cf772de",
+  "library_commit": "0e4fd1e8c11ec9e2dc0f44b4abfcb1d7677574c1",
+  "dimensions": {
+    "math": {
+      "target": "Determinant hedging, its likelihood ratio, and the smooth uniqueness argument for single-basis add-β reports.",
+      "boundary": "The optimizer properties and likelihood comparison hold with positive β and a feasible positive-likelihood competitor. On full-rank trace-one states a positive hedge with a smooth log restriction on each simplex reproducing the rule for every integer data set must be c det(ρ)^β. The absolute equality claimed at the end of Appendix B needs one normalization. The numerical risk comparisons are separate.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedged_maximizer_posDef": {
+              "coverage": "full",
+              "note": "The determinant factor forces strict positivity whenever a strictly positive competitor achieves positive likelihood."
+            },
+            "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp": {
+              "coverage": "full",
+              "note": "The quantum likelihood ratio is bounded below by exp(−dβ) for the common sample."
+            },
+            "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_singleBasis_addBeta_optimal": {
+              "coverage": "full",
+              "note": "The single-basis diagonal solution globally maximizes the determinant-hedged likelihood among positive definite states."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_dense": {
+              "coverage": "partial_support",
+              "note": "Floor counts on increasing scales give a dense family of interior add-β estimates for fixed β."
+            },
+            "QatlibQuantumMeasurement.Papers.BlumeKohout10.simplex_constant": {
+              "coverage": "partial_support",
+              "note": "A smooth perturbation of the log hedge preserving all optima is constant on a simplex by tangent differentiation and density."
+            },
+            "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedge_unique": {
+              "coverage": "partial_support",
+              "note": "For every full-rank state, a single positive constant multiplies the determinant power. This uses smoothness on the basis simplices and only the stated optimality versus diagonal competitors."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Appendix A gives the finite inequality exp(−dβ). Figures 1–2 are simulations. The discussion on p. 4 distinguishes the known classical result from the observed quantum risk."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Both appendices concern a statistical objective without a circuit construction claim."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "Neither the probability floor nor the ratio of likelihoods claims a number of preparations, measurements or computational steps. The author leaves measurement choice open."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "A singular competitor has zero hedged likelihood. For compatible counts the single-basis solution is full rank even in a cell with zero observations. Appendix A bounds the log-likelihood loss at dβ for the same record.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "Multiplication by 2 preserves every ordering of hedged likelihoods. Integer add-β points approximate every positive probability vector. The derivative is tested along trace-preserving directions only. Basis-dependent constants coincide at the maximally mixed state.",
+        "errata": [
+          "e002",
+          "e003",
+          "e004"
+        ]
+      }
+    },
+    "contributions": {
+      "pp. 2–3, Eqs. (1), (10)–(12), pp. 4–6, Appendices A–B": [
+        "c001"
+      ],
+      "p. 2 after Eq. (10) and pp. 5–6, Appendix B, Eq. (13)": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–3, Eqs. (1), (10)–(12), pp. 4–6, Appendices A–B — The author modifies the quantum likelihood by a determinant power, obtains add-β for a single basis and bounds the loss of ordinary likelihood."
+      },
+      "c002": {
+        "math": "p. 2 after Eq. (10) and pp. 5–6, Appendix B, Eq. (13) — Appendix B argues from stationarity on a dense set to a unique smooth determinant hedge."
+      }
+    }
+  },
+  "verify_findings": [
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch4-BlumeKohout10-score.json",
+    "previous_ids": [
+      "c002"
+    ],
+    "new_proof": true,
+    "locator": "p. 2 after (10), p. 3 likelihood ratio, pp. 4–6 Appendices A–B",
+    "disposition": "proved the smooth uniqueness result up to the necessary overall factor. Removed inferred sample requirements, expected-risk rates and numerical rankings",
+    "reason": "Appendix B makes a mathematical uniqueness assertion. The numerical figures and discussion of β do not assert a uniform quantum risk expansion. The asymptotic optimality mentioned on p. 4 is a known classical result. The likelihood ratio in (12) is a dimension-dependent comparison at the same data, without a measurement budget or limiting regime. The classical rule on pp. 1–2 is attributed to earlier work."
+  }
+}
