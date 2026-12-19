@@ -118,7 +118,9 @@ public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning
 public import QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer
+public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Identifiability
 public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection
+public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Responses
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration
@@ -134,7 +136,12 @@ public import QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndRe
 public import QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS
 public import QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
+public import QatlibQuantumMeasurement.Papers.DynDecohQST20.BellReadout
+public import QatlibQuantumMeasurement.Papers.DynDecohQST20.ChannelValidity
+public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DistinctTimes
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
+public import QatlibQuantumMeasurement.Papers.DynDecohQST20.Observables
+public import QatlibQuantumMeasurement.Papers.DynDecohQST20.Reconstruction
 public import QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement
 public import QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction
 public import QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum
@@ -255,7 +262,9 @@ public import QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.FourDetectorLayout
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
+public import QatlibQuantumMeasurement.Papers.InterferoQST20.Interferogram
 public import QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricRecovery
+public import QatlibQuantumMeasurement.Papers.InterferoQST20.Subspaces
 public import QatlibQuantumMeasurement.Papers.IntrinBayes19.CredibleRegionLayerIntegral
 public import QatlibQuantumMeasurement.Papers.IonSideband22.Acquisition
 public import QatlibQuantumMeasurement.Papers.IonSideband22.CoherenceScan
