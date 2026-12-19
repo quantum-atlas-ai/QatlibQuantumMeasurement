@@ -1,0 +1,157 @@
+{
+  "paper_id": "DeFinettiQST10",
+  "source_sha256": "2e348a55d1bf44e972191f936f96e56d998008a8c7d801ba5b221d974e02793a",
+  "library_commit": "203e7244311b20bcf2ac1b24aa88e35756006efc",
+  "dimensions": {
+    "math": {
+      "target": "Universal estimation and the loss-then-clone mixture, marginal error estimates, broadcast, cloning and capacity bounds.",
+      "boundary": "The weight analysis and operator identities on the span of pure products are proved. Theorem 1 takes the diamond estimate by the last weight as input. Theorem 2 uses finite moment identities and normalizations. Broadcast composition uses a diamond estimate on all ancillas and the permutation-invariant case assumes the lift. Capacity uses the transposition bound as in the paper. The base-two inference to (18) fails as recorded in e001.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem1_diamond_bound": {
+              "coverage": "partial_support",
+              "note": "Derives (10) from the estimate by twice the complement of the final weight. That estimate is a premise."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance": {
+              "coverage": "partial_support",
+              "note": "Transfers the numerical bound to the stated marginal error under its input comparison."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_one_sub": {
+              "coverage": "partial_support",
+              "note": "Bernoulli lower bound for the final mixture weight."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_sum_eq_one": {
+              "coverage": "partial_support",
+              "note": "Normalization of the nonnegative loss weights."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_fidelity_le": {
+              "coverage": "partial_support",
+              "note": "Fidelity comparison with prescribed trace weights."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.eq6_loss_then_clone_pure_and_span": {
+              "coverage": "partial_support",
+              "note": "Operator-level Eq. (6) loss-then-clone identity on pure product states and their linear span."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_operator_traceNorm_eq13": {
+              "coverage": "partial_support",
+              "note": "Theorem 2 operator trace-norm inequality Eq. (13)."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_sqrt_and_linear_bound_eq12": {
+              "coverage": "partial_support",
+              "note": "Theorem 2 Eq. (12): 4(1 - √(d_{M-k}/d_M)) ≤ 2kd/M."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem3_symmetric_broadcast_deFinetti": {
+              "coverage": "partial_support",
+              "note": "Theorem 3 symmetric broadcast de Finetti bound."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem4_pi_broadcast_deFinetti": {
+              "coverage": "partial_support",
+              "note": "Theorem 4 permutationally invariant broadcast de Finetti bound."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary2_quantum_capacity_eq17": {
+              "coverage": "partial_support",
+              "note": "The capacity upper bound (17) follows using the transposition inequality and diamond comparisons as inputs. The separate repair of (18) is excluded."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Decay of the approximation error, cloning limit and vanishing capacity for fixed d and k.",
+      "boundary": "The scalar error bound tends to zero. The cloning limit uses the estimate (15) and the optimization comparison as hypotheses. Base-two (17) yields decay for fixed dimensions, with the factor 1/ln 2 in the corrected linear bound. No credit is given for the false logarithm inequality.",
+      "claims": {
+        "c001": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eventually_lt": {
+              "coverage": "partial_support",
+              "note": "Theorem 1 vanishing diamond-norm limit as M → ∞."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_sqrt_and_linear_bound_eq12": {
+              "coverage": "partial_support",
+              "note": "Improved O(kd/M) de Finetti scaling."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.asymptotic_cloning_equals_estimation": {
+              "coverage": "partial_support",
+              "note": "Exact M → ∞ convergence F_clon(M) → F_est."
+            },
+            "QatlibQuantumMeasurement.Papers.DeFinettiQST10.capacity_continuity_bound_eq16_tendsto_zero": {
+              "coverage": "partial_support",
+              "note": "Eq. (16) broadcast capacity continuity bound → 0 as M → ∞."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The authors decompose channels as mixtures and partial traces. They make no gate-level implementation claim."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The estimates are for fixed input and marginal sizes M and k. No inversion to necessary or sufficient sample thresholds at ε or δ is presented as an independent result."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The terminal weight estimate gives 2k(d+k−1)/(M+d), vanishing for fixed k,d. In the identity case k=0 the bound is zero. The compiled scalar implication explicitly assumes its operator inequality.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At k=0 the dimension ratio is one. At d=2,k=1,M=16,d_in=2 the proposed linear step compares log₂(3/2) with 1/2 in the wrong direction. The error affects the inference to (18), without refuting the asymptotic decay or (17).",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§1, Eqs. (4)–(11), Theorem 1 and Corollary 1": [
+        "c001"
+      ],
+      "Eq. (6), Theorems 2–4, Eqs. (12)–(18), Corollary 2 and Appendix (19)–(21)": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§1, Eqs. (4)–(11), Theorem 1 and Corollary 1 — The authors obtain the loss-mixture weights and the first approximation and marginal bounds.",
+        "asymptotic": "§1, Eqs. (4)–(11), Theorem 1 and Corollary 1 — Theorem 1 describes the approach to the ideal partial trace as the input size grows."
+      },
+      "c002": {
+        "math": "Eq. (6), Theorems 2–4, Eqs. (12)–(18), Corollary 2 and Appendix (19)–(21) — Theorems 2–4 and Corollary 2 apply the improved estimate to symmetric channels and capacity.",
+        "asymptotic": "Eq. (6), Theorems 2–4, Eqs. (12)–(18), Corollary 2 and Appendix (19)–(21) — The cloning fidelity converges to the estimation optimum and the capacity bound vanishes for fixed dimensions."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch6-DeFinettiQST10-score.json",
+    "previous_ids": [
+      "c003"
+    ],
+    "new_proof": false,
+    "disposition": "excluded two imported facts and unsupported inverse cost claims, restricted previous full credit to the actual operator and scalar arguments",
+    "locator": "§1, Eqs. (1)–(6), Theorems 1–4, Corollaries 1–2, proof of (17)–(18) and Appendix",
+    "reason": "The coherent POVM and symmetric normalization are introduced as standard facts from [13,3]. The proof of Corollary 2 invokes the Holevo–Werner converse [21]. The new arguments are the loss mixture and the resulting estimation, broadcast, cloning and capacity bounds. The library’s inverse precision thresholds are sufficient conditions derived after the fact and are not stated as necessary lower bounds.",
+    "also_excluded": [
+      "c004"
+    ]
+  }
+}

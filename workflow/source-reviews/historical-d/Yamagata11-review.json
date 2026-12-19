@@ -1,0 +1,147 @@
+{
+  "paper_id": "Yamagata11",
+  "source_sha256": "1840ca58b0c62e511c76739f0d9d1a896e97f6e2fd260da314ae189e7ff38d8f",
+  "library_commit": "203e7244311b20bcf2ac1b24aa88e35756006efc",
+  "dimensions": {
+    "math": {
+      "target": "The qubit Fisher formulas in §2, the necessary and sufficient weight in Theorem 3 and the rotationally symmetric comparison in §3.",
+      "boundary": "The inverse-Fisher comparison is at an interior state for finite POVMs with nonsingular Fisher matrix. The factor in the proof of Theorem 3 has the typo e001, which disappears under positive proportionality. Propositions 1–2 and the auxiliary arguments in Appendix A supply the previously known optimization result used here.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Yamagata11.pauliFisher_diagonal": {
+              "coverage": "full",
+              "note": "Diagonal classical Fisher matrix Eq. (16)."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.sld_formula_lemma4": {
+              "coverage": "full",
+              "note": "Lemma 4: interior qubit SLD operators."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.sld_fisher_matrix_lemma5": {
+              "coverage": "full",
+              "note": "Lemma 5: SLD Fisher matrix J_x and explicit inverse."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.pauliTomography_fisher_eq16": {
+              "coverage": "full",
+              "note": "Eq. (16) POVM Fisher matrix and Gill–Massar saturation Tr(J⁻¹ I) = 1."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Yamagata11.tomography_optimal_weight_theorem3": {
+              "coverage": "full",
+              "note": "Theorem 3: necessary and sufficient weight characterization for Pauli tomography optimality."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_weight_characterization_lemma6": {
+              "coverage": "full",
+              "note": "Lemma 6 characterizes which positive weights make a nonsingular attainable Fisher matrix optimal."
+            }
+          }
+        },
+        "c003": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Yamagata11.rotSymWeight_characterization_appendixB": {
+              "coverage": "full",
+              "note": "Appendix B: complete characterization of rotationally symmetric weights."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.rotSym_risk_comparison_eq18_to_eq21": {
+              "coverage": "full",
+              "note": "Eqs. (18)–(21): exact Pauli vs optimal weighted risk comparison."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.tomographyOptimalWeight_not_rot_invariant": {
+              "coverage": "full",
+              "note": "The optimal weight for Pauli tomography is not invariant under rotation of the state."
+            },
+            "QatlibQuantumMeasurement.Papers.Yamagata11.rotSymAnisotropy_bounds": {
+              "coverage": "full",
+              "note": "The angular factor lies in [0,2/3], with both equality sets characterized."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Radial limits in the comparison after (21), for H=J and H=I.",
+      "boundary": "Along the specified equal-coordinate ray the limits are those of the exact local risk formulas. Fig. 3 invokes the adaptive efficiency theorem of [8].",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Yamagata11.rotSym_boundary_limits_sec3": {
+              "coverage": "full",
+              "note": "Sec. 3 pure-state boundary limit ratios."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The proof compares POVMs and weights. No implementation by a circuit is stated."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The weights in (12) specify a loss matrix, while equal Pauli probabilities specify the experiment. Eqs. (18)–(21) compare risk with no copy count or communication guarantee."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At x=0 the SLD matrix is the identity and Pauli information is I/3. In the interior the exact Fisher entries give unit normalized trace.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The optimal-weight criterion is homogeneous. Each Pauli Fisher factor supplies 1/3. Their product gives 1/9, as in e001, with no effect on proportionality.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "On a coordinate axis the anisotropy vanishes. On the equal-coordinate ray it equals 2/3. Substituting the latter gives the four limits described by Fig. 2.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§2, Lemmas 4–5 and Eq. (16), pp. 4–6": [
+        "c001"
+      ],
+      "§1, Theorem 3, Eq. (12) and §2, Lemma 6 and proof of Theorem 3, pp. 3–6": [
+        "c002"
+      ],
+      "§3, Eqs. (18)–(21), Fig. 2 discussion, and Appendix B, pp. 6–9 and 13": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§2, Lemmas 4–5 and Eq. (16), pp. 4–6 — The proof derives the three Pauli information entries from the qubit SLD calculation."
+      },
+      "c002": {
+        "math": "§1, Theorem 3, Eq. (12) and §2, Lemma 6 and proof of Theorem 3, pp. 3–6 — Lemma 6 and Theorem 3 establish necessity and sufficiency of the positive ray of weights."
+      },
+      "c003": {
+        "math": "§3, Eqs. (18)–(21), Fig. 2 discussion, and Appendix B, pp. 6–9 and 13 — The paper derives both risk differences, the rotational form of the weights and the angular dependence.",
+        "asymptotic": "§3, Eqs. (18)–(21), Fig. 2 discussion, and Appendix B, pp. 6–9 and 13 — After Eq. (21) the text gives the four radial limits for the two weights along the stated ray."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch6-Yamagata11-score.json",
+    "previous_ids": [
+      "c004"
+    ],
+    "new_proof": false,
+    "disposition": "excluded the attributed adaptive result and simulation extrapolations. Retained the optimality criterion and explicit boundary limits",
+    "locator": "§1, pp. 3–4, §2, pp. 4–6, §3 and Fig. 3, §§4 and Appendices A–C",
+    "reason": "Propositions 1 and 2 are recalled from the literature. They enter the authors’ proof of Theorem 3. The text by Fig. 3 invokes Fujiwara [8] for consistency and efficiency, and describes sequential likelihood updates. There is no new two-stage normality or minimax theorem. The simulations and the higher-dimensional suggestion at Fig. 4 do not provide one."
+  }
+}

@@ -16,38 +16,26 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Proof of Theorem 3, Eq. (16), and Sec. 2.3 Lemmas 4–5",
-      "statement": "Uniformly randomized Pauli X, Y and Z settings on an interior qubit have diagonal classical Fisher matrix with entries 1/[3(1−s_i²)] satisfying Tr(J⁻¹ I) = 1, with explicit interior-Bloch SLD operators and quantum Fisher information matrix J_x.",
+      "locator": "§2, Lemmas 4–5 and Eq. (16), pp. 4–6",
+      "statement": "For an interior Bloch vector the authors give the SLD operators and SLD Fisher matrix J. The equal mixture of the three Pauli measurements has diagonal Fisher entries 1/[3(1−xᵢ²)] and satisfies Tr(J⁻¹F)=1.",
       "aspects": [
-        "math",
-        "resource"
+        "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. 2.1–2.3, Propositions 1–2, Theorem 3, and Lemmas 6–13",
-      "statement": "For any interior qubit state, achievable classical Fisher matrices are characterized by J^{1/2} G J^{1/2} with G ≥ 0, Tr(G) ≤ 1; the minimum weighted covariance (Tr √(J⁻¹/² H J⁻¹/²))² is attained by an explicit randomized rank-1 PVM, and Pauli tomography is locally optimal iff H = c · H_x^{(T)}.",
+      "locator": "§1, Theorem 3, Eq. (12) and §2, Lemma 6 and proof of Theorem 3, pp. 3–6",
+      "statement": "For each interior qubit, a positive weight makes Pauli tomography locally optimal for the inverse-Fisher criterion exactly when it is a positive multiple of the matrix in Eq. (12). Lemma 6 gives the underlying optimal-weight test.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
+        "math"
       ]
     },
     {
       "id": "c003",
-      "locator": "Sec. 3 & Appendices A–B, Eqs. (18)–(21) and (33)",
-      "statement": "The Pauli-optimal weight H_x^{(T)} is not rotationally invariant; rotationally symmetric weights are characterized by f(r)I + g(r)xxᵀ, yielding exact Pauli-vs-optimal risk ratios, boundary limits, Uhlmann fidelity, and Bures quadratic expansion Eq. (33).",
+      "locator": "§3, Eqs. (18)–(21), Fig. 2 discussion, and Appendix B, pp. 6–9 and 13",
+      "statement": "The Pauli-optimal weight is anisotropic. The authors characterize rotationally symmetric weights and compare the corresponding optimal and Pauli risks. Along the equal-coordinate ray as r approaches one, for H=J the Pauli risk diverges while the optimum tends to nine. For identity weight the limits are six and four.",
       "aspects": [
         "math",
-        "asymptotic",
-        "resource"
-      ]
-    },
-    {
-      "id": "c004",
-      "locator": "Sec. 2.1–2.2, Theorems 1–2 (two-step adaptive MLE asymptotic normality)",
-      "statement": "Asymptotic normality √n (θ̂_n - θ) → N(0, I(θ)⁻¹) and local asymptotic minimax attainability via two-step adaptive maximum likelihood estimation.",
-      "aspects": [
         "asymptotic"
       ]
     }
@@ -55,10 +43,9 @@
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.bures_distance_quadratic_expansion_eq33",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Appendix C, Eq. (33) (p. 14 of arXiv:1010.3813v2)**: For every interior Bloch vector `x` (`‖x‖² < 1`) and any displacement direction `v ∈ ℝ³`, `B(τ_x, τ_{x + t v}) = (1/2) (vᵀ J_x v) t² + O(|t|³)` as `t → 0` (with explicit `O(|t|³)` bound and exact second-order limit `B(τ_x, τ_{x + t v}) / t² → (1/2) vᵀ J_x v`)."
+      "claims": [],
+      "note": "Appendix C explicitly introduces (33) as known. The local expansion is not a new adaptive estimation limit.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.fisher_image_lemma12",
@@ -139,10 +126,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.pauliTomography_mle_stationary_eq2",
-      "claims": [
-        "c001"
-      ],
-      "note": "**Section 1, Eq. (2) (p. 2 of arXiv:1010.3813v2)**: The log-likelihood stationarity equation `∂/∂x_μ [m_μ^+ log((1+x_μ)/6) + m_μ^- log((1-x_μ)/6)] = 0` for `|x_μ| < 1` and `m_μ^+ + m_μ^- > 0` holds if and only if `x_μ = (m_μ^+ - m_μ^-) / (m_μ^+ + m_μ^-)`."
+      "claims": [],
+      "note": "A background estimator formula, independent of the optimal-weight result.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.pauliTomography_weight_factor_erratum",
@@ -159,10 +145,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.qubitUhlmannFidelity_eq_trace_sqrt",
-      "claims": [
-        "c003"
-      ],
-      "note": "**Appendix C (p. 14 of arXiv:1010.3813v2)**: For any two qubit density operators `τ_x, τ_y` (`‖x‖², ‖y‖² ≤ 1`), any `2×2` positive semidefinite matrix `A` satisfying `A² = S_x τ_y S_x` (where `S_x² = τ_x`, `S_x.PosSemidef`) has real trace `Tr(A).re = qubitUhlmannFidelity x y`, justifying `B(τ_x, τ_y) = 4(1 - Tr A)`."
+      "claims": [],
+      "note": "An auxiliary identity for the loss used in the simulation.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.rank_one_pvm_fisher_lemma10",
@@ -250,10 +235,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.weighted_covariance_trace_eq_expectation",
-      "claims": [
-        "c002"
-      ],
-      "note": "**Appendix C (p. 14 of arXiv:1010.3813v2)**: For any discrete estimator `(p_a, x̂_a)` with empirical covariance matrix `V_{ij} = ∑_a p_a (x̂_{a,i} - x_{0,i})(x̂_{a,j} - x_{0,j})`, the weighted covariance trace `Tr(H V)` equals the expected quadratic form `∑_a p_a (x̂_a - x_0)ᵀ H (x̂_a - x_0)`."
+      "claims": [],
+      "note": "This finite-sum identity explains the numerical figure of merit and gives no independent limiting distribution.",
+      "supplemental": "s005"
     }
   ],
   "supplemental_results": [
@@ -266,6 +250,50 @@
       "basis": {
         "locator": "PDF p. 6, Proof of Theorem 3, lines 390 and 401",
         "note": "Confirmed erratum witness e001; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Solving the stationary equation gives the Pauli frequency difference for one interior coordinate.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§1, Eq. (2)",
+        "note": "A background estimator formula, independent of the optimal-weight result."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "For two qubit density matrices the trace of the positive square root agrees with the root fidelity expression.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix C",
+        "note": "An auxiliary identity for the loss used in the simulation."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "The interior qubit Bures loss admits the stated local quadratic expansion.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix C, Eq. (33)",
+        "note": "Appendix C explicitly introduces (33) as known. The local expansion is not a new adaptive estimation limit."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "A weighted covariance trace equals the corresponding finite expected quadratic error.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix C, after Eq. (33)",
+        "note": "This finite-sum identity explains the numerical figure of merit and gives no independent limiting distribution."
       }
     }
   ],
@@ -302,28 +330,13 @@
   "coverage_claims": {
     "math": {
       "rank": "A",
-      "target": "Qubit SLD Fisher geometry (Lemmas 4–13), Gill–Massar achievable Fisher characterization, weighted risk optimality (Propositions 1–2, Theorem 3), rotational-symmetry characterization (Appendix B), and Bures quadratic expansion Eq. (33).",
-      "boundary": "Proves all 28 claim-bound theorems covering Lemmas 4–13, Propositions 1–2, Theorem 3, Sec. 3 rotational-symmetry risk ratios & boundary limits, Appendices A–B, Bures expansion Eq. (33), plus confirmed erratum witness e001 (p. 6 9k vs k/9).",
+      "target": "The qubit Fisher formulas in §2, the necessary and sufficient weight in Theorem 3 and the rotationally symmetric comparison in §3.",
+      "boundary": "The inverse-Fisher comparison is at an interior state for finite POVMs with nonsingular Fisher matrix. The factor in the proof of Theorem 3 has the typo e001, which disappears under positive proportionality. Propositions 1–2 and the auxiliary arguments in Appendix A supply the previously known optimization result used here.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.bures_distance_quadratic_expansion_eq33",
+          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_weight_characterization_lemma6",
           "coverage": "full",
-          "note": "Eq. (33): second-order Bures distance expansion via J_x."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.fisher_image_lemma12",
-          "coverage": "full",
-          "note": "Lemma 12: exact achievable classical Fisher image on qubits."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_random_measurement_proposition2",
-          "coverage": "full",
-          "note": "Proposition 2: explicit optimal randomized rank-1 PVM attainment."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_weighted_risk_proposition1",
-          "coverage": "full",
-          "note": "Proposition 1: exact weighted Cramér–Rao minimum (Tr √(J⁻¹/² H J⁻¹/²))²."
+          "note": "Lemma 6 characterizes which positive weights make a nonsingular attainable Fisher matrix optimal."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.pauliFisher_diagonal",
@@ -334,6 +347,11 @@
           "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.pauliTomography_fisher_eq16",
           "coverage": "full",
           "note": "Eq. (16) POVM Fisher matrix and Gill–Massar saturation Tr(J⁻¹ I) = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.rotSymAnisotropy_bounds",
+          "coverage": "full",
+          "note": "The angular factor lies in [0,2/3], with both equality sets characterized."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.rotSymWeight_characterization_appendixB",
@@ -356,6 +374,11 @@
           "note": "Lemma 4: interior qubit SLD operators."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.tomographyOptimalWeight_not_rot_invariant",
+          "coverage": "full",
+          "note": "The optimal weight for Pauli tomography is not invariant under rotation of the state."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.tomography_optimal_weight_theorem3",
           "coverage": "full",
           "note": "Theorem 3: necessary and sufficient weight characterization for Pauli tomography optimality."
@@ -363,25 +386,10 @@
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Asymptotic Cramér–Rao bound attainability via randomized optimal POVMs, rotational-symmetry boundary limits, Bures local quadratic expansion, and two-step adaptive MLE asymptotic normality (Theorems 1–2).",
-      "boundary": "Proves the exact asymptotic Cramér–Rao lower bound (Prop. 1), explicit optimal randomized POVM attainability (Prop. 2), Theorem 3 optimality, Sec. 3 boundary limits, and Eq. (33) Bures expansion; measure-theoretic CLT / local asymptotic normality of the two-step adaptive MLE (Theorems 1–2) remains open.",
+      "rank": "A",
+      "target": "Radial limits in the comparison after (21), for H=J and H=I.",
+      "boundary": "Along the specified equal-coordinate ray the limits are those of the exact local risk formulas. Fig. 3 invokes the adaptive efficiency theorem of [8].",
       "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.bures_distance_quadratic_expansion_eq33",
-          "coverage": "full",
-          "note": "Eq. (33) local quadratic Bures asymptotics."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_random_measurement_proposition2",
-          "coverage": "full",
-          "note": "Attainment of the asymptotic Fisher optimum by randomized rank-1 PVMs."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_weighted_risk_proposition1",
-          "coverage": "full",
-          "note": "Exact asymptotic weighted Fisher lower bound."
-        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.rotSym_boundary_limits_sec3",
           "coverage": "full",
@@ -391,44 +399,16 @@
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper analyzes single-qubit measurement statistics and Fisher-optimal POVM weights without gate-level circuit claims."
+      "reason": "The proof compares POVMs and weights. No implementation by a circuit is stated."
     },
     "resource": {
-      "rank": "A",
-      "target": "Optimal randomized rank-1 PVM shot allocation (Proposition 2) and exact efficiency comparison between uniform Pauli tomography and optimal measurement designs (Theorem 3, Eqs. 18–21).",
-      "boundary": "Proves exact optimal measurement probabilities in Proposition 2, exact Pauli tomography Fisher efficiency (Eq. 16 & Theorem 3), and exact rotational-symmetry risk ratios and worst-case anisotropy bounds (Eqs. 18–21).",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.optimal_random_measurement_proposition2",
-          "coverage": "full",
-          "note": "Exact optimal measurement-setting probability allocation."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.pauliTomography_fisher_eq16",
-          "coverage": "full",
-          "note": "Uniform 3-setting Pauli tomography Fisher efficiency."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.rotSymAnisotropy_bounds",
-          "coverage": "partial_support",
-          "note": "Exact anisotropy range [0, 2/3] governing Pauli suboptimality."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.rotSym_risk_comparison_eq18_to_eq21",
-          "coverage": "full",
-          "note": "Exact risk ratio between Pauli tomography and optimal design."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Yamagata11.tomography_optimal_weight_theorem3",
-          "coverage": "full",
-          "note": "Exact optimality criterion for uniform Pauli tomography."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "The weights in (12) specify a loss matrix, while equal Pauli probabilities specify the experiment. Eqs. (18)–(21) compare risk with no copy count or communication guarantee."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
-    "note": "Proves all 28 claim-bound theorems covering Lemmas 4–13, Propositions 1–2, Theorem 3, Sec. 3 rotational-symmetry risk ratios & boundary limits, Appendices A–B, Bures expansion Eq. (33), plus confirmed erratum witness e001 (p. 6 9k vs k/9)."
-  }
+    "library_commit": "203e7244311b20bcf2ac1b24aa88e35756006efc"
+  },
+  "summary": "Theorem 3 characterizes exactly which loss weights make Pauli tomography locally optimal. The paper compares rotationally symmetric losses and their radial limits for interior qubits."
 }

@@ -16,8 +16,8 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Eqs. (1)–(11), Theorem 1, and Corollary 1 quantitative algebraic core",
-      "statement": "Symmetric-subspace dimension identities, universal cloning and estimation fidelity recursion and monotonicity, Chu-Vandermonde normalization of loss-mixture weights, Bernoulli-type lower bound on the maximal weight p_k, diamond-norm error bound 2k(d+k-1)/(M+d) with O(k/M) decay and vanishing limit, and operator-level POVM/measure-and-prepare trace preservation.",
+      "locator": "§1, Eqs. (4)–(11), Theorem 1 and Corollary 1",
+      "statement": "The universal measure-and-prepare map has fidelity d₊(M)/d₊(M+k). The paper gives a normalized mixture of loss and cloning channels. The last weight yields the diamond error estimate 2k(d+k−1)/(M+d), which also bounds the symmetric-state marginal error and vanishes for fixed d,k.",
       "aspects": [
         "math",
         "asymptotic"
@@ -25,27 +25,11 @@
     },
     {
       "id": "c002",
-      "locator": "Secs. II–V & Appendix: Eq. (6) operator decomposition, Theorem 2 (Eqs. 12–13), Theorems 3–4, cloning-equals-estimation, and Corollary 2 (Eq. 17)",
-      "statement": "Exact symmetric-subspace projector and Dicke decomposition, operator-level Appendix Eqs. (19)–(21) and Eq. (6) loss-then-clone decomposition on pure product states and their span, Theorem 2 operator trace-norm bound 4(1 - √(d_{M-k}/d_M)) ≤ 2kd/M and Theorem 2 vs Theorem 1 crossover, diamond-norm algebra and broadcast de Finetti Theorems 3–4, asymptotic cloning-equals-estimation convergence, and Corollary 2 Eq. (17) capacity bound.",
+      "locator": "Eq. (6), Theorems 2–4, Eqs. (12)–(18), Corollary 2 and Appendix (19)–(21)",
+      "statement": "The paper derives the operator loss-then-clone decomposition and the improved estimate 4(1−√(d₊(M−k)/d₊(M)))≤2kd/M. It applies this estimate to symmetric and permutation-invariant broadcasts, proves asymptotic cloning equals estimation and bounds the capacity of a k-user restriction by (17) and the linear expression (18).",
       "aspects": [
         "math",
         "asymptotic"
-      ]
-    },
-    {
-      "id": "c003",
-      "locator": "Eqs. (1)–(2) continuous Haar integral over CP^{d-1} and Holevo–Werner transposition capacity converse",
-      "statement": "Explicit Bochner-integral realization of the continuous Haar-measure coherent-state POVM ∫ |ψ⟩⟨ψ|^{⊗M} dψ = P_+^{(M)} / d_+^{(M)} and upstream Holevo–Werner transposition bound Q(E) ≤ log₂ ‖Θ ∘ E‖_⋄.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "c004",
-      "locator": "Theorems 1–4 and Corollary 2: copy-complexity inversions for symmetric/PI states and broadcast capacity",
-      "statement": "Explicit finite-sample copy-complexity lower bounds M ≥ 2kd/ε (Theorem 2), M ≥ 2k(d+k-1)/ε (Theorem 1), M ≥ 2kd²/ε (Theorem 4), and M ≥ 2kd min(d_+^{(k)}, d_in)/(δ ln 2) (repaired base-2 Corollary 2).",
-      "aspects": [
-        "resource"
       ]
     }
   ],
@@ -143,10 +127,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.copy_complexity_inversion",
-      "claims": [
-        "c004"
-      ],
-      "note": "**Resource / Copy-Complexity Inversion (Theorems 1–4, Eq. 15, Corollary 2)**: For any target accuracy `ε > 0` (or capacity tolerance `δ > 0`) and `d ≥ 1`, `k ≥ 1`: 1. Theorem 2 / Theorem 3 (symmetric subspace): `M ≥ 2 k d / ε` suffices for `2 k d / M ≤ ε`; 2. Theorem 1 / Corollary 1: `M ≥ 2 k (d + k - 1) / ε` suffices for `diamondErrorBound d k M ≤ ε`; 3. Theorem 4 / Eq. (15) (permutationally invariant / cloning): `M ≥ 2 k d² / ε` suffices for..."
+      "claims": [],
+      "note": "This is an extra algebraic consequence of the estimates. It neither states a necessary copy threshold nor proves the printed base-two step.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance",
@@ -614,14 +597,24 @@
         "locator": "PDF pp. 8–9, Corollary 2 Eq. (18)",
         "note": "Confirmed erratum witness e001; excluded from coverage grades."
       }
+    },
+    {
+      "id": "s002",
+      "statement": "Inverting four scalar upper bounds gives sufficient choices of M for target tolerances, with the base-two correction for capacity.",
+      "aspects": [
+        "resource"
+      ],
+      "basis": {
+        "locator": "Theorems 1, 2, 4 and Corollary 2",
+        "note": "This is an extra algebraic consequence of the estimates. It neither states a necessary copy threshold nor proves the printed base-two step."
+      }
     }
   ],
   "errata": [
     {
       "id": "e001",
       "claims": [
-        "c002",
-        "c004"
+        "c002"
       ],
       "classification": "counterexample",
       "summary": "On PDF pp. 8–9, Chiribella explicitly specifies base-2 logarithms (log₂) for capacities yet derives Eq. (18) from Eq. (17) by invoking log(1 + x) ≤ x. For every x ∈ (0, 1) (the nontrivial large-M regime), log₂(1 + x) > x strictly (witness d = 2, k = 1, d_in = 2, M = 16 where x = 1/2 < log₂(3/2)). The valid base-2 bound is x / ln 2 (Eq. 18 holds verbatim only in nats).",
@@ -651,98 +644,105 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Symmetric-subspace combinatorics, Theorem 1 / Corollary 1, operator-level Eq. (6) loss-then-clone decomposition, Theorem 2 improved linear bound 2kd/M, Theorems 3–4 broadcast de Finetti bounds, asymptotic cloning=estimation, Corollary 2 capacity bound, and continuous Haar integral realization.",
-      "boundary": "Proves 78 claim-bound theorems covering Theorem 1, Corollary 1, symmetric-subspace Dicke geometry, operator-level Appendix Eqs. (19)–(21) and Eq. (6) on pure product states & their linear span, Theorem 2 operator Eq. (13) & linear Eq. (12), Theorems 3–4, cloning-equals-estimation, Corollary 2 Eq. (17), plus confirmed erratum e001 (Eq. 18 base-2 log); continuous Haar-measure Bochner integration over CP^{d-1} and the upstream Holevo–Werner theorem remain open.",
+      "target": "Universal estimation and the loss-then-clone mixture, marginal error estimates, broadcast, cloning and capacity bounds.",
+      "boundary": "The weight analysis and operator identities on the span of pure products are proved. Theorem 1 takes the diamond estimate by the last weight as input. Theorem 2 uses finite moment identities and normalizations. Broadcast composition uses a diamond estimate on all ancillas and the permutation-invariant case assumes the lift. Capacity uses the transposition bound as in the paper. The base-two inference to (18) fails as recorded in e001.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance",
-          "coverage": "full",
-          "note": "Corollary 1 Eq. (11) trace-distance bound."
+          "coverage": "partial_support",
+          "note": "Transfers the numerical bound to the stated marginal error under its input comparison."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary2_quantum_capacity_eq17",
-          "coverage": "full",
-          "note": "Corollary 2 Eq. (17) quantum capacity upper bound."
+          "coverage": "partial_support",
+          "note": "The capacity upper bound (17) follows using the transposition inequality and diamond comparisons as inputs. The separate repair of (18) is excluded."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.eq6_loss_then_clone_pure_and_span",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Operator-level Eq. (6) loss-then-clone identity on pure product states and their linear span."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_one_sub",
+          "coverage": "partial_support",
+          "note": "Bernoulli lower bound for the final mixture weight."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_sum_eq_one",
+          "coverage": "partial_support",
+          "note": "Normalization of the nonnegative loss weights."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_fidelity_le",
+          "coverage": "partial_support",
+          "note": "Fidelity comparison with prescribed trace weights."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem1_diamond_bound",
-          "coverage": "full",
-          "note": "Theorem 1 Eq. (10) diamond-norm bound."
+          "coverage": "partial_support",
+          "note": "Derives (10) from the estimate by twice the complement of the final weight. That estimate is a premise."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_operator_traceNorm_eq13",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Theorem 2 operator trace-norm inequality Eq. (13)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_sqrt_and_linear_bound_eq12",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Theorem 2 Eq. (12): 4(1 - √(d_{M-k}/d_M)) ≤ 2kd/M."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem3_symmetric_broadcast_deFinetti",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Theorem 3 symmetric broadcast de Finetti bound."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem4_pi_broadcast_deFinetti",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Theorem 4 permutationally invariant broadcast de Finetti bound."
         }
       ]
     },
     "asymptotic": {
-      "rank": "A",
-      "target": "Asymptotic M → ∞ convergence of de Finetti error bounds (Theorems 1–4), cloning-equals-estimation fidelity limit, and Eq. (16) capacity continuity limit.",
-      "boundary": "Proves all asymptotic M → ∞ convergence claims in the paper: Theorem 1 O(k/M) convergence, Theorem 2 O(kd/M) bound & crossover vs Theorem 1, asymptotic cloning-equals-estimation (F_clon(M) → F_est), and Eq. (16) Fannes-type capacity continuity limit → 0.",
+      "rank": "B",
+      "target": "Decay of the approximation error, cloning limit and vanishing capacity for fixed d and k.",
+      "boundary": "The scalar error bound tends to zero. The cloning limit uses the estimate (15) and the optimization comparison as hypotheses. Base-two (17) yields decay for fixed dimensions, with the factor 1/ln 2 in the corrected linear bound. No credit is given for the false logarithm inequality.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.asymptotic_cloning_equals_estimation",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Exact M → ∞ convergence F_clon(M) → F_est."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.capacity_continuity_bound_eq16_tendsto_zero",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Eq. (16) broadcast capacity continuity bound → 0 as M → ∞."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eventually_lt",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Theorem 1 vanishing diamond-norm limit as M → ∞."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_sqrt_and_linear_bound_eq12",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Improved O(kd/M) de Finetti scaling."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper analyzes covariant measure-and-prepare channels, universal cloning maps, and de Finetti bounds without circuit synthesis."
+      "reason": "The authors decompose channels as mixtures and partial traces. They make no gate-level implementation claim."
     },
     "resource": {
-      "rank": "A",
-      "target": "Finite-sample copy-complexity inversions for Theorems 1, 2, 4 and Corollary 2.",
-      "boundary": "Proves all four explicit copy-complexity thresholds in copy_complexity_inversion: M ≥ 2kd/ε (Theorem 2), M ≥ 2k(d+k-1)/ε (Theorem 1), M ≥ 2kd²/ε (Theorem 4), and M ≥ 2kd min(d_+^{(k)}, d_in)/(δ ln 2) (repaired base-2 Corollary 2).",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.copy_complexity_inversion",
-          "coverage": "full",
-          "note": "All four explicit copy-complexity inversions for Theorems 1, 2, 4 and Corollary 2."
-        }
-      ]
+      "rank": "not_applicable",
+      "reason": "The estimates are for fixed input and marginal sizes M and k. No inversion to necessary or sufficient sample thresholds at ε or δ is presented as an independent result."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
-    "note": "Proves 78 claim-bound theorems covering Theorem 1, Corollary 1, symmetric-subspace Dicke geometry, operator-level Appendix Eqs. (19)–(21) and Eq. (6) on pure product states & their linear span, Theorem 2 operator Eq. (13) & linear Eq. (12), Theorems 3–4, cloning-equals-estimation, Corollary 2 Eq. (17), plus confirmed erratum e001 (Eq. 18 base-2 log); continuous Haar-measure Bochner integration over CP^{d-1} and the upstream Holevo–Werner theorem remain open."
-  }
+    "library_commit": "203e7244311b20bcf2ac1b24aa88e35756006efc"
+  },
+  "summary": "The universal measure-and-prepare channel decomposes into losses followed by cloning. The paper uses marginal bounds for broadcast approximation, asymptotic cloning and quantum capacity. The last base-two logarithm estimate requires qualification."
 }

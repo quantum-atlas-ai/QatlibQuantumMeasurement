@@ -1,0 +1,40 @@
+{
+  "paper_id": "Yamagata11",
+  "source_sha256": "1840ca58b0c62e511c76739f0d9d1a896e97f6e2fd260da314ae189e7ff38d8f",
+  "library_commit": "203e7244311b20bcf2ac1b24aa88e35756006efc",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

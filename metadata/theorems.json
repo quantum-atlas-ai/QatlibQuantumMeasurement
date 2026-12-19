@@ -24933,10 +24933,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c004"
-        ],
-        "paper_id": "DeFinettiQST10"
+        "claims": [],
+        "paper_id": "DeFinettiQST10",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem copy_complexity_inversion : ∀ (d k d_in M : ℕ),\n  1 ≤ d →\n    1 ≤ M →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          0 < δ →\n            (2 * ↑k * ↑d / ε ≤ ↑M → 2 * ↑k * ↑d / ↑M ≤ ε) ∧\n              (2 * ↑k * (↑d + ↑k - 1) / ε ≤ ↑M →\n                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M ≤ ε) ∧\n                (2 * ↑k * ↑d ^ 2 / ε ≤ ↑M → 2 * ↑k * ↑d ^ 2 / ↑M ≤ ε) ∧\n                  (2 * ↑k * ↑d * min ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) ↑d_in /\n                        (Real.log 2 * δ) ≤\n                      ↑M →\n                    min\n                        (Real.logb 2\n                          (1 + 2 * ↑k * ↑d * ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) / ↑M))\n                        (Real.logb 2 (1 + 2 * ↑k * ↑d * ↑d_in / ↑M)) ≤\n                      δ)",
@@ -83450,6 +83449,22 @@
     "statement": "theorem cartan_and_missing_finrank : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (O : Matrix (Fin d) (Fin d) ℂ),\n      Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.RandUnitary09.cartanDiagSubspace d) = d - 1 ∧\n        d - 2 ≤ Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.RandUnitary09.missingDiagSubspace O)",
     "statement_sha256": "0c61d32f03df7166d81a7bf86676a762203084f48eafdd8241741cef145d108f"
   },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.compact_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitMinor.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitMinor",
+    "note": "Compactness for the Haar construction in finite dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem compact_unitary : ∀ {d : ℕ} [NeZero d], IsCompact ↑(unitary (Matrix (Fin d) (Fin d) ℂ))",
+    "statement_sha256": "46f127945b8369252eaa81d976fb0123e68ce0a8cb3a298f3d484cc53862c357"
+  },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminorm_properties_eq15": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitDimensionAndPSI.lean",
     "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
@@ -83577,6 +83592,101 @@
     "statement": "theorem eq11_cond3_requires_mod_two_pi : have φ := ![0, 2 * Real.pi];\nφ 1 - φ 0 ≠ 0 ∧\n  φ 0 - φ 1 ≠ 0 ∧\n    φ 1 - φ 0 ≠ φ 0 - φ 1 ∧\n      QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ = 1 ∧\n        ∀ (O : Matrix (Fin 2) (Fin 2) ℂ) (n : ℕ),\n          QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O\n              n =\n            O",
     "statement_sha256": "310b05a62b9406beef8cd8eefcd48fd843a85fb0173594faeec21918aff8f126"
   },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.erratum_e002_two_coordinates": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/TwoCoordinates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.TwoCoordinates",
+    "note": "The distinct trace-one pure inputs (3,4,0)/5 and (4,3,0)/5 have an\nidentical nonzero coherence. The special unitary generates seven\nindependent observables but the states agree at every time.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RandUnitary09",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e002_two_coordinates : ∃ u O x y,\n  O.IsHermitian ∧\n    O.trace = 0 ∧\n      (LinearIndependent ℂ fun t => QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t) ∧\n        (QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x).trace = 1 ∧\n          (QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y).trace = 1 ∧\n            QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x 0 1 ≠ 0 ∧\n              QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x ≠\n                  QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y ∧\n                ∀ (n : ℕ),\n                  (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O n *\n                        QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x).trace =\n                    (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O n *\n                        QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y).trace",
+    "statement_sha256": "b2b0425ff5761130cadef4af4c5f5b1fb79e4940897fd7fd5b0b5df475b971a9"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.exists_separated_phases": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/SeparatedPhases.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.SeparatedPhases",
+    "note": "Nonemptiness of the frequency condition in (11), with phases\nunderstood modulo 2π.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem exists_separated_phases : ∀ (d : ℕ),\n  ∃ φ,\n    (∀ (k j : Fin d), k ≠ j → QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (j, k) ≠ 1) ∧\n      ∀ (p q : QatlibQuantumMeasurement.Papers.RandUnitary09.offDiagIndex d),\n        QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑p).2, (↑p).1) =\n            QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑q).2, (↑q).1) →\n          p = q",
+    "statement_sha256": "598dff2253134616ce5b0dad179ce7db3e9ba0e09e03a64ebfc284a64476830a"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.haar_analytic_ne_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/HaarAnalytic.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarAnalytic",
+    "note": "A nontrivial real analytic test on the full unitary group passes\nalmost surely if passing means that its value is nonzero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem haar_analytic_ne_zero : ∀ {d : ℕ} [inst : MeasurableSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))]\n  [BorelSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))] (μ : MeasureTheory.Measure ↥(unitary (Matrix (Fin d) (Fin d) ℂ)))\n  [μ.IsHaarMeasure] [MeasureTheory.SFinite μ] (f : Matrix (Fin d) (Fin d) ℂ → ℂ),\n  (∀ (x : Matrix (Fin d) (Fin d) ℂ), AnalyticAt ℝ f x) →\n    ∀ (v : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))),\n      f ↑v ≠ 0 → ∀ᵐ (g : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) ∂μ, f ↑g ≠ 0",
+    "statement_sha256": "6c8d27b3e7a1863db454eb42309bda4fc1a7c11b3e4bb8a87e0fe7497d2384ba"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.haar_pure_record": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/FullRecord.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.FullRecord",
+    "note": "The Haar orbit and independent Haar pure input of §§II–III.\nWith prior purity and zero noise the first d²−d+1 readings identify the\nstate almost surely. The Haar column gives a normalized state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem haar_pure_record : ∀ {d : ℕ} [inst : NeZero d],\n  2 ≤ d →\n    ∀ [inst_1 : MeasurableSpace ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)]\n      [BorelSpace ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)]\n      [inst_3 : MeasurableSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))]\n      [BorelSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))]\n      (ν : MeasureTheory.Measure ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)) [ν.IsMulLeftInvariant]\n      [MeasureTheory.SFinite ν] (μ : MeasureTheory.Measure ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) [μ.IsHaarMeasure]\n      [MeasureTheory.SFinite μ] (O : Matrix (Fin d) (Fin d) ℂ),\n      O.IsHermitian →\n        O.trace = 0 →\n          O ≠ 0 →\n            ∀ᵐ (u : ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)) ∂ν,\n              ∀ᵐ (w : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) ∂μ,\n                have x := fun i => ↑w i 0;\n                (QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x).trace = 1 ∧\n                  ∀ (y : Fin d → ℂ),\n                    (QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y).trace = 1 →\n                      (∀ (t : Fin (d * d - d + 1)),\n                          (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t *\n                                QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x).trace =\n                            (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t *\n                                QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y).trace) →\n                        QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x =\n                          QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y",
+    "statement_sha256": "57616f3faac0784c80f1879099b5971ea1a4ca8dd176eee6bb3df9a0a1327226"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.haar_saturation_eq11": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/HaarSaturation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarSaturation",
+    "note": "The almost-sure assertion following (11). Each fixed nonzero\ntraceless Hermitian observable has a record of exactly d²−d+1 independent\ndirections under Haar sampling on SU(d).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem haar_saturation_eq11 : ∀ {d : ℕ} [NeZero d] [inst : MeasurableSpace ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)]\n  [BorelSpace ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)]\n  (ν : MeasureTheory.Measure ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)) [ν.IsMulLeftInvariant] [MeasureTheory.SFinite ν]\n  (O : Matrix (Fin d) (Fin d) ℂ),\n  O.IsHermitian →\n    O.trace = 0 →\n      O ≠ 0 →\n        ∀ᵐ (u : ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)) ∂ν,\n          (LinearIndependent ℂ fun i => QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑i) ∧\n            Module.finrank ℂ\n                ↥(Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O))) =\n              d * d - d + 1",
+    "statement_sha256": "c28787bfd3817dcf3004a4e3fea27cbe2fb1370399ac46b7d498945c919ba4fd"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.independent_haar_record": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitMinor.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitMinor",
+    "note": "Almost-sure rank from a single independent length-m record. Here ν\ncan be any finite left-invariant measure on the special unitary group.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem independent_haar_record : ∀ {d m : ℕ} [NeZero d] [inst : MeasurableSpace ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)]\n  [BorelSpace ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)]\n  (ν : MeasureTheory.Measure ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)) [ν.IsMulLeftInvariant] [MeasureTheory.SFinite ν]\n  (O : Matrix (Fin d) (Fin d) ℂ) (v : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))),\n  (LinearIndependent ℂ fun i => QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑v) O ↑i) →\n    ∀ᵐ (u : ↥(Matrix.specialUnitaryGroup (Fin d) ℂ)) ∂ν,\n      LinearIndependent ℂ fun i => QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑i",
+    "statement_sha256": "886d3d2ad3cda72a7d6421a3f278d127e587688cefad0f8d3a3f029ea3c3b411"
+  },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.kicked_top_spin3_rank_counts": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitDimensionAndPSI.lean",
     "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
@@ -83641,6 +83751,22 @@
     "statement": "theorem ml_noiseless_exact_eq14 : ∀ {m k : ℕ} (Otilde : Matrix (Fin m) (Fin k) ℝ) {N : ℝ},\n  N ≠ 0 →\n    IsUnit (Otilde.transpose * Otilde).det →\n      ∀ (r : Fin k → ℝ),\n        have C := Otilde.transpose * Otilde;\n        have M := N • Otilde.mulVec r;\n        N⁻¹ • C⁻¹.mulVec (Otilde.transpose.mulVec M) = r",
     "statement_sha256": "d4ca61fbaddb93b1a92b8ce49f230e3738cbc8b60fef405e9d4d2846133c997f"
   },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.observable_haar_basis": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/ObservableBasis.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.ObservableBasis",
+    "note": "For any fixed traceless nonzero observable, almost every orthonormal\nbasis has all the nonzero entries required in (11), in fact also on the\nwhole diagonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem observable_haar_basis : ∀ {d : ℕ} [NeZero d] [inst : MeasurableSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))]\n  [BorelSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))] (μ : MeasureTheory.Measure ↥(unitary (Matrix (Fin d) (Fin d) ℂ)))\n  [μ.IsHaarMeasure] [MeasureTheory.SFinite μ] (O : Matrix (Fin d) (Fin d) ℂ),\n  O.IsHermitian →\n    O.trace = 0 →\n      O ≠ 0 →\n        ∀ᵐ (u : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) ∂μ,\n          ∀ (i j : Fin d), ((Unitary.conjStarAlgAut ℂ (Matrix (Fin d) (Fin d) ℂ)) u) O i j ≠ 0",
+    "statement_sha256": "c0cb1284d895d1dbefbd56b8ef3ee50a3338f4919e2e105cbe3a7939d96d017b"
+  },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.one_param_orbit_incomplete_of_three_le": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitDimensionAndPSI.lean",
     "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
@@ -83656,6 +83782,22 @@
     ],
     "statement": "theorem one_param_orbit_incomplete_of_three_le : ∀ {d : ℕ},\n  3 ≤ d →\n    ∀ (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ),\n      ∃ v,\n        v ≠ 0 ∧\n          (Matrix.diagonal v).trace = 0 ∧\n            ∀ (n : ℕ),\n              (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                      (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O n *\n                    Matrix.diagonal v).trace =\n                0",
     "statement_sha256": "5fb767e5474dc99744785156660f9975d272862d45dae803031f48d802407973"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_conj": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/HaarSaturation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarSaturation",
+    "note": "Unitary conjugation transports the whole measurement sequence.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem orbit_conj : ∀ {d : ℕ} (v : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) (U O : Matrix (Fin d) (Fin d) ℂ) (n : ℕ),\n  ((Unitary.conjStarAlgAut ℂ (Matrix (Fin d) (Fin d) ℂ)) v)\n      (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n) =\n    QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (((Unitary.conjStarAlgAut ℂ (Matrix (Fin d) (Fin d) ℂ)) v) U)\n      (((Unitary.conjStarAlgAut ℂ (Matrix (Fin d) (Fin d) ℂ)) v) O) n",
+    "statement_sha256": "77f84d23bf6d96070c10722516e598d98e993d7359875b76bb96c7a0f57befc0"
   },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_diagonal_entry": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
@@ -83680,10 +83822,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "RandUnitary09"
+        "claims": [],
+        "paper_id": "RandUnitary09",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem orbit_eq11_saturation : ∀ {d : ℕ} (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ),\n  (∃ j₀, O j₀ j₀ ≠ 0) →\n    (∀ (k j : Fin d), k ≠ j → O k j ≠ 0) →\n      (∀ (k j : Fin d), k ≠ j → QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (j, k) ≠ 1) →\n        (∀ (p q : QatlibQuantumMeasurement.Papers.RandUnitary09.offDiagIndex d),\n            QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑p).2, (↑p).1) =\n                QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑q).2, (↑q).1) →\n              p = q) →\n          (LinearIndependent ℂ fun n =>\n              QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O ↑n) ∧\n            Module.finrank ℂ\n                ↥(Submodule.span ℂ\n                    (Set.range\n                      (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                        (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O))) =\n              d * d - d + 1",
@@ -83785,6 +83926,22 @@
     "statement": "theorem orbit_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (U O : Matrix ι ι ℂ), QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O 0 = O",
     "statement_sha256": "51e78840db6bf776a7e73eac4ffa2bf72101790b3c7d42916028d7a5893a05bb"
   },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.orbital_upper": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/HaarSaturation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarSaturation",
+    "note": "The universal bound (3) for every unitary in the original coordinates,\nincluding repeated eigenphases.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem orbital_upper : ∀ {d : ℕ} (u : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) (O : Matrix (Fin d) (Fin d) ℂ),\n  Module.finrank ℂ ↥(Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O))) ≤\n    d * d - d + 1",
+    "statement_sha256": "6dba4e1ff7adceb2f70f706fe75e7dcf18e60edc95a87e851e393a483647f263"
+  },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.parity_symmetric_orbit_finrank_le": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitDimensionAndPSI.lean",
     "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
@@ -83800,6 +83957,38 @@
     ],
     "statement": "theorem parity_symmetric_orbit_finrank_le : ∀ {d₁ d₂ : ℕ} (φ : Fin d₁ ⊕ Fin d₂ → ℝ) (O : Matrix (Fin d₁ ⊕ Fin d₂) (Fin d₁ ⊕ Fin d₂) ℂ),\n  (∀ (a : Fin d₁) (b : Fin d₂), O (Sum.inl a) (Sum.inr b) = 0) →\n    (∀ (b : Fin d₂) (a : Fin d₁), O (Sum.inr b) (Sum.inl a) = 0) →\n      have U := Matrix.diagonal fun x => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (φ x);\n      Module.finrank ℂ ↥(Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O))) ≤\n        (d₁ + d₂) * (d₁ + d₂) - (d₁ + d₂) + 1 - 2 * d₁ * d₂",
     "statement_sha256": "023819e853b6e7dd005b20734cf1d36bfba5fe07ae093380cdbcc5b79e06ce43"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.phase_normalize": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitMinor.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitMinor",
+    "note": "Multiplication by a scalar phase puts a unitary in SU(d).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem phase_normalize : ∀ {d : ℕ} [NeZero d] (u : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))),\n  ∃ z, star z * z = 1 ∧ z • ↑u ∈ Matrix.specialUnitaryGroup (Fin d) ℂ",
+    "statement_sha256": "ee0880b08c18357da1c7e44014b3d7faeefad93b407079dabf37a7a74d810e0a"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.phase_orbit": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitMinor.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitMinor",
+    "note": "Scalar phases disappear from every record operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem phase_orbit : ∀ {d : ℕ} (O A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) (z : ℂ),\n  star z * z = 1 →\n    QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (z • A) O n =\n      QatlibQuantumMeasurement.Papers.RandUnitary09.orbit A O n",
+    "statement_sha256": "6b3c85c617f5f92b0fc8dc1baebd452e89800eae47fe13546b43ff092d0035f4"
   },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.psd_two_by_two_minor_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/OrbitDimensionAndPSI.lean",
@@ -83849,6 +84038,38 @@
     "statement": "theorem qubit_positivity_single_expectation : ∀ {rx ry rz : ℝ}, rx ^ 2 + ry ^ 2 + rz ^ 2 ≤ 1 → rz = 1 → rx = 0 ∧ ry = 0",
     "statement_sha256": "980d17e4683ec29d4befa76c120598663e57816a3d90893b7d319180563150ab"
   },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.qubit_saturated_injective": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/FullRecord.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.FullRecord",
+    "note": "The small-dimensional endpoint where the three-index formula does\nnot apply. Any two equal-trace matrices with the same three readings\ncoincide on a saturated qubit orbit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem qubit_saturated_injective : ∀ (u : ↥(unitary (Matrix (Fin 2) (Fin 2) ℂ))) (O : Matrix (Fin 2) (Fin 2) ℂ),\n  O.trace = 0 →\n    (LinearIndependent ℂ fun t => QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t) →\n      ∀ (X Y : Matrix (Fin 2) (Fin 2) ℂ),\n        X.trace = Y.trace →\n          (∀ (t : Fin 3),\n              (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t * X).trace =\n                (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t * Y).trace) →\n            X = Y",
+    "statement_sha256": "e39ce99cecb761cea8ade86f6b394d66441208531a709fb858d073c50603f996"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.saturated_pure_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/PureRecord.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.PureRecord",
+    "note": "A full-length saturated record identifies Haar-almost every pure\nstate among all pure states. The competing vector need not have full\nsupport, nor is a prior nonzero denominator assumed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem saturated_pure_reconstruction : ∀ {d : ℕ} [inst : NeZero d],\n  3 ≤ d →\n    ∀ [inst_1 : MeasurableSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))]\n      [BorelSpace ↥(unitary (Matrix (Fin d) (Fin d) ℂ))]\n      (μ : MeasureTheory.Measure ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) [μ.IsHaarMeasure] [MeasureTheory.SFinite μ]\n      (u : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) (O : Matrix (Fin d) (Fin d) ℂ),\n      (LinearIndependent ℂ fun t => QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t) →\n        ∀ᵐ (w : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))) ∂μ,\n          have x := fun i => ↑w i 0;\n          ∀ (y : Fin d → ℂ),\n            (∀ (t : Fin (d * d - d + 1)),\n                (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t *\n                      QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x).trace =\n                  (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (↑u) O ↑t *\n                      QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y).trace) →\n              QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix x =\n                QatlibQuantumMeasurement.Papers.RandUnitary09.rayMatrix y",
+    "statement_sha256": "bf9edf0f3243b866bab9c96341ab0b6f470fd13af8b1dc9e10a4a5d54f8f9b6a"
+  },
   "QatlibQuantumMeasurement.Papers.RandUnitary09.trace_orbit_mul_eq": {
     "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
     "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
@@ -83880,6 +84101,38 @@
     ],
     "statement": "theorem trace_orbit_mul_eq_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (U O g : Matrix ι ι ℂ),\n  U * g * U.conjTranspose = g →\n    (g * O).trace = 0 → ∀ (n : ℕ), (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n * g).trace = 0",
     "statement_sha256": "f361b77e7e64e00f27cccc068a89c259ed83df13411b3b0b2d942af77e0bbc0f"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.unitary_argument": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/HaarAnalytic.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarAnalytic",
+    "note": "The principal argument is continuous on the finite spectrum, even\nwhen the spectrum contains −1. This adapts the proof of Mathlib’s\n`expUnitary_argSelfAdjoint` to finite dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem unitary_argument : ∀ {d : ℕ} (u : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))), selfAdjoint.expUnitary (Unitary.argSelfAdjoint u) = u",
+    "statement_sha256": "cfb2659d85bc2c84eabd823ee16b8f3a9371bceba1d5153299d1eddae128a558"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.unitary_diagonalization": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/HaarSaturation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarSaturation",
+    "note": "A unitary can be diagonalized with the phase convention used in (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem unitary_diagonalization : ∀ {d : ℕ} (u : ↥(unitary (Matrix (Fin d) (Fin d) ℂ))),\n  ∃ v φ,\n    ↑u =\n      ((Unitary.conjStarAlgAut ℂ (Matrix (Fin d) (Fin d) ℂ)) v) (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ)",
+    "statement_sha256": "72c1584f37dadf8ad6fc7c8b4e0f57a2243b86de95cddea25411aa650a7f4481"
   },
   "QatlibQuantumMeasurement.Papers.RankModel12.aicPreferred_iff_gain": {
     "file": "QatlibQuantumMeasurement/Papers/RankModel12/RankModelSelection.lean",
@@ -113014,10 +113267,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "Yamagata11"
+        "claims": [],
+        "paper_id": "Yamagata11",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem bures_distance_quadratic_expansion_eq33 : ∀ (x v : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch),\n  QatlibQuantumMeasurement.Papers.Yamagata11.blochNormSq x < 1 →\n    have Q := v.ofLp ⬝ᵥ (QatlibQuantumMeasurement.Papers.Yamagata11.sldFisher x).mulVec v.ofLp;\n    (∃ C δ,\n        0 < δ ∧\n          ∀ (t : ℝ),\n            |t| < δ →\n              |QatlibQuantumMeasurement.Papers.Yamagata11.qubitBuresDistance x\n                      (WithLp.toLp 2 fun i => x.ofLp i + t * v.ofLp i) -\n                    1 / 2 * Q * t ^ 2| ≤\n                C * |t| ^ 3) ∧\n      Filter.Tendsto\n        (fun t =>\n          QatlibQuantumMeasurement.Papers.Yamagata11.qubitBuresDistance x\n              (WithLp.toLp 2 fun i => x.ofLp i + t * v.ofLp i) /\n            t ^ 2)\n        (nhdsWithin 0 {0}ᶜ) (nhds (1 / 2 * Q))",
@@ -113206,10 +113458,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "Yamagata11"
+        "claims": [],
+        "paper_id": "Yamagata11",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem pauliTomography_mle_stationary_eq2 : ∀ {mPlus mMinus x : ℝ},\n  0 < mPlus + mMinus →\n    -1 < x → x < 1 → (mPlus / (1 + x) - mMinus / (1 - x) = 0 ↔ x = (mPlus - mMinus) / (mPlus + mMinus))",
@@ -113253,10 +113504,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "Yamagata11"
+        "claims": [],
+        "paper_id": "Yamagata11",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem qubitUhlmannFidelity_eq_trace_sqrt : ∀ (x y : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch),\n  QatlibQuantumMeasurement.Papers.Yamagata11.blochNormSq x ≤ 1 →\n    QatlibQuantumMeasurement.Papers.Yamagata11.blochNormSq y ≤ 1 →\n      ∀ (Sx A : Matrix (Fin 2) (Fin 2) ℂ),\n        Sx * Sx = QatlibQuantumMeasurement.Papers.Yamagata11.tauState x →\n          A.PosSemidef →\n            A * A = Sx * QatlibQuantumMeasurement.Papers.Yamagata11.tauState y * Sx →\n              A.trace.re = QatlibQuantumMeasurement.Papers.Yamagata11.qubitUhlmannFidelity x y",
@@ -113461,10 +113711,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "Yamagata11"
+        "claims": [],
+        "paper_id": "Yamagata11",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem weighted_covariance_trace_eq_expectation : ∀ {s d : ℕ} (H : Matrix (Fin d) (Fin d) ℝ) (p : Fin s → ℝ) (xhat : Fin s → Fin d → ℝ) (x₀ : Fin d → ℝ),\n  have V := Matrix.of fun i j => ∑ a, p a * (xhat a i - x₀ i) * (xhat a j - x₀ j);\n  (H * V).trace = ∑ a, p a * (fun i => xhat a i - x₀ i) ⬝ᵥ H.mulVec fun i => xhat a i - x₀ i",

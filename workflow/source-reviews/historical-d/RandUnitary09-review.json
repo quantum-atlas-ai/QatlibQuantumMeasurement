@@ -1,0 +1,224 @@
+{
+  "paper_id": "RandUnitary09",
+  "source_sha256": "11ad0738adeb9e62c67fa7b31620b093e4eb5c49228f230b12d2046dfda94244",
+  "library_commit": "203e7244311b20bcf2ac1b24aa88e35756006efc",
+  "dimensions": {
+    "math": {
+      "target": "Orbit dimension and saturation, noiseless identifiability including almost-everywhere pure-state reconstruction, and parity constraints.",
+      "boundary": "For every fixed nonzero traceless Hermitian observable, SU(d) Haar sampling gives exactly d²−d+1 independent readings almost surely. The qubit endpoint and generic pure-state uniqueness follow in the noiseless model. Distinct ratios are interpreted modulo 2π as in e001. One nonzero coherence alone need not identify the state, as shown in e002. The parity argument gives an upper bound, without determining the rank of each simulated Floquet matrix.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.cartan_and_missing_finrank": {
+              "coverage": "partial_support",
+              "note": "Sec. II Eq. (3): dim D₀ = d - 1 and dim B ≥ d - 2."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_span_finrank_le": {
+              "coverage": "partial_support",
+              "note": "Eq. (3): universal upper bound dim A ≤ d² - d + 1."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.unitary_diagonalization": {
+              "coverage": "partial_support",
+              "note": "Diagonalizes any finite unitary using a Hermitian logarithm and the phase convention of the paper."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_conj": {
+              "coverage": "partial_support",
+              "note": "Conjugation transports every orbit operator into the chosen basis."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.orbital_upper": {
+              "coverage": "partial_support",
+              "note": "The universal dimension upper bound (3), with no nondegeneracy assumption."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.ml_noiseless_exact_eq14": {
+              "coverage": "partial_support",
+              "note": "Eq. (14): exact noiseless least-squares recovery."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminorm_properties_eq15": {
+              "coverage": "partial_support",
+              "note": "Eq. (15): covariance seminorm properties."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.pure_state_psi_complete_recovery": {
+              "coverage": "partial_support",
+              "note": "Sec. III p. 5: pure-state PSI closed-form diagonal reconstruction."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.parity_symmetric_orbit_finrank_le": {
+              "coverage": "partial_support",
+              "note": "Sec. IV: parity-symmetric block rank reduction."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.unitary_argument": {
+              "coverage": "partial_support",
+              "note": "The argument map on a finite spectrum provides an analytic one-parameter subgroup through any prescribed unitary."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.haar_analytic_ne_zero": {
+              "coverage": "partial_support",
+              "note": "Fubini and isolated zeros show that a real analytic test nonzero at one unitary is nonzero Haar-almost surely."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.compact_unitary": {
+              "coverage": "partial_support",
+              "note": "Compactness supplies a finite Haar law on U(d)."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.phase_normalize": {
+              "coverage": "partial_support",
+              "note": "A scalar phase carries any unitary to a determinant-one unitary."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.phase_orbit": {
+              "coverage": "partial_support",
+              "note": "The phase does not change any member of the record."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.independent_haar_record": {
+              "coverage": "partial_support",
+              "note": "One independent record implies almost-sure independence for Haar sampling on SU(d)."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.observable_haar_basis": {
+              "coverage": "partial_support",
+              "note": "A Haar basis makes all entries of a fixed nonzero traceless Hermitian observable nonzero almost surely."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.exists_separated_phases": {
+              "coverage": "partial_support",
+              "note": "Scaled powers of two give one phase list with distinct nontrivial ordered ratios."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.haar_saturation_eq11": {
+              "coverage": "full",
+              "note": "The first d²−d+1 probes are independent and span the full one-unitary orbit almost surely for every fixed nonzero traceless Hermitian observable."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.saturated_pure_reconstruction": {
+              "coverage": "partial_support",
+              "note": "In dimension at least three the first saturated readings identify almost every Haar pure state among all pure inputs."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.qubit_saturated_injective": {
+              "coverage": "partial_support",
+              "note": "Three independent traceless qubit probes separate all equal-trace matrices."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.haar_pure_record": {
+              "coverage": "full",
+              "note": "Haar-almost every special-unitary evolution identifies almost every normalized Haar pure state in every dimension d≥2."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Fraction of missing directions at saturation as d grows.",
+      "boundary": "The exact dimension gives the limit (d−2)/(d²−1) → 0. This does not imply a noisy-fidelity limit or concentration rate.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.missing_fraction_tendsto_zero": {
+              "coverage": "full",
+              "note": "Sec. II: (d - 2)/(d² - 1) → 0 as d → ∞."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "In §IV the quantum kicked top supplies a Floquet evolution for simulations. The authors give no gate decomposition or accuracy theorem for implementing a random circuit."
+    },
+    "resource": {
+      "target": "Number of independent probe readings under iteration of a single unitary, including parity constraints.",
+      "boundary": "The first d²−d+1 probes attain the limit with distinct ordered eigenratios and the matrix-element conditions. Parity lowers the spin-three upper bound to 19 from 43. The arithmetic counts are not a proof of equality for every numerical trajectory.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.orbital_upper": {
+              "coverage": "partial_support",
+              "note": "The full one-unitary orbit can contain at most d²−d+1 independent probes."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.kicked_top_spin3_rank_counts": {
+              "coverage": "partial_support",
+              "note": "Spin-3 (d = 7) kicked-top rank 19 vs double kicked-top 43."
+            },
+            "QatlibQuantumMeasurement.Papers.RandUnitary09.parity_symmetric_orbit_finrank_le": {
+              "coverage": "partial_support",
+              "note": "The missing parity blocks give the upper bound d²−d+1−2d₊d₋."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "The bound gives 3,7,43 independent directions for d=2,3,7. The modulo condition matters, since phases separated by 2π describe the same evolution.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "With dimensions 3 and 4, the two forbidden off-blocks remove 24 directions. The pure-state formula needs two additional occupied indices. The equal-coherence qutrit pair of e002 passes the full rank test yet is not separated.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "At d=2 three independent traceless probes separate all trace-one matrices. At d≥3 the first d²−d+1 readings recover every off-diagonal entry and a nonzero triangle determines the remaining diagonals. The exceptional pure inputs are Haar-null for each saturated evolution. The observable is fixed before sampling and its zero case is excluded.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§II, pp. 2–3, Eqs. (2)–(11)": [
+        "c001"
+      ],
+      "§III, pp. 4–5, Eqs. (14)–(15), §IV, pp. 6–7, Eqs. (16)–(17)": [
+        "c002"
+      ],
+      "§II, p. 3 following Eq. (11), §III, pp. 4–5": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II, pp. 2–3, Eqs. (2)–(11) — The paper bounds the orbit span and gives the Vandermonde saturation test.",
+        "asymptotic": "§II, pp. 2–3, Eqs. (2)–(11) — The authors assert that the missing fraction at maximal rank vanishes.",
+        "resource": "§II, pp. 2–3, Eqs. (2)–(11) — The first d²−d+1 independent observables exhaust the record in the saturated case."
+      },
+      "c002": {
+        "math": "§III, pp. 4–5, Eqs. (14)–(15), §IV, pp. 6–7, Eqs. (16)–(17) — The authors give noiseless inversion, the positivity-based pure reconstruction and the parity restriction.",
+        "resource": "§III, pp. 4–5, Eqs. (14)–(15), §IV, pp. 6–7, Eqs. (16)–(17) — Section IV compares independent measurement records with and without parity in the spin-three example."
+      },
+      "c003": {
+        "math": "§II, p. 3 following Eq. (11), §III, pp. 4–5 — The authors state that Haar evolution attains the dimension bound almost surely and, with prior purity and zero noise, identifies almost all pure states."
+      }
+    }
+  },
+  "verify_findings": [
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch4-RandUnitary09-score.json",
+    "previous_ids": [
+      "c003"
+    ],
+    "new_proof": true,
+    "locator": "§II after (11), pp. 3–4, §III, pp. 4–5, §IV and conclusion pp. 6–7",
+    "disposition": "proved the Haar dimension and almost-everywhere pure-state assertions. Removed an inferred concentration or noisy-fidelity theorem",
+    "reason": "The authors explicitly assert almost-sure saturation for fixed observables and almost-everywhere pure recovery. The fidelity averages and Floquet examples are numerical. The discussion on p. 7 offers concentration as an explanation without giving a tail bound, mixed-state limit or sample guarantee."
+  }
+}

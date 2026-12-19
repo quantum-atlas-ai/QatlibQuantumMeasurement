@@ -1084,13 +1084,13 @@
       "Giulio Chiribella"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 2,
     "file": "metadata/papers/DeFinettiQST10.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
       "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning"
     ],
-    "supplemental_results": 1,
+    "supplemental_results": 2,
     "theorems": 79,
     "title": "On quantum estimation, quantum cloning and finite quantum de Finetti theorems",
     "year": "2010"
@@ -5005,11 +5005,19 @@
     "claims": 3,
     "file": "metadata/papers/RandUnitary09.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.FullRecord",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarAnalytic",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.HaarSaturation",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.ObservableBasis",
       "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitMinor",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.PureRecord",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.SeparatedPhases",
+      "QatlibQuantumMeasurement.Papers.RandUnitary09.TwoCoordinates",
       "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit"
     ],
-    "supplemental_results": 1,
-    "theorems": 28,
+    "supplemental_results": 3,
+    "theorems": 44,
     "title": "Random unitary maps for quantum state reconstruction",
     "year": "2009"
   },
@@ -6994,13 +7002,13 @@
       "Koichi Yamagata"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 3,
     "file": "metadata/papers/Yamagata11.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.Yamagata11.PauliFisher",
       "QatlibQuantumMeasurement.Papers.Yamagata11.QubitEfficiency"
     ],
-    "supplemental_results": 1,
+    "supplemental_results": 5,
     "theorems": 29,
     "title": "Efficiency of quantum state tomography for qubits",
     "year": "2011"
