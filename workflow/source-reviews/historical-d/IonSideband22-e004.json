@@ -1,0 +1,8 @@
+{
+  "paper_id": "IonSideband22",
+  "source_sha256": "c55b82f41871ead2f02af053f2723f54e3d47b3ea787d57cf6e959db86847d89",
+  "library_commit": "b34e8210604115de2389e3464911b325fd9e4327",
+  "scope": "e004",
+  "passed": true,
+  "assessment": "confirmed"
+}

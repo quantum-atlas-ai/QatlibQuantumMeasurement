@@ -1,0 +1,139 @@
+{
+  "paper_id": "NgEnglert12",
+  "source_sha256": "66d9015efbdc9eb6980293047865f488e9e7062f396ffa11a578d0c7ae8a53a9",
+  "library_commit": "b34e8210604115de2389e3464911b325fd9e4327",
+  "dimensions": {
+    "math": {
+      "target": "The qubit admixture scheme and the full rank of its restricted minimax solution.",
+      "boundary": "For every N≥1, the feasible cap parameter lies in [0,1/4]. The minimum over the whole Bloch ball exists. Moving slightly inwards strictly improves the zero-margin worst risk. Every optimum therefore gives a positive definite state on every record. This is the one-parameter family of (38)–(39). The statements about plotted risk curves do not imply general dominance over ML.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.sic_sqErr_eq": {
+              "coverage": "partial_support",
+              "note": "**Eq. (20)**: For any two normalized probability vectors `p̂, p` (`∑ p̂_k = ∑ p_k = 1`),\nthe matrix Hilbert–Schmidt squared error under a SIC-POM is strictly proportional to the\nEuclidean squared probability error:\n`tr[(ρ̂ - ρ)²] = ((d - t) / (t² (d - 1))) * ∑_k (p̂_k - p_k)²`."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.sic_purity_eq": {
+              "coverage": "partial_support",
+              "note": "Exact purity `tr(ρ²)` of a SIC-POM state `ρ = ∑ p_k Λ_k` in terms of `∑ p_k²` (Sec. 3.2)."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.tetra_physical_iff_eq30": {
+              "coverage": "full",
+              "note": "**Eq. (30) Necessary and Sufficient Physicality Condition for a Single Qubit**:\nFor any normalized vector `p : Fin 4 → ℝ` (`∑ p_k = 1`), the reconstructed state\n`sicState (1/2) tetraEffect p` is a physical density matrix iff `∑ p_k² ≤ 1/3`\n(and automatically `1/4 ≤ ∑ p_k²` and `∀ k, 0 ≤ p_k`). Moreover, it is strictly\nfull-rank (`PosDef`) whenever `∑ p_k² < 1/3`."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.quantumUnproj_bound_and_unphysical_eq34": {
+              "coverage": "full",
+              "note": "**Eq. (34)**: Upper bound on `p̂_0² = ∑ p̂_{k,0}²` and proof that for every quantum\ndimension `d ≥ 2` and every finite `N ≥ 1`, single-detector click data violates the\nnecessary quantum physicality constraint `p̂_0² ≤ 2 / (d(d + 1))` (Eq. 29)."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.admixState_eq_eq35": {
+              "coverage": "full",
+              "note": "Convex admixture Eq. (35): admixing maximally mixed state with weight λ transforms SIC probabilities linearly and maps ρ₀ to (1-λ) ρ₀ + (λ/d) I."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.qubit_unproj_physical_iff_eq37": {
+              "coverage": "full",
+              "note": "Threshold characterization for the unprojected qubit estimator (Eq. 37):\n`ρ̂_0` is physical iff `∑ ν_k² ≤ (Σ ν²)_phy`."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState_physical_and_fullRank_eq38": {
+              "coverage": "full",
+              "note": "**Exact Saturation, Physicality, and Strict Full-Rank Eigenvalue Lower Bound for `Ŝ_ε`\n(Sec. 3.3–3.4, Eqs. 35–38)**:\nFor every `N ≥ 1`, every `ε ∈ [0, 1/4]`, and every click sequence `D`:\n1. `∑_k p̂_k(ε, D) = 1`;\n2. `∑_k p̂_k(ε, D)² = min(p̂_0², (1 - ε)/3) ≤ (1 - ε)/3 ≤ 1/3`, satisfying Eq. (38) with\n   exact equality whenever `p̂_0² > (1 - ε)/3`;\n3. `ρ̂_ε(D)` is always a physical single-qubit density matrix;\n4. whenever `0 < ε ≤ 1/4`, `ρ̂_ε(D)` is strictly full-rank (`PosDef`), with every unit\n   vector `v ∈ ℂ²` satisfying `⟨v|ρ̂_ε(D)|v⟩ ≥ (1 - √(1 - 4ε)) / 2 > 0`."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.simultaneous_inward": {
+              "coverage": "partial_support",
+              "note": "For fixed sample count a common small variation is affine on all clipped reports and constant on the remaining finite set of records."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.clipped_boundary": {
+              "coverage": "partial_support",
+              "note": "The zero-margin clipped reports have squared probability norm exactly 1/3, including the equality case."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.repeated_click_boundary": {
+              "coverage": "partial_support",
+              "note": "A record containing only detector i produces a boundary report with ith probability 1/2 for every N≥1."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.zero_margin_suboptimal": {
+              "coverage": "partial_support",
+              "note": "There is a strictly positive feasible margin with strictly smaller worst-case risk."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.restricted_minimax_full_rank_eq39": {
+              "coverage": "full",
+              "note": "A restricted minimizer exists. Every minimizing parameter is positive and all corresponding quantum estimates are positive definite."
+            },
+            "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmix_restricted_minimax_exists_eq39": {
+              "coverage": "partial_support",
+              "note": "The continuous risk representation agrees with the Hilbert–Schmidt risk and admits a restricted minimizer."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The large-N die properties are reviewed in §2. The remarks on the plotted ε values following Fig. 3 describe a numerical trend, without a separate asymptotic risk theorem."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "A tetrahedral POVM and a classical estimate are specified. There is no gate sequence or circuit bound."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The sample count indexes the loss in §3. Figures 2–3 and the practical suggestion around 100 samples do not assert a copy guarantee."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c003": {
+        "test": "The purity cap 1/3 at ε=0 permits a boundary state. The inward cap (1−ε)/3 is strict for ε>0. The physical estimate uses the dual operators, and the distance normalization and reconstruction notation have the separate typos e003 and e004.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      },
+      "c004": {
+        "test": "At ε=0 a repeated-click record is clipped to probability 1/2 on its detector. Every physical input has some detector with probability strictly between zero and 1/2. Its repeated-click record contributes strictly positive boundary error. Compactness makes the improvement by an inward displacement uniform. This excludes all optima at the zero endpoint.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§§3.1–3.4, pp. 13–19, Eqs. (26)–(38)": [
+        "c003"
+      ],
+      "§3.4, pp. 18–20, Eqs. (38)–(39), and §4, p. 20, conclusion (i)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c003": {
+        "math": "§§3.1–3.4, pp. 13–19, Eqs. (26)–(38) — The authors apply the SIC loss and purity formulas to the qubit estimator and derive both the physicality threshold and the inward correction."
+      },
+      "c004": {
+        "math": "§3.4, pp. 18–20, Eqs. (38)–(39), and §4, p. 20, conclusion (i) — The parameter is selected by (39). The conclusion lists full rank as a property of the resulting estimator, for the tetrahedral measurement."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_review": "C01-Batch8-NgEnglert12-score.json",
+    "previous_ids": [
+      "c004"
+    ],
+    "new_proof": true,
+    "disposition": "proved full rank at the actual optimum. Withdrew the review of classical estimators, unquantified extrapolations of the plotted trends and proposed higher-dimensional extensions",
+    "locator": "p. 3 scope of §§2–3, §§3.3–3.4, Figs. 2–3 and §4, pp. 17–21",
+    "reason": "The introduction explicitly identifies §2 as review and §3 as the new construction. The two appendix typos in that review remain with this edition and their original references remain in the previous assessment. The comparisons with ML and the decrease seen for ε in the graph describe the finite numerical study. The authors present higher-dimensional procedures as a possible extension. The full-rank conclusion (i) refers to the result of the minimax choice itself and requires excluding zero from the set of minimizers.",
+    "removed_prior_work": [
+      "c001",
+      "c002"
+    ],
+    "version_errata": {
+      "e001": "c001, Appendix A",
+      "e002": "c001, Appendix B"
+    }
+  }
+}

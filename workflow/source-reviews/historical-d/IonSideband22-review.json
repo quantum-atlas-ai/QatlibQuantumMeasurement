@@ -1,0 +1,276 @@
+{
+  "paper_id": "IonSideband22",
+  "source_sha256": "c55b82f41871ead2f02af053f2723f54e3d47b3ea787d57cf6e959db86847d89",
+  "library_commit": "b34e8210604115de2389e3464911b325fd9e4327",
+  "dimensions": {
+    "math": {
+      "target": "Conditional and joint sideband response, displacement Fourier selection, counts and the one-phonon coherence scan.",
+      "boundary": "The amplitude solves the finite occupation-block equations and yields the all-down kernel. The population series converges for a normalized nonnegative law. The discrete character sum and radial coefficient algebra are proved. The printed displaced-population transform has a sign problem, and (15) can exceed one. Invertibility for general radii and the full infinite-dimensional operator representation are not established.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.spin_normalized": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4). Squared amplitudes of all bit strings sum to one, without truncating the allowed occupations of any mode."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.down_weight": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4). All-down projection removes every excited branch."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.response_range": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4). The all-down conditional probability is between zero and one."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.simultaneous_rotation_eq3": {
+              "coverage": "partial_support",
+              "note": "The simultaneous product amplitudes have the initial data and the derivatives of the coupled spin-bit equations in each occupation block of (3)."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.simultaneous_readout_eq4": {
+              "coverage": "partial_support",
+              "note": "All spin probabilities sum to one and the all-down response is exactly the cosine product."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.all_down": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, Eq. (4). The all-down probability in Eq. (4) is the sum of a convergent series over all occupations, for any normalized nonnegative population."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.zero_pulse": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, Eq. (4). At zero pulse duration every normalized initial occupation law gives the all-down outcome with certainty."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.offset_eq_iff": {
+              "coverage": "restricted",
+              "note": "The doubled grid distinguishes the integer differences of cutoff occupations in every mode."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.phase_sum_eq19": {
+              "coverage": "restricted",
+              "note": "The normalized product character orthogonality used in (19) holds for all grid offsets."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.select_diagonal_eq19": {
+              "coverage": "restricted",
+              "note": "The Fourier sum selects exactly the displayed difference given the phase expansion used in (19). The phase assigned to measured entries is checked separately."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.column_product_eq21": {
+              "coverage": "restricted",
+              "note": "The real binomial entries at one occupation pair multiply to the two-index radial factor, with the same k on both sides as in (18)."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.acquisition_counts": {
+              "coverage": "partial_support",
+              "note": "Counts all grid labels, displaced populations and input matrix slots, including the zero occupation."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.table_size_comparison": {
+              "coverage": "partial_support",
+              "note": "Two-sided comparison of the total table size with the input matrix for comparable cutoffs."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Growth of the population table and reconstruction parameters with the two cutoffs.",
+      "boundary": "For fixed d, the fit count is bounded above by 2^d kmax^d for kmax≥1. The total-size comparison assumes nmax≤kmax and kmax+1≤L(nmax+1), for constant L.",
+      "claims": {
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.population_count_bound": {
+              "coverage": "partial_support",
+              "note": "The per-setting count is between kmax^d and 2^d kmax^d for positive cutoff."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.table_size_comparison": {
+              "coverage": "partial_support",
+              "note": "Two-sided comparison of the total table size with the input matrix for comparable cutoffs."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Common-time blue-sideband pulse and the two rotations on the single-excitation subspace.",
+      "boundary": "The finite block amplitudes solve the generator equations for each choice of pulse phases. The ordered two-pulse action is evaluated on the indicated inputs. The probability in (15) does not follow from that action. No model of laboratory noise is implicit.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.spin_normalized": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4). Squared amplitudes of all bit strings sum to one, without truncating the allowed occupations of any mode."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.down_weight": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4). All-down projection removes every excited branch."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.response_range": {
+              "coverage": "partial_support",
+              "note": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4). The all-down conditional probability is between zero and one."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.simultaneous_rotation_eq3": {
+              "coverage": "partial_support",
+              "note": "The simultaneous product amplitudes have the initial data and the derivatives of the coupled spin-bit equations in each occupation block of (3)."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.simultaneous_readout_eq4": {
+              "coverage": "partial_support",
+              "note": "All spin probabilities sum to one and the all-down response is exactly the cosine product."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.scan_amplitude": {
+              "coverage": "restricted",
+              "note": "On a pure input, the pulse pair mixes exactly the two addressed amplitudes with equal magnitude and their laser phases."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Number of phase settings and free fit coordinates in the Outlook.",
+      "boundary": "The grid has (2nmax+2)^d phase choices and each fitted population array has (kmax+1)^d slots. Comparing total order with a density matrix requires an upper bound on the displaced cutoff relative to the input cutoff.",
+      "claims": {
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.IonSideband22.acquisition_counts": {
+              "coverage": "partial_support",
+              "note": "Counts all grid labels, displaced populations and input matrix slots, including the zero occupation."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.population_count_bound": {
+              "coverage": "partial_support",
+              "note": "The per-setting count is between kmax^d and 2^d kmax^d for positive cutoff."
+            },
+            "QatlibQuantumMeasurement.Papers.IonSideband22.table_size_comparison": {
+              "coverage": "partial_support",
+              "note": "Two-sided comparison of the total table size with the input matrix for comparable cutoffs."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "At t=0 only the all-down component survives. A one-bit derivative changes exactly one local excitation with the raising or lowering phase. Squared amplitudes sum to one for every block.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Every all-down kernel lies in [0,1]. The series is dominated by the input probabilities. At zero time its sum is one. No inversion guarantee for arbitrary noisy samples follows.",
+        "errata": []
+      },
+      "c005": {
+        "test": "A product of full character sums selects the frequency of a phase term, and the doubled grid prevents aliasing of allowed differences. For D†ρD, a row m and column n contribute the phase n−m. With a unit displacement radius, k=0 and state (1,i)/√2 the two orientations are distinguished by their imaginary signs.",
+        "errata": [
+          "e001",
+          "e003"
+        ]
+      },
+      "c006": {
+        "test": "One mode at nmax=1 has four phase choices and two allowed occupations, giving a 2 by 2 input matrix. For fixed d and kmax=nmax the fit table has 2^d times as many entries as the full input matrix. A growing ratio of cutoffs invalidates the constant comparison.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c007": {
+        "test": "At zero phase the balanced pure state with only the first two levels occupied has two populations and coherence magnitude all equal to 1/2. The formula gives 3/2. The ordered two-level rotations give unit probability.",
+        "errata": [
+          "e002",
+          "e005"
+        ]
+      }
+    },
+    "contributions": {
+      "p. 2, Eqs. (3)–(4)": [
+        "c001"
+      ],
+      "p. 2, Eq. (4) and fitting paragraph": [
+        "c002"
+      ],
+      "p. 2, Eqs. (5)–(7), supplementary derivation pp. 10–11, Eqs. (16)–(21)": [
+        "c005"
+      ],
+      "pp. 2, 4–5, Eqs. (5)–(6) and Outlook": [
+        "c006"
+      ],
+      "supplement pp. 9–10, Eqs. (14)–(15) and Fig. 8": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "p. 2, Eqs. (3)–(4) — The product of occupation-dependent cosine factors gives the probability conditional on the Fock input.",
+        "circuit": "p. 2, Eqs. (3)–(4) — The d addressed ions undergo sideband drives of a shared duration with individual phases and couplings."
+      },
+      "c002": {
+        "math": "p. 2, Eq. (4) and fitting paragraph — Equation (4) identifies the mixture of occupation responses for the all-down scan."
+      },
+      "c005": {
+        "math": "p. 2, Eqs. (5)–(7), supplementary derivation pp. 10–11, Eqs. (16)–(21) — The paper explicitly extends the discrete phase procedure to d modes and gives a weighted linear system for each offset."
+      },
+      "c006": {
+        "math": "pp. 2, 4–5, Eqs. (5)–(6) and Outlook — The authors compare the fitting table with the number of independent input matrix parameters.",
+        "asymptotic": "pp. 2, 4–5, Eqs. (5)–(6) and Outlook — The Outlook states O(kmax^d) fit growth and a same-order comparison of the total with the input matrix.",
+        "resource": "pp. 2, 4–5, Eqs. (5)–(6) and Outlook — The paper specifies the number of distinct displacement directions and the size of each fit."
+      },
+      "c007": {
+        "math": "supplement pp. 9–10, Eqs. (14)–(15) and Fig. 8 — The authors give an explicit formula for the probability of finding spin down after the phase scan.",
+        "circuit": "supplement pp. 9–10, Eqs. (14)–(15) and Fig. 8 — A carrier flip followed by the two addressed rotations is used to read out a pair of coherences on the three-dimensional support."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004",
+    "e005"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Wave22-IonSideband22-score.json",
+    "previous_ids": [
+      "c005"
+    ],
+    "new_proof": true,
+    "locator": "p. 1 theory, p. 2 Eqs. (3)–(7), pp. 4–5 Outlook, supplement pp. 9–11, Eqs. (14)–(21)",
+    "disposition": "proved the effective pulse and grid algebra and identified defects in the two phase formulas. Removed two additional library consequences and a laboratory-performance requirement",
+    "reason": "The microscopic derivation is attributed to [35]. The authors treat decoherence as an approximation and discuss statistical fits for particular experiments. They state the ideal all-down law, the d-mode transform and counts, and the W-state scan formula. A uniform discarded-weight error (old c003) and equal-drive counterexample (old c004) were additional library results. They are now supplemental. Different frequencies are not a quantitative condition-number or uniqueness theorem.",
+    "also_excluded": [
+      "c003",
+      "c004"
+    ],
+    "additional_ids": {
+      "c006": "Outlook parameter and setting counts.",
+      "c007": "Explicit equation for the two-pulse phase scan."
+    }
+  }
+}

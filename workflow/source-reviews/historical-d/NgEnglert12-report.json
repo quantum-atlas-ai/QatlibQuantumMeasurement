@@ -1,0 +1,32 @@
+{
+  "paper_id": "NgEnglert12",
+  "source_sha256": "66d9015efbdc9eb6980293047865f488e9e7062f396ffa11a578d0c7ae8a53a9",
+  "library_commit": "b34e8210604115de2389e3464911b325fd9e4327",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e003",
+        "e004"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c003",
+    "c004"
+  ],
+  "passed": true
+}

@@ -19976,6 +19976,22 @@
     "statement": "theorem exp_bounds_unit_interval : ∀ {y : ℝ}, |y| ≤ 1 → 1 + y ≤ Real.exp y ∧ Real.exp y ≤ 1 + y + y ^ 2",
     "statement_sha256": "7a6e464db634c6feda6696e51629c9af2f99cff917f22307dfbf6fbb93185e0d"
   },
+  "QatlibQuantumMeasurement.Papers.CSQST10.exponential_moment_eq8": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/MatrixMoment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.MatrixMoment",
+    "note": "The operator inequalities of (8) for centered finite distributions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem exponential_moment_eq8 : ∀ {d : ℕ} [NeZero d] {α : Type u_1} [inst : Fintype α] (p : α → ℝ) (Y : α → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : α), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : α), IsSelfAdjoint (Y i)) →\n        (∀ (i : α), ‖Y i‖ ≤ 1) →\n          ∑ i, p i • Y i = 0 →\n            have V := ∑ i, p i • Y i ^ 2;\n            have F := ∑ i, p i • NormedSpace.exp (Y i);\n            0 ≤ F ∧ F ≤ 1 + V ∧ 1 + V ≤ NormedSpace.exp V ∧ F ≤ Real.exp ‖V‖ • 1",
+    "statement_sha256": "22a23870fa965aad22a0199fec8dfc2515722c06133fbb7ce59e3cb1a0495c7b"
+  },
   "QatlibQuantumMeasurement.Papers.CSQST10.fin2_cases": {
     "file": "QatlibQuantumMeasurement/Papers/CSQST10/CompressedSensing.lean",
     "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
@@ -20007,6 +20023,22 @@
     ],
     "statement": "theorem fin4_cases : ∀ (p : Fin 4), p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3",
     "statement_sha256": "a1021ff5417817783927ba52d9a6a4b34579e98538b569163190e37fc93185b7"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.finite_matrix_bernstein_eq9": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/Bernstein.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.Bernstein",
+    "note": "Equation (9), for arbitrary finite iid Hermitian laws with zero mean.\nThe event here includes equality at the threshold. The hypothesis on\neach atom is t‖X‖ ≤ 2mσ². No symmetry of the one-draw law is assumed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem finite_matrix_bernstein_eq9 : ∀ {d : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (X : α → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : α), (X i).IsHermitian) →\n    ∑ i, p.prob i • X i = 0 →\n      ∀ (m : ℕ),\n        0 < m →\n          ∀ (t : ℝ),\n            0 < t →\n              0 < ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖ →\n                (∀ (i : α),\n                    t * ‖X i‖ ≤ 2 * ↑m * ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖) →\n                  (p.probEvent fun z => t ≤ ‖∑ j, X (z j)‖) ≤\n                    2 * ↑d *\n                      Real.exp\n                        (-t ^ 2 / (4 * ↑m * ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖))",
+    "statement_sha256": "5c7136f2884afabec8c434c26e56d21e773b2728c02ac12241a3709936ba1618"
   },
   "QatlibQuantumMeasurement.Papers.CSQST10.geometric_decay": {
     "file": "QatlibQuantumMeasurement/Papers/CSQST10/CompressedSensing.lean",
@@ -20191,10 +20223,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c004"
-        ],
-        "paper_id": "CSQST10"
+        "claims": [],
+        "paper_id": "CSQST10",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem obs2_eq21_chernoff_factor_correction : ∀ {d t μ : ℝ},\n  0 < d →\n    0 < t →\n      have m_paper := 4 * μ * d / t ^ 2;\n      (2 * Real.exp (-t ^ 2 * m_paper / (4 * d)) = 2 * Real.exp (-μ) ∧\n          Real.exp (-μ) < 2 * Real.exp (-t ^ 2 * m_paper / (4 * d))) ∧\n        ∀ (m : ℝ), 4 * (μ + Real.log 2) * d / t ^ 2 < m → 2 * Real.exp (-t ^ 2 * m / (4 * d)) < Real.exp (-μ)",
@@ -20295,6 +20326,38 @@
     ],
     "statement": "theorem obs3_sym_subspace_dim_lower_bound : ∀ {d k : ℕ}, 1 ≤ d → ↑d ^ k / ↑k.factorial ≤ ↑((d + k - 1).choose k)",
     "statement_sha256": "aa4a164228c7f1b3d567a1bbaa9a4ffa80f4dbf6916faceccbda92465545eeb1"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.off_sample_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/OffTangent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.OffTangent",
+    "note": "Probability in (16) for the finite projected frame. This is the\nBernstein regime tR ≤ 2 when |tr(wᵢ F)| ≤ R‖F‖₂.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem off_sample_eq16 : ∀ {d : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (W : α → Matrix (Fin d) (Fin d) ℂ) (a : α → ℝ) (m : ℕ),\n  0 < m →\n    ∀ (F t R : ℝ),\n      0 < F →\n        0 < t →\n          t * R ≤ 2 →\n            (∀ (i : α), ‖W i‖ ≤ 1) →\n              (∀ (i : α), (W i).IsHermitian) →\n                (∀ (i : α), |a i| ≤ R * F) →\n                  ∑ i, p.prob i • a i • W i = 0 →\n                    ∑ i, p.prob i * a i ^ 2 = F ^ 2 / ↑d →\n                      (p.probEvent fun z => t * F ≤ ‖∑ j, (↑d / ↑m * a (z j)) • W (z j)‖) ≤\n                        2 * ↑d * Real.exp (-t ^ 2 * ↑m / (4 * ↑d))",
+    "statement_sha256": "5d5d299cf742e8f631b0f0eaa20bb666ae8d0446e0b40279fd0b7c923c49d110"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.off_variance_eq15": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/OffTangent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.OffTangent",
+    "note": "The estimate in (15), including the d/m normalization of the\nmeasurement coefficient. F denotes the Hilbert–Schmidt norm of the input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem off_variance_eq15 : ∀ {d : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (W : α → Matrix (Fin d) (Fin d) ℂ) (a : α → ℝ) (m : ℕ) (F : ℝ),\n  (∀ (i : α), ‖W i‖ ≤ 1) →\n    ∑ i, p.prob i * a i ^ 2 = F ^ 2 / ↑d →\n      ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun i => (↑d / ↑m * a i) • W i‖ ≤\n        ↑d / ↑m ^ 2 * F ^ 2",
+    "statement_sha256": "97bd463cc135182ca36e5cd3cccae31e66f32abaab0e60e1a129ab5c52bef035"
   },
   "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_entrywise_completeness": {
     "file": "QatlibQuantumMeasurement/Papers/CSQST10/GolfingAndNoiseRobustness.lean",
@@ -20568,6 +20631,54 @@
     "statement": "theorem prod_ite_eq_const : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (f g : ι → Fin 4) (c : ℂ),\n  (∏ i, if f i = g i then c else 0) = if f = g then c ^ Fintype.card ι else 0",
     "statement_sha256": "a6d8a702266e24346ae7c9d291f6ccf183b28d7ed510630271760738c6f62bd1"
   },
+  "QatlibQuantumMeasurement.Papers.CSQST10.projected_sample_eq10": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/ProjectedSampling.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.ProjectedSampling",
+    "note": "The finite record version of (10), including deviation t. The\nframe hypotheses are positivity, the tangent dimension bound, the\nuniform projected norm estimate and the first-moment identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem projected_sample_eq10 : ∀ {D : ℕ} [NeZero D] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (Y : α → Matrix (Fin D) (Fin D) ℂ) (d r m : ℕ),\n  0 < m →\n    D < 2 * d * r →\n      ∀ (t : ℝ),\n        0 < t →\n          t ≤ 2 →\n            (∀ (i : α), 0 ≤ Y i) →\n              (∀ (i : α), ‖Y i‖ ≤ 2 * ↑d * ↑r) →\n                ∑ i, p.prob i • Y i = 1 →\n                  (p.probEvent fun z => t ≤ ‖(↑m)⁻¹ • ∑ j, Y (z j) - 1‖) <\n                    4 * ↑d * ↑r * Real.exp (-t ^ 2 * (↑m / (↑d * ↑r)) / 8)",
+    "statement_sha256": "6ead744b6ca64b6709c7de295e3d5cc8313edf5a1351e8ba2bc6d8107c9611be"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.projected_variance": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/ProjectedSampling.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.ProjectedSampling",
+    "note": "Centering a positive sampler of mean identity. Both the one-draw\nnorm and the centered operator variance are bounded by B.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem projected_variance : ∀ {D : ℕ} [NeZero D] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (Y : α → Matrix (Fin D) (Fin D) ℂ) (B : ℝ),\n  1 ≤ B →\n    (∀ (i : α), 0 ≤ Y i) →\n      (∀ (i : α), ‖Y i‖ ≤ B) →\n        ∑ i, p.prob i • Y i = 1 →\n          have X := fun i => Y i - 1;\n          ∑ i, p.prob i • X i = 0 ∧\n            (∀ (i : α), ‖X i‖ ≤ B) ∧\n              Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X =\n                  Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p Y - 1 ∧\n                ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖ ≤ B",
+    "statement_sha256": "649661e45a8d17113c27337c19f551856bd3d2159fb13797be7aeb82061cab5e"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.scaled_matrix_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/MatrixMoment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.MatrixMoment",
+    "note": "Substituting Y=λX in (8), valid also for negative λ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem scaled_matrix_moment : ∀ {d : ℕ} [NeZero d] {α : Type u_1} [inst : Fintype α] (p : α → ℝ) (X : α → Matrix (Fin d) (Fin d) ℂ) (t : ℝ),\n  (∀ (i : α), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : α), IsSelfAdjoint (X i)) →\n        ∑ i, p i • X i = 0 →\n          (∀ (i : α), |t| * ‖X i‖ ≤ 1) →\n            ∑ i, p i • NormedSpace.exp (t • X i) ≤ Real.exp (t ^ 2 * ‖∑ i, p i • X i ^ 2‖) • 1",
+    "statement_sha256": "8de70fd300c8edcc5cb66fae16eca65fe2a2efc37d9868dc2dc1a856fcd80223"
+  },
   "QatlibQuantumMeasurement.Papers.CSQST10.solutionSet_eq_singleton": {
     "file": "QatlibQuantumMeasurement/Papers/CSQST10/CompressedSensing.lean",
     "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
@@ -20599,6 +20710,22 @@
     ],
     "statement": "theorem sum_pi_prod : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype V] [DecidableEq V]\n  (F : ι → V → V → ℂ), ∑ x, ∑ y, ∏ i, F i (x i) (y i) = ∏ i, ∑ x, ∑ y, F i x y",
     "statement_sha256": "1c68c04cfc66c9abf59b341bc3005dc4ad02b961813ac01e3d470bd3d57a0d93"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.support_probability_obs3": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/SupportProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.SupportProbability",
+    "note": "With ε=1/dᵏ, the probability that at least one column exceeds the\nincoherence threshold of Observation 3 is at most 1/d.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem support_probability_obs3 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {d r k : ℕ},\n  1 ≤ d →\n    1 ≤ r →\n      2 ≤ k →\n        ∀ (Z : Fin d → Ω → ℝ),\n          (∀ (i : Fin d) (ω : Ω), 0 ≤ Z i ω) →\n            (∀ (i : Fin d), MeasureTheory.Integrable (fun ω => Z i ω ^ k) μ) →\n              (∀ (i : Fin d), ∫ (ω : Ω), Z i ω ^ k ∂μ ≤ ↑r ^ k / ↑((d + k - 1).choose k) + 1 / ↑d ^ k * √(↑r ^ k)) →\n                have t := ↑r * ↑k / ↑d * ↑d ^ (2 / ↑k);\n                μ.real {ω | ∃ i, t < Z i ω} ≤ 1 / ↑d",
+    "statement_sha256": "9ba266aa0df5c6fdefb90f58abdd15cf699e4193017bc39d2b6830ca0167ad17"
   },
   "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_sample_complexity_explicit_O_rd_log_sq": {
     "file": "QatlibQuantumMeasurement/Papers/CSQST10/GolfingAndNoiseRobustness.lean",
@@ -20743,6 +20870,22 @@
     ],
     "statement": "theorem unique_minimiser_of_strictSubgradient : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {Y : E →ₗ[ℝ] ℝ} {y : F →ₗ[ℝ] ℝ} {ρ : E},\n  Y = y ∘ₗ R →\n    QatlibQuantumMeasurement.Papers.CSQST10.IsStrictSubgradient n Y ρ → ∀ {σ : E}, R σ = R ρ → n σ ≤ n ρ → σ = ρ",
     "statement_sha256": "9fdeac035a00cd51a8dcf4ea7f9fd81d5dac654b405335f04a3bd7c2a0fd8f3e"
+  },
+  "QatlibQuantumMeasurement.Papers.CSQST10.variance_bernstein_eq9": {
+    "file": "QatlibQuantumMeasurement/Papers/CSQST10/Bernstein.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CSQST10.Bernstein",
+    "note": "Equation (9) with a positive upper bound V for ‖E[X²]‖, as used in\nthe applications (10) and (16).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CSQST10"
+      }
+    ],
+    "statement": "theorem variance_bernstein_eq9 : ∀ {d : ℕ} [NeZero d] {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α)\n  (X : α → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : α), (X i).IsHermitian) →\n    ∑ i, p.prob i • X i = 0 →\n      ∀ (m : ℕ),\n        0 < m →\n          ∀ (t : ℝ),\n            0 < t →\n              ∀ (V : ℝ),\n                0 < V →\n                  ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X‖ ≤ V →\n                    (∀ (i : α), t * ‖X i‖ ≤ 2 * ↑m * V) →\n                      (p.probEvent fun z => t ≤ ‖∑ j, X (z j)‖) ≤ 2 * ↑d * Real.exp (-t ^ 2 / (4 * ↑m * V))",
+    "statement_sha256": "5faf9143c7070caa8d08d3eb554890ebaa1ff19cab7817a14231fccb946baed5"
   },
   "QatlibQuantumMeasurement.Papers.CVCompSens11.abs_eigSign_le_one": {
     "file": "QatlibQuantumMeasurement/Papers/CVCompSens11/CVCompressedSensing.lean",
@@ -31639,8 +31782,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥𝐔[Fin n]), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
-    "statement_sha256": "72747e0e123c4cdcfe930b319d5f64a34e9664f9f60b985b34eccf0f99321d2e"
+    "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥(Matrix.unitaryGroup (Fin n) ℂ)), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
+    "statement_sha256": "21eeb4af7d84321c9fcb9012ae9ba8933f53851f5583a00e0d2390a59c8dda3e"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.exists_takagi_factorization": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/ReducedSpectrum.lean",
@@ -33043,8 +33186,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
-    "statement_sha256": "29e8ff110ea1be306f6230cfe52909248f4b25cf650609eb932bec5713559ae3"
+    "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
+    "statement_sha256": "897fdc77cf4a4cf047a18fd4d77085402666cf5dc3d5a430720da10604107ded"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_one": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/ReducedSpectrum.lean",
@@ -33489,8 +33632,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
-    "statement_sha256": "86eee3e7091241628a9d04a9d13be049f93a760903216490f43c7c2e838972f8"
+    "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
+    "statement_sha256": "208e9ced0f357b297a597b3ae7841c9365d4c151c4d9859147d7f55e0b4675eb"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.theorem61_bosons": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/HodgeDuality.lean",
@@ -33777,8 +33920,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
-    "statement_sha256": "bc8676b49d67bce6cfef595edb81efe7e4436c2febad35bec535514f2dccabd9"
+    "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
+    "statement_sha256": "7663f62e3761b53a9993889b19ab16ac5d1e60fe3e0719f85b359c66cf52aedd"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.wApprox_eq_scaled_difference": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/WState.lean",
@@ -48550,6 +48693,22 @@
     "statement": "theorem threshold_moment : ∀ {α : Type u_1} [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) [MeasureTheory.IsFiniteMeasure μ]\n  (likelihood : α → ℝ),\n  Measurable likelihood →\n    MeasureTheory.Integrable likelihood μ →\n      (∀ (x : α), likelihood x ≤ 1) →\n        ∀ level ≤ 1,\n          ∫ (x : α) in {x | level ≤ likelihood x}, likelihood x ∂μ =\n            level * μ.real {x | level ≤ likelihood x} + ∫ (t : ℝ) in level..1, μ.real {x | t ≤ likelihood x}",
     "statement_sha256": "8fc4382422b9d98f1862bd1f33b8293eca59527dd4af9e1f41d092e59d4fdcc8"
   },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.acquisition_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/Acquisition.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.Acquisition",
+    "note": "Exact size of the phase grid in (5), the per-setting population\narray, and the underlying input matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem acquisition_counts : ∀ (d n k : ℕ),\n  Fintype.card (QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid d n) = (2 * n + 2) ^ d ∧\n    Fintype.card (QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d k) = (k + 1) ^ d ∧\n      Fintype.card\n          (QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n ×\n            QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n) =\n        (n + 1) ^ (2 * d)",
+    "statement_sha256": "835acf0480d7fb04808096a3a8cda260e8385053f54ff89c0a02b31d8c082215"
+  },
   "QatlibQuantumMeasurement.Papers.IonSideband22.all_down": {
     "file": "QatlibQuantumMeasurement/Papers/IonSideband22/JointResponse.lean",
     "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
@@ -48566,6 +48725,67 @@
     "statement": "theorem all_down : ∀ {d : ℕ} {P : (Fin d → ℕ) → ℝ},\n  (∀ (k : Fin d → ℕ), 0 ≤ P k) →\n    HasSum P 1 →\n      ∀ (Ω : Fin d → ℝ) (t : ℝ),\n        HasSum (fun k => P k * QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k)\n          (QatlibQuantumMeasurement.Papers.IonSideband22.spinLaw P Ω t fun x => false)",
     "statement_sha256": "105e8ff47e174c11af93ad41c83b21a6d5513c55446638bcd01741a7baade74b"
   },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.column_product_eq21": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/RadialFactors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.RadialFactors",
+    "note": "The double sum in (21) is the product of the two real radial entries\nassociated with a pair of occupations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem column_product_eq21 : ∀ (r : ℝ) (k m n : ℕ),\n  QatlibQuantumMeasurement.Papers.IonSideband22.columnRadius r k m *\n      QatlibQuantumMeasurement.Papers.IonSideband22.columnRadius r k n =\n    QatlibQuantumMeasurement.Papers.IonSideband22.radialFactor r k m n",
+    "statement_sha256": "a02dddaf1a80d07a48ed4eec44b06921c460c3896912b85aaf3fd89ea9d254b4"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.corrected_dft_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/PhaseGrid.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid",
+    "note": "For the order D†ρD of (16), negative-exponent DFT at l selects\ncolumn minus row equal to l. This is the sign correction to (6), (20).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem corrected_dft_eq6 : ∀ {d n : ℕ} (v : QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n → ℂ) (k : Fin d → ℕ)\n  (ρ :\n    QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n →\n      QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n → ℂ)\n  (l : QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid d n),\n  QatlibQuantumMeasurement.Papers.IonSideband22.dft (QatlibQuantumMeasurement.Papers.IonSideband22.displaced v k ρ) l =\n    ∑ a, ∑ b, if QatlibQuantumMeasurement.Papers.IonSideband22.offset b a = l then star (v a) * v b * ρ a b else 0",
+    "statement_sha256": "a2effc031a8de3097f689c2d3bc783daae8e73a07de1d16f3c71db32bd040073"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.corrected_product_eq20": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/RadialFactors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.RadialFactors",
+    "note": "Corrected version of (20) for all modes simultaneously, with the\nexplicit factorial and binomial products of (21). The frequency is −l\nwhen extracting entries with row minus column equal to l.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem corrected_product_eq20 : ∀ {d n : ℕ} (r : Fin d → ℝ) (k : Fin d → ℕ)\n  (ρ :\n    QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n →\n      QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n → ℂ)\n  (l : QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid d n),\n  QatlibQuantumMeasurement.Papers.IonSideband22.dft\n      (QatlibQuantumMeasurement.Papers.IonSideband22.displaced\n        (QatlibQuantumMeasurement.Papers.IonSideband22.productColumn r k) k ρ)\n      (-l) =\n    ∑ a,\n      ∑ b,\n        if QatlibQuantumMeasurement.Papers.IonSideband22.offset a b = l then\n          ↑(∏ j, QatlibQuantumMeasurement.Papers.IonSideband22.radialFactor (r j) (k j) ↑(a j) ↑(b j)) * ρ a b\n        else 0",
+    "statement_sha256": "6746333e1137e264eddd7cf7f2ac499252c08113fa5a96a7307310398f83f900"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.corrected_scan_probability": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/CoherenceScan.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.CoherenceScan",
+    "note": "The corrected probability for pure inputs under (3), making the\ninterference term and the two half-populations explicit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem corrected_scan_probability : ∀ (i j : Fin 3),\n  i ≠ j →\n    ∀ (z w : ℂ),\n      ‖z‖ = 1 →\n        ‖w‖ = 1 →\n          ∀ (x : Fin 3 → ℂ),\n            ‖(QatlibQuantumMeasurement.Papers.IonSideband22.scanPulse j (Real.pi / 2) w\n                      (QatlibQuantumMeasurement.Papers.IonSideband22.scanPulse i Real.pi z (0, x))).1‖ ^\n                2 =\n              (‖x i‖ ^ 2 + ‖x j‖ ^ 2) / 2 + (star z * w * (x i * star (x j))).re",
+    "statement_sha256": "1e5cd5d9ad4e41e1a96f6fd0096af13b82069892766905f490c1d28d2c6b8120"
+  },
   "QatlibQuantumMeasurement.Papers.IonSideband22.cutoff_error": {
     "file": "QatlibQuantumMeasurement/Papers/IonSideband22/JointResponse.lean",
     "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
@@ -48573,10 +48793,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "IonSideband22"
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem cutoff_error : ∀ {d : ℕ} {P : (Fin d → ℕ) → ℝ},\n  (∀ (k : Fin d → ℕ), 0 ≤ P k) →\n    HasSum P 1 →\n      ∀ (Ω : Fin d → ℝ) (t : ℝ) (S : Finset (Fin d → ℕ)),\n        |(QatlibQuantumMeasurement.Papers.IonSideband22.spinLaw P Ω t fun x => false) -\n              ∑ k ∈ S, P k * QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k| ≤\n          1 - ∑ k ∈ S, P k",
@@ -48598,6 +48817,84 @@
     "statement": "theorem down_weight : ∀ {d : ℕ} (Ω : Fin d → ℝ) (t : ℝ) (k : Fin d → ℕ),\n  (QatlibQuantumMeasurement.Papers.IonSideband22.amplitude Ω t k fun x => false) ^ 2 =\n    QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k",
     "statement_sha256": "4e45f2607b15ecd4401fbd1fd3bc9f52edc7d51c95f012ab0892f2f8c1455fb9"
   },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.erratum_e001_fourier": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/PhaseExample.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseExample",
+    "note": "For a legitimate pure input the printed negative-frequency transform\nselects −i/(2e), while the right side of (6) gives +i/(2e).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e001_fourier : ∃ ψ,\n  ∑ a, star (ψ a) * ψ a = 1 ∧\n    have ρ := fun a b => ψ a * star (ψ b);\n    have r := ↑(Real.exp (-(1 / 2)));\n    have q := QatlibQuantumMeasurement.Papers.IonSideband22.displaced (fun x => r) (fun x => 0) ρ;\n    have c := ↑(Real.exp (-1));\n    have l := QatlibQuantumMeasurement.Papers.IonSideband22.offset (fun x => 1) fun x => 0;\n    QatlibQuantumMeasurement.Papers.IonSideband22.dft q l = -Complex.I * c / 2 ∧\n      (c * ρ (fun x => 1) fun x => 0) = Complex.I * c / 2 ∧\n        QatlibQuantumMeasurement.Papers.IonSideband22.dft q l ≠ c * ρ (fun x => 1) fun x => 0",
+    "statement_sha256": "70d48a6d5a0b47340ad7e37df375c2df8074d12fc2dbbc189d8177c428cc87ae"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.erratum_e002_probability": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/CoherenceScan.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.CoherenceScan",
+    "note": "With all population in an equal superposition of the first two\nlisted one-phonon levels, (15) evaluates to 3/2 at zero phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem erratum_e002_probability : ∃ x,\n  ∑ i, ‖x i‖ ^ 2 = 1 ∧\n    have printed := ‖x 0‖ ^ 2 + ‖x 1‖ ^ 2 + ‖x 0 * star (x 1)‖ * Real.cos (0 + 0);\n    printed = 3 / 2 ∧\n      1 < printed ∧\n        ‖(QatlibQuantumMeasurement.Papers.IonSideband22.scanPulse 1 (Real.pi / 2) 1\n                  (QatlibQuantumMeasurement.Papers.IonSideband22.scanPulse 0 Real.pi 1 (0, x))).1‖ ^\n            2 =\n          1",
+    "statement_sha256": "2119b1d7edd12ed28a9f25d2cc743ee14e74fbfd4be878341780ee76bfa0ab12"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.offset_eq_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/PhaseGrid.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid",
+    "note": "The doubled period prevents aliasing between any two differences\nof allowed occupation indices, including differences of mixed sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem offset_eq_iff : ∀ {d n : ℕ} (a b x y : QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n),\n  QatlibQuantumMeasurement.Papers.IonSideband22.offset a b = QatlibQuantumMeasurement.Papers.IonSideband22.offset x y ↔\n    ∀ (i : Fin d), ↑(a i) + ↑(y i) = ↑(x i) + ↑(b i)",
+    "statement_sha256": "689421768300f7d0e09a2c38c90ef52f21d23f47392059a5f08713998e1a5c13"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.phase_sum_eq19": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/PhaseGrid.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid",
+    "note": "Character sum in (19), with normalization (2N)⁻ᵈ. It is the\ncharacter sum, not the entire weighted Fourier coefficient, that is\nnonzero exactly on the matched frequency.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem phase_sum_eq19 : ∀ {d n : ℕ} (l : QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid d n),\n  ∑ p, QatlibQuantumMeasurement.Papers.IonSideband22.phase l p = if l = 0 then ↑(2 * (n + 1)) ^ d else 0",
+    "statement_sha256": "564632d795650c01212b570d4dfcfa6d32d868c3499008498378652ab16d889d"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.population_count_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/Acquisition.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.Acquisition",
+    "note": "Explicit constants for the O(kᵈ) fixed-mode fit in the Outlook.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem population_count_bound : ∀ (d k : ℕ),\n  1 ≤ k →\n    k ^ d ≤ Fintype.card (QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d k) ∧\n      Fintype.card (QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d k) ≤ 2 ^ d * k ^ d",
+    "statement_sha256": "522214a10c817f2966a27a6ab66b294193106ed79d788fa655f1f18f216c64ea"
+  },
   "QatlibQuantumMeasurement.Papers.IonSideband22.response_range": {
     "file": "QatlibQuantumMeasurement/Papers/IonSideband22/JointResponse.lean",
     "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
@@ -48613,6 +48910,70 @@
     ],
     "statement": "theorem response_range : ∀ {d : ℕ} (Ω : Fin d → ℝ) (t : ℝ) (k : Fin d → ℕ),\n  QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k ∈ Set.Icc 0 1",
     "statement_sha256": "d9ac36ca483fba3ccc5f89e91c4d123788a382665f5889c3bf4736f4fa0d618d"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.scan_amplitude": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/CoherenceScan.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.CoherenceScan",
+    "note": "The pulse pair in the supplement gives an equal-weight sum of\nthe two addressed amplitudes, retaining both complex phases.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem scan_amplitude : ∀ (i j : Fin 3),\n  i ≠ j →\n    ∀ (z w : ℂ) (x : Fin 3 → ℂ),\n      (QatlibQuantumMeasurement.Papers.IonSideband22.scanPulse j (Real.pi / 2) w\n            (QatlibQuantumMeasurement.Papers.IonSideband22.scanPulse i Real.pi z (0, x))).1 =\n        -(↑√2 / 2) * (star z * x i + star w * x j)",
+    "statement_sha256": "6d47ff020d4b64254570db71a467eaacaceb9208ca8c312d9cfaee9c9359ffde"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.select_diagonal_eq19": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/PhaseGrid.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid",
+    "note": "Under the phase expansion used in (19) the DFT isolates the indicated\ndiagonal, including all boundary indices in the finite support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem select_diagonal_eq19 : ∀ {d n : ℕ}\n  (K ρ :\n    QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n →\n      QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n → ℂ)\n  (l : QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid d n),\n  QatlibQuantumMeasurement.Papers.IonSideband22.dft (QatlibQuantumMeasurement.Papers.IonSideband22.harmonicSignal K ρ)\n      l =\n    ∑ a, ∑ b, if QatlibQuantumMeasurement.Papers.IonSideband22.offset a b = l then K a b * ρ a b else 0",
+    "statement_sha256": "6f0a7ffa74886b843755b87314279354d461fca07c32e1a7cc58506566d6073a"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.simultaneous_readout_eq4": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/SidebandDynamics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.SidebandDynamics",
+    "note": "Taking Born probabilities removes the pulse phases and gives the\njoint all-down kernel in Eq. (4), for arbitrary d and k.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem simultaneous_readout_eq4 : ∀ {d : ℕ} (Ω : Fin d → ℝ) (z : Fin d → ℂ),\n  (∀ (j : Fin d), ‖z j‖ = 1) →\n    ∀ (k : Fin d → ℕ) (t : ℝ),\n      ∑ b, ‖QatlibQuantumMeasurement.Papers.IonSideband22.spinWave Ω z k b t‖ ^ 2 = 1 ∧\n        ‖QatlibQuantumMeasurement.Papers.IonSideband22.spinWave Ω z k (fun x => false) t‖ ^ 2 =\n          QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k",
+    "statement_sha256": "0da4fada89e5cdd3200edaefebd2e2c9e3ea82286d3950c7221b8f770513eaa0"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.simultaneous_rotation_eq3": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/SidebandDynamics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.SidebandDynamics",
+    "note": "Initial data and Schrödinger equation for every spin configuration\nand every occupation block in the model of (3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem simultaneous_rotation_eq3 : ∀ {d : ℕ} (Ω : Fin d → ℝ) (z : Fin d → ℂ),\n  (∀ (j : Fin d), ‖z j‖ = 1) →\n    ∀ (k : Fin d → ℕ) (b : Fin d → Bool) (t : ℝ),\n      (QatlibQuantumMeasurement.Papers.IonSideband22.spinWave Ω z k b 0 = if b = fun x => false then 1 else 0) ∧\n        HasDerivAt (QatlibQuantumMeasurement.Papers.IonSideband22.spinWave Ω z k b)\n          (QatlibQuantumMeasurement.Papers.IonSideband22.generator Ω z k\n            (fun c => QatlibQuantumMeasurement.Papers.IonSideband22.spinWave Ω z k c t) b)\n          t",
+    "statement_sha256": "dbe0cac31936cd18b620703ee6555433c1b640ea73903fc1ed0f6af870f24c7f"
   },
   "QatlibQuantumMeasurement.Papers.IonSideband22.spin_normalized": {
     "file": "QatlibQuantumMeasurement/Papers/IonSideband22/JointResponse.lean",
@@ -48637,14 +48998,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c004"
-        ],
-        "paper_id": "IonSideband22"
+        "claims": [],
+        "paper_id": "IonSideband22",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem swap_collision : ∀ (ω t : ℝ) (m n : ℕ),\n  (QatlibQuantumMeasurement.Papers.IonSideband22.response (fun x => ω) t fun j => if j = 0 then m else n) =\n    QatlibQuantumMeasurement.Papers.IonSideband22.response (fun x => ω) t fun j => if j = 0 then n else m",
     "statement_sha256": "ce509499dbd5ce57c08bb7c5bfa7a3a065c7410df9b9dfd962832d6a5edd81f4"
+  },
+  "QatlibQuantumMeasurement.Papers.IonSideband22.table_size_comparison": {
+    "file": "QatlibQuantumMeasurement/Papers/IonSideband22/Acquisition.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IonSideband22.Acquisition",
+    "note": "At fixed mode count and comparable cutoffs, the full table and the\ninput matrix have the same order. No statistical accuracy is inferred.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "IonSideband22"
+      }
+    ],
+    "statement": "theorem table_size_comparison : ∀ (d n k L : ℕ),\n  n ≤ k →\n    k + 1 ≤ L * (n + 1) →\n      have D :=\n        Fintype.card\n          (QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n ×\n            QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d n);\n      have T :=\n        Fintype.card\n          (QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid d n ×\n            QatlibQuantumMeasurement.Papers.IonSideband22.Occupation d k);\n      2 ^ d * D ≤ T ∧ T ≤ (2 * L) ^ d * D",
+    "statement_sha256": "d6efa887e09d89406a7b9a8e4ce7d989d9ccd018db5c8d52953a304700dc7321"
   },
   "QatlibQuantumMeasurement.Papers.IonSideband22.zero_pulse": {
     "file": "QatlibQuantumMeasurement/Papers/IonSideband22/JointResponse.lean",
@@ -65163,10 +65539,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s041"
       }
     ],
     "statement": "theorem aN_bN_properties : ∀ {N : ℕ},\n  0 < N →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.aN N = 1 / (√↑N + 1) ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.bN N = √↑N / (√↑N + 1) ∧\n        QatlibQuantumMeasurement.Papers.NgEnglert12.aN N + QatlibQuantumMeasurement.Papers.NgEnglert12.bN N = 1 ∧\n          0 < QatlibQuantumMeasurement.Papers.NgEnglert12.aN N ∧\n            0 < QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ∧ QatlibQuantumMeasurement.Papers.NgEnglert12.bN N < 1",
@@ -65179,10 +65554,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s034"
       }
     ],
     "statement": "theorem addBeta_constantRisk_iff : ∀ {N K : ℕ},\n  0 < N →\n    2 ≤ K →\n      ∀ {β : ℝ},\n        0 ≤ β →\n          ((∃ R₀,\n              ∀ (p : Fin K → ℝ),\n                QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p →\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N K β) p =\n                    R₀) ↔\n            β = √↑N / ↑K)",
@@ -65195,10 +65569,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s033"
       }
     ],
     "statement": "theorem addBeta_risk_eq : ∀ {N K : ℕ} (β : ℝ),\n  ↑N + ↑K * β ≠ 0 →\n    ∀ {p : Fin K → ℝ},\n      ∑ k, p k = 1 →\n        QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N K β) p =\n          (↑N - ↑K * β ^ 2 + (↑K ^ 2 * β ^ 2 - ↑N) * ∑ k, p k ^ 2) / (↑N + ↑K * β) ^ 2",
@@ -65227,10 +65600,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s035"
       }
     ],
     "statement": "theorem betaMeasure_poly_moment : ∀ {α β : ℝ},\n  0 < α →\n    0 < β →\n      ∀ (a b : ℕ),\n        ∫ (u : ℝ), min (max u 0) 1 ^ a * (1 - min (max u 0) 1) ^ b ∂ProbabilityTheory.betaMeasure α β =\n          ProbabilityTheory.beta (↑a + α) (↑b + β) / ProbabilityTheory.beta α β",
@@ -65243,14 +65615,29 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s043"
       }
     ],
     "statement": "theorem classicalDie_unique_minimax : ∀ {N m : ℕ},\n  0 < N →\n    have K := m + 1;\n    have S := {p | QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p};\n    (∀ p ∈ S,\n        QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K) p =\n          (1 - 1 / ↑K) / (√↑N + 1) ^ 2) ∧\n      ∀ (pHat : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K → Fin K → ℝ),\n        pHat ≠ QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K →\n          sSup\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K) ''\n                S) <\n            sSup\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik pHat ''\n                S)",
     "statement_sha256": "e43ac60d80c8638c333b866da0d0155dd11575c19ab0081b031ac92736a1a944"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.clipped_boundary": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/InwardMargin.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.InwardMargin",
+    "note": "At the zero margin every clipped probability vector is exactly on\nthe physicality boundary, including a raw report on that boundary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem clipped_boundary : ∀ {N : ℕ},\n  0 < N →\n    ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N 4),\n      1 / 12 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.excess D →\n        ∑ i, QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N 0 D i ^ 2 = 1 / 3",
+    "statement_sha256": "e7e3518ac5f47c2d0a328dbada1f1ec2c151714237a5dd3615505f2596451024"
   },
   "QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure_ae_simplex": {
     "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MinimaxEstimators.lean",
@@ -65259,10 +65646,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s038"
       }
     ],
     "statement": "theorem dirichletMeasure_ae_simplex : ∀ (m : ℕ) (α : Fin (m + 1) → ℝ),\n  (∀ (k : Fin (m + 1)), 0 < α k) →\n    ∀ᵐ (p : Fin (m + 1) → ℝ) ∂QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m α,\n      QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p",
@@ -65275,10 +65661,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s039"
       }
     ],
     "statement": "theorem dirichletMeasure_moment : ∀ (m : ℕ) (α : Fin (m + 1) → ℝ),\n  (∀ (k : Fin (m + 1)), 0 < α k) →\n    ∀ (n : Fin (m + 1) → ℕ),\n      ∫ (p : Fin (m + 1) → ℝ), ∏ k, p k ^ n k ∂QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m α =\n        Real.Gamma (∑ k, α k) / Real.Gamma (∑ k, (↑(n k) + α k)) * ∏ k, Real.Gamma (↑(n k) + α k) / Real.Gamma (α k)",
@@ -65291,10 +65676,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s040"
       }
     ],
     "statement": "theorem dirichlet_posterior_mean_eq_addBeta : ∀ {N m : ℕ} {β : ℝ},\n  0 < β →\n    have μ := QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m fun x => β;\n    (∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N (m + 1)),\n        0 <\n          QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ\n            QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D) ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ\n          QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik =\n        QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N (m + 1) β",
@@ -65352,10 +65736,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s023"
       }
     ],
     "statement": "theorem fact1_matrix_uniqueBayes : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype D] [inst_2 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (ω : Ω), (state ω).IsHermitian) →\n    (∀ (d : D), MeasureTheory.Integrable (L d) μ) →\n      (∀ (d : D) (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n        (∀ (d : D),\n            MeasureTheory.Integrable\n              (fun ω =>\n                L d ω *\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n                    (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d) (state ω))\n              μ) →\n          (∀ (d : D), 0 < QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d) →\n            ∀ (ρHat : D → Matrix n n ℂ),\n              (∀ (d : D), (ρHat d).IsHermitian) →\n                QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state) ≤\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state ρHat ∧\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state ρHat =\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state\n                        (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state) ↔\n                    ρHat = QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state)",
@@ -65368,10 +65751,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s024"
       }
     ],
     "statement": "theorem fact1_vec_uniqueBayes : ∀ {D : Type u_1} [inst : Fintype D] {K : ℕ} (μ : MeasureTheory.Measure (Fin K → ℝ)) (L : D → (Fin K → ℝ) → ℝ),\n  (∀ (d : D), MeasureTheory.Integrable (L d) μ) →\n    (∀ (d : D) (k : Fin K), MeasureTheory.Integrable (fun p => L d p * p k) μ) →\n      (∀ (d : D) (k : Fin K), MeasureTheory.Integrable (fun p => L d p * p k ^ 2) μ) →\n        (∀ (d : D), 0 < QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d) →\n          ∀ (pHat : D → Fin K → ℝ),\n            QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L pHat =\n                QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L\n                    (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L) +\n                  ∑ d,\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d *\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.vecSqErr (pHat d)\n                        (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L d) ∧\n              QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L\n                    (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L) ≤\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L pHat ∧\n                (QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L pHat =\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L) ↔\n                  pHat = QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L)",
@@ -65384,10 +65766,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s025"
       }
     ],
     "statement": "theorem fact2_constantRisk_bayes_isMinimax : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω] (S : Set Ω),\n  S.Nonempty →\n    ∀ (Est : Set E) (R : E → Ω → ℝ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ],\n      (∀ᵐ (ω : Ω) ∂μ, ω ∈ S) →\n        ∀ {e₀ : E} {R₀ : ℝ},\n          (∀ ω ∈ S, R e₀ ω = R₀) →\n            (∀ e ∈ Est, MeasureTheory.Integrable (R e) μ → ∫ (ω : Ω), R e₀ ω ∂μ ≤ ∫ (ω : Ω), R e ω ∂μ) →\n              ∀ {e : E},\n                e ∈ Est → MeasureTheory.Integrable (R e) μ → BddAbove (R e '' S) → sSup (R e₀ '' S) ≤ sSup (R e '' S)",
@@ -65400,10 +65781,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s026"
       }
     ],
     "statement": "theorem fact2_constantRisk_uniqueBayes_isUniqueMinimax : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω] (S : Set Ω),\n  S.Nonempty →\n    ∀ (Est : Set E) (R : E → Ω → ℝ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ],\n      (∀ᵐ (ω : Ω) ∂μ, ω ∈ S) →\n        ∀ {e₀ : E} {R₀ : ℝ},\n          (∀ ω ∈ S, R e₀ ω = R₀) →\n            (∀ e ∈ Est, e ≠ e₀ → MeasureTheory.Integrable (R e) μ → ∫ (ω : Ω), R e₀ ω ∂μ < ∫ (ω : Ω), R e ω ∂μ) →\n              ∀ {e : E},\n                e ∈ Est →\n                  e ≠ e₀ → MeasureTheory.Integrable (R e) μ → BddAbove (R e '' S) → sSup (R e₀ '' S) < sSup (R e '' S)",
@@ -65416,10 +65796,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s011"
       }
     ],
     "statement": "theorem hsInner_add_left : ∀ {n : Type u_1} [inst : Fintype n] (A B C : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (A + B) C =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A C + QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner B C",
@@ -65432,10 +65811,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s012"
       }
     ],
     "statement": "theorem hsInner_add_right : ∀ {n : Type u_1} [inst : Fintype n] (A B C : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A (B + C) =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A B + QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A C",
@@ -65448,10 +65826,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s010"
       }
     ],
     "statement": "theorem hsInner_comm : ∀ {n : Type u_1} [inst : Fintype n] (A B : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A B = QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner B A",
@@ -65464,10 +65841,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem hsInner_self_eq_sum_normSq : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},\n  A.IsHermitian → QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A A = ∑ i, ∑ j, ‖A i j‖ ^ 2",
@@ -65480,10 +65856,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s009"
       }
     ],
     "statement": "theorem hsInner_self_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},\n  A.IsHermitian → (QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A A = 0 ↔ A = 0)",
@@ -65496,10 +65871,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s008"
       }
     ],
     "statement": "theorem hsInner_self_nonneg : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},\n  A.IsHermitian → 0 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A A",
@@ -65512,10 +65886,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s014"
       }
     ],
     "statement": "theorem hsInner_smul_left : ∀ {n : Type u_1} [inst : Fintype n] (c : ℝ) (A B : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (↑c • A) B =\n    c * QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A B",
@@ -65528,10 +65901,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s013"
       }
     ],
     "statement": "theorem hsInner_sub_left : ∀ {n : Type u_1} [inst : Fintype n] (A B C : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (A - B) C =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A C - QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner B C",
@@ -65544,10 +65916,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s037"
       }
     ],
     "statement": "theorem isProbabilityMeasure_dirichletMeasure : ∀ (m : ℕ) (α : Fin (m + 1) → ℝ),\n  (∀ (k : Fin (m + 1)), 0 < α k) →\n    MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m α)",
@@ -65560,10 +65931,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s022"
       }
     ],
     "statement": "theorem matrixAvgRisk_decomposition : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype D] [inst_2 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (d : D), MeasureTheory.Integrable (L d) μ) →\n    (∀ (d : D) (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n      (∀ (d : D),\n          MeasureTheory.Integrable\n            (fun ω =>\n              L d ω *\n                QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d) (state ω))\n            μ) →\n        (∀ (d : D), QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d ≠ 0) →\n          ∀ (ρHat : D → Matrix n n ℂ),\n            QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state ρHat =\n              QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state) +\n                ∑ d,\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d *\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr (ρHat d)\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d)",
@@ -65576,10 +65946,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s018"
       }
     ],
     "statement": "theorem matrixMeanEstimator_apply : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ) (d : D) (i j : n),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d i j =\n    (↑(QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d))⁻¹ * ∫ (ω : Ω), ↑(L d ω) * state ω i j ∂μ",
@@ -65592,10 +65961,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s020"
       }
     ],
     "statement": "theorem matrixMeanEstimator_isDensityMatrix : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (d : D) (ω : Ω), 0 ≤ L d ω) →\n    (∀ (ω : Ω), QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix (state ω)) →\n      (∀ (d : D) (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n        ∀ (d : D),\n          0 < QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d →\n            QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d)",
@@ -65608,10 +65976,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s019"
       }
     ],
     "statement": "theorem matrixMeanEstimator_isHermitian : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (ω : Ω), (state ω).IsHermitian) →\n    ∀ (d : D),\n      (∀ (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d).IsHermitian",
@@ -65624,10 +65991,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s021"
       }
     ],
     "statement": "theorem matrixMeanEstimator_orthogonal : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ) (d : D),\n  MeasureTheory.Integrable (L d) μ →\n    (∀ (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n      QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d ≠ 0 →\n        ∀ (B : Matrix n n ℂ),\n          ∫ (ω : Ω),\n              L d ω *\n                QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d - state ω) B ∂μ =\n            0",
@@ -65640,10 +66006,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s042"
       }
     ],
     "statement": "theorem minimaxDieEst_eq_addBeta : ∀ {N K : ℕ},\n  0 < N →\n    0 < K →\n      QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K =\n        QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N K (√↑N / ↑K)",
@@ -65656,10 +66021,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s044"
       }
     ],
     "statement": "theorem minimaxDieEst_fullRank_eq24 : ∀ {N K : ℕ},\n  0 < N →\n    0 < K →\n      ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K) (ψ : Fin K → ℂ),\n        ∑ k, Complex.normSq (ψ k) = 1 →\n          ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k * Complex.normSq (ψ k) =\n              1 / ↑K * QatlibQuantumMeasurement.Papers.NgEnglert12.aN N +\n                QatlibQuantumMeasurement.Papers.NgEnglert12.bN N *\n                  ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k * Complex.normSq (ψ k) ∧\n            1 / ↑K * QatlibQuantumMeasurement.Papers.NgEnglert12.aN N ≤\n                ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k * Complex.normSq (ψ k) ∧\n              0 < 1 / ↑K * QatlibQuantumMeasurement.Papers.NgEnglert12.aN N",
@@ -65672,10 +66036,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s045"
       }
     ],
     "statement": "theorem minimaxDieEst_purity_eq25 : ∀ {N K : ℕ},\n  0 < N →\n    2 ≤ K →\n      ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K),\n        ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k ^ 2 =\n            1 / ↑K +\n              QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2 *\n                (∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k ^ 2 - 1 / ↑K) ∧\n          ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k ^ 2 ≤\n              1 - (1 - 1 / ↑K) * (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2) ∧\n            1 - (1 - 1 / ↑K) * (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2) < 1 ∧\n              ((∃ k₀, ∀ (l : Fin N), D l = k₀) →\n                ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k ^ 2 =\n                  1 - (1 - 1 / ↑K) * (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2))",
@@ -65688,10 +66051,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s046"
       }
     ],
     "statement": "theorem minimaxDie_vs_ML_and_asymptotics : ∀ {K : ℕ},\n  2 ≤ K →\n    have S := {p | QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p};\n    (∀ {N : ℕ},\n        0 < N →\n          ∀ {p : Fin K → ℝ},\n            p ∈ S →\n              QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.classicalMLE N K) p =\n                (1 - ∑ k, p k ^ 2) / ↑N) ∧\n      (∀ {N : ℕ},\n          0 < N →\n            sSup\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.classicalMLE N K) ''\n                    S) =\n                (1 - 1 / ↑K) / ↑N ∧\n              (1 - 1 / ↑K) / (√↑N + 1) ^ 2 <\n                sSup\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.classicalMLE N K) ''\n                    S)) ∧\n        (∀ {N : ℕ},\n            0 < N →\n              ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K) (k : Fin K),\n                |QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k -\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k| ≤\n                  1 / (√↑N + 1)) ∧\n          Filter.Tendsto (fun N => ↑N * ((1 - 1 / ↑K) / (√↑N + 1) ^ 2)) Filter.atTop (nhds (1 - 1 / ↑K))",
@@ -65704,10 +66066,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s029"
       }
     ],
     "statement": "theorem multinomLik_eq_prod_pow : ∀ {N K : ℕ} (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K) (p : Fin K → ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p =\n    ∏ k, p k ^ QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k",
@@ -65720,10 +66081,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s031"
       }
     ],
     "statement": "theorem multinom_mean_count : ∀ {N K : ℕ} {p : Fin K → ℝ},\n  ∑ k, p k = 1 →\n    ∀ (k : Fin K),\n      ∑ D,\n          QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p *\n            ↑(QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k) =\n        ↑N * p k",
@@ -65736,10 +66096,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s032"
       }
     ],
     "statement": "theorem multinom_second_moment_count : ∀ {N K : ℕ} {p : Fin K → ℝ},\n  ∑ k, p k = 1 →\n    ∀ (k : Fin K),\n      ∑ D,\n          QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p *\n            ↑(QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k) ^ 2 =\n        ↑N * p k + ↑N * (↑N - 1) * p k ^ 2",
@@ -65767,10 +66126,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem posteriorMean_minimizes_posteriorRisk : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ) (a : ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights w →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) ≤\n      QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x a",
@@ -65783,10 +66141,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem posteriorRisk_decomposition : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ) (a : ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights w →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x a =\n      QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) +\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x - a) ^ 2",
@@ -65848,7 +66205,7 @@
     "paper_links": [
       {
         "claims": [
-          "c003"
+          "c004"
         ],
         "paper_id": "NgEnglert12"
       }
@@ -65943,14 +66300,45 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s028"
       }
     ],
     "statement": "theorem relFreq_isProbabilityWeights : ∀ {N K : ℕ},\n  0 < N →\n    ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K),\n      QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D)",
     "statement_sha256": "6f253a1c11e541ffe8a1c0f4aa44257244fea5cde9ce87bc104a6ff2504d4589"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.repeated_click_boundary": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/InwardMargin.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.InwardMargin",
+    "note": "With all clicks at i, the zero-margin report assigns i probability\n1/2. This holds even for a single click.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem repeated_click_boundary : ∀ {N : ℕ},\n  0 < N →\n    ∀ (i : Fin 4),\n      have D := fun x => i;\n      1 / 12 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.excess D ∧\n        QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N 0 D i = 1 / 2",
+    "statement_sha256": "b9611e9ceed0df1eda513590321df924c972cb821d4630883cf739bf854f1f32"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.restricted_minimax_full_rank_eq39": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/StrictRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.StrictRisk",
+    "note": "The full-rank assertion of §4(i) for the actual estimator in (39).\nA minimizer exists, and every minimizing parameter gives strictly\npositive density matrices on all records, at every finite N ≥ 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem restricted_minimax_full_rank_eq39 : ∀ {N : ℕ},\n  0 < N →\n    have optimal := fun e =>\n      e ∈ Set.Icc 0 (1 / 4) ∧\n        ∀ e' ∈ Set.Icc 0 (1 / 4),\n          QatlibQuantumMeasurement.Papers.NgEnglert12.worstRisk N e ≤\n            QatlibQuantumMeasurement.Papers.NgEnglert12.worstRisk N e';\n    (∃ e, optimal e) ∧\n      ∀ (e : ℝ),\n        optimal e →\n          0 < e ∧\n            ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N 4),\n              QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState N e D) ∧\n                (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState N e D).PosDef",
+    "statement_sha256": "84a6fbe786f55a9cde4acd2a54a3e877004b6609e9620bc5ef1d6cb9862cb321"
   },
   "QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp_biorthogonal": {
     "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MinimaxEstimators.lean",
@@ -66048,6 +66436,22 @@
     "statement": "theorem sic_sqErr_eq : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ {pHat p : Fin K → ℝ},\n      ∑ k, pHat k = 1 →\n        ∑ k, p k = 1 →\n          QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState t eff pHat)\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState t eff p) =\n            (↑d - t) / (t ^ 2 * (↑d - 1)) * QatlibQuantumMeasurement.Papers.NgEnglert12.vecSqErr pHat p",
     "statement_sha256": "98a6052dc5d74454ad0c1a473a8235c605fb123a6a5e9068c698909e65681e06"
   },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.simultaneous_inward": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/InwardMargin.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.InwardMargin",
+    "note": "One perturbation works for every possible observation string.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem simultaneous_inward : ∀ (N : ℕ),\n  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n    ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N 4),\n      QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.margin t) D =\n        if 1 / 12 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.excess D then fun i =>\n          (1 - t) * QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N 0 D i + t / 4\n        else QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N 0 D",
+    "statement_sha256": "d0a177d65d3bb3b2f6cb8cc7d68cd832f98970ee023ac6b1f3de07af0382c804"
+  },
   "QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr_eq_zero_iff": {
     "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MinimaxEstimators.lean",
     "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
@@ -66055,10 +66459,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s017"
       }
     ],
     "statement": "theorem sqErr_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] {ρHat ρ : Matrix n n ℂ},\n  ρHat.IsHermitian → ρ.IsHermitian → (QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ = 0 ↔ ρHat = ρ)",
@@ -66071,10 +66474,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s016"
       }
     ],
     "statement": "theorem sqErr_nonneg : ∀ {n : Type u_1} [inst : Fintype n] {ρHat ρ : Matrix n n ℂ},\n  ρHat.IsHermitian → ρ.IsHermitian → 0 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ",
@@ -66087,10 +66489,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s015"
       }
     ],
     "statement": "theorem sqErr_split : ∀ {n : Type u_1} [inst : Fintype n] (ρHat ρ M : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr M ρ + QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat M +\n      2 * QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (M - ρ) (ρHat - M)",
@@ -66135,10 +66536,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s036"
       }
     ],
     "statement": "theorem stickBreak_isProbabilityWeights : ∀ {m : ℕ} (u : ℝ) {q : Fin (m + 1) → ℝ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights q →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights\n      (QatlibQuantumMeasurement.Papers.NgEnglert12.stickBreak u q)",
@@ -66151,10 +66551,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s027"
       }
     ],
     "statement": "theorem sum_clickCount : ∀ {N K : ℕ} (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K),\n  ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k = N",
@@ -66167,10 +66566,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "NgEnglert12"
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s030"
       }
     ],
     "statement": "theorem sum_multinomLik_eq_one : ∀ {N K : ℕ} {p : Fin K → ℝ}, ∑ k, p k = 1 → ∑ D, QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p = 1",
@@ -66255,6 +66653,22 @@
     ],
     "statement": "theorem tetra_state_eq_bloch : ∀ {p : Fin 4 → ℝ},\n  ∑ k, p k = 1 →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / 2) QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect\n          p =\n        QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBlochVec p) ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBlochVec p) =\n        12 * ∑ k, p k ^ 2 - 3",
     "statement_sha256": "8b3fd4e7cb3db1e50d48cfb1d768492dea025fafc7cdf0ff1f4f59c7f0ca1130"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.zero_margin_suboptimal": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/StrictRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.StrictRisk",
+    "note": "There is a feasible inward margin with strictly smaller worst-case\nrisk than the zero-margin correction in (36).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem zero_margin_suboptimal : ∀ {N : ℕ},\n  0 < N →\n    ∃ e ∈ Set.Ioc 0 (1 / 4),\n      QatlibQuantumMeasurement.Papers.NgEnglert12.worstRisk N e <\n        QatlibQuantumMeasurement.Papers.NgEnglert12.worstRisk N 0",
+    "statement_sha256": "1569d9a41324edc325e7ee049b84f00d07179d30bedc58e35c61568f802fdf7c"
   },
   "QatlibQuantumMeasurement.Papers.NgTrine12.classicalDie_frame_and_minimax_sec2": {
     "file": "QatlibQuantumMeasurement/Papers/NgTrine12/MinimaxMeanTrine.lean",

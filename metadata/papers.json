@@ -698,14 +698,19 @@
       "Jens Eisert"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 4,
     "file": "metadata/papers/CSQST10.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.CSQST10.Bernstein",
       "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-      "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness"
+      "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+      "QatlibQuantumMeasurement.Papers.CSQST10.MatrixMoment",
+      "QatlibQuantumMeasurement.Papers.CSQST10.OffTangent",
+      "QatlibQuantumMeasurement.Papers.CSQST10.ProjectedSampling",
+      "QatlibQuantumMeasurement.Papers.CSQST10.SupportProbability"
     ],
-    "supplemental_results": 0,
-    "theorems": 59,
+    "supplemental_results": 1,
+    "theorems": 68,
     "title": "Quantum state tomography via compressed sensing",
     "year": "2010"
   },
@@ -2563,10 +2568,16 @@
     "claims": 5,
     "file": "metadata/papers/IonSideband22.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse"
+      "QatlibQuantumMeasurement.Papers.IonSideband22.Acquisition",
+      "QatlibQuantumMeasurement.Papers.IonSideband22.CoherenceScan",
+      "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+      "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseExample",
+      "QatlibQuantumMeasurement.Papers.IonSideband22.PhaseGrid",
+      "QatlibQuantumMeasurement.Papers.IonSideband22.RadialFactors",
+      "QatlibQuantumMeasurement.Papers.IonSideband22.SidebandDynamics"
     ],
-    "supplemental_results": 0,
-    "theorems": 7,
+    "supplemental_results": 7,
+    "theorems": 22,
     "title": "Determination of Multi-mode Motional Quantum States in a Trapped Ion System",
     "year": "2022"
   },
@@ -3614,14 +3625,16 @@
       "Berthold-Georg Englert"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 2,
     "file": "metadata/papers/NgEnglert12.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.NgEnglert12.InwardMargin",
       "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
-      "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators"
+      "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+      "QatlibQuantumMeasurement.Papers.NgEnglert12.StrictRisk"
     ],
-    "supplemental_results": 4,
-    "theorems": 79,
+    "supplemental_results": 46,
+    "theorems": 84,
     "title": "A simple minimax estimator for quantum states",
     "year": "2012"
   },

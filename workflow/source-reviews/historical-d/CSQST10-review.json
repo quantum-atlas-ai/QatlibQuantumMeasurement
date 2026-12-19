@@ -1,0 +1,310 @@
+{
+  "paper_id": "CSQST10",
+  "source_sha256": "617996f892b3fddb95fe7802660e3b22bd3c8635f77a27c5f0b9ae23ecb00486",
+  "library_commit": "b34e8210604115de2389e3464911b325fd9e4327",
+  "dimensions": {
+    "math": {
+      "target": "Pauli sampling and the certificate argument, the bounds (8)–(10), (15)–(16), robustness, purity and approximate-design incoherence.",
+      "boundary": "The operator exponential estimate and the full small-deviation bound are verified for any finite iid Hermitian law. Both projected bounds follow with the frame moment, norm and dimension hypotheses. The full Pauli tangent construction, simultaneous certificate events, noisy feasibility and the design tensor estimate are not derived end to end. The prefactor inference at (21) fails as described in e001. Both signs are treated in the concentration proof, independently of the issue at (7).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_completeness_unbiased": {
+              "coverage": "partial_support",
+              "note": "p. 2: exact n-qubit Pauli completeness and E[R(ρ)] = ρ."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_parseval_real": {
+              "coverage": "partial_support",
+              "note": "Eq. (15) & Obs. 2: exact Parseval identity ∑|tr(M w(a))|² = d‖M‖₂²."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.case1_sampling_nonzero": {
+              "coverage": "partial_support",
+              "note": "p. 2 Case (i): R Δ ≠ 0 when ‖Δ_T‖₂ > d²‖Δ_{T⊥}‖₂."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.case2_approx_subgradient_strict_increase_eq14": {
+              "coverage": "partial_support",
+              "note": "Eq. (14): approximate subgradient strictly increases trace norm."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.golfing_certificate_satisfies_eq11": {
+              "coverage": "partial_support",
+              "note": "Eqs. (3)–(5), (11): golfing scheme builds an approximate subgradient."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.exp_bounds_unit_interval": {
+              "coverage": "partial_support",
+              "note": "Appendix p. 5: 1 + y ≤ e^y ≤ 1 + y + y² for |y| ≤ 1."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.bernstein_optimal_lambda_eq9": {
+              "coverage": "partial_support",
+              "note": "Eqs. (7)–(9): optimal λ reduction."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.case1_deviation_exponent_eq10": {
+              "coverage": "partial_support",
+              "note": "Eq. (2)/(10): Case (i) failure exponent."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.case2_deviation_exponent_eq16": {
+              "coverage": "partial_support",
+              "note": "Eq. (16): Case (ii) failure exponent."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_total_failure_prob_le_exp_neg_mu": {
+              "coverage": "partial_support",
+              "note": "p. 3: total failure probability p₁ + p₂ + p₃ ≤ (3/8)e^{-μ} ≤ e^{-μ}."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.exponential_moment_eq8": {
+              "coverage": "partial_support",
+              "note": "Real functional calculus gives the operator exponential moment bound for centered Hermitian contractions."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.scaled_matrix_moment": {
+              "coverage": "partial_support",
+              "note": "The estimate after substituting either sign of the Laplace parameter."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.variance_bernstein_eq9": {
+              "coverage": "partial_support",
+              "note": "An upper bound on the second moment norm suffices for the full range in (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.finite_matrix_bernstein_eq9": {
+              "coverage": "partial_support",
+              "note": "The probability over the finite product law of m independent draws obeys the exact bound in (9), including threshold equality."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.projected_variance": {
+              "coverage": "partial_support",
+              "note": "Positivity and mean identity give the centered second moment and uniform radius bound."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.projected_sample_eq10": {
+              "coverage": "partial_support",
+              "note": "The event in (10) is bounded by the strict prefactor 4dr times the claimed exponential on the projected space of dimension less than 2dr."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.off_variance_eq15": {
+              "coverage": "partial_support",
+              "note": "Parseval and the projected norm hypothesis give the bound on the variance of the orthogonal component."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.off_sample_eq16": {
+              "coverage": "partial_support",
+              "note": "The orthogonal-complement event obeys the stated exponential upper bound in the Bernstein range. A weak inequality is proved with the threshold equality included."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs1_QDelta_upper_bound": {
+              "coverage": "restricted",
+              "note": "p. 6: ‖Q Δ‖₂ ≤ 2 δ."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs1_deltaT_bound_eq17": {
+              "coverage": "restricted",
+              "note": "Eq. (17): ‖Δ_T‖₂ ≤ (2/γ)(2δ + ‖Δ_{T⊥}‖_tr)."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs1_deltaTperp_bound_eq18": {
+              "coverage": "restricted",
+              "note": "Eq. (18): ‖Δ_{T⊥}‖_tr < (32/7)δ√d."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs1_total_error_bound_eq19": {
+              "coverage": "restricted",
+              "note": "Eq. (19): exact (6, 13, 5) constants and O(ε√(rd)) trace-norm bound."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs2_purity_certifies_pure_approx_eq20": {
+              "coverage": "partial_support",
+              "note": "Eq. (20) proved unconditionally for all density spectra."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs2_purity_estimator_mean_and_second_moment": {
+              "coverage": "partial_support",
+              "note": "p. 7: unbiased purity estimator and variance bound."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs3_kth_moment_bound": {
+              "coverage": "partial_support",
+              "note": "p. 8: k-th moment bound E[Z^k] ≤ (rk/d)^k for k ≥ 2."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs3_markov_and_union_bound": {
+              "coverage": "partial_support",
+              "note": "p. 8: Markov + union bound ≤ 1/d."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.support_probability_obs3": {
+              "coverage": "partial_support",
+              "note": "The union over all columns has probability at most 1/d of exceeding the threshold. The expected k-th power estimate is an input, without independence across columns."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Failure exponent, sample order for recovery, trace-norm robustness and the incoherence threshold.",
+      "boundary": "The finite probability estimates have the stated exponential scales and the certificate arithmetic gives the logarithmic order under its contraction bounds. The noisy trace error uses (17)–(18). The design moment and its asymptotic choice of k remain inputs.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_sample_complexity_explicit_O_rd_log_sq": {
+              "coverage": "partial_support",
+              "note": "Explicit m ≤ 3072 μ r d (log d)² bound for d ≥ 4."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_total_failure_prob_le_exp_neg_mu": {
+              "coverage": "partial_support",
+              "note": "Exponential failure decay p_f ≤ e^{-μ}."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.variance_bernstein_eq9": {
+              "coverage": "partial_support",
+              "note": "An upper bound on the second moment norm suffices for the full range in (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.finite_matrix_bernstein_eq9": {
+              "coverage": "partial_support",
+              "note": "The probability over the finite product law of m independent draws obeys the exact bound in (9), including threshold equality."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.projected_sample_eq10": {
+              "coverage": "partial_support",
+              "note": "The event in (10) is bounded by the strict prefactor 4dr times the claimed exponential on the projected space of dimension less than 2dr."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.off_sample_eq16": {
+              "coverage": "partial_support",
+              "note": "The orthogonal-complement event obeys the stated exponential upper bound in the Bernstein range. A weak inequality is proved with the threshold equality included."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs1_total_error_bound_eq19": {
+              "coverage": "restricted",
+              "note": "Eq. (19): explicit O(ε √(r d)) noisy recovery scaling."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.obs3_markov_and_union_bound": {
+              "coverage": "partial_support",
+              "note": "Observation 3: O(1/d) failure probability scaling."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.support_probability_obs3": {
+              "coverage": "partial_support",
+              "note": "The union over all columns has probability at most 1/d of exceeding the threshold. The expected k-th power estimate is an input, without independence across columns."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The approximate design is specified by its moment law. No required synthesis of a sampling circuit or numerical singular-value thresholding implementation is stated."
+    },
+    "resource": {
+      "target": "Number of randomly selected Pauli expectations and the purity and hybrid measurement counts.",
+      "boundary": "The recovery count is reduced to the stated number and size of blocks. Individual Pauli supports have d elements. Equation (21) has a confidence-prefactor problem. No per-expectation repetition guarantee is added.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_sample_complexity_explicit_O_rd_log_sq": {
+              "coverage": "partial_support",
+              "note": "Explicit Pauli measurement-setting budget m ≤ 3072 μ r d (log d)²."
+            },
+            "QatlibQuantumMeasurement.Papers.CSQST10.projected_sample_eq10": {
+              "coverage": "partial_support",
+              "note": "The event in (10) is bounded by the strict prefactor 4dr times the claimed exponential on the projected space of dimension less than 2dr."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_sparse_support": {
+              "coverage": "restricted",
+              "note": "Exact d-entry sparsity per Pauli matrix underlying the |S| d hybrid sparsity count."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Pauli orthogonality gives identity expectation of the sampler. Kernel separation and geometric certificate contraction were checked separately. The scalar contraction bound alone is insufficient to produce the certificate.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At t=1/2 the projected exponent is −κ/32. At t=1/(4√r) the orthogonal exponent is −κ/64. The variance bound is used in both the prefactor estimate and the radius restriction. A skewed scalar law shows why both signs are needed.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "The norm estimates in the source are for the normalized without-replacement projection Q. The compiled final estimate is a comparison using the intermediate inequalities, without a proof of their event probability.",
+        "errata": []
+      },
+      "c004": {
+        "test": "For a rank-one input the purity defect is zero. At the sample count of (21) the quoted tail is twice the target. In Observation 3, d individual bounds of 1/d² give 1/d without assuming independent columns.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "Theorem 1 and Appendix pp. 5–6, Eqs. (1)–(6), (11)–(14)": [
+        "c001"
+      ],
+      "Theorem 1, Appendix pp. 5–6, Eqs. (8)–(10) and (16)": [
+        "c002"
+      ],
+      "Observation 1, Appendix Eqs. (17)–(19)": [
+        "c003"
+      ],
+      "Observations 2–3, Appendix pp. 7–8, Eqs. (20)–(21) and the final moment calculation": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theorem 1 and Appendix pp. 5–6, Eqs. (1)–(6), (11)–(14) — The two perturbation cases and the approximate certificate exclude competing feasible minimizers."
+      },
+      "c002": {
+        "math": "Theorem 1, Appendix pp. 5–6, Eqs. (8)–(10) and (16) — The authors derive the matrix moment, concentration estimates and their applications in the recovery argument.",
+        "asymptotic": "Theorem 1, Appendix pp. 5–6, Eqs. (8)–(10) and (16) — The exponential failure estimates are combined into the high-probability statement of Theorem 1.",
+        "resource": "Theorem 1, Appendix pp. 5–6, Eqs. (8)–(10) and (16) — Theorem 1 counts random Pauli expectations at order rd log²d."
+      },
+      "c003": {
+        "math": "Observation 1, Appendix Eqs. (17)–(19) — Observation 1 and its appendix give the recovery estimate under the noise and approximation assumptions.",
+        "asymptotic": "Observation 1, Appendix Eqs. (17)–(19) — Equation (19) specifies how the error scales with the rank, dimension and noise allowance."
+      },
+      "c004": {
+        "math": "Observations 2–3, Appendix pp. 7–8, Eqs. (20)–(21) and the final moment calculation — The authors derive a purity certificate and the simultaneous probability statement of Observation 3.",
+        "asymptotic": "Observations 2–3, Appendix pp. 7–8, Eqs. (20)–(21) and the final moment calculation — The proof estimates a polynomial-logarithmic incoherence factor and a failure probability of order 1/d.",
+        "resource": "Observations 2–3, Appendix pp. 7–8, Eqs. (20)–(21) and the final moment calculation — The paper states a Pauli sample count for purity and counts grouped matrix entries for the hybrid experiment."
+      }
+    }
+  },
+  "verify_findings": [
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_review": "C01-Batch4-CSQST10-score.json",
+    "previous_ids": [
+      "c005"
+    ],
+    "new_proof": true,
+    "disposition": "removed previously cited tools and numerical extrapolations, proved the authors’ matrix Bernstein derivation and finite sampling bounds",
+    "locator": "Appendix pp. 5–8, Eqs. (7)–(10), (15)–(16), (21), Observation 3 and Fig. 1",
+    "reason": "The text directly attributes (7) to [22] and the symmetric-projector moment to Schur’s lemma. Fig. 1 reports numerical recovery. Counting Pauli expectations is distinct from proving a per-observable shot budget. The authors do derive the operator moment, the small-deviation Bernstein estimate and two applications. Observation 3 requires a probability over all columns. These are retained in c002 and c004."
+  }
+}
