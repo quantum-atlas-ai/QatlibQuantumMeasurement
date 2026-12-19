@@ -4753,13 +4753,18 @@
       "Hao Shu"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 7,
     "file": "metadata/papers/ProjectiveIC21.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis"
+      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Completeness",
+      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Dilation",
+      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Examples",
+      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.JointSpectrum",
+      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+      "QatlibQuantumMeasurement.Papers.ProjectiveIC21.TraceOptimization"
     ],
     "supplemental_results": 0,
-    "theorems": 7,
+    "theorems": 20,
     "title": "Informationally completed measurements: condition, projective realization, and optimality",
     "year": "2021"
   },

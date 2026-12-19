@@ -1,0 +1,310 @@
+{
+  "paper_id": "ProjectiveIC21",
+  "source_sha256": "8307377cad1a73c4b14800861ac793650275574059931e0da7e23207faa4df2b",
+  "dimensions": {
+    "math": {
+      "target": "Informational completeness of a POVM, the partition criterion for projective settings, the examples in (1) and (2), equal-trace reduction and a projective realization.",
+      "boundary": "The trace pairing acts on finite complex matrices. Injectivity is tested on density matrices. The joint eigenspace argument allows degeneracies. The examples use unnormalized ray differences and verify the norms of the rays. The frame-potential comparison uses unit-trace projectors in the enlarged space. The construction is an isometry and does not require the rectangular unitary of Appendix E.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.setting_count": {
+              "coverage": "full",
+              "note": "Computes the setting lower bound from the spanning dimension and the shared identity."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.unitary_basis": {
+              "coverage": "full",
+              "note": "Provides spanning, independence, both unitary identities and commutation within every block."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.rank_one_settings": {
+              "coverage": "full",
+              "note": "Constructs the simultaneous orthonormal bases and the corresponding spanning projective settings without a supplied spectral resolution."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.spectral_sufficient": {
+              "coverage": "full",
+              "note": "Converts a chosen common resolution into the spanning condition."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.determines_iff_span": {
+              "coverage": "full",
+              "note": "Equates injectivity on physical states with full complex span for a positive complete POVM."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.rank_criterion": {
+              "coverage": "full",
+              "note": "Derives the matrix-rank criterion and the equivalent selection of n² independent effects."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.reduce_outcomes": {
+              "coverage": "full",
+              "note": "Collects the complement of a selected basis into one valid pivot and proves positivity, completeness and injectivity."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.optimize": {
+              "coverage": "full",
+              "note": "Proves all POVM properties, the common trace 1/n and preservation of injectivity at the actual maximum T."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.projective_realization": {
+              "coverage": "full",
+              "note": "Exhibits the isometric embedding into n² dimensions, proves it preserves density operators and proves recovery from the diagonal probabilities."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.frame_potential": {
+              "coverage": "full",
+              "note": "The readout is a complete rank-one projective family with potential exactly n²."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.frame_minimum": {
+              "coverage": "full",
+              "note": "Derives the lower bound for unit-trace projectors whose outcome labels support an IC measurement."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.four_complete": {
+              "coverage": "full",
+              "note": "The diagonal and four printed blocks determine all sixteen entries."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.six_complete": {
+              "coverage": "full",
+              "note": "The diagonal and six printed blocks determine all thirty-six entries by exact real and imaginary linear equations."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.gram4": {
+              "coverage": "full",
+              "note": "Checks pairwise orthogonality and the squared norms two and four of the four-dimensional settings."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.gram6": {
+              "coverage": "full",
+              "note": "Checks pairwise orthogonality and the squared norms two and six of the six-dimensional settings."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.normalize_iff": {
+              "coverage": "full",
+              "note": "Rescaling a ray by a nonzero scalar preserves its nullspace equations."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "There is no new limiting or estimator-rate theorem in these finite-dimensional existence and count statements."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The projective implementation is specified at the level of bases and Hilbert-space dimensions. No gate synthesis or circuit cost is asserted."
+    },
+    "resource": {
+      "target": "The lower bound of n+1 projective settings, the minimal n² outcomes, the counts in the four- and six-dimensional examples and the dimension n² of the realization.",
+      "boundary": "The count of settings assumes n≥2. The n² lower bound for a POVM follows from selecting independent outcomes. The dimension and potential are attained with the label set Fin n × Fin n. The paper marks general existence of minimal projective settings as a conjecture.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.setting_count": {
+              "coverage": "full",
+              "note": "Computes the setting lower bound from the spanning dimension and the shared identity."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.rank_criterion": {
+              "coverage": "full",
+              "note": "Derives the matrix-rank criterion and the equivalent selection of n² independent effects."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.reduce_outcomes": {
+              "coverage": "full",
+              "note": "Collects the complement of a selected basis into one valid pivot and proves positivity, completeness and injectivity."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.optimize": {
+              "coverage": "full",
+              "note": "Proves all POVM properties, the common trace 1/n and preservation of injectivity at the actual maximum T."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.projective_realization": {
+              "coverage": "full",
+              "note": "Exhibits the isometric embedding into n² dimensions, proves it preserves density operators and proves recovery from the diagonal probabilities."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.frame_potential": {
+              "coverage": "full",
+              "note": "The readout is a complete rank-one projective family with potential exactly n²."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.frame_minimum": {
+              "coverage": "full",
+              "note": "Derives the lower bound for unit-trace projectors whose outcome labels support an IC measurement."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.four_complete": {
+              "coverage": "full",
+              "note": "The diagonal and four printed blocks determine all sixteen entries."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjectiveIC21.Small.six_complete": {
+              "coverage": "full",
+              "note": "The diagonal and six printed blocks determine all thirty-six entries by exact real and imaginary linear equations."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Retaining n−1 outcomes per setting plus one common identity spans the original family. Dimension n² then gives the bound.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Use I−2P for every retained outcome. These commuting unitaries recover each effect within its setting, and their number together with I is exactly n².",
+        "errata": []
+      },
+      "c003": {
+        "test": "Commutation extends to the adjoints using unitarity. Split the operators into Hermitian components and collect the nonzero joint eigenspaces. The resulting rank-one settings span each original block and recover the whole space.",
+        "errata": []
+      },
+      "c004": {
+        "test": "A proper span admits a nonzero Hermitian annihilator under the trace pairing. Completeness makes it traceless, hence a multiple of a physical state difference. Flattening preserves the span dimension, and a maximal independent subfamily gives actual outcome labels.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Choose a basis index with nonzero coefficient in the expansion of the identity. Adding the residual effects at that index preserves the span. The shifted probabilities determine the old ones since the offset for a unit-trace input is known.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c006": {
+        "test": "Use the n diagonal rays and two rays for each unordered pair. Normalization by the inverse square root of their Gram operator gives an isometry. The two polarizations recover both directed entries. Each unit-trace projector contributes one to the potential, and the compressed measurement requires at least n² outcomes.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      },
+      "c007": {
+        "test": "The real and imaginary pair rays force both directed entries on every matched edge to vanish for a difference matrix. The remaining Fourier equations determine four and twelve further entries respectively. The six-dimensional proof uses w²+w+1=0 and conjugate w=w² and retains the extra phase on the third pair of the first block.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF p. 2, discussion preceding Definition 1": [
+        "c001"
+      ],
+      "PDF pp. 2 and 6, Theorem 2, implication (2) to (3) and Appendix B": [
+        "c002"
+      ],
+      "pp. 2, 6, Theorem 2 (3) ⇒ (2) and Appendix B": [
+        "c003"
+      ],
+      "pp. 2 and 5, Theorem 1 and Appendix A": [
+        "c004"
+      ],
+      "pp. 3–4 and 9, Theorem 3, the reduction immediately before Definition 2 and Appendix D": [
+        "c005"
+      ],
+      "pp. 4, 10, Theorem 4 and Appendix E": [
+        "c006"
+      ],
+      "§III, pp. 2–3, Eqs. (1) and (2)": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF p. 2, discussion preceding Definition 1 — The paragraph before Definition 1 proves the projective setting count from the shared identity.",
+        "resource": "PDF p. 2, discussion preceding Definition 1 — For n≥2 at least n+1 projective measurements are required."
+      },
+      "c002": {
+        "math": "PDF pp. 2 and 6, Theorem 2, implication (2) to (3) and Appendix B — Theorem 2 deduces a basis of unitary matrices partitioned into commuting blocks from minimal projective measurements."
+      },
+      "c003": {
+        "math": "pp. 2, 6, Theorem 2 (3) ⇒ (2) and Appendix B — Appendix B constructs a complete family of rank-one measurements from the commuting blocks."
+      },
+      "c004": {
+        "math": "pp. 2 and 5, Theorem 1 and Appendix A — Theorem 1 asserts both equivalences for finite POVMs.",
+        "resource": "pp. 2 and 5, Theorem 1 and Appendix A — A minimal IC family must contain n² independent effects."
+      },
+      "c005": {
+        "math": "pp. 3–4 and 9, Theorem 3, the reduction immediately before Definition 2 and Appendix D — Theorem 3 states that the trace shift preserves positivity, completeness and identifiability.",
+        "resource": "pp. 3–4 and 9, Theorem 3, the reduction immediately before Definition 2 and Appendix D — The reduction and shift yield exactly n² outcomes."
+      },
+      "c006": {
+        "math": "pp. 4, 10, Theorem 4 and Appendix E — Theorem 4 asserts an optimal rank-one projective measurement that distinguishes all inputs under an embedding.",
+        "resource": "pp. 4, 10, Theorem 4 and Appendix E — The enlarged system and the optimum frame potential both have size n²."
+      },
+      "c007": {
+        "math": "§III, pp. 2–3, Eqs. (1) and (2) — Section III presents the printed four- and six-dimensional lists as projective IC examples.",
+        "resource": "§III, pp. 2–3, Eqs. (1) and (2) — The lists in (1) and (2) use respectively five and seven settings including the computational basis."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_commit": "e60929416fcc18e52c6812589d6c79d4825703ae",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [],
+    "new_proof": true,
+    "previous_review": "C01-Wave22-ProjectiveIC21-score.json",
+    "locator": "pp. 2–4, Theorems 1–4, §III Eqs. (1)–(2) and Conjecture 1, Appendices A–E",
+    "disposition": "Split the old omnibus target into the rank equivalences, the missing commuting-block construction, both optimality theorems and the two explicit small-dimensional examples.",
+    "reason": "Section III calls the further even-dimensional construction and the all-dimensions existence statement Conjecture 1. It explicitly gives MATLAB experiments in place of a proof for that conjecture. No proof obligation or numerical grade is assigned to it. Equations (1) and (2) are separately presented as examples. Theorem 4 is an existence statement about determining a state, so an independent isometric construction resolves it even though the map in the supplied argument has impossible dimensions."
+  },
+  "library_commit": "9c9accc5e7dcb5a3fc47adbe1b26c123b5f022be"
+}
