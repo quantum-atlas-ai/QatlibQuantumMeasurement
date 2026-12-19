@@ -27,6 +27,8 @@ public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.Support
 public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.Witness
 public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
 public import QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne
+public import QatlibQuantumMeasurement.Papers.AdaptPurity18.AdaptiveBudget
+public import QatlibQuantumMeasurement.Papers.AdaptPurity18.LocalRisk
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveOptimality
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
@@ -49,6 +51,8 @@ public import QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne
 public import QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior
 public import QatlibQuantumMeasurement.Papers.BayesPost14.DirichletMean
 public import QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood
+public import QatlibQuantumMeasurement.Papers.BehavMLE16.SemicircleTail
+public import QatlibQuantumMeasurement.Papers.BehavMLE16.ThresholdExpansion
 public import QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood
 public import QatlibQuantumMeasurement.Papers.BifurcTomog14.PhysicalImposition
 public import QatlibQuantumMeasurement.Papers.BlindQST20.TensorDemixing
@@ -509,7 +513,10 @@ public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
 public import QatlibQuantumMeasurement.Papers.OptGauss26.SampleOptimalGaussian
 public import QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction
 public import QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments
+public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.Coherency
+public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.CoherentPole
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
+public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SpinLimit
 public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers
 public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
 public import QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout
