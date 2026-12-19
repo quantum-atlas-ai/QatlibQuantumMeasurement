@@ -577,8 +577,13 @@ public import QatlibQuantumMeasurement.Papers.PauliChen21.ChannelSpectrum.PauliM
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.Generator
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable
+public import QatlibQuantumMeasurement.Papers.PauliLowRank11.Collisions
+public import QatlibQuantumMeasurement.Papers.PauliLowRank11.DensityTail
+public import QatlibQuantumMeasurement.Papers.PauliLowRank11.Exponential
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ
+public import QatlibQuantumMeasurement.Papers.PauliLowRank11.Symmetrization
+public import QatlibQuantumMeasurement.Papers.PauliLowRank11.Tails
 public import QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments
 public import QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState
 public import QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography
