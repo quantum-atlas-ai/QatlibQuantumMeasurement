@@ -84,8 +84,12 @@ public import QatlibQuantumMeasurement.Papers.CavityWeak17.FockPostselection
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.QubitFidelity
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.TwoCopyMoment
+public import QatlibQuantumMeasurement.Papers.ChrRenner12.BalancedQubit
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions
+public import QatlibQuantumMeasurement.Papers.ChrRenner12.PRepresentation
+public import QatlibQuantumMeasurement.Papers.ChrRenner12.PointwiseRadius
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage
+public import QatlibQuantumMeasurement.Papers.ChrRenner12.QRepresentation
 public import QatlibQuantumMeasurement.Papers.CollectQST25.Realignment
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
@@ -291,7 +295,10 @@ public import QatlibQuantumMeasurement.Papers.IterState07.RayImposition
 public import QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign
 public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.JointSIC11.AnisotropyAndMultipartite
+public import QatlibQuantumMeasurement.Papers.JointSIC11.AxialIntegral
+public import QatlibQuantumMeasurement.Papers.JointSIC11.GaussianRadius
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
+public import QatlibQuantumMeasurement.Papers.JointSIC11.ProductVariance
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.KernelCV25.KernelStateEstimation
 public import QatlibQuantumMeasurement.Papers.KerrProbe22.Reflection
