@@ -416,9 +416,14 @@ public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
 public import QatlibQuantumMeasurement.Papers.MeraLearn12.MERALearning
 public import QatlibQuantumMeasurement.Papers.Microwave12.DualChannel
 public import QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography
+public import QatlibQuantumMeasurement.Papers.MinPureQudit17.SlitRecords
 public import QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility
 public import QatlibQuantumMeasurement.Papers.MinRelEnt13.MinimumRelativeEntropy
+public import QatlibQuantumMeasurement.Papers.MinimalONB23.BasisPacking
 public import QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases
+public import QatlibQuantumMeasurement.Papers.MinimalONB23.Regular
+public import QatlibQuantumMeasurement.Papers.MinimalONB23.TreeRecovery
+public import QatlibQuantumMeasurement.Papers.MinimalONB23.WhiteNoise
 public import QatlibQuantumMeasurement.Papers.MinimaxQST15.MinimaxBounds
 public import QatlibQuantumMeasurement.Papers.MixedToPure25.MixedToPureReduction
 public import QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal
