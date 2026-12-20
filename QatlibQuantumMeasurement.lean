@@ -39,6 +39,7 @@ public import QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter
 public import QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain
+public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.Strength
 public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
 public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
@@ -267,7 +268,10 @@ public import QatlibQuantumMeasurement.Papers.FreeFermion24.FreeFermionBounds
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
+public import QatlibQuantumMeasurement.Papers.GHZUnique25.EvenSpectrum
+public import QatlibQuantumMeasurement.Papers.GHZUnique25.FiveDimensions
 public import QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals
+public import QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit
 public import QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction
 public import QatlibQuantumMeasurement.Papers.GateSetTomo20.MainResults.SequenceObservation
 public import QatlibQuantumMeasurement.Papers.GaussJam26.PoissonTrace
