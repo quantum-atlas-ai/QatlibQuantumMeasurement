@@ -694,7 +694,10 @@ public import QatlibQuantumMeasurement.Papers.RigMLE25.TracePenalizedMLE
 public import QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood
 public import QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography
 public import QatlibQuantumMeasurement.Papers.RotorDiffract20.TwoLevelBlock
+public import QatlibQuantumMeasurement.Papers.RuleOfThree20.Extremal
+public import QatlibQuantumMeasurement.Papers.RuleOfThree20.Higher
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
+public import QatlibQuantumMeasurement.Papers.RuleOfThree20.OddDepth
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.DerivativeInverse
@@ -803,6 +806,7 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
 public import QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound
 public import QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary
+public import QatlibQuantumMeasurement.Papers.SymMaxEnt21.ThreeQubits
 public import QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors
 public import QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky
 public import QatlibQuantumMeasurement.Papers.TMatForm14.Coordinates
@@ -839,6 +843,8 @@ public import QatlibQuantumMeasurement.Papers.Toth10.PermutationalInvariance
 public import QatlibQuantumMeasurement.Papers.TransportQST25.Inversion
 public import QatlibQuantumMeasurement.Papers.TrustCV19.FockTailBounds
 public import QatlibQuantumMeasurement.Papers.TwoModeGauss08.TwoModeGaussian
+public import QatlibQuantumMeasurement.Papers.UDStability23.Deletion
+public import QatlibQuantumMeasurement.Papers.UDStability23.Directions
 public import QatlibQuantumMeasurement.Papers.UDStability23.SecantGain
 public import QatlibQuantumMeasurement.Papers.UlamGraph18.OneCardRecovery
 public import QatlibQuantumMeasurement.Papers.UltPrecQST18.PrecisionBounds
