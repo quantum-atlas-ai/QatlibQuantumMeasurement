@@ -45,8 +45,10 @@ public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
 public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
 public import QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography
+public import QatlibQuantumMeasurement.Papers.BaganMixed03.BoundaryLoss
 public import QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
+public import QatlibQuantumMeasurement.Papers.BaganPure04.Projective
 public import QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
 public import QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne
@@ -155,7 +157,10 @@ public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Identifiability
 public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection
 public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Responses
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign
+public import QatlibQuantumMeasurement.Papers.DerkaFinite97.Extension
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity
+public import QatlibQuantumMeasurement.Papers.DerkaFinite97.Phase
+public import QatlibQuantumMeasurement.Papers.DerkaFinite97.SparseFrequencies
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Calibration
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.Correction
 public import QatlibQuantumMeasurement.Papers.DetectorMitig19.OperationalDistance
@@ -249,7 +254,9 @@ public import QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence
 public import QatlibQuantumMeasurement.Papers.FilterConf12.ProjectiveConfidence
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
+public import QatlibQuantumMeasurement.Papers.FinitePureEst05.Cubature
 public import QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature
+public import QatlibQuantumMeasurement.Papers.FinitePureEst05.Upper
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.BlockScaling
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds
