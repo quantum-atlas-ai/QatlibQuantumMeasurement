@@ -261,7 +261,9 @@ public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.ReadoutTests
 public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.SupportChain
 public import QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography
 public import QatlibQuantumMeasurement.Papers.FourDMin3P19.Polarization
+public import QatlibQuantumMeasurement.Papers.FourierPure20.Chain
 public import QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography
+public import QatlibQuantumMeasurement.Papers.FourierPure20.GateOrder
 public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrameLip21.SecantSpectrum
 public import QatlibQuantumMeasurement.Papers.FreeFermion24.FreeFermionBounds
@@ -608,6 +610,9 @@ public import QatlibQuantumMeasurement.Papers.PauliSample20.PauliSampleComplexit
 public import QatlibQuantumMeasurement.Papers.Pepstomo25.GridContraction
 public import QatlibQuantumMeasurement.Papers.Pepstomo25.MeasurementDifference
 public import QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase
+public import QatlibQuantumMeasurement.Papers.PereiraPure21.InvisiblePhase
+public import QatlibQuantumMeasurement.Papers.PereiraPure21.Merges
+public import QatlibQuantumMeasurement.Papers.PereiraPure21.Readout
 public import QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
@@ -862,7 +867,9 @@ public import QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP
 public import QatlibQuantumMeasurement.Papers.VarQST10.VariationalQST
 public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VectorSqpt12.MainResults.KronDetSource
+public import QatlibQuantumMeasurement.Papers.VerdeilPure22.Multinomial
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
+public import QatlibQuantumMeasurement.Papers.VerdeilPure22.Parallel
 public import QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture
 public import QatlibQuantumMeasurement.Papers.WangScholz19.Confidence
 public import QatlibQuantumMeasurement.Papers.WangScholz19.Cutoff
