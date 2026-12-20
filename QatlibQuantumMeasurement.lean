@@ -32,6 +32,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptPurity18.LocalRisk
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveOptimality
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
+public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped
 public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
@@ -69,6 +70,7 @@ public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
 public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
+public import QatlibQuantumMeasurement.Papers.BrussOpt98.Concatenation
 public import QatlibQuantumMeasurement.Papers.BuresRank16.CoordinateLimits
 public import QatlibQuantumMeasurement.Papers.BuresRank16.FlatDirection
 public import QatlibQuantumMeasurement.Papers.BuresRank16.Illustrations
@@ -236,6 +238,7 @@ public import QatlibQuantumMeasurement.Papers.FerrieMLE18.RebitRisk
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior
 public import QatlibQuantumMeasurement.Papers.FewBasisQST20.CoherenceReconstruction
 public import QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound
+public import QatlibQuantumMeasurement.Papers.FidLower22.Projection
 public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.DensityDerivative
 public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.RootLimit
 public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.SpectralSLD
@@ -620,6 +623,7 @@ public import QatlibQuantumMeasurement.Papers.PereiraPure21.Readout
 public import QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
+public import QatlibQuantumMeasurement.Papers.PetzRuppert12.Repeated
 public import QatlibQuantumMeasurement.Papers.PetzSmooth25.FiniteSmoothing
 public import QatlibQuantumMeasurement.Papers.PhaseDamp15.TimedObservations
 public import QatlibQuantumMeasurement.Papers.PhaseEst07.MainResults.DiscretePOVM
@@ -650,6 +654,7 @@ public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.JointSpectrum
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.TraceOptimization
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.BellSDPLocc
+public import QatlibQuantumMeasurement.Papers.PureEntEst07.HierarchyLimit
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst
 public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
 public import QatlibQuantumMeasurement.Papers.PureNoRegret24.PureNoRegret
