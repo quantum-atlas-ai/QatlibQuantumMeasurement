@@ -399,7 +399,9 @@ public import QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint
 public import QatlibQuantumMeasurement.Papers.LocalPOVM23.Tetrahedron
 public import QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection
 public import QatlibQuantumMeasurement.Papers.LocalProj09.MultipartiteLocalProj
+public import QatlibQuantumMeasurement.Papers.LocalRandQST19.HaarRecord
 public import QatlibQuantumMeasurement.Papers.LocalRandQST19.LocalRandomInversion
+public import QatlibQuantumMeasurement.Papers.LocalRandQST19.Separation
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ChainSemantics
@@ -704,6 +706,7 @@ public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
 public import QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread
 public import QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout
+public import QatlibQuantumMeasurement.Papers.ReservoirQST20.Training
 public import QatlibQuantumMeasurement.Papers.RigMLE25.TracePenalizedMLE
 public import QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood
 public import QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography
@@ -848,7 +851,10 @@ public import QatlibQuantumMeasurement.Papers.TemplMatch01.MainResults.Semiclass
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity
 public import QatlibQuantumMeasurement.Papers.TimeCorrTomo25.CorrelationTomography
+public import QatlibQuantumMeasurement.Papers.TimeDomain20.Qubit
+public import QatlibQuantumMeasurement.Papers.TimeDomain20.Qutrit
 public import QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST
+public import QatlibQuantumMeasurement.Papers.TimeDomain20.Times
 public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
 public import QatlibQuantumMeasurement.Papers.TopoTherm23.MainResults.FisherOptimum
 public import QatlibQuantumMeasurement.Papers.Toth10.FidelityAndWitnesses
