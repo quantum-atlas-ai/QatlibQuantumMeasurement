@@ -461,7 +461,9 @@ public import QatlibQuantumMeasurement.Papers.MarginalFix22.SiteReduction
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.MaxEntVariational
 public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
+public import QatlibQuantumMeasurement.Papers.Medlock20.CanonicalRisk
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
+public import QatlibQuantumMeasurement.Papers.Medlock20.Frequency
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
 public import QatlibQuantumMeasurement.Papers.MeraLearn12.MERALearning
 public import QatlibQuantumMeasurement.Papers.Microwave12.DualChannel
@@ -702,6 +704,8 @@ public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
 public import QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity
 public import QatlibQuantumMeasurement.Papers.Rehacek13.MubFisherAnalysis
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
+public import QatlibQuantumMeasurement.Papers.RehacekInv01.DirectRisk
+public import QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
 public import QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread
@@ -720,6 +724,8 @@ public import QatlibQuantumMeasurement.Papers.SDistRecon09.AngularMode
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.DerivativeInverse
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.RadialInverse
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
+public import QatlibQuantumMeasurement.Papers.Saini25.Directions
+public import QatlibQuantumMeasurement.Papers.Saini25.Metric
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal
 public import QatlibQuantumMeasurement.Papers.ScalReadout21.PairCalibration
