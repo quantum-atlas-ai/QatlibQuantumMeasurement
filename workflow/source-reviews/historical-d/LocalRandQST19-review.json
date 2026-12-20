@@ -1,0 +1,136 @@
+{
+  "paper_id": "LocalRandQST19",
+  "source_sha256": "e83ef45cb84719176201c1c6cfdb8a107ccdcab2266c7bc1a33af7944b9fa7b3",
+  "dimensions": {
+    "math": {
+      "target": "Almost-sure independence and recovery for a fixed observable sampled by independent Haar controls.",
+      "boundary": "The full probability argument is verified for every nonzero traceless observable. A scalar observable loses all information after centering. The result assumes the independent Haar law in the supplemental proof, independently of any approximate mixing of physical pulses.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.nonsingular_record": {
+              "coverage": "partial_support",
+              "note": "The orbit of any nonzero traceless Hermitian observable supplies a nonsingular square record in the specified coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.haar_record": {
+              "coverage": "partial_support",
+              "note": "The analytic test upgrades one nonsingular record to full probability under the product Haar law."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.independent_control": {
+              "coverage": "partial_support",
+              "note": "The determinant is nonzero almost surely, including for a full orthonormal traceless basis with d²−1 labels."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.measurementRecord_eq_mulVec": {
+              "coverage": "partial_support",
+              "note": "For a supplied finite Bloch-coordinate expansion, a trace-zero observable, and propagators satisfying U U† = I, the measurement record is the observability matrix applied to the coordinate vector."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.state_reconstruction": {
+              "coverage": "partial_support",
+              "note": "The inverse recovers the state in the supplied complete Bloch coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.tomography_complete": {
+              "coverage": "partial_support",
+              "note": "The inverse of the full-rank observation matrix recovers each Bloch vector. The almost-sure rank proof now supplies its determinant premise."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The paper fixes the Haar-time hypothesis and cites [23] for control randomization. The experiments probing noise sensitivity do not specify a rate theorem."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The assumption concerns a time-dependent control Hamiltonian and a Haar law, with no compiled gate cost claim."
+    },
+    "resource": {
+      "target": "A square record of d²−1 values at the stated intervals.",
+      "boundary": "For a full orthonormal traceless basis, one independent Haar sample per basis direction suffices with probability one for nonzero centered M. The stated duration takes T* as given. The zero observable cannot attain this budget.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.nonsingular_record": {
+              "coverage": "partial_support",
+              "note": "The orbit of any nonzero traceless Hermitian observable supplies a nonsingular square record in the specified coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.haar_record": {
+              "coverage": "partial_support",
+              "note": "The analytic test upgrades one nonsingular record to full probability under the product Haar law."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.independent_control": {
+              "coverage": "partial_support",
+              "note": "The determinant is nonzero almost surely, including for a full orthonormal traceless basis with d²−1 labels."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.measurementRecord_eq_mulVec": {
+              "coverage": "partial_support",
+              "note": "For a supplied finite Bloch-coordinate expansion, a trace-zero observable, and propagators satisfying U U† = I, the measurement record is the observability matrix applied to the coordinate vector."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.state_reconstruction": {
+              "coverage": "partial_support",
+              "note": "The inverse recovers the state in the supplied complete Bloch coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalRandQST19.tomography_complete": {
+              "coverage": "partial_support",
+              "note": "The inverse of the full-rank observation matrix recovers each Bloch vector. The almost-sure rank proof now supplies its determinant premise."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Diagonalize the nonzero observable and a putative invisible Hermitian direction. Permute distinct eigenvalues and subtract the transposed pairing to force a contradiction. This supplies spanning rows and one invertible record. The determinant is real analytic in the independently sampled unitaries. Haar translation and Fubini randomize one coordinate at a time without assuming a uniform vector law. Apply the exact Bloch inversion, and check the degenerate zero observable separately.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "Theorem, p. 2, Eqs. (2)–(3), and Supplemental Material p. 6": [
+        "c001"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theorem, p. 2, Eqs. (2)–(3), and Supplemental Material p. 6 — The theorem claims almost-sure completeness for an arbitrary fixed observable under the stated control model.",
+        "resource": "Theorem, p. 2, Eqs. (2)–(3), and Supplemental Material p. 6 — The theorem states d²−1 values and duration (d²−1)T*."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c002": {
+        "kind": "merged",
+        "locator": "p. 2, (2) and (3)",
+        "reason": "The Bloch-coordinate identity is the measurement map used in the theorem. Keep it inside the reconstruction argument.",
+        "into": "c001"
+      }
+    },
+    "locator": "pp. 1–2, theorem after (3), Supplemental Material pp. 6–7",
+    "disposition": "Merge the Bloch-coordinate identity into the almost-sure theorem. Retain the independent Haar premise and distinguish the literal observable quantifier from the nonzero case.",
+    "reason": "The p. 6 proof explicitly assumes independent Haar propagators at the sample times. The pulse-generation argument at the start of p. 2 cites [23]. No convergence theorem for physical pulses or optimality guarantee for the noisy numerical solver is inferred. The count and duration are part of the displayed theorem."
+  },
+  "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85"
+}

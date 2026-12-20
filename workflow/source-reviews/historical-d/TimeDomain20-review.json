@@ -1,0 +1,268 @@
+{
+  "paper_id": "TimeDomain20",
+  "source_sha256": "64bd66eaade96efaf3c3cbe8d969357cb2419a105771c8c505a82361b082f81e",
+  "dimensions": {
+    "math": {
+      "target": "Virtual reconstruction from a spanning family and the explicit qubit and qutrit designs.",
+      "boundary": "The generic result requires a nonsingular time matrix. For all three examples distinct positive rates and distinct times suffice. The qubit and qutrit designs use their explicit conjugated expectations, including the qutrit Weyl translations.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.from_span": {
+              "coverage": "full",
+              "note": "Proves uniqueness for matrices with the same measured expectations whenever the virtual effects span the operator space."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.recover_virtual": {
+              "coverage": "full",
+              "note": "Theorem 1. When the sampled coefficient matrix has nonzero determinant,\nits inverse recovers each conjugated-effect expectation from the fixed-effect readings."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.sampled_system": {
+              "coverage": "full",
+              "note": "Eq. (9) with the real coefficients evaluated at the sampled times."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.time_inverse": {
+              "coverage": "full",
+              "note": "Distinct times separate the constant and all positive distinct exponential rates."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.positive_seeds": {
+              "coverage": "full",
+              "note": "Positive decompositions of (15) and (22)."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.virtual_qubit": {
+              "coverage": "full",
+              "note": "Positivity under the Pauli conjugates and the sum formula for the orbit."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.dephasing_complete": {
+              "coverage": "full",
+              "note": "Proves normalization of the four effects and injectivity at two arbitrary distinct instants."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.pauli_complete": {
+              "coverage": "full",
+              "note": "For a seed with all required components nonzero the four resulting records are injective."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.four_time_seeds": {
+              "coverage": "full",
+              "note": "The specified seed and both weighted nonreal SIC projectors have the required trace and nonzero components."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.real_seeds_blind": {
+              "coverage": "full",
+              "note": "The first two seeds have real symmetric entries and cannot see imaginary coherence."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.positive_seeds": {
+              "coverage": "full",
+              "note": "Positive decompositions of (15) and (22)."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.virtual_qubit": {
+              "coverage": "full",
+              "note": "Positivity under the Pauli conjugates and the sum formula for the orbit."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.Roots.add": {
+              "coverage": "full",
+              "note": "Root table identity used by the explicit character thirdRoots in (30)–(33). It is an input to the Weyl calculation."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.Roots.neg": {
+              "coverage": "full",
+              "note": "Root table identity used by the explicit character thirdRoots in (30)–(33). It is an input to the Weyl calculation."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.Roots.sep": {
+              "coverage": "full",
+              "note": "Root table identity used by the explicit character thirdRoots in (30)–(33). It is an input to the Weyl calculation."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.Roots.sum": {
+              "coverage": "full",
+              "note": "Root table identity used by the explicit character thirdRoots in (30)–(33). It is an input to the Weyl calculation."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.Roots.zero": {
+              "coverage": "full",
+              "note": "Root table identity used by the explicit character thirdRoots in (30)–(33). It is an input to the Weyl calculation."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.weyl_translate": {
+              "coverage": "full",
+              "note": "Checks the pairing identity (33) for every starting label and every input."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.nine_times": {
+              "coverage": "full",
+              "note": "Combines the eight-rate time inversion with Weyl translation and injectivity on all matrix entries."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "All three designs have finite time grids. The paper does not claim a dimension-uniform rate of statistical convergence."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The experiments sample random-unitary evolution. No gate decomposition or circuit cost is asserted."
+    },
+    "resource": {
+      "target": "Numbers of measured operators and times sufficient for the given dynamics.",
+      "boundary": "The counts are κ times per seed in Theorem 1, two settings at two times in Theorem 2 and one setting at four or nine times in Theorems 3 and 4. These are sufficiency statements.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.from_span": {
+              "coverage": "full",
+              "note": "Proves uniqueness for matrices with the same measured expectations whenever the virtual effects span the operator space."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.recover_virtual": {
+              "coverage": "full",
+              "note": "Theorem 1. When the sampled coefficient matrix has nonzero determinant,\nits inverse recovers each conjugated-effect expectation from the fixed-effect readings."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.sampled_system": {
+              "coverage": "full",
+              "note": "Eq. (9) with the real coefficients evaluated at the sampled times."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.time_inverse": {
+              "coverage": "full",
+              "note": "Distinct times separate the constant and all positive distinct exponential rates."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.dephasing_complete": {
+              "coverage": "full",
+              "note": "Proves normalization of the four effects and injectivity at two arbitrary distinct instants."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.pauli_complete": {
+              "coverage": "full",
+              "note": "For a seed with all required components nonzero the four resulting records are injective."
+            },
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.four_time_seeds": {
+              "coverage": "full",
+              "note": "The specified seed and both weighted nonreal SIC projectors have the required trace and nonzero components."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.TimeDomain20.nine_times": {
+              "coverage": "full",
+              "note": "Combines the eight-rate time inversion with Weyl translation and injectivity on all matrix entries."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Invert the time matrix on each seed. Hermitian pairings are real. Linear combinations of the virtual effects then determine all pairings and hence every matrix entry.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Separate the constant and exponential terms. Write each seed as a positive combination of two rank-one matrices. The four resulting virtual effects sum to the identity. Their four scalar equations determine the two diagonal entries and both off-diagonal entries.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Apply the same time inversion to three rates. Add and subtract the four Pauli data to recover the identity component and the three nonzero Pauli components. Evaluate the test on M₀ and the two nonreal tetrahedral projectors. A real symmetric seed misses the two Y eigenstates.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Use the character exp(2πij/3) on cyclic labels. Compute the Weyl-conjugated matrix entries and substitute in each SIC probability. All labels occur once. In each supported pair, the three phases fix the diagonal sum and both coherences. The three diagonal sums fix all diagonal entries.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§III pp. 3–4, (6)–(11), Theorem 1": [
+        "c001"
+      ],
+      "§IV B pp. 4–5, Theorem 2, (13)–(20)": [
+        "c003"
+      ],
+      "§IV C–D, pp. 5–6, Theorem 3 and (21)–(27)": [
+        "c004"
+      ],
+      "§V pp. 6–7, Theorem 4, (28)–(33)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§III pp. 3–4, (6)–(11), Theorem 1 — Equations (9)–(11) give the linear inversion and the virtual span condition.",
+        "resource": "§III pp. 3–4, (6)–(11), Theorem 1 — Theorem 1 uses κ instants per measured effect."
+      },
+      "c003": {
+        "math": "§IV B pp. 4–5, Theorem 2, (13)–(20) — Theorem 2 states that the dephasing scheme generates an IC-POVM.",
+        "resource": "§IV B pp. 4–5, Theorem 2, (13)–(20) — The theorem prescribes M₁,M₂ at two distinct times."
+      },
+      "c004": {
+        "math": "§IV C–D, pp. 5–6, Theorem 3 and (21)–(27) — Theorem 3 and (26)–(27) identify the successful and unsuccessful seeds.",
+        "resource": "§IV C–D, pp. 5–6, Theorem 3 and (21)–(27) — The construction uses one fixed seed and four distinct times."
+      },
+      "c005": {
+        "math": "§V pp. 6–7, Theorem 4, (28)–(33) — Theorem 4 asserts recovery from all the translated SIC probabilities in (33).",
+        "resource": "§V pp. 6–7, Theorem 4, (28)–(33) — The theorem specifies one effect and nine distinct times."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c002": {
+        "kind": "merged",
+        "locator": "§III pp. 3–4, (10)–(11)",
+        "reason": "The span requirement is the reconstruction condition following Theorem 1 and is used with that result.",
+        "into": "c001"
+      }
+    },
+    "locator": "§§III–V pp. 3–7, Theorems 1–4 and Eqs. (6)–(33)",
+    "disposition": "Combine the virtual inversion and span step. Verify the three explicit time designs, including the permitted qubit SIC substitutions.",
+    "reason": "The paper gives exact operator and time counts, and the generic condition after Theorem 1. The fixed-time linear systems in the applications are explicit assertions. Linear independence of functions alone does not guarantee pointwise interpolation on every grid. The stated exponential families have an additional zero-count property. No optimal noise performance or asymptotic saving for arbitrary systems is inferred from the discussion.",
+    "added_from_source": {
+      "c003": "Two dephasing times with two effects.",
+      "c004": "Four times, M₀ and the comparison of four tetrahedral seeds.",
+      "c005": "The single qutrit effect, Weyl translation and nine distinct samples."
+    }
+  },
+  "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85"
+}

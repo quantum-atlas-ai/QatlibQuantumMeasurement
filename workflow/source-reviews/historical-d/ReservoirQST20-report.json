@@ -1,0 +1,32 @@
+{
+  "paper_id": "ReservoirQST20",
+  "source_sha256": "6e6aa254e2788b1a27d41434dec6173cae40be0cd37491956777f1e331fc934a",
+  "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

@@ -1,0 +1,138 @@
+{
+  "paper_id": "ReservoirQST20",
+  "source_sha256": "6e6aa254e2788b1a27d41434dec6173cae40be0cd37491956777f1e331fc934a",
+  "dimensions": {
+    "math": {
+      "target": "Pullback of occupation measurements and exact affine generalization from the training equations.",
+      "boundary": "The fixed physical channel is represented by Kraus matrices. The proof covers all trace-one Hermitian inputs when the D² probes are independent and the calibration equations hold. Independent augmented readout vectors give an exact solution. This does not identify ridge regression at positive penalty with exact interpolation.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.occupation": {
+              "coverage": "full",
+              "note": "Proves positivity and normalization of the two pulled-back effects for a trace-preserving channel."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.inputEffect_posSemidef": {
+              "coverage": "full",
+              "note": "The pulled-back effect in Eq. (8) is positive when the measured operator is positive."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.readout_eq_trace": {
+              "coverage": "full",
+              "note": "Eq. (8) for a fixed finite Kraus representation, including rectangular Kraus matrices."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.readout_sum": {
+              "coverage": "full",
+              "note": "Applying the same readout to an expansion in Eq. (6) preserves its signed real weights."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.exact_fit": {
+              "coverage": "full",
+              "note": "Proves the affine interpolation argument in (6)–(7)."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.generalization": {
+              "coverage": "full",
+              "note": "D² independent Hermitian trace-one probes cover every Hermitian trace-one input."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.solve_training": {
+              "coverage": "full",
+              "note": "Constructs the output linear map and intercept from independent augmented records."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.multiplex_bound": {
+              "coverage": "full",
+              "note": "Linear independence after calibration forces NM ≥ D²−1, including the nonmultiplexed case."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The exact finite-dimensional lower bound is the stated target. No general error rate or uniform convergence of the physical reservoir is proved in the simulations."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The physical reservoir model and intensity readout do not prescribe a gate synthesis result."
+    },
+    "resource": {
+      "target": "The necessary D² independent training equations, N sites and M multiplexed readout times.",
+      "boundary": "A spanning training family needs at least D² matrices. Exact affine fitting of D² independent targets requires NM+1 ≥ D², allowing one intercept. Cardinality alone does not certify rank.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.generalization": {
+              "coverage": "full",
+              "note": "D² independent Hermitian trace-one probes cover every Hermitian trace-one input."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.multiplex_bound": {
+              "coverage": "full",
+              "note": "Linear independence after calibration forces NM ≥ D²−1, including the nonmultiplexed case."
+            },
+            "QatlibQuantumMeasurement.Papers.ReservoirQST20.training_count": {
+              "coverage": "full",
+              "note": "Proves the minimum size of a spanning probe family."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "For the fixed channel pull back both occupation and vacancy. Positivity follows by congruence and completeness uses trace preservation. Expand the signed finite sum under each trace.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Average the complex expansion of a Hermitian matrix with its adjoint to obtain real coefficients. Trace one forces these to sum to one, so the offset of the trained map is counted exactly once. Augment each record by the constant coordinate. Exact fitting of independent targets forces the augmented vectors to be independent and conversely independence supplies an interpolant. Count the real readout slots and the dimension of the spanning family.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "Theoretical generalisation, pp. 9–10, (6)–(8)": [
+        "c001"
+      ],
+      "pp. 5–6, 8–10 and 13, training equations (6)–(8)": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theoretical generalisation, pp. 9–10, (6)–(8) — The authors give the input effect description (8) and use linearity on the signed expansion (6)."
+      },
+      "c002": {
+        "math": "pp. 5–6, 8–10 and 13, training equations (6)–(8) — The authors derive exact recovery on arbitrary inputs from (6) and the training equations (7).",
+        "resource": "pp. 5–6, 8–10 and 13, training equations (6)–(8) — The training minimum is stated on pp. 5–6, and the readout and multiplexed minima on pp. 9–10 and 13."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 5–6, training, p. 8 multiplexing, Theoretical generalisation pp. 9–10, (6)–(8) and discussion pp. 13–14",
+    "disposition": "Keep the exact calibration argument, the effect representation and the two necessary counts. Require independent records for solvability. Exclude extrapolation from numerics.",
+    "reason": "Page 9 explicitly gives the dimension lower bound. Page 8 calls the site threshold for unit fidelity an expectation and Fig. 2 reports sampled results. The p. 10 generalization uses the exact fit in (7). The authors report ridge regression and experiments in various physical models. They give no uniform ridge guarantee or universal convergence rate. The suggested use of all correlations on p. 14 is left for discussion."
+  },
+  "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85"
+}

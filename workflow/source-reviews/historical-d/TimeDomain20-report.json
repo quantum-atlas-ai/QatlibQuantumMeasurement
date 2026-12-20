@@ -1,0 +1,51 @@
+{
+  "paper_id": "TimeDomain20",
+  "source_sha256": "64bd66eaade96efaf3c3cbe8d969357cb2419a105771c8c505a82361b082f81e",
+  "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c003",
+    "c004",
+    "c005"
+  ],
+  "passed": true
+}

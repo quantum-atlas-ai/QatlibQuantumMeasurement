@@ -3106,13 +3106,15 @@
       "Jianming Cai"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 1,
     "file": "metadata/papers/LocalRandQST19.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.LocalRandQST19.LocalRandomInversion"
+      "QatlibQuantumMeasurement.Papers.LocalRandQST19.HaarRecord",
+      "QatlibQuantumMeasurement.Papers.LocalRandQST19.LocalRandomInversion",
+      "QatlibQuantumMeasurement.Papers.LocalRandQST19.Separation"
     ],
-    "supplemental_results": 14,
-    "theorems": 15,
+    "supplemental_results": 12,
+    "theorems": 18,
     "title": "Complete quantum-state tomography with a local random field",
     "year": "2019"
   },
@@ -5341,10 +5343,11 @@
     "claims": 2,
     "file": "metadata/papers/ReservoirQST20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout"
+      "QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout",
+      "QatlibQuantumMeasurement.Papers.ReservoirQST20.Training"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 9,
     "title": "Reconstructing quantum states with quantum reservoir networks",
     "year": "2020"
   },
@@ -6623,13 +6626,16 @@
       "Artur Czerwinski"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "file": "metadata/papers/TimeDomain20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST"
+      "QatlibQuantumMeasurement.Papers.TimeDomain20.Qubit",
+      "QatlibQuantumMeasurement.Papers.TimeDomain20.Qutrit",
+      "QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST",
+      "QatlibQuantumMeasurement.Papers.TimeDomain20.Times"
     ],
     "supplemental_results": 0,
-    "theorems": 2,
+    "theorems": 17,
     "title": "Quantum state tomography with informationally complete POVMs generated in time domain",
     "year": "2020"
   },

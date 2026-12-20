@@ -20,23 +20,46 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF p. 10, Eqs. (6) and (8), finite Kraus pullback of the readout",
-      "statement": "For a fixed finite input-to-reservoir map with Kraus matrices K_a and a positive measured occupation operator N, E=∑_a K_a† N K_a is positive and its input trace pairing equals the reservoir trace readout. The same readout respects expansions with signed real coefficients.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "Theoretical generalisation, pp. 9–10, (6)–(8)",
+      "statement": "For the fixed input channel, a reservoir occupation probability pulls back to an input POVM effect. The readouts preserve the signed affine expansion of an input state."
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 9–10, theoretical generalisation, training Eq. (7) and exact reconstruction",
-      "statement": "This result assumes a fixed finite Kraus representation. It does not derive the reservoir dynamical model or prove that calibration produces a full-rank measurement design, nor does it give a conditioning or sample-size bound.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "pp. 5–6, 8–10 and 13, training equations (6)–(8)",
+      "statement": "Exact affine training on D² independent states generalizes to every input in their trace-one span. Full linear tomography needs D² independent training equations and at least D²−1 real readout coordinates. With N sites and M times the latter gives NM ≥ D²−1."
     }
   ],
   "supplemental_results": [],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "Independence of the input probes alone cannot imply independent readout equations.",
+      "source": {
+        "locator": "p. 10, (7), and discussion p. 13",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2008.06378v1#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A fixed channel that discards the input and prepares the empty reservoir yields zero occupation for every training input, irrespective of N and M. The affine output is then a single constant. The count is necessary and the conditional interpolation argument remains exact. This observation does not contradict the data for the simulated couplings."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "theorem_bindings": [
     {
@@ -59,48 +82,132 @@
         "c001"
       ],
       "note": "Applying the same readout to an expansion in Eq. (6) preserves its signed real weights."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.occupation",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves positivity and normalization of the two pulled-back effects for a trace-preserving channel."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.exact_fit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the affine interpolation argument in (6)–(7)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.generalization",
+      "claims": [
+        "c002"
+      ],
+      "note": "D² independent Hermitian trace-one probes cover every Hermitian trace-one input."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.solve_training",
+      "claims": [
+        "c002"
+      ],
+      "note": "Constructs the output linear map and intercept from independent augmented records."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.multiplex_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Linear independence after calibration forces NM ≥ D²−1, including the nonmultiplexed case."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.training_count",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the minimum size of a spanning probe family."
     }
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "PDF p. 10, Eqs. (6) and (8), finite Kraus pullback of the readout",
-      "boundary": "This result assumes a fixed finite Kraus representation. It does not derive the reservoir dynamical model or prove that calibration produces a full-rank measurement design, nor does it give a conditioning or sample-size bound.",
+      "rank": "A",
+      "target": "Pullback of occupation measurements and exact affine generalization from the training equations.",
+      "boundary": "The fixed physical channel is represented by Kraus matrices. The proof covers all trace-one Hermitian inputs when the D² probes are independent and the calibration equations hold. Independent augmented readout vectors give an exact solution. This does not identify ridge regression at positive penalty with exact interpolation.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.exact_fit",
+          "coverage": "full",
+          "note": "Proves the affine interpolation argument in (6)–(7)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.generalization",
+          "coverage": "full",
+          "note": "D² independent Hermitian trace-one probes cover every Hermitian trace-one input."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.inputEffect_posSemidef",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The pulled-back effect in Eq. (8) is positive when the measured operator is positive."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.multiplex_bound",
+          "coverage": "full",
+          "note": "Linear independence after calibration forces NM ≥ D²−1, including the nonmultiplexed case."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.occupation",
+          "coverage": "full",
+          "note": "Proves positivity and normalization of the two pulled-back effects for a trace-preserving channel."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.readout_eq_trace",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Eq. (8) for a fixed finite Kraus representation, including rectangular Kraus matrices."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.readout_sum",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Applying the same readout to an expansion in Eq. (6) preserves its signed real weights."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.solve_training",
+          "coverage": "full",
+          "note": "Constructs the output linear map and intercept from independent augmented records."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The reviewed claim is a finite identity or bound without an asymptotic rate proof."
+      "reason": "The exact finite-dimensional lower bound is the stated target. No general error rate or uniform convergence of the physical reservoir is proved in the simulations."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The reviewed claim concerns finite readout mathematics with the specified measurement or propagators, with no circuit synthesis conclusion."
+      "reason": "The physical reservoir model and intensity readout do not prescribe a gate synthesis result."
     },
     "resource": {
-      "rank": "D",
-      "target": "The number of reservoir sites and time-multiplexed readouts required for reconstruction.",
-      "boundary": "This result assumes a fixed finite Kraus representation. It does not derive the reservoir dynamical model or prove that calibration produces a full-rank measurement design, nor does it give a conditioning or sample-size bound."
+      "rank": "A",
+      "target": "The necessary D² independent training equations, N sites and M multiplexed readout times.",
+      "boundary": "A spanning training family needs at least D² matrices. Exact affine fitting of D² independent targets requires NM+1 ≥ D², allowing one intercept. Cardinality alone does not certify rank.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.generalization",
+          "coverage": "full",
+          "note": "D² independent Hermitian trace-one probes cover every Hermitian trace-one input."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.multiplex_bound",
+          "coverage": "full",
+          "note": "Linear independence after calibration forces NM ≥ D²−1, including the nonmultiplexed case."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReservoirQST20.training_count",
+          "coverage": "full",
+          "note": "Proves the minimum size of a spanning probe family."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
-    "note": "Fixed PDF identity, exact compiled signatures and ordinary consumers reviewed. This result assumes a fixed finite Kraus representation. It does not derive the reservoir dynamical model or prove that calibration produces a full-rank measurement design, nor does it give a conditioning or sample-size bound."
-  }
+    "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85"
+  },
+  "summary": "Occupation and vacancy pull back to a binary POVM. An exact affine fit on D² independent states generalizes to all inputs. The real readouts must satisfy NM ≥ D²−1. Solving the training system also needs independent augmented records."
 }

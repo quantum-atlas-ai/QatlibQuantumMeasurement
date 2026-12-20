@@ -1,0 +1,25 @@
+{
+  "paper_id": "LocalRandQST19",
+  "source_sha256": "e83ef45cb84719176201c1c6cfdb8a107ccdcab2266c7bc1a33af7944b9fa7b3",
+  "library_commit": "c91b5020e595cbf101b3a5fc27f53bea6e73eb85",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}
