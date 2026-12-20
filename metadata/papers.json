@@ -1972,13 +1972,15 @@
       "Keren Li"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "file": "metadata/papers/FourierPure20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography"
+      "QatlibQuantumMeasurement.Papers.FourierPure20.Chain",
+      "QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography",
+      "QatlibQuantumMeasurement.Papers.FourierPure20.GateOrder"
     ],
-    "supplemental_results": 20,
-    "theorems": 23,
+    "supplemental_results": 21,
+    "theorems": 29,
     "title": "Adaptive Tomography Schemes for N-qubit Pure States with Fourier Transformation",
     "year": "2020"
   },
@@ -4553,10 +4555,13 @@
     "claims": 4,
     "file": "metadata/papers/PereiraPure21.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase"
+      "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+      "QatlibQuantumMeasurement.Papers.PereiraPure21.InvisiblePhase",
+      "QatlibQuantumMeasurement.Papers.PereiraPure21.Merges",
+      "QatlibQuantumMeasurement.Papers.PereiraPure21.Readout"
     ],
-    "supplemental_results": 0,
-    "theorems": 14,
+    "supplemental_results": 1,
+    "theorems": 20,
     "title": "Scalable estimation of pure multi-qubit states",
     "year": "2021"
   },
@@ -6884,14 +6889,16 @@
       "Yannick Deville"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "doi": "10.1103/PhysRevA.107.012408",
     "file": "metadata/papers/VerdeilPure22.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb"
+      "QatlibQuantumMeasurement.Papers.VerdeilPure22.Multinomial",
+      "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+      "QatlibQuantumMeasurement.Papers.VerdeilPure22.Parallel"
     ],
     "supplemental_results": 4,
-    "theorems": 6,
+    "theorems": 14,
     "title": "Pure State Tomography with Parallel Unentangled Measurements",
     "year": "2023"
   },

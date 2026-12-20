@@ -26,29 +26,30 @@
     },
     {
       "id": "c002",
-      "locator": "PDF p. 4, paragraphs after Eq. (9) and Eqs. (10)–(15)",
-      "statement": "Handle null computational coefficients and reduced states, and glue the reduced states at subsequent phase-matching levels through the source’s higher-level projection systems and its treatment of singular systems.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 4, Eq. (10) through (15) and null reduced states",
+      "statement": "At every subsequent level, a zero child needs no phase. Otherwise two independent rows of (14) determine the relative phase. Success at every nontrivial merge determines the complete state up to phase."
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 4–5, Sec. II, Eqs. (16)–(17) and Fig. 1",
-      "statement": "Verify the full protocol’s implementation using the specified families of separable or entangled bases and its claimed count of measurement bases as the qubit number grows.",
       "aspects": [
+        "math",
         "asymptotic",
         "circuit",
         "resource"
-      ]
+      ],
+      "locator": "Abstract and pp. 4–5, Eqs. (16)–(17), Fig. 1",
+      "statement": "The required projections are implemented using nm local settings or m settings with controlled rotations, in addition to the computational basis. At fixed m the counts are linear and constant in n, respectively."
     },
     {
-      "id": "c004",
-      "locator": "PDF pp. 5–9, Secs. III–IV",
-      "statement": "Account for finite-sample errors, conditioning and observed reconstruction fidelity in the reported simulations and quantum-processor examples.",
+      "id": "c005",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 4, paragraph following (15)",
+      "statement": "For nonzero reduced states, a singular phase system is claimed to yield at most two alternatives at each merge, hence at most finitely many candidate rays."
     }
   ],
   "theorem_bindings": [
@@ -149,51 +150,134 @@
         "c001"
       ],
       "note": "The reconstructed two-coordinate ket agrees with Eq. (9) up to its common phase."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.inductive_recovery",
+      "claims": [
+        "c002"
+      ],
+      "note": "Reconstructs the full ray from the computational and (4) probabilities, allowing null subvectors and nodewise choices of nonsingular pairs."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer_unitary",
+      "claims": [
+        "c003"
+      ],
+      "note": "Checks the analyzer rotation using its real normalization and angle."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.read_plus",
+      "claims": [
+        "c003"
+      ],
+      "note": "Computes the exact (4) probability for the selected suffix row."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete",
+      "claims": [
+        "c003"
+      ],
+      "note": "Lifts the selected row to every prefix for both circuits."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.setting_counts",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact formulas nm+1 and m+1, in particular linear and constant for fixed m."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.invisible_phase",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "With two nonzero children the singular system can have rank zero. Its ambiguity need not be finite.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 4 after (15), tested with p. 5 (24)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "With two nonzero children the singular system can have rank zero. Its ambiguity need not be finite.",
+      "source": {
+        "locator": "p. 4 after (15), tested with p. 5 (24)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2107.05691v1#page=4",
+          "https://arxiv.org/pdf/2107.05691v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For any complex unit t take (1,1,t,it)/2. Both halves are nonzero. The balanced X and Y analyzer bases are distinct and the first-level determinant is nonzero. At the top merge the minus X bra kills the left half and the minus Y bra kills the right half. The canonical probabilities and all four probabilities of each (24) basis are independent of t. Different t give distinct rays. This invalidates the finite-candidate conclusion for these projectors. It does not rule out further measurements."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.invisible_phase",
+          "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/InvisiblePhase.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "The square root for c₂β is indexed by 2β+1 in the null-case paragraph.",
+      "source": {
+        "locator": "p. 4, first paragraph after (9)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2107.05691v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "By (3) and the computational probability formula on p. 3, c₂β=√p₂β. Repeating the odd index would misidentify a nonzero even entry when the odd one vanishes. The proof uses the actual two child amplitudes."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "First-level phase recovery and higher-level reconstruction of the finite pure ket.",
-      "boundary": "The two-setting first phase-matching level is proved from ideal Born weights for nonzero pair magnitudes and nonzero analyzer mixing and determinant. The null-support and higher-level induction, full protocol resource and circuit claims, and finite-shot or experimental analysis remain open.",
+      "target": "First-level and recursive phase recovery, the null-state rule, readout and the asserted ambiguity bound.",
+      "boundary": "Independent rows suffice at every merge with two nonzero children. For the two balanced X and Y analyzers, nonzero children can give rank zero and a whole circle of compatible rays. The negative result concerns the singular branch alone.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.unit",
-          "coverage": "partial_support",
-          "note": "Each supplied analyzer setting includes the source normalization u²+v²=1."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.mixes",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Each supplied setting has nonzero u·v, as required by the normalized interference datum."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.plusKet_normalized",
-          "coverage": "partial_support",
-          "note": "The analyzer of Eq. (4) has unit norm under the source normalization."
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.unit",
+          "coverage": "full",
+          "note": "Each supplied analyzer setting includes the source normalization u²+v²=1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.prefix_probability",
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer_unitary",
           "coverage": "full",
-          "note": "The actual full-ket measurement with a fixed prefix reduces to the matching pair."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.pair_probability_formula",
-          "coverage": "full",
-          "note": "The positive-analyzer Born weight has precisely the interference terms of Eq. (5)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.normalized_probability",
-          "coverage": "full",
-          "note": "Eq. (7) gives the cosine-sine row with a nonzero denominator."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.measured_system",
-          "coverage": "full",
-          "note": "The two normalized measured data satisfy the real matrix equation of Eq. (6)."
+          "note": "Checks the analyzer rotation using its real normalization and angle."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.design_det",
@@ -202,13 +286,58 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.design_nonsingular",
-          "coverage": "equivalent",
+          "coverage": "full",
           "note": "The design is nonsingular exactly when the sine difference is nonzero."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.solve_design",
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.inductive_recovery",
           "coverage": "full",
-          "note": "The displayed Eq. (8) is a left inverse of the nonsingular design."
+          "note": "Reconstructs the full ray from the computational and (4) probabilities, allowing null subvectors and nodewise choices of nonsingular pairs."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.measured_system",
+          "coverage": "full",
+          "note": "The two normalized measured data satisfy the real matrix equation of Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.normalized_probability",
+          "coverage": "full",
+          "note": "Eq. (7) gives the cosine-sine row with a nonzero denominator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.pair_probability_formula",
+          "coverage": "full",
+          "note": "The positive-analyzer Born weight has precisely the interference terms of Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.plusKet_normalized",
+          "coverage": "full",
+          "note": "The analyzer of Eq. (4) has unit norm under the source normalization."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.prefix_probability",
+          "coverage": "full",
+          "note": "The actual full-ket measurement with a fixed prefix reduces to the matching pair."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.quarter_turn_det",
+          "coverage": "full",
+          "note": "The source’s angles 0 and π/2 give determinant one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.read_plus",
+          "coverage": "full",
+          "note": "Computes the exact (4) probability for the selected suffix row."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete",
+          "coverage": "full",
+          "note": "Lifts the selected row to every prefix for both circuits."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_ket",
+          "coverage": "full",
+          "note": "The reconstructed two-coordinate ket agrees with Eq. (9) up to its common phase."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_phase",
@@ -221,36 +350,67 @@
           "note": "The two analyzers applied to the full finite ket recover the matching prefix’s phase coordinates."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.quarter_turn_det",
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.solve_design",
           "coverage": "full",
-          "note": "The source’s angles 0 and π/2 give determinant one."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_ket",
-          "coverage": "full",
-          "note": "The reconstructed two-coordinate ket agrees with Eq. (9) up to its common phase."
+          "note": "The displayed Eq. (8) is a left inverse of the nonsingular design."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The number of measurement bases as the number of qubits grows.",
-      "boundary": "The formal result concerns two settings for one first-level phase match. Full protocol scaling remains open."
+      "rank": "A",
+      "target": "Linear and constant basis counts at fixed analyzer count m.",
+      "boundary": "The exact affine and constant formulas hold for all n. The illustrative m=2 budgets are 2n+1 and 3 settings.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.setting_counts",
+          "coverage": "full",
+          "note": "Exact formulas nm+1 and m+1, in particular linear and constant for fixed m."
+        }
+      ]
     },
     "circuit": {
-      "rank": "D",
-      "target": "The analyzer implementation via local and controlled gates in Sec. II.",
-      "boundary": "The finite ket and its analyzer are modeled directly. Gate implementations remain open."
+      "rank": "A",
+      "target": "The local and controlled rotations of Fig. 1 implementing the two families.",
+      "boundary": "The circuit semantics use the unitary with the specified two columns. The controls test previously rotated qubits in the all-minus branch. Decomposition of arbitrary controlled unitaries into CNOTs is cited in [60].",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer_unitary",
+          "coverage": "full",
+          "note": "Checks the analyzer rotation using its real normalization and angle."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.read_plus",
+          "coverage": "full",
+          "note": "Computes the exact (4) probability for the selected suffix row."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete",
+          "coverage": "full",
+          "note": "Lifts the selected row to every prefix for both circuits."
+        }
+      ]
     },
     "resource": {
-      "rank": "D",
-      "target": "The full measurement settings and base counts of Eqs. (16)–(17).",
-      "boundary": "The family construction for all levels and its implementation costs remain open."
+      "rank": "A",
+      "target": "Numbers of settings in (16) and (17), each with the computational basis.",
+      "boundary": "The budget counts the two families that implement the indicated projectors. It is independent of whether those projectors suffice on a particular input.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete",
+          "coverage": "full",
+          "note": "Lifts the selected row to every prefix for both circuits."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.setting_counts",
+          "coverage": "full",
+          "note": "Exact formulas nm+1 and m+1, in particular linear and constant for fixed m."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "af6ef4cadf04f1ca1c9c60ba9109a06b95eb7774",
-    "note": "The two-setting first phase-matching level is proved from ideal Born weights for nonzero pair magnitudes and nonzero analyzer mixing and determinant. The null-support and higher-level induction, full protocol resource and circuit claims, and finite-shot or experimental analysis remain open."
-  }
+    "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f",
+    "status": "reviewed"
+  },
+  "summary": "The two readouts supply the required projections with nm+1 or m+1 settings. The recursive reconstruction is verified when two rows are independent at each nontrivial merge. At rank zero a continuum of distinct rays can share the two full controlled-basis records."
 }

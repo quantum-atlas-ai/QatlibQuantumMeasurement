@@ -17,19 +17,29 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II B–C, pp. 3–4",
-      "statement": "The outcome probabilities are squared complex coordinate magnitudes in the measurement eigenbasis. They sum to one on a normalized state, so deleting one component preserves all probability-vector information.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "§IV C, p. 9, using §II B–C pp. 3–4",
+      "statement": "The recursive construction uses 2n+1 parallel settings and needs only 3d−2 probabilities for its first estimate. For a unit vector, a Z outcome can be omitted, leaving 3(d−1)."
     },
     {
       "id": "c002",
-      "locator": "Secs. III–V, pure-state reconstruction",
-      "statement": "Recover the pure state up to global phase under the paper’s parallel measurement design and reconstruction hypotheses.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§IV A–B, pp. 7–9, (9)–(17)",
+      "statement": "The X/Y interference data recover a relative phase if any common X-tail component has nonzero product. Recursion determines the pure state up to global phase except on a set of measure zero."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "locator": "§V C and Appendix A, pp. 16–17, (A1)–(A7)",
+      "statement": "For independent categorical samples the probability error times √N is asymptotically Gaussian with covariance diag(p)−ppᵀ. Dropping one outcome and smoothing the proportions gives the stated inverse and weighted sum of squared residuals for the Gaussian criterion."
     }
   ],
   "theorem_bindings": [
@@ -70,6 +80,62 @@
         "c001"
       ],
       "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.settings_and_rows",
+      "claims": [
+        "c001"
+      ],
+      "note": "Counts the labeled settings and the selected output coordinates, including the unit-norm reduction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.row_split",
+      "claims": [
+        "c002"
+      ],
+      "note": "Factors the product bra at the next qubit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.component_phase",
+      "claims": [
+        "c002"
+      ],
+      "note": "Identifies the phase at any nonzero cross component of (17)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.parallel_recovery",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves identification up to phase almost everywhere with one Z outcome omitted, for the state sphere in orthonormal coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.gaussian_error",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the joint limit for i.i.d. categorical draws, allowing singular covariance."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.reduced_inverse",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the matrix identity for the inverse in (A1) and (A3) at nonzero probabilities."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.smoothing",
+      "claims": [
+        "c003"
+      ],
+      "note": "Adding five counts in every bin makes all weights positive and preserves normalization."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.weighted_residuals",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves (A5) and the sum (A7), using the unmodified residuals."
     }
   ],
   "supplemental_results": [
@@ -102,46 +168,132 @@
       ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "The category index is printed with upper endpoint N instead of d.",
+      "source": {
+        "locator": "p. 16, Appendix A.1, categorical indicator definition",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2208.04013v1#page=16"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The indicator has d components and the outcome probabilities are indexed by 1,…,d. With a single trial and d>1 the printed range excludes all but one outcome. The law is verified for the specified d categories."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "The outcome probabilities are squared complex coordinate magnitudes in the measurement eigenbasis. They sum to one on a normalized state, so deleting one component preserves all probability-vector information.",
-      "boundary": "The outcome coordinates in a supplied orthonormal complex measurement basis sum to one, and one outcome coordinate is determined by the others. State identifiability, reconstruction and sampling guarantees remain open.",
+      "rank": "A",
+      "target": "Recovery by the X/Y interference equations, normalization, Gaussian covariance and regularized quadratic criterion.",
+      "boundary": "The fixed all-plus suffix is sufficient off a surface-null set. The local solve also works at any nonzero cross component. The joint probability law permits a singular covariance. The inverse needs positive smoothed weights. The Gaussian expression is the objective up to a positive scale and an additive parameter-independent constant.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one",
-          "coverage": "partial_support",
-          "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.component_phase",
+          "coverage": "full",
+          "note": "Identifies the phase at any nonzero cross component of (17)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.gaussian_error",
+          "coverage": "full",
+          "note": "Proves the joint limit for i.i.d. categorical draws, allowing singular covariance."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_on_last",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.parallel_recovery",
+          "coverage": "full",
+          "note": "Proves identification up to phase almost everywhere with one Z outcome omitted, for the state sphere in orthonormal coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.reduced_inverse",
+          "coverage": "full",
+          "note": "Proves the matrix identity for the inverse in (A1) and (A3) at nonzero probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.row_split",
+          "coverage": "full",
+          "note": "Factors the product bra at the next qubit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.settings_and_rows",
+          "coverage": "full",
+          "note": "Counts the labeled settings and the selected output coordinates, including the unit-norm reduction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.smoothing",
+          "coverage": "full",
+          "note": "Adding five counts in every bin makes all weights positive and preserves normalization."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one",
+          "coverage": "full",
+          "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.weighted_residuals",
+          "coverage": "full",
+          "note": "Proves (A5) and the sum (A7), using the unmodified residuals."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The behavior of the reconstruction procedure under repeated sampling.",
-      "boundary": "The paper’s asymptotic guarantee is open."
+      "rank": "A",
+      "target": "The joint limit of √N times the empirical probability error for a categorical sample.",
+      "boundary": "The limit on the entire outcome space follows from scalar projections and includes categories of probability zero. It does not give a rate of convergence for the numerical solver.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.gaussian_error",
+          "coverage": "full",
+          "note": "Proves the joint limit for i.i.d. categorical draws, allowing singular covariance."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected statement is an analytic or statistical calculation without a gate-level circuit claim."
+      "reason": "The tensor product settings are specified as individual qubit measurements. There is no distinct gate synthesis or complexity result."
     },
     "resource": {
-      "rank": "D",
-      "target": "The full measurement design and reconstruction guarantees.",
-      "boundary": "The paper’s resource guarantee is open."
+      "rank": "A",
+      "target": "Parallel setting and selected probability counts in §IV.",
+      "boundary": "The count is for this recursive procedure. Omitting a computational probability uses unit normalization. No comparison of optimal physical sample sizes is implied.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_on_last",
+          "coverage": "full",
+          "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.settings_and_rows",
+          "coverage": "full",
+          "note": "Counts the labeled settings and the selected output coordinates, including the unit-norm reduction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one",
+          "coverage": "full",
+          "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378",
-    "note": "The outcome coordinates in a supplied orthonormal complex measurement basis sum to one, and one outcome coordinate is determined by the others. State identifiability, reconstruction and sampling guarantees remain open."
+    "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f"
   },
   "doi": "10.1103/PhysRevA.107.012408",
-  "venue": "Physical Review A 107, 012408"
+  "venue": "Physical Review A 107, 012408",
+  "summary": "The parallel scheme recovers almost every state from 3(d−1) selected probabilities. A separate joint central limit theorem and reduced inverse calculation verify the smoothed Gaussian objective. No success claim is made for the four-setting relaxation."
 }

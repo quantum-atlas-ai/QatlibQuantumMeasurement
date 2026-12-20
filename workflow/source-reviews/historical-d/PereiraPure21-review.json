@@ -1,0 +1,256 @@
+{
+  "paper_id": "PereiraPure21",
+  "source_sha256": "7319977cae8a1d0512b95450d8497fabd34802e9f725ea867c0b1814e64348a6",
+  "dimensions": {
+    "math": {
+      "target": "First-level and recursive phase recovery, the null-state rule, readout and the asserted ambiguity bound.",
+      "boundary": "Independent rows suffice at every merge with two nonzero children. For the two balanced X and Y analyzers, nonzero children can give rank zero and a whole circle of compatible rays. The negative result concerns the singular branch alone.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.unit": {
+              "coverage": "full",
+              "note": "Each supplied analyzer setting includes the source normalization u²+v²=1."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.mixes": {
+              "coverage": "full",
+              "note": "Each supplied setting has nonzero u·v, as required by the normalized interference datum."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.plusKet_normalized": {
+              "coverage": "full",
+              "note": "The analyzer of Eq. (4) has unit norm under the source normalization."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.prefix_probability": {
+              "coverage": "full",
+              "note": "The actual full-ket measurement with a fixed prefix reduces to the matching pair."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.pair_probability_formula": {
+              "coverage": "full",
+              "note": "The positive-analyzer Born weight has precisely the interference terms of Eq. (5)."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.normalized_probability": {
+              "coverage": "full",
+              "note": "Eq. (7) gives the cosine-sine row with a nonzero denominator."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.measured_system": {
+              "coverage": "full",
+              "note": "The two normalized measured data satisfy the real matrix equation of Eq. (6)."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.design_det": {
+              "coverage": "full",
+              "note": "The exact determinant of this 2×2 matrix is sin(ϕ₂−ϕ₁)."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.design_nonsingular": {
+              "coverage": "full",
+              "note": "The design is nonsingular exactly when the sine difference is nonzero."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.solve_design": {
+              "coverage": "full",
+              "note": "The displayed Eq. (8) is a left inverse of the nonsingular design."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_phase": {
+              "coverage": "full",
+              "note": "The explicit inverse recovers the relative phase coordinates from ideal Born data."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_prefix_phase": {
+              "coverage": "full",
+              "note": "The two analyzers applied to the full finite ket recover the matching prefix’s phase coordinates."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.quarter_turn_det": {
+              "coverage": "full",
+              "note": "The source’s angles 0 and π/2 give determinant one."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_ket": {
+              "coverage": "full",
+              "note": "The reconstructed two-coordinate ket agrees with Eq. (9) up to its common phase."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.inductive_recovery": {
+              "coverage": "full",
+              "note": "Reconstructs the full ray from the computational and (4) probabilities, allowing null subvectors and nodewise choices of nonsingular pairs."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer_unitary": {
+              "coverage": "full",
+              "note": "Checks the analyzer rotation using its real normalization and angle."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.read_plus": {
+              "coverage": "full",
+              "note": "Computes the exact (4) probability for the selected suffix row."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete": {
+              "coverage": "full",
+              "note": "Lifts the selected row to every prefix for both circuits."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Linear and constant basis counts at fixed analyzer count m.",
+      "boundary": "The exact affine and constant formulas hold for all n. The illustrative m=2 budgets are 2n+1 and 3 settings.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.setting_counts": {
+              "coverage": "full",
+              "note": "Exact formulas nm+1 and m+1, in particular linear and constant for fixed m."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "The local and controlled rotations of Fig. 1 implementing the two families.",
+      "boundary": "The circuit semantics use the unitary with the specified two columns. The controls test previously rotated qubits in the all-minus branch. Decomposition of arbitrary controlled unitaries into CNOTs is cited in [60].",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer_unitary": {
+              "coverage": "full",
+              "note": "Checks the analyzer rotation using its real normalization and angle."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.read_plus": {
+              "coverage": "full",
+              "note": "Computes the exact (4) probability for the selected suffix row."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete": {
+              "coverage": "full",
+              "note": "Lifts the selected row to every prefix for both circuits."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Numbers of settings in (16) and (17), each with the computational basis.",
+      "boundary": "The budget counts the two families that implement the indicated projectors. It is independent of whether those projectors suffice on a particular input.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete": {
+              "coverage": "full",
+              "note": "Lifts the selected row to every prefix for both circuits."
+            },
+            "QatlibQuantumMeasurement.Papers.PereiraPure21.setting_counts": {
+              "coverage": "full",
+              "note": "Exact formulas nm+1 and m+1, in particular linear and constant for fixed m."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Evaluate the prefix probabilities, subtract the known diagonal contributions and check the determinant sin(ϕ₂−ϕ₁). The normalized system uses positive magnitudes and nonzero mixing.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Induct on the actual prefix subvectors. At a zero child use the phase of the other child. At a nonzero pair the normalized child phases multiply the two terms of (11). Two independent real projections force the phases to agree. The proof allows the independent pair to depend on the node.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "Check the rows of U† are orthonormal. In the recursive circuit an all-one tail multiplies by the minus bra at each step. The first zero supplies the plus bra. All preceding positions stay computational in the controlled circuit. A local circuit uses the corresponding suffix length. Count both labeled families.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Let the first child be the X plus ray and the second the Y plus ray. Each suffix minus bra then annihilates one of the two children. All rows in (24) are independent of their relative phase.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF p. 3, Sec. II, Eqs. (3)–(9), first phase-matching level with two settings": [
+        "c001"
+      ],
+      "p. 4, Eq. (10) through (15) and null reduced states": [
+        "c002"
+      ],
+      "Abstract and pp. 4–5, Eqs. (16)–(17), Fig. 1": [
+        "c003"
+      ],
+      "p. 4, paragraph following (15)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF p. 3, Sec. II, Eqs. (3)–(9), first phase-matching level with two settings — The first level uses two independent settings to determine the phase and the pair ray from its observed magnitudes."
+      },
+      "c002": {
+        "math": "p. 4, Eq. (10) through (15) and null reduced states — Equation (10) combines the smaller states and (14)–(15) determine the relative phase at a nonsingular merge."
+      },
+      "c003": {
+        "math": "Abstract and pp. 4–5, Eqs. (16)–(17), Fig. 1 — Equations (16) and (17) supply the projectors of (4).",
+        "asymptotic": "Abstract and pp. 4–5, Eqs. (16)–(17), Fig. 1 — The abstract claims O(n) and O(1) settings for fixed m.",
+        "circuit": "Abstract and pp. 4–5, Eqs. (16)–(17), Fig. 1 — Fig. 1 gives local or controlled gates realizing the two families.",
+        "resource": "Abstract and pp. 4–5, Eqs. (16)–(17), Fig. 1 — The paper counts nm+1 local settings or m+1 controlled settings."
+      },
+      "c005": {
+        "math": "p. 4, paragraph following (15) — After (15) the authors infer a finite ambiguity bound in the noninvertible case."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "af6ef4cadf04f1ca1c9c60ba9109a06b95eb7774",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "circuit",
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c004": {
+        "kind": "empirical",
+        "locator": "pp. 5–9, numerical and experimental results",
+        "reason": "Fidelities and conditioning are reported for simulated samples and experiments. No uniform accuracy or sample complexity claim is given by those observations."
+      }
+    },
+    "locator": "Abstract and §II, pp. 3–5, with §III–IV pp. 5–9 for experimental scope",
+    "disposition": "Verify exact phase recovery under the stated rank condition, both readouts and their counts. Separate the singular-system assertion. Retire the simulated fidelity target.",
+    "reason": "The authors explicitly distinguish invertible and singular systems in (14)–(15). A rank-one equation can leave two choices but the printed argument does not rule out rank zero. The claimed growth in the abstract concerns basis counts. The variable noise and fidelity observations do not specify uniform finite-sample recovery.",
+    "added_from_source": {
+      "c005": "The distinct singular-case bound in the second column of p. 4."
+    }
+  },
+  "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f"
+}

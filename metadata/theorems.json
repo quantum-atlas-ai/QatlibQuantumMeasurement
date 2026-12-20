@@ -43675,6 +43675,54 @@
     "statement": "theorem re_sq_add_im_sq : ∀ (c : QatlibQuantumMeasurement.Papers.FourierPure20.AmpPhase), c.re ^ 2 + c.im ^ 2 = c.amp ^ 2",
     "statement_sha256": "ff113343a704b03a8313d539735e96a635088f4637ade6102c9cee97cbc8cd13"
   },
+  "QatlibQuantumMeasurement.Papers.FourierPure20.active_labels": {
+    "file": "QatlibQuantumMeasurement/Papers/FourierPure20/Chain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourierPure20.Chain",
+    "note": "Count labels by preparation, block, and row. The untouched row\nin a D block has no probability on the ancilla-zero subspace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FourierPure20"
+      }
+    ],
+    "statement": "theorem active_labels : ∀ (m : ℕ),\n  (∀ (a b : ℂ), QatlibQuantumMeasurement.Papers.FourierPure20.threeRows a b 3 = 0) ∧\n    Fintype.card (Fin (2 * m) ⊕ Fin 2 × Fin m × Fin 4) = 5 * (2 * m) ∧\n      Fintype.card (Fin (2 * m) ⊕ Fin 2 × Fin m × Fin 3) = 4 * (2 * m)",
+    "statement_sha256": "42853aae5e553f078cf9d9fdd806ae662a162c7c46e641913cde7e771aecbbe6"
+  },
+  "QatlibQuantumMeasurement.Papers.FourierPure20.block_four": {
+    "file": "QatlibQuantumMeasurement/Papers/FourierPure20/GateOrder.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourierPure20.GateOrder",
+    "note": "Action of (10) on the two preparations after the required alignment.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourierPure20"
+      }
+    ],
+    "statement": "theorem block_four : ∀ (a b : ℂ) (odd : Bool) (j : Fin 4),\n  Complex.normSq\n        (QatlibQuantumMeasurement.Papers.FourierPure20.inverseFour.mulVec\n          (QatlibQuantumMeasurement.Papers.FourierPure20.prepare odd a b) j) /\n      4 =\n    QatlibQuantumMeasurement.Papers.FourierPure20.fourRows odd a b j",
+    "statement_sha256": "4eb7476aeeab8f452e1f6c94f8939957804aae583f21092b3c6a4c48154c4e72"
+  },
+  "QatlibQuantumMeasurement.Papers.FourierPure20.block_three": {
+    "file": "QatlibQuantumMeasurement/Papers/FourierPure20/GateOrder.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourierPure20.GateOrder",
+    "note": "Action of (12), including the unused outcome of both D settings.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourierPure20"
+      }
+    ],
+    "statement": "theorem block_three : ∀ (a b : ℂ) (j : Fin 4),\n  Complex.normSq\n        (QatlibQuantumMeasurement.Papers.FourierPure20.inverseThree.mulVec\n          (QatlibQuantumMeasurement.Papers.FourierPure20.prepare false a b) j) /\n      3 =\n    QatlibQuantumMeasurement.Papers.FourierPure20.threeRows a b j",
+    "statement_sha256": "4df6621c769d718f2a4b89c055fd7d5b22d64cd4afd31473abb31445082e4a4e"
+  },
   "QatlibQuantumMeasurement.Papers.FourierPure20.cos_sub_comm": {
     "file": "QatlibQuantumMeasurement/Papers/FourierPure20/FourierTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography",
@@ -43689,6 +43737,21 @@
     ],
     "statement": "theorem cos_sub_comm : ∀ (p q : ℝ), Real.cos (p - q) = Real.cos (q - p)",
     "statement_sha256": "32f983406b1dd390222f0d7a98f548aac91e92bb8deceb594586e66e6cedc095"
+  },
+  "QatlibQuantumMeasurement.Papers.FourierPure20.gate_order_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/FourierPure20/GateOrder.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourierPure20.GateOrder",
+    "note": "Both circuit families miss the same sign even allowing arbitrary\noutput relabeling, in contrast with the first shifted row of (3), (7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FourierPure20",
+        "supplemental": "s021"
+      }
+    ],
+    "statement": "theorem gate_order_counterexample : have x := QatlibQuantumMeasurement.Papers.FourierPure20.exampleState false;\nhave y := QatlibQuantumMeasurement.Papers.FourierPure20.exampleState true;\n(∀ (i : Fin 4), Complex.normSq (x i) = 1 / 4 ∧ Complex.normSq (y i) = 1 / 4) ∧\n  (∀ (U : Matrix (Fin 4) (Fin 4) ℂ) (anc : Bool) (π : Equiv.Perm (Bool × Fin 4)),\n      QatlibQuantumMeasurement.Papers.FourierPure20.drawn U anc π x =\n        QatlibQuantumMeasurement.Papers.FourierPure20.drawn U anc π y) ∧\n    QatlibQuantumMeasurement.Papers.FourierPure20.fourRows true (x 1) (x 2) 0 ≠\n        QatlibQuantumMeasurement.Papers.FourierPure20.fourRows true (y 1) (y 2) 0 ∧\n      QatlibQuantumMeasurement.Papers.FourierPure20.threeRows (x 1) (x 2) 0 ≠\n        QatlibQuantumMeasurement.Papers.FourierPure20.threeRows (y 1) (y 2) 0",
+    "statement_sha256": "711595743c22bc8cc3632f2790eae53df041bf7feb1cc5e02d4d2d54557e414c"
   },
   "QatlibQuantumMeasurement.Papers.FourierPure20.outcome_counts": {
     "file": "QatlibQuantumMeasurement/Papers/FourierPure20/FourierTomography.lean",
@@ -43992,6 +44055,38 @@
     ],
     "statement": "theorem probD_zero : ∀ (a b p q : ℝ),\n  QatlibQuantumMeasurement.Papers.FourierPure20.probD a b p q 0 =\n    a ^ 2 / 3 + b ^ 2 / 3 + 2 * a * b / 3 * Real.cos (q - p)",
     "statement_sha256": "a8da5b7b905d0747345c0f9b59b26efb8a346de694fc02ceed311a0dbfd08e66"
+  },
+  "QatlibQuantumMeasurement.Papers.FourierPure20.recover_C": {
+    "file": "QatlibQuantumMeasurement/Papers/FourierPure20/Chain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourierPure20.Chain",
+    "note": "Protocol 1, using both ancilla preparations of C1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourierPure20"
+      }
+    ],
+    "statement": "theorem recover_C : ∀ {n : ℕ} {x y : Fin (n + 1) → ℂ},\n  (∀ (i : Fin (n + 1)), x i ≠ 0) →\n    (∀ (i : Fin (n + 1)), Complex.normSq (x i) = Complex.normSq (y i)) →\n      (∀ (i : Fin n),\n          QatlibQuantumMeasurement.Papers.FourierPure20.fourRows (↑i % 2 == 1) (x i.castSucc) (x i.succ) =\n            QatlibQuantumMeasurement.Papers.FourierPure20.fourRows (↑i % 2 == 1) (y i.castSucc) (y i.succ)) →\n        ∃ a, Complex.normSq a = 1 ∧ ∀ (i : Fin (n + 1)), y i = a * x i",
+    "statement_sha256": "3aaf0329210d8292b33e51167a948273740bca79dc2778a51c5c95f014545a5a"
+  },
+  "QatlibQuantumMeasurement.Papers.FourierPure20.recover_D": {
+    "file": "QatlibQuantumMeasurement/Papers/FourierPure20/Chain.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FourierPure20.Chain",
+    "note": "Protocol 2, using D1 and D2 on the two alternating matchings.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FourierPure20"
+      }
+    ],
+    "statement": "theorem recover_D : ∀ {n : ℕ} {x y : Fin (n + 1) → ℂ},\n  (∀ (i : Fin (n + 1)), x i ≠ 0) →\n    (∀ (i : Fin (n + 1)), Complex.normSq (x i) = Complex.normSq (y i)) →\n      (∀ (i : Fin n),\n          QatlibQuantumMeasurement.Papers.FourierPure20.threeRows (x i.castSucc) (x i.succ) =\n            QatlibQuantumMeasurement.Papers.FourierPure20.threeRows (y i.castSucc) (y i.succ)) →\n        ∃ a, Complex.normSq a = 1 ∧ ∀ (i : Fin (n + 1)), y i = a * x i",
+    "statement_sha256": "e63a2f68f56f665bfd8a4f2555f674e5d5735383d896e00af28683d2706919a7"
   },
   "QatlibQuantumMeasurement.Papers.FourierPure20.trace_projective_measurement": {
     "file": "QatlibQuantumMeasurement/Papers/FourierPure20/FourierTomography.lean",
@@ -83103,6 +83198,22 @@
     "statement": "theorem unit : ∀ (self : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting), self.u ^ 2 + self.v ^ 2 = 1",
     "statement_sha256": "7f0d18f362871e43b83051a592bbcaac1ed1779d956bbf6f24bf91e474a4d440"
   },
+  "QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/Readout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.Readout",
+    "note": "The two rows used for the basis rotation are orthonormal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PereiraPure21"
+      }
+    ],
+    "statement": "theorem analyzer_unitary : ∀ (s : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  have U := Matrix.of (QatlibQuantumMeasurement.Papers.PereiraPure21.analyzer s);\n  U * U.conjTranspose = 1",
+    "statement_sha256": "cbcf7134699884094c287fbeaf625987a58f4d4e4973be5690de80c318776ce7"
+  },
   "QatlibQuantumMeasurement.Papers.PereiraPure21.design_det": {
     "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/FirstPhase.lean",
     "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
@@ -83134,6 +83245,37 @@
     ],
     "statement": "theorem design_nonsingular : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  IsUnit (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ↔ Real.sin ((s 1).angle - (s 0).angle) ≠ 0",
     "statement_sha256": "9a3ce95ebf8625f02f258aee2560412e4feeb33720c336a9cfe5d8977b9f8a4d"
+  },
+  "QatlibQuantumMeasurement.Papers.PereiraPure21.inductive_recovery": {
+    "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/Merges.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.Merges",
+    "note": "Conditional recovery, allowing whole subvectors to vanish at any level.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PereiraPure21"
+      }
+    ],
+    "statement": "theorem inductive_recovery : ∀ {n : ℕ} {S : Set QatlibQuantumMeasurement.Papers.PereiraPure21.Setting}\n  {x y : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n → ℂ},\n  QatlibQuantumMeasurement.Papers.PereiraPure21.solvable S n x →\n    QatlibQuantumMeasurement.Papers.PereiraPure21.matched S n x y →\n      ∃ a, Complex.normSq a = 1 ∧ ∀ (i : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n), y i = a * x i",
+    "statement_sha256": "3c046055c0c0ad287523809749c2eead1cafdf80cbf76ed8314911b6d74c646f"
+  },
+  "QatlibQuantumMeasurement.Papers.PereiraPure21.invisible_phase": {
+    "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/InvisiblePhase.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.InvisiblePhase",
+    "note": "Every point of the phase circle gives a distinct ray with the same\ncanonical, X-tree and Y-tree statistics.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PereiraPure21",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem invisible_phase : ∀ (t : ℂ),\n  Complex.normSq t = 1 →\n    (∀ (i : Fin 4), Complex.normSq (QatlibQuantumMeasurement.Papers.PereiraPure21.testKet t i) = 1 / 4) ∧\n      QatlibQuantumMeasurement.Papers.PereiraPure21.jointRows 1\n            (QatlibQuantumMeasurement.Papers.PereiraPure21.testKet t) =\n          QatlibQuantumMeasurement.Papers.PereiraPure21.jointRows 1\n            (QatlibQuantumMeasurement.Papers.PereiraPure21.testKet 1) ∧\n        QatlibQuantumMeasurement.Papers.PereiraPure21.jointRows (-Complex.I)\n              (QatlibQuantumMeasurement.Papers.PereiraPure21.testKet t) =\n            QatlibQuantumMeasurement.Papers.PereiraPure21.jointRows (-Complex.I)\n              (QatlibQuantumMeasurement.Papers.PereiraPure21.testKet 1) ∧\n          ∀ (u a : ℂ),\n            (∀ (i : Fin 4),\n                QatlibQuantumMeasurement.Papers.PereiraPure21.testKet t i =\n                  a * QatlibQuantumMeasurement.Papers.PereiraPure21.testKet u i) →\n              t = u",
+    "statement_sha256": "7786e069237df90c9663d0331e526d97b15dcd3924aaf291411d1577732d937f"
   },
   "QatlibQuantumMeasurement.Papers.PereiraPure21.measured_system": {
     "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/FirstPhase.lean",
@@ -83231,6 +83373,38 @@
     "statement": "theorem quarter_turn_det : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  (s 0).angle = 0 → (s 1).angle = Real.pi / 2 → (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det = 1",
     "statement_sha256": "b8bc803ced62adc786c6462f87b4779db2c3e651774dd59b49fc7cd2737075c5"
   },
+  "QatlibQuantumMeasurement.Papers.PereiraPure21.read_plus": {
+    "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/Readout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.Readout",
+    "note": "The first zero encountered from the right is the plus outcome.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PereiraPure21"
+      }
+    ],
+    "statement": "theorem read_plus : ∀ {n : ℕ} (s : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (k : Option ℕ)\n  (x : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits (n + 1) → ℂ),\n  (∀ (j : ℕ), k = some j → n + 1 ≤ j) →\n    Complex.normSq (QatlibQuantumMeasurement.Papers.PereiraPure21.circuit s k (n + 1) x (Fin.cons 0 fun x => 1)) =\n      QatlibQuantumMeasurement.Papers.PereiraPure21.born s x",
+    "statement_sha256": "4725e0404a94b70f2b4b28ba5766522f34a89519ce9f03d382d392408264794c"
+  },
+  "QatlibQuantumMeasurement.Papers.PereiraPure21.readout_complete": {
+    "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/Readout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.Readout",
+    "note": "The two families supply all (4) probabilities at every prefix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PereiraPure21"
+      }
+    ],
+    "statement": "theorem readout_complete : ∀ {n : ℕ} (localOnly : Bool) (S : Set QatlibQuantumMeasurement.Papers.PereiraPure21.Setting)\n  {x y : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n → ℂ},\n  (∀ (i : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n), Complex.normSq (x i) = Complex.normSq (y i)) →\n    QatlibQuantumMeasurement.Papers.PereiraPure21.agrees localOnly S x y →\n      QatlibQuantumMeasurement.Papers.PereiraPure21.matched S n x y",
+    "statement_sha256": "8c51f76bea7691e129db1ee11032c9f304c56e6e3edf9ebc74bcf7870a74b401"
+  },
   "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_ket": {
     "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/FirstPhase.lean",
     "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
@@ -83278,6 +83452,22 @@
     ],
     "statement": "theorem recover_prefix_phase : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (b : ι)\n  (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c θ : ι × Fin 2 → ℝ),\n  c (b, 0) ≠ 0 →\n    c (b, 1) ≠ 0 →\n      (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ≠ 0 →\n        have state := fun k => ↑(c k) * QatlibQuantumMeasurement.Papers.PereiraPure21.phase (θ k);\n        have data := fun a =>\n          QatlibQuantumMeasurement.Papers.PereiraPure21.normalized (s a) (c (b, 0)) (c (b, 1))\n            (QatlibQuantumMeasurement.Papers.PereiraPure21.projectionProbability\n              (QatlibQuantumMeasurement.Papers.PereiraPure21.prefixKet b (s a)) state);\n        QatlibQuantumMeasurement.Papers.PereiraPure21.solve s data =\n          QatlibQuantumMeasurement.Papers.PereiraPure21.coordinates (θ (b, 1) - θ (b, 0))",
     "statement_sha256": "178d15c263abea964b1f825241de681087f467cfed7a5fd8f92b72fc97675b8d"
+  },
+  "QatlibQuantumMeasurement.Papers.PereiraPure21.setting_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/Readout.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.Readout",
+    "note": "Family sizes, including the shared computational basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PereiraPure21"
+      }
+    ],
+    "statement": "theorem setting_counts : ∀ (m n : ℕ), Fintype.card (Unit ⊕ Fin m × Fin n) = m * n + 1 ∧ Fintype.card (Unit ⊕ Fin m) = m + 1",
+    "statement_sha256": "f69217027656bae3556adf1dfb1a5ffbfb08a013a06bc92bcd73e0bb7ebc9a6a"
   },
   "QatlibQuantumMeasurement.Papers.PereiraPure21.solve_design": {
     "file": "QatlibQuantumMeasurement/Papers/PereiraPure21/FirstPhase.lean",
@@ -116557,6 +116747,22 @@
     "statement": "theorem probability_difference : ∀ (β0 a0 : ℝ) {ι : Type u_1} [inst : Fintype ι] (a β γ φ : ι → ℝ),\n  Complex.normSq (↑(β0 * a0) + ∑ j, QatlibQuantumMeasurement.Papers.VargasFSM24.overlap (a j) (β j) (γ j) (φ j)) -\n      Complex.normSq (↑(β0 * a0) - ∑ j, QatlibQuantumMeasurement.Papers.VargasFSM24.overlap (a j) (β j) (γ j) (φ j)) =\n    4 * (β0 * a0) * ∑ j, a j * (β j * Real.cos (φ j) + γ j * Real.sin (φ j))",
     "statement_sha256": "8021b84b4870dc7279b5611ac0a1896fc382fe19714ee747b2bfd1781b926292"
   },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.component_phase": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Parallel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Parallel",
+    "note": "In (17) any suffix component with a nonzero cross term suffices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem component_phase : ∀ {a b t u : ℂ},\n  a ≠ 0 →\n    b ≠ 0 →\n      Complex.normSq t = 1 →\n        Complex.normSq u = 1 →\n          Complex.normSq (a + t * b) = Complex.normSq (a + u * b) →\n            Complex.normSq (a + t * (-Complex.I * b)) = Complex.normSq (a + u * (-Complex.I * b)) → t = u",
+    "statement_sha256": "89fd1313b0eaf304e280bf6f975c8c27cac37a39cc45ac60f7a2c43edd751b66"
+  },
   "QatlibQuantumMeasurement.Papers.VerdeilPure22.eq_on_last_of_eq_on_all_but_one": {
     "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/OutcomeProb.lean",
     "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
@@ -116571,6 +116777,22 @@
     ],
     "statement": "theorem eq_on_last_of_eq_on_all_but_one : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {p q : ι → ℝ},\n  ∑ k, p k = 1 → ∑ k, q k = 1 → ∀ (k₀ : ι), (∀ (k : ι), k ≠ k₀ → p k = q k) → p k₀ = q k₀",
     "statement_sha256": "0bd452eb3ea13f18750fa206bd53809f187e3f88d3549cfb5598084449e65a52"
+  },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.gaussian_error": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Multinomial.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Multinomial",
+    "note": "Joint convergence, without deleting a component for the limit law.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem gaussian_error : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : MeasurableSpace ι] [MeasurableSingletonClass ι]\n  {Ω : Type u_2} [inst_4 : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_5 : MeasureTheory.IsProbabilityMeasure P] {p : ι → ℝ} {X : ℕ → Ω → ι},\n  (∀ (k : ℕ), Measurable (X k)) →\n    ProbabilityTheory.iIndepFun X P →\n      (∀ (k : ℕ), ProbabilityTheory.IdentDistrib (X k) (X 0) P P) →\n        (∀ (i : ι), (MeasureTheory.Measure.map (X 0) P).real {i} = p i) →\n          MeasureTheory.TendstoInDistribution (QatlibQuantumMeasurement.Papers.VerdeilPure22.fluctuations X p)\n            Filter.atTop id (fun x => P)\n            (ProbabilityTheory.multivariateGaussian 0 (QatlibQuantumMeasurement.Papers.VerdeilPure22.covMat p))",
+    "statement_sha256": "47cbcbb7d3d10a7c32e188055be805f98e4ed7abe4425d42f01f5c7adc3dea40"
   },
   "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_mulVec": {
     "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/OutcomeProb.lean",
@@ -116618,6 +116840,86 @@
     "statement": "theorem outcomeProb_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (E : Matrix ι ι ℂ) (v : ι → ℂ) (k : ι),\n  0 ≤ QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb E v k",
     "statement_sha256": "1398893d8876d6b68ec62d88e750ce24ae9b41686be17fa099257b6c849a1f2c"
   },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.parallel_recovery": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Parallel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Parallel",
+    "note": "Recovery with the fixed selection of §IV C, omitting any one Z outcome.\nUse an orthonormal coordinate map for the usual unit state sphere.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem parallel_recovery : ∀ {n : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E]\n  [BorelSpace E] [SecondCountableTopology E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]\n  [MeasureTheory.SFinite μ] (e : E ≃L[ℝ] QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n → ℂ),\n  ∀ᵐ (x : ↑(Metric.sphere 0 1)) ∂μ.toSphere,\n    ∀ (y : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n → ℂ)\n      (k : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n),\n      ∑ i, Complex.normSq (e (↑x) i) = 1 →\n        ∑ i, Complex.normSq (y i) = 1 →\n          (∀ (i : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n),\n              i ≠ k → Complex.normSq (e (↑x) i) = Complex.normSq (y i)) →\n            QatlibQuantumMeasurement.Papers.VerdeilPure22.reads n (e ↑x) y →\n              ∃ a,\n                Complex.normSq a = 1 ∧ ∀ (i : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits n), y i = a * e (↑x) i",
+    "statement_sha256": "db7056b4514b7150edcbf30d478d82e899d123d12b202e7621a09f1cccddb133"
+  },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.reduced_inverse": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Multinomial.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Multinomial",
+    "note": "Equation (A1) for the reduced covariance, also valid for (A3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem reduced_inverse : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ) (q : ℝ),\n  ∑ i, p i + q = 1 →\n    (∀ (i : ι), p i ≠ 0) →\n      q ≠ 0 →\n        QatlibQuantumMeasurement.Papers.VerdeilPure22.covMat p *\n            QatlibQuantumMeasurement.Papers.VerdeilPure22.precisionMat p q =\n          1",
+    "statement_sha256": "bf6ee45e836b4f0dc8d69c27dfd486ba660560dd89934d9ef91e92938138437b"
+  },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.row_split": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Parallel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Parallel",
+    "note": "theorem row_split : ∀ {n : ℕ} (v : Fin 2 → ℂ) (x : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits (n + 1) → ℂ),\n  QatlibQuantumMeasurement.Papers.VerdeilPure22.row v x =\n    v 0 * QatlibQuantumMeasurement.Papers.VerdeilPure22.row v (QatlibQuantumMeasurement.Papers.VerdeilPure22.part x 0) +\n      v 1 * QatlibQuantumMeasurement.Papers.VerdeilPure22.row v (QatlibQuantumMeasurement.Papers.VerdeilPure22.part x 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem row_split : ∀ {n : ℕ} (v : Fin 2 → ℂ) (x : QatlibQuantumMeasurement.Papers.VerdeilPure22.Bits (n + 1) → ℂ),\n  QatlibQuantumMeasurement.Papers.VerdeilPure22.row v x =\n    v 0 * QatlibQuantumMeasurement.Papers.VerdeilPure22.row v (QatlibQuantumMeasurement.Papers.VerdeilPure22.part x 0) +\n      v 1 * QatlibQuantumMeasurement.Papers.VerdeilPure22.row v (QatlibQuantumMeasurement.Papers.VerdeilPure22.part x 1)",
+    "statement_sha256": "36a4813739cb55dd33fda318fee74a971769984d2ee6caeb3e3ebd448b9c4be2"
+  },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.settings_and_rows": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Parallel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Parallel",
+    "note": "One computational setting, two per level, two signal rows per merge.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem settings_and_rows : ∀ (n : ℕ),\n  Fintype.card (Unit ⊕ Fin n × Fin 2) = 2 * n + 1 ∧\n    2 ^ n + 2 * (QatlibQuantumMeasurement.Papers.VerdeilPure22.branches n id).merges = 3 * 2 ^ n - 2 ∧\n      2 ^ n - 1 + 2 * (QatlibQuantumMeasurement.Papers.VerdeilPure22.branches n id).merges = 3 * (2 ^ n - 1)",
+    "statement_sha256": "60f8d28a09f1042b1f172be3efed3796790ee47571934d8f703ea2e411ea5d0e"
+  },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.smoothing": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Multinomial.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Multinomial",
+    "note": "The smoothing in (A2) supplies all positivity conditions, even for\nan outcome never observed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem smoothing : ∀ {ι : Type u_1} [inst : Fintype ι] (c : ι → ℝ) (b : ℝ),\n  (∀ (i : ι), 0 ≤ c i) →\n    0 ≤ b →\n      have total := ∑ i, c i + b + 5 * (↑(Fintype.card ι) + 1);\n      have p := fun i => (c i + 5) / total;\n      have q := (b + 5) / total;\n      (∀ (i : ι), 0 < p i) ∧ 0 < q ∧ ∑ i, p i + q = 1",
+    "statement_sha256": "72054d81a00c46ce6572ff4d2126e1c4cd4cc2c973b084dbe516073cc4691881"
+  },
   "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_cast_eq_one": {
     "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/OutcomeProb.lean",
     "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
@@ -116648,6 +116950,22 @@
     ],
     "statement": "theorem sum_outcomeProb_eq_one : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {E : Matrix ι ι ℂ},\n  E.conjTranspose * E = 1 →\n    ∀ {v : ι → ℂ},\n      ∑ i, Complex.normSq (v i) = 1 → ∑ k, QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb E v k = 1",
     "statement_sha256": "b0adb7f6ed25f4a608df6f9c0b3e102584d629c135b6e9caabb4088bc51ef13a"
+  },
+  "QatlibQuantumMeasurement.Papers.VerdeilPure22.weighted_residuals": {
+    "file": "QatlibQuantumMeasurement/Papers/VerdeilPure22/Multinomial.lean",
+    "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.Multinomial",
+    "note": "Equations (A4)–(A7), adding independent settings with residuals\ncomputed using the original empirical proportions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "VerdeilPure22"
+      }
+    ],
+    "statement": "theorem weighted_residuals : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : Type u_3} [inst_2 : Fintype α] (N : ℝ)\n  (p e : α → ι → ℝ) (q b : α → ℝ),\n  (∀ (a : α), ∑ i, e a i + b a = 0) →\n    ∑ a, N * e a ⬝ᵥ (QatlibQuantumMeasurement.Papers.VerdeilPure22.precisionMat (p a) (q a)).mulVec (e a) =\n      N * ∑ a, (∑ i, e a i ^ 2 / p a i + b a ^ 2 / q a)",
+    "statement_sha256": "56a6fefb79b742dd0bf99bc9f40c533445d4e81d1909798f35b99e9575566091"
   },
   "QatlibQuantumMeasurement.Papers.WangFidelity18.outcome_law_factor": {
     "file": "QatlibQuantumMeasurement/Papers/WangFidelity18/ProductMixture.lean",

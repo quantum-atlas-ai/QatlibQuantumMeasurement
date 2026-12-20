@@ -1,0 +1,179 @@
+{
+  "paper_id": "VerdeilPure22",
+  "source_sha256": "60354413a20af84420a03871bd2005a7b1b2a96990073ee98a612b8b2a6ab183",
+  "dimensions": {
+    "math": {
+      "target": "Recovery by the X/Y interference equations, normalization, Gaussian covariance and regularized quadratic criterion.",
+      "boundary": "The fixed all-plus suffix is sufficient off a surface-null set. The local solve also works at any nonzero cross component. The joint probability law permits a singular covariance. The inverse needs positive smoothed weights. The Gaussian expression is the objective up to a positive scale and an additive parameter-independent constant.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.settings_and_rows": {
+              "coverage": "full",
+              "note": "Counts the labeled settings and the selected output coordinates, including the unit-norm reduction."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one": {
+              "coverage": "full",
+              "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_on_last": {
+              "coverage": "full",
+              "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.row_split": {
+              "coverage": "full",
+              "note": "Factors the product bra at the next qubit."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.component_phase": {
+              "coverage": "full",
+              "note": "Identifies the phase at any nonzero cross component of (17)."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.parallel_recovery": {
+              "coverage": "full",
+              "note": "Proves identification up to phase almost everywhere with one Z outcome omitted, for the state sphere in orthonormal coordinates."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.gaussian_error": {
+              "coverage": "full",
+              "note": "Proves the joint limit for i.i.d. categorical draws, allowing singular covariance."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.reduced_inverse": {
+              "coverage": "full",
+              "note": "Proves the matrix identity for the inverse in (A1) and (A3) at nonzero probabilities."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.smoothing": {
+              "coverage": "full",
+              "note": "Adding five counts in every bin makes all weights positive and preserves normalization."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.weighted_residuals": {
+              "coverage": "full",
+              "note": "Proves (A5) and the sum (A7), using the unmodified residuals."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The joint limit of √N times the empirical probability error for a categorical sample.",
+      "boundary": "The limit on the entire outcome space follows from scalar projections and includes categories of probability zero. It does not give a rate of convergence for the numerical solver.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.gaussian_error": {
+              "coverage": "full",
+              "note": "Proves the joint limit for i.i.d. categorical draws, allowing singular covariance."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The tensor product settings are specified as individual qubit measurements. There is no distinct gate synthesis or complexity result."
+    },
+    "resource": {
+      "target": "Parallel setting and selected probability counts in §IV.",
+      "boundary": "The count is for this recursive procedure. Omitting a computational probability uses unit normalization. No comparison of optimal physical sample sizes is implied.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.settings_and_rows": {
+              "coverage": "full",
+              "note": "Counts the labeled settings and the selected output coordinates, including the unit-norm reduction."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one": {
+              "coverage": "full",
+              "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+            },
+            "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_on_last": {
+              "coverage": "full",
+              "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Count the Z basis once and the X/Y pair once at each level. Count two interference outcomes at each of the d−1 merges and use normalization to recover any one omitted leaf. The fixed selection suffices by the reconstruction proof.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Factor the tensor-product row at a split. Identify the all-plus X overlap with the outgoing linear amplitude and the two measured rows with the tree signals, including normalization. The nonparallel phases 1 and −i give almost-everywhere recovery on the sphere. For an arbitrary component the same two real equations determine the phase if both amplitudes are nonzero.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Project the vector of centered counts onto an arbitrary direction. Its variance is the quadratic form of diag(p)−ppᵀ. Apply the scalar central limit theorem and Cramér–Wold. Multiply the reduced covariance by the proposed inverse and use the zero-sum residual constraint in each independent block.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§IV C, p. 9, using §II B–C pp. 3–4": [
+        "c001"
+      ],
+      "§IV A–B, pp. 7–9, (9)–(17)": [
+        "c002"
+      ],
+      "§V C and Appendix A, pp. 16–17, (A1)–(A7)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§IV C, p. 9, using §II B–C pp. 3–4 — Section IV C uses normalization to infer the omitted probability.",
+        "resource": "§IV C, p. 9, using §II B–C pp. 3–4 — The authors give 2n+1 settings and 3d−2 or 3(d−1) selected probabilities."
+      },
+      "c002": {
+        "math": "§IV A–B, pp. 7–9, (9)–(17) — Section IV B concludes that recursive recovery is possible outside a union of null failure sets."
+      },
+      "c003": {
+        "math": "§V C and Appendix A, pp. 16–17, (A1)–(A7) — Appendix A gives the covariance, reduced inverse and regularized weighted residual criterion.",
+        "asymptotic": "§V C and Appendix A, pp. 16–17, (A1)–(A7) — Appendix A.1 states the centered joint Gaussian limit for scaled errors."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§§III–V, especially pp. 6–9 and Appendix A, pp. 16–17",
+    "disposition": "Use the normalization step in the probability count. Verify the recursive X/Y design and the Gaussian criterion separately.",
+    "reason": "The four-setting PhaseCut proposal relies on relaxed optimization. Page 6 disclaims a recovery guarantee. Section IV gives an explicit almost-everywhere proof for a different design. The number in IV C counts selected coordinates in this design. It is not a lower bound over protocols. Appendix A derives a limiting law and the smoothed criterion, independently of the BFGS performance experiments.",
+    "added_from_source": {
+      "c003": "The specific sample probability law and its use in the proposed weighted likelihood."
+    }
+  },
+  "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f"
+}

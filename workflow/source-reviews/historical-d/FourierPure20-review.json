@@ -1,0 +1,168 @@
+{
+  "paper_id": "FourierPure20",
+  "source_sha256": "169dad8109d4599902a1df6b12db7a1d9c7da25f95fbe490f9e83d5295e96781",
+  "dimensions": {
+    "math": {
+      "target": "Phase recovery from the defining Fourier bases with nonzero entries and the claimed realization by the two circuits.",
+      "boundary": "The defining probability designs give all required adjacent products. The final wrap-around row is unnecessary. The gate order in the drawings loses phase information even with no zero amplitudes.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourierPure20.recover_C": {
+              "coverage": "full",
+              "note": "Both preparations recover the ray on full support, using the sign of the shifted second row only inside a squared modulus."
+            },
+            "QatlibQuantumMeasurement.Papers.FourierPure20.recover_D": {
+              "coverage": "full",
+              "note": "The two alternating sets of three-row probabilities recover the ray, using the nonreal third root."
+            },
+            "QatlibQuantumMeasurement.Papers.FourierPure20.block_four": {
+              "coverage": "full",
+              "note": "Computes all four output probabilities from (10) after alignment."
+            },
+            "QatlibQuantumMeasurement.Papers.FourierPure20.block_three": {
+              "coverage": "full",
+              "note": "Computes all rows of the adjoint block (12) on the ancilla-zero input."
+            }
+          }
+        },
+        "c002": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourierPure20.probC00_recover_cos": {
+              "coverage": "full",
+              "note": "theorem probC00_recover_cos : ∀ (a b p q : ℝ),\n  4 * QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p q - (a ^ 2 + b ^ 2) = 2 * a * b * Real.cos (q - p)"
+            },
+            "QatlibQuantumMeasurement.Papers.FourierPure20.probC01_recover_sin": {
+              "coverage": "full",
+              "note": "theorem probC01_recover_sin : ∀ (a b p q : ℝ),\n  4 * QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p q - (a ^ 2 + b ^ 2) = 2 * a * b * Real.sin (q - p)"
+            },
+            "QatlibQuantumMeasurement.Papers.FourierPure20.phase_data_eq_of_probs_eq": {
+              "coverage": "full",
+              "note": "theorem phase_data_eq_of_probs_eq : ∀ {a b : ℝ},\n  0 < a →\n    0 < b →\n      ∀ {p q p' q' : ℝ},\n        QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p q =\n            QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p' q' →\n          QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p q =\n              QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p' q' →\n            Real.cos (q - p) = Real.cos (q' - p') ∧ Real.sin (q - p) = Real.sin (q' - p')"
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The label comparison is a finite count. The noisy-state and varying-copy simulations do not state a uniform theorem on error scaling."
+    },
+    "circuit": {
+      "target": "The implementations in Figs. 1 and 5 compared with (3), (7), (10) and (12).",
+      "boundary": "Both drawings place the shift after the Fourier block. This cannot rotate the input pairs used for the interference probabilities. The counterexample permits any final permutation and any Fourier block.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "Outcome counts for the designs in (2)–(8), including canonical measurement.",
+      "boundary": "The budgets are for labeled outcomes, counting the first Fourier basis twice for the two ancilla inputs. The last component in each three-row block is unused. Actual positive counts can be smaller.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FourierPure20.active_labels": {
+              "coverage": "full",
+              "note": "Counts both budgets with the inactive D output removed."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Apply each inverse Fourier block to the two populated coordinates for the appropriate pair. The first two rows determine two independent real projections of the complex adjacent product. Use the known magnitudes to remove the diagonal terms. Induct along Fin indices, canceling each nonzero predecessor and using the same initial phase.",
+        "errata": [
+          "e002",
+          "e003"
+        ]
+      },
+      "c002": {
+        "test": "Check both real trigonometric expressions with the printed forward difference convention and cancel the nonzero product of the two magnitudes.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Test dimension four on two normalized kets that differ by a sign on the second pair. Any operation on the ancilla and last qubit alone preserves this blockwise sign relation. A subsequent permutation cannot reveal it, while the shifted sum row in either mathematical design does.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Index the records by the two preparations or two shifted settings, d/2 pairs and four or three rows, respectively. Add the canonical d outputs. The fourth D row vanishes on every prepared pair.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 2–3, Eqs. (2)–(8) and p. 5, nonzero amplitudes": [
+        "c001"
+      ],
+      "PDF p. 3, Eq. (5), first adjacent pair": [
+        "c002"
+      ],
+      "pp. 3–5, (9)–(13), Figs. 1–6": [
+        "c003"
+      ],
+      "p. 5, redundancy analysis": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–3, Eqs. (2)–(8) and p. 5, nonzero amplitudes — The authors infer all successive phases from (5) and (8), then fix one global phase."
+      },
+      "c002": {
+        "math": "PDF p. 3, Eq. (5), first adjacent pair — The first two rows of (5) give the cosine and sine for one nonzero pair."
+      },
+      "c003": {
+        "math": "pp. 3–5, (9)–(13), Figs. 1–6 — The implementation section asserts that the circuits give the defining basis probabilities.",
+        "circuit": "pp. 3–5, (9)–(13), Figs. 1–6 — Figs. 1 and 5 explicitly place the inverse Fourier operation first and the shift second."
+      },
+      "c004": {
+        "resource": "p. 5, redundancy analysis — Page 5 counts 5d labels and at most 4d active labels respectively."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "circuit",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–5, Eqs. (2)–(13), Figs. 1 and 5, outcome comparison on p. 5",
+    "disposition": "Verify both Fourier probability designs and the corresponding counts. Test the gate order in the two printed circuits independently of the phase proof.",
+    "reason": "The nonzero requirement is explicit after (5) and at the start of the p. 5 redundancy comparison. The phrase about collecting nonzero entries supplies no protocol for arbitrary gaps of zero amplitude. The counts are exact label budgets. The comparison qualified by current knowledge does not state a universal optimality theorem. The noise and sampling plots in Figs. 8–9 are simulations.",
+    "added_from_source": {
+      "c003": "The separate implementation claim for Figs. 1 and 5.",
+      "c004": "Outcome counts and the inactive fourth D row."
+    }
+  },
+  "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f"
+}

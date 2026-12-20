@@ -1,0 +1,51 @@
+{
+  "paper_id": "PereiraPure21",
+  "source_sha256": "7319977cae8a1d0512b95450d8497fabd34802e9f725ea867c0b1814e64348a6",
+  "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f",
+  "scope": "c003",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [
+    "c005"
+  ],
+  "verified_scope": [
+    "c003"
+  ],
+  "passed": true
+}

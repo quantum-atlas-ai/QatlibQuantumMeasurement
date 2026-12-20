@@ -17,11 +17,11 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 3–5, Eqs. (5)–(6) and (13)–(16)",
-      "statement": "Differences of phase-shifted outcome probabilities yield adjacent amplitude products, permitting sequential phase reconstruction under the stated pivot conditions.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–3, Eqs. (2)–(8) and p. 5, nonzero amplitudes",
+      "statement": "For nonzero computational amplitudes, each of the two Fourier protocols determines all adjacent phase differences and thus the pure state up to global phase."
     },
     {
       "id": "c002",
@@ -30,6 +30,23 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "locator": "pp. 3–5, (9)–(13), Figs. 1–6",
+      "statement": "Both measuring circuits are claimed to implement the stated bases by inverse Fourier blocks and shifts, followed by computational readout."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "resource"
+      ],
+      "locator": "p. 5, redundancy analysis",
+      "statement": "With two basis families and two preparations for C1 the first design counts 5d outcomes. The second uses three families and counts at most 4d active outcomes, including the d canonical outcomes in both totals."
     }
   ],
   "theorem_bindings": [
@@ -173,6 +190,47 @@
       "claims": [],
       "supplemental": "s020",
       "note": "theorem trace_projective_measurement : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] (rho U P : Matrix n n ℂ),\n  (rho * (U * P * U.conjTranspose)).trace = (U.conjTranspose * rho * U * P).trace"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.recover_C",
+      "claims": [
+        "c001"
+      ],
+      "note": "Both preparations recover the ray on full support, using the sign of the shifted second row only inside a squared modulus."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.recover_D",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two alternating sets of three-row probabilities recover the ray, using the nonreal third root."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.block_four",
+      "claims": [
+        "c001"
+      ],
+      "note": "Computes all four output probabilities from (10) after alignment."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.block_three",
+      "claims": [
+        "c001"
+      ],
+      "note": "Computes all rows of the adjoint block (12) on the ancilla-zero input."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.active_labels",
+      "claims": [
+        "c004"
+      ],
+      "note": "Counts both budgets with the inactive D output removed."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.gate_order_counterexample",
+      "claims": [],
+      "supplemental": "s021",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "supplemental_results": [
@@ -315,51 +373,160 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s021",
+      "statement": "Placing the shift after the inverse Fourier block, as drawn, does not implement the shifted measurements.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 4–5, Figs. 1 and 5 versus (3), (6)–(7) and the adjoint product on p. 4",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Placing the shift after the inverse Fourier block, as drawn, does not implement the shifted measurements.",
+      "source": {
+        "locator": "pp. 4–5, Figs. 1 and 5 versus (3), (6)–(7) and the adjoint product on p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2008.09079v1#page=4",
+          "https://arxiv.org/pdf/2008.09079v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take x=(1,1,1,1)/2 and y=(1,1,−1,−1)/2. Either ancilla input gives identical block probabilities for x and y, even with an arbitrary matrix on the ancilla and last qubit. A subsequent permutation only relabels them. The first shifted pair (indices 1,2) gives 1/4 versus 0 in C and 1/3 versus 0 in D. The p. 4 product U₂†U₁† correctly acts with U₁† first. The diagrams instead apply the Fourier gate first. This affects the realizations, independently of the basis definitions."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.gate_order_counterexample",
+          "file": "QatlibQuantumMeasurement/Papers/FourierPure20/GateOrder.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The final pair in D₂ needs modular reduction also on the system label 2k+2.",
+      "source": {
+        "locator": "p. 3, (6), D₂ and the following paragraph",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2008.09079v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For k=d/2−1, the ordinary index 2k+2 is d. The untouched label in this block is already d. The pair must wrap to 0 to give a basis. The phase proof uses only the path through the non-wrapping pairs."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The sine in (16) has reversed phase difference relative to (15).",
+      "source": {
+        "locator": "p. 4, (15)–(16), comparison to [20]",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2008.09079v1#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The ket with amplitudes (1,i)/√2 has probability one at the plus-i projector in (15). The plus sign in (16) gives zero. The sine in (5) already uses the correct forward difference. Its reconstruction is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Differences of phase-shifted outcome probabilities yield adjacent amplitude products, permitting sequential phase reconstruction under the stated pivot conditions.",
-      "boundary": "The adjacent-pair algebra and uniqueness of its trigonometric phase coordinates are proved. The full reconstruction from the physical Fourier measurement bases, including the second protocol and sequential global-phase reconstruction, remains open.",
+      "target": "Phase recovery from the defining Fourier bases with nonzero entries and the claimed realization by the two circuits.",
+      "boundary": "The defining probability designs give all required adjacent products. The final wrap-around row is unnecessary. The gate order in the drawings loses phase information even with no zero amplitudes.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.block_four",
+          "coverage": "full",
+          "note": "Computes all four output probabilities from (10) after alignment."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.block_three",
+          "coverage": "full",
+          "note": "Computes all rows of the adjoint block (12) on the ancilla-zero input."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.phase_data_eq_of_probs_eq",
+          "coverage": "full",
+          "note": "theorem phase_data_eq_of_probs_eq : ∀ {a b : ℝ},\n  0 < a →\n    0 < b →\n      ∀ {p q p' q' : ℝ},\n        QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p q =\n            QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p' q' →\n          QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p q =\n              QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p' q' →\n            Real.cos (q - p) = Real.cos (q' - p') ∧ Real.sin (q - p) = Real.sin (q' - p')"
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.probC00_recover_cos",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "theorem probC00_recover_cos : ∀ (a b p q : ℝ),\n  4 * QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p q - (a ^ 2 + b ^ 2) = 2 * a * b * Real.cos (q - p)"
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.probC01_recover_sin",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "theorem probC01_recover_sin : ∀ (a b p q : ℝ),\n  4 * QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p q - (a ^ 2 + b ^ 2) = 2 * a * b * Real.sin (q - p)"
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.phase_data_eq_of_probs_eq",
-          "coverage": "partial_support",
-          "note": "theorem phase_data_eq_of_probs_eq : ∀ {a b : ℝ},\n  0 < a →\n    0 < b →\n      ∀ {p q p' q' : ℝ},\n        QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p q =\n            QatlibQuantumMeasurement.Papers.FourierPure20.probC00 a b p' q' →\n          QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p q =\n              QatlibQuantumMeasurement.Papers.FourierPure20.probC01 a b p' q' →\n            Real.cos (q - p) = Real.cos (q' - p') ∧ Real.sin (q - p) = Real.sin (q' - p')"
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.recover_C",
+          "coverage": "full",
+          "note": "Both preparations recover the ray on full support, using the sign of the shifted second row only inside a squared modulus."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.recover_D",
+          "coverage": "full",
+          "note": "The two alternating sets of three-row probabilities recover the ray, using the nonreal third root."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected obligation concerns a finite algebraic, probabilistic, or measure-theoretic relation at fixed inputs."
+      "reason": "The label comparison is a finite count. The noisy-state and varying-copy simulations do not state a uniform theorem on error scaling."
     },
     "circuit": {
       "rank": "D",
-      "target": "The source's Fourier measurement circuits and the correspondence of their output probabilities to the supplied formulas.",
-      "boundary": "The registered statements establish the finite model properties described in the mathematical assessment. The corresponding guarantee in this dimension remains open."
+      "target": "The implementations in Figs. 1 and 5 compared with (3), (7), (10) and (12).",
+      "boundary": "Both drawings place the shift after the Fourier block. This cannot rotate the input pairs used for the interference probabilities. The counterexample permits any final permutation and any Fourier block."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement-outcome and gate requirements of both full adaptive reconstruction protocols.",
-      "boundary": "The registered statements establish the finite model properties described in the mathematical assessment. The corresponding guarantee in this dimension remains open."
+      "rank": "A",
+      "target": "Outcome counts for the designs in (2)–(8), including canonical measurement.",
+      "boundary": "The budgets are for labeled outcomes, counting the first Fourier basis twice for the two ancilla inputs. The last component in each three-row block is unused. Actual positive counts can be smaller.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPure20.active_labels",
+          "coverage": "full",
+          "note": "Counts both budgets with the inactive D output removed."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
-    "note": "The adjacent-pair algebra and uniqueness of its trigonometric phase coordinates are proved. The full reconstruction from the physical Fourier measurement bases, including the second protocol and sequential global-phase reconstruction, remains open."
-  }
+    "library_commit": "ac384af715cbcb5c53be3e76deef7bce9758d87f",
+    "status": "reviewed"
+  },
+  "summary": "The two Fourier probability designs identify a full-support state up to phase, with budgets of 5d and at most 4d labels. The circuit diagrams lose a relative sign before readout. Their failure is independent of the phase recovery from the intended probabilities."
 }
