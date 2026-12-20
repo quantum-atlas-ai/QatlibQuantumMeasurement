@@ -353,6 +353,8 @@ public import QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet
 public import QatlibQuantumMeasurement.Papers.IterState07.RayImposition
 public import QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign
 public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
+public import QatlibQuantumMeasurement.Papers.JointMeas18.PhysicalSet
+public import QatlibQuantumMeasurement.Papers.JointMeas18.Separate
 public import QatlibQuantumMeasurement.Papers.JointSIC11.AnisotropyAndMultipartite
 public import QatlibQuantumMeasurement.Papers.JointSIC11.AxialIntegral
 public import QatlibQuantumMeasurement.Papers.JointSIC11.GaussianRadius
@@ -381,7 +383,9 @@ public import QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases
 public import QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer
 public import QatlibQuantumMeasurement.Papers.Ling08.CountLikelihood
 public import QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy
+public import QatlibQuantumMeasurement.Papers.LocalDataQST14.Gap
 public import QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction
+public import QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum
 public import QatlibQuantumMeasurement.Papers.LocalMLE11.CholeskyLandscape
 public import QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
@@ -628,6 +632,7 @@ public import QatlibQuantumMeasurement.Papers.PolTomo16.TwoPhotonDesign
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.RankRIPAndNoisyRecovery
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
+public import QatlibQuantumMeasurement.Papers.ProjOptQST20.Volume
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.Completeness
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.Dilation
