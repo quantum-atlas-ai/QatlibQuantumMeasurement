@@ -26,19 +26,36 @@
       ]
     },
     {
-      "id": "c002",
-      "locator": "Eqs. (8)–(9), positive-probability likelihood",
-      "statement": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms.",
+      "id": "c003",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§V, pp. 7–8, (17), (18) and the intervening constraint reduction",
+      "statement": "The expectation bounds optimize over compatible physical states. At most d² independent probability constraints are needed. A linear combination of the fitted measurement effects gives an identifiable expectation."
+    },
+    {
+      "id": "c004",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§V, p. 8, discussion of Fig. 4, before and after (18)",
+      "statement": "The authors claim an observable constant over the fitted state set is in the span of the measurement operators, and that incomplete measurements necessarily leave some observables varying on this set."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Appendix C, p. 12, (C2)–(C3)",
+      "statement": "For the detector update, the printed current-minus-candidate gradient product and the maximum of this functional over stochastic matrices are claimed to bound the log-likelihood gap from above."
     }
   ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.logLikelihood_eq_sum",
       "claims": [
-        "c002"
+        "c001"
       ],
       "note": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms."
     },
@@ -203,6 +220,59 @@
       "claims": [],
       "supplemental": "s027",
       "note": "Cyclicity of the trace for conjugated products: `Tr (A rho A†) = Tr (A† A rho)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.state_concave",
+      "claims": [
+        "c001"
+      ],
+      "note": "Applies concavity directly to the Born means of arbitrary states and fixed effects."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.detector_concave",
+      "claims": [
+        "c001"
+      ],
+      "note": "Applies concavity to the stochastic transition table at fixed latent populations."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.known",
+      "claims": [
+        "c003"
+      ],
+      "note": "Establishes the identification direction by linear span induction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.reduce_rows",
+      "claims": [
+        "c003"
+      ],
+      "note": "Provides at most d² independent measurement rows with equality of each probability fiber."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.attained_bounds",
+      "claims": [
+        "c003"
+      ],
+      "note": "Shows attainment of both endpoints on the physical fiber."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.outside_span",
+      "claims": [],
+      "supplemental": "s028",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.stopping_counterexample",
+      "claims": [],
+      "supplemental": "s029",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.corrected_gap",
+      "claims": [],
+      "supplemental": "s030",
+      "note": "Correction for e002. This proof is independent of the printed sign."
     }
   ],
   "supplemental_results": [
@@ -421,40 +491,160 @@
         "math"
       ],
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
+    },
+    {
+      "id": "s028",
+      "statement": "On a given boundary fiber, an expectation may be fixed without its operator belonging to the span of effects.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§V, p. 8, Fig. 4 discussion around (18)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s029",
+      "statement": "The gradient difference in the detector stopping rule has reversed sign. Maximizing the printed expression need not give an upper bound.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix C, p. 12, (C2)–(C3)",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s030",
+      "statement": "For positive probabilities the gradient product with the candidate minus the current detector is an upper bound on the improvement.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix C, (C2)",
+        "note": "Correction for e002. This proof is independent of the printed sign."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "On a given boundary fiber, an expectation may be fixed without its operator belonging to the span of effects.",
+      "source": {
+        "locator": "§V, p. 8, Fig. 4 discussion around (18)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1803.08245v1#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the two computational projectors and a fit to the state |0⟩, positivity and zero probability for the second outcome force the second row and column to vanish. Only one density is compatible. Pauli X is off diagonal, hence outside the effect span, although its mean is fixed. This distinction concerns a particular fit. The span test still suffices for every fit."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.outside_span",
+          "file": "QatlibQuantumMeasurement/Papers/JointMeas18/PhysicalSet.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The gradient difference in the detector stopping rule has reversed sign. Maximizing the printed expression need not give an upper bound.",
+      "source": {
+        "locator": "Appendix C, p. 12, (C2)–(C3)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1803.08245v1#page=12"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For one latent outcome and two bins with counts (1,1), the maximum of log x+log y on the positive simplex is at (1/2,1/2). At (1/32,31/32) the gradient is (32,32/31), and the maximum printed value is 30/31. The actual gap is log(256/31)>1. This affects the calibration stopping certificate, independently of block concavity."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.stopping_counterexample",
+          "file": "QatlibQuantumMeasurement/Papers/JointMeas18/Separate.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "The log-likelihood is concave in either the state block or the stochastic detector block while the other is held fixed, on the relevant positive-probability domain.",
-      "boundary": "Concavity of the log-likelihood in each physical optimization block on its positivity domain remains open. The finite product likelihood decomposes using supplied positive probabilities.",
+      "target": "Separate concavity, the state bounds, identification from measurement effects and the detector stopping calculation.",
+      "boundary": "Blockwise concavity and the compact physical optimization hold. The span condition suffices. Its necessity for a fixed boundary fiber and the printed calibration stopping inequality both have counterexamples.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.attained_bounds",
+          "coverage": "full",
+          "note": "Shows attainment of both endpoints on the physical fiber."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.detector_concave",
+          "coverage": "full",
+          "note": "Applies concavity to the stochastic transition table at fixed latent populations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.known",
+          "coverage": "full",
+          "note": "Establishes the identification direction by linear span induction."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.logLikelihood_eq_sum",
-          "note": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms.",
-          "coverage": "restricted"
+          "coverage": "full",
+          "note": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.reduce_rows",
+          "coverage": "full",
+          "note": "Provides at most d² independent measurement rows with equality of each probability fiber."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.state_concave",
+          "coverage": "full",
+          "note": "Applies concavity directly to the Born means of arbitrary states and fixed effects."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns a fixed finite or operator-algebraic statement without an asymptotic rate."
+      "reason": "The discussion of alternating optimization explicitly disclaims a guarantee of reaching the joint maximum. Bootstrap comparisons are empirical."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "The unitaries and measurement effects form the assumed measurement model. No gate implementation is claimed as a result."
     },
     "resource": {
-      "rank": "D",
-      "target": "Information content and measurement requirements for simultaneous state and detector inference.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "A",
+      "target": "Number of independent equality constraints for the state SDP in (17).",
+      "boundary": "A basis of the actual effect span uses at most d² rows. This does not promise a runtime, a number of experimental settings or the success of a numerical rank threshold.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.reduce_rows",
+          "coverage": "full",
+          "note": "Provides at most d² independent measurement rows with equality of each probability fiber."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "Concavity of the log-likelihood in each physical optimization block on its positivity domain remains open. The finite product likelihood decomposes using supplied positive probabilities."
-  }
+    "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8",
+    "status": "reviewed"
+  },
+  "summary": "Both block likelihoods are concave. The compact physical optimization attains its endpoints with at most d² independent constraints. Two counterexamples concern identification on a boundary fiber and the sign of the calibration stopping bound. The corrected bound is separate."
 }

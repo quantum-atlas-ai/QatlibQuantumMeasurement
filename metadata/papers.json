@@ -2717,13 +2717,15 @@
       "E. Knill"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "file": "metadata/papers/JointMeas18.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation"
+      "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+      "QatlibQuantumMeasurement.Papers.JointMeas18.PhysicalSet",
+      "QatlibQuantumMeasurement.Papers.JointMeas18.Separate"
     ],
-    "supplemental_results": 27,
-    "theorems": 28,
+    "supplemental_results": 30,
+    "theorems": 36,
     "title": "Joint Quantum State and Measurement Tomography with Incomplete Measurements",
     "year": "2018"
   },
@@ -3001,13 +3003,15 @@
       "Isaac H. Kim"
     ],
     "cited_by": [],
-    "claims": 1,
+    "claims": 4,
     "file": "metadata/papers/LocalDataQST14.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction"
+      "QatlibQuantumMeasurement.Papers.LocalDataQST14.Gap",
+      "QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction",
+      "QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum"
     ],
     "supplemental_results": 18,
-    "theorems": 18,
+    "theorems": 25,
     "title": "Reconstructing quantum states from local data",
     "year": "2014"
   },
@@ -4752,10 +4756,11 @@
     "claims": 4,
     "file": "metadata/papers/ProjOptQST20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap"
+      "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+      "QatlibQuantumMeasurement.Papers.ProjOptQST20.Volume"
     ],
     "supplemental_results": 1,
-    "theorems": 7,
+    "theorems": 10,
     "title": "Quantum state tomography as a numerical optimization problem",
     "year": "2020"
   },

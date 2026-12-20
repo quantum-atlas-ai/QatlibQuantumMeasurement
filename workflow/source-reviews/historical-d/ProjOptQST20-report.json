@@ -1,0 +1,47 @@
+{
+  "paper_id": "ProjOptQST20",
+  "source_sha256": "3b349fcf32431885fe699b2d8824b1ea618aa3c87be5c1587d321bd53b6b43fa",
+  "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c005"
+  ],
+  "passed": true
+}

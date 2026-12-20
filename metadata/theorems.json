@@ -53750,6 +53750,22 @@
     "statement": "theorem trace_contraction : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      ∑ ν,\n          Matrix.trace (QatlibQuantumMeasurement.Papers.JamesQubit01.dual Γ ψ ν) •\n            QatlibQuantumMeasurement.Papers.JamesQubit01.projector (ψ ν) =\n        1",
     "statement_sha256": "dc28bbd039787f1f99b3daf3afbe36857d7f00d0a68457cf5decbebce74f7aa7"
   },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.attained_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/PhysicalSet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.PhysicalSet",
+    "note": "Both SDP endpoints over the physical set (17) are attained.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "JointMeas18"
+      }
+    ],
+    "statement": "theorem attained_bounds : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n] [Nonempty n] (F : β → Matrix n n ℂ)\n  (O : Matrix n n ℂ) {X : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.JointMeas18.isDensity X →\n    have S :=\n      {Y |\n        QatlibQuantumMeasurement.Papers.JointMeas18.isDensity Y ∧\n          QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F X Y};\n    ∃ L ∈ S,\n      ∃ U ∈ S,\n        ∀ Y ∈ S,\n          (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb O L).re ≤\n              (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb O Y).re ∧\n            (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb O Y).re ≤\n              (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb O U).re",
+    "statement_sha256": "5c39a0e4ead7a45ec88f391381558fd3720677164805ee8c8b2c993441a7ce6c"
+  },
   "QatlibQuantumMeasurement.Papers.JointMeas18.bareMeas_sum_eq_one": {
     "file": "QatlibQuantumMeasurement/Papers/JointMeas18/JointEstimation.lean",
     "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
@@ -53990,6 +54006,37 @@
     "statement": "theorem compatibleSet_mix : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] (F : β → Matrix n n ℂ) {rho sigma : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F rho sigma →\n    ∀ (t : ℂ), (1 - t) • sigma + t • rho ∈ QatlibQuantumMeasurement.Papers.JointMeas18.compatibleSet F rho",
     "statement_sha256": "6074f60289a31a967d71e92bd7697ecc88b87b94020375d51f6b38a23ee7a968"
   },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.corrected_gap": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/Separate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.Separate",
+    "note": "Corrected tangent bound. The direction is candidate minus current.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "JointMeas18",
+        "supplemental": "s030"
+      }
+    ],
+    "statement": "theorem corrected_gap : ∀ {ι : Type u_1} {κ : Type u_2} {β : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] (w : ι → ℕ) (B : ι → κ → ℝ)\n  (r : ι → β) (Q R : κ → β → ℝ),\n  (∀ (i : ι), 0 < QatlibQuantumMeasurement.Papers.JointMeas18.response B r Q i) →\n    (∀ (i : ι), 0 < QatlibQuantumMeasurement.Papers.JointMeas18.response B r R i) →\n      QatlibQuantumMeasurement.Papers.JointMeas18.score w (QatlibQuantumMeasurement.Papers.JointMeas18.response B r R) -\n          QatlibQuantumMeasurement.Papers.JointMeas18.score w\n            (QatlibQuantumMeasurement.Papers.JointMeas18.response B r Q) ≤\n        ∑ k,\n          ∑ i, (R k (r i) - Q k (r i)) * ↑(w i) * B i k / QatlibQuantumMeasurement.Papers.JointMeas18.response B r Q i",
+    "statement_sha256": "8f0ac967d78676d9f5a241e7fa9d3ae13cb7514fd2c96bd14873feccb6500e87"
+  },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.detector_concave": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/Separate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.Separate",
+    "note": "Equation (16) at fixed states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "JointMeas18"
+      }
+    ],
+    "statement": "theorem detector_concave : ∀ {ι : Type u_1} {κ : Type u_2} {β : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] (w : ι → ℕ) (B : ι → κ → ℝ)\n  (r : ι → β) (Q R : κ → β → ℝ),\n  (∀ (i : ι), 0 < QatlibQuantumMeasurement.Papers.JointMeas18.response B r Q i) →\n    (∀ (i : ι), 0 < QatlibQuantumMeasurement.Papers.JointMeas18.response B r R i) →\n      ∀ {a b : ℝ},\n        0 ≤ a →\n          0 ≤ b →\n            a + b = 1 →\n              a *\n                    QatlibQuantumMeasurement.Papers.JointMeas18.score w\n                      (QatlibQuantumMeasurement.Papers.JointMeas18.response B r Q) +\n                  b *\n                    QatlibQuantumMeasurement.Papers.JointMeas18.score w\n                      (QatlibQuantumMeasurement.Papers.JointMeas18.response B r R) ≤\n                QatlibQuantumMeasurement.Papers.JointMeas18.score w\n                  (QatlibQuantumMeasurement.Papers.JointMeas18.response B r (a • Q + b • R))",
+    "statement_sha256": "07d5a4130e33adcc0528b4a09d78a9db2874270313042fbe59a975c1575deb7d"
+  },
   "QatlibQuantumMeasurement.Papers.JointMeas18.finset_sum_mul": {
     "file": "QatlibQuantumMeasurement/Papers/JointMeas18/JointEstimation.lean",
     "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
@@ -54065,6 +54112,22 @@
     "statement": "theorem isPOVM_sum_bornProb : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] [inst_1 : Fintype β] [inst_2 : DecidableEq n] (F : β → Matrix n n ℂ)\n  (rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.isPOVM F →\n    QatlibQuantumMeasurement.Papers.JointMeas18.isDensity rho →\n      ∑ b, QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F b) rho = 1",
     "statement_sha256": "a2a29332ea2d4077029f6ae7883ac4b610d63c31a8806b55bbd4f34d6cb4c87f"
   },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.known": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/PhysicalSet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.PhysicalSet",
+    "note": "Equation (18), for any operator in the measurement span.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "JointMeas18"
+      }
+    ],
+    "statement": "theorem known : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] {F : β → Matrix n n ℂ} {X Y : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F X Y →\n    ∀ O ∈ Submodule.span ℂ (Set.range F),\n      QatlibQuantumMeasurement.Papers.JointMeas18.bornProb O X =\n        QatlibQuantumMeasurement.Papers.JointMeas18.bornProb O Y",
+    "statement_sha256": "4580de10d4a5a5003b1ccfa916cebdfd24845501697a9ad2412880e600f0b9da"
+  },
   "QatlibQuantumMeasurement.Papers.JointMeas18.logLikelihood_eq_sum": {
     "file": "QatlibQuantumMeasurement/Papers/JointMeas18/JointEstimation.lean",
     "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
@@ -54073,13 +54136,28 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c001"
         ],
         "paper_id": "JointMeas18"
       }
     ],
     "statement": "theorem logLikelihood_eq_sum : ∀ {ι : Type u_1} [inst : Fintype ι] (p : ι → ℝ) (N : ι → ℕ),\n  (∀ (i : ι), 0 < p i) → Real.log (∏ i, p i ^ N i) = ∑ i, ↑(N i) * Real.log (p i)",
     "statement_sha256": "aff262e56fbe96b53260aa289b059b86365001c9edc58db025f5803b944fc9b5"
+  },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.outside_span": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/PhysicalSet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.PhysicalSet",
+    "note": "At the pure computational state an incomplete POVM can have a\nsingleton fiber. Pauli X then has a fixed expectation without being\nin the complex span of the effects.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "JointMeas18",
+        "supplemental": "s028"
+      }
+    ],
+    "statement": "theorem outside_span : ∃ F X O,\n  QatlibQuantumMeasurement.Papers.JointMeas18.isPOVM F ∧\n    QatlibQuantumMeasurement.Papers.JointMeas18.isDensity X ∧\n      O.IsHermitian ∧\n        O ∉ Submodule.span ℂ (Set.range F) ∧\n          ∀ (Y : Matrix (Fin 2) (Fin 2) ℂ),\n            QatlibQuantumMeasurement.Papers.JointMeas18.isDensity Y →\n              QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F X Y → Y = X",
+    "statement_sha256": "e5664e80e39b978581a5e0249f150d0acdf1a9cfff370d4369db7bb99398e827"
   },
   "QatlibQuantumMeasurement.Papers.JointMeas18.pseudoInverse_recovers": {
     "file": "QatlibQuantumMeasurement/Papers/JointMeas18/JointEstimation.lean",
@@ -54095,6 +54173,53 @@
     ],
     "statement": "theorem pseudoInverse_recovers : ∀ {ι : Type u_1} {κ : Type u_2} {γ : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq κ]\n  (P : Matrix ι κ ℂ) (L : Matrix κ ι ℂ) (Q : Matrix κ γ ℂ) (H : Matrix ι γ ℂ), L * P = 1 → H = P * Q → L * H = Q",
     "statement_sha256": "e1a889c6c22a6494a04902c6ac017021eea47a3e8748d2366fa50ce46897b58b"
+  },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.reduce_rows": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/PhysicalSet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.PhysicalSet",
+    "note": "Replacing all measurement rows by at most d² independent rows\nleaves exactly the same feasible set in (17).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "JointMeas18"
+      }
+    ],
+    "statement": "theorem reduce_rows : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] (F : β → Matrix n n ℂ),\n  ∃ ι x a,\n    Fintype.card ι ≤ Fintype.card n ^ 2 ∧\n      LinearIndependent ℂ (F ∘ a) ∧\n        ∀ (X : Matrix n n ℂ),\n          QatlibQuantumMeasurement.Papers.JointMeas18.compatibleSet (F ∘ a) X =\n            QatlibQuantumMeasurement.Papers.JointMeas18.compatibleSet F X",
+    "statement_sha256": "169d8bcef8adc1c45498f45f348bff9f8488e7718787d6437c4ef032fbfda9c6"
+  },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.state_concave": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/Separate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.Separate",
+    "note": "State update at fixed engineered effects. The state family may\ninclude fixed reference experiments, for which the two inputs agree.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "JointMeas18"
+      }
+    ],
+    "statement": "theorem state_concave : ∀ {ι : Type u_1} {n : Type u_4} [inst : Fintype ι] [inst_1 : Fintype n] (w : ι → ℕ) (F X Y : ι → Matrix n n ℂ),\n  (∀ (i : ι), 0 < (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F i) (X i)).re) →\n    (∀ (i : ι), 0 < (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F i) (Y i)).re) →\n      ∀ {a b : ℝ},\n        0 ≤ a →\n          0 ≤ b →\n            a + b = 1 →\n              ((a *\n                    QatlibQuantumMeasurement.Papers.JointMeas18.score w fun i =>\n                      (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F i) (X i)).re) +\n                  b *\n                    QatlibQuantumMeasurement.Papers.JointMeas18.score w fun i =>\n                      (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F i) (Y i)).re) ≤\n                QatlibQuantumMeasurement.Papers.JointMeas18.score w fun i =>\n                  (QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F i) (a • X i + b • Y i)).re",
+    "statement_sha256": "8b4a015b13dc0590616ca9fd9f90b13478521bc8db013ec879e9b93c88815a89"
+  },
+  "QatlibQuantumMeasurement.Papers.JointMeas18.stopping_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/JointMeas18/Separate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.JointMeas18.Separate",
+    "note": "Appendix C. Two counts (one per bin) and a single stochastic row\ninvalidate both (C2) and its maximization in (C3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "JointMeas18",
+        "supplemental": "s029"
+      }
+    ],
+    "statement": "theorem stopping_counterexample : have L := fun x y => Real.log x + Real.log y;\nHasDerivAt (fun x => L x (31 / 32)) 32 (1 / 32) ∧\n  HasDerivAt (fun y => L (1 / 32) y) (32 / 31) (31 / 32) ∧\n    (∀ (x y : ℝ), 0 < x → 0 < y → x + y = 1 → L x y ≤ L (1 / 2) (1 / 2)) ∧\n      ∀ (x y : ℝ),\n        0 ≤ x →\n          0 ≤ y → x + y = 1 → (1 / 32 - x) * 32 + (31 / 32 - y) * (32 / 31) < L (1 / 2) (1 / 2) - L (1 / 32) (31 / 32)",
+    "statement_sha256": "eac628cc2c303695185e6ec8abd66011b6101261c24549d7d3f0407631915efb"
   },
   "QatlibQuantumMeasurement.Papers.JointMeas18.sum_bornProb_eq_one": {
     "file": "QatlibQuantumMeasurement/Papers/JointMeas18/JointEstimation.lean",
@@ -57126,6 +57251,38 @@
     "statement": "theorem tetraProb_nonneg : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ}, ∑ k, s k ^ 2 ≤ 1 → ∀ (j : Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.Ling08.tetraProb v s j",
     "statement_sha256": "9bcc4a9e9e7dd1fe763fc2092af244d09e2a68003d8350abc81bbd7179346c2b"
   },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.certificate": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Quantum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum",
+    "note": "Equation (22) on any convex consistency set containing the true state.\nThe density constraints may be included in the set.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem certificate : ∀ {d : ℕ},\n  QatlibQuantumMeasurement.Papers.LocalDataQST14.midpointBound d →\n    ∀ {K : Set (Matrix (Fin d) (Fin d) ℂ)},\n      Convex ℝ K →\n        ∀ {ρ σ : Matrix (Fin d) (Fin d) ℂ},\n          QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState ρ →\n            QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState σ →\n              ρ ∈ K →\n                σ ∈ K →\n                  (∀ X ∈ K,\n                      QatlibQuantumMeasurement.Papers.LocalDataQST14.S X ≤\n                        QatlibQuantumMeasurement.Papers.LocalDataQST14.S σ) →\n                    (ρ - σ).traceNorm ^ 2 / 8 ≤\n                      QatlibQuantumMeasurement.Papers.LocalDataQST14.S σ -\n                        QatlibQuantumMeasurement.Papers.LocalDataQST14.S ρ",
+    "statement_sha256": "1e1dd7f4ab9261aeed784197c52d03c8103e4941e7f2c5432b9b8394a36cd218"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.degenerate": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Quantum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum",
+    "note": "A locally indistinguishable degenerate ground space. The target\nmixture is assumed to reproduce the data. Its maximum entropy equals\nthe logarithm of the ground multiplicity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem degenerate : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι],\n  QatlibQuantumMeasurement.Papers.LocalDataQST14.midpointBound d →\n    ∀ (A : ι → Matrix (Fin d) (Fin d) ℂ) (e : ℝ) (P ρ σ : Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState ρ →\n        ρ = (↑P.rank)⁻¹ • P →\n          (∑ i, A i - e • 1).PosSemidef →\n            (∑ i, A i - e • 1) * ρ = 0 →\n              (∀ (u : Fin d → ℂ), (∑ i, A i - e • 1).mulVec u = 0 → P.mulVec u = u) →\n                σ ∈ QatlibQuantumMeasurement.Papers.LocalDataQST14.fiber A ρ →\n                  (∀ X ∈ QatlibQuantumMeasurement.Papers.LocalDataQST14.fiber A ρ,\n                      QatlibQuantumMeasurement.Papers.LocalDataQST14.S X ≤\n                        QatlibQuantumMeasurement.Papers.LocalDataQST14.S σ) →\n                    σ = ρ ∧ QatlibQuantumMeasurement.Papers.LocalDataQST14.S ρ = Real.log ↑P.rank",
+    "statement_sha256": "6f813807e07999f3628039355409332ee20da37490902a428fa62fd96dcf6fd7"
+  },
   "QatlibQuantumMeasurement.Papers.LocalDataQST14.energy_excess_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/LocalDataReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction",
@@ -57201,6 +57358,22 @@
     "statement": "theorem gap_bound_expectation : ∀ {α : Type u_1} [inst : Fintype α] {p E G : α → ℝ} {Delta : ℝ},\n  (∀ (x : α), 0 ≤ p x) → (∀ (x : α), Delta * (1 - G x) ≤ E x) → Delta * ∑ x, p x * (1 - G x) ≤ ∑ x, p x * E x",
     "statement_sha256": "c3184cd335b8b2917fcfa297809e43cd1a398bafa9f8954094049ee15b65153f"
   },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.gap_estimate": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Gap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Gap",
+    "note": "Equations (16)–(18) and (38) with the actual trace and operator norms.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem gap_estimate : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {X H P : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState X →\n    ∀ (dims : ι → ℕ) (R D : (i : ι) → Matrix (Fin (dims i)) (Fin (dims i)) ℂ) {ε c Δ : ℝ},\n      0 ≤ c →\n        0 < Δ →\n          (∀ (i : ι), (D i).traceNorm ≤ ε) →\n            (∀ (i : ι), ‖R i‖ ≤ c) →\n              (H * X).trace = ∑ i, (R i * D i).trace →\n                (H - Δ • P).PosSemidef →\n                  (H * X).trace.re ≤ ↑(Fintype.card ι) * c * ε ∧ (P * X).trace.re ≤ ↑(Fintype.card ι) * c * ε / Δ",
+    "statement_sha256": "98aaf358044302d6287bbafca64cd96a686b3a5232a8945ee4a09d0f32e41e47"
+  },
   "QatlibQuantumMeasurement.Papers.LocalDataQST14.gibbs_is_probability": {
     "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/LocalDataReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction",
@@ -57246,6 +57419,22 @@
     "statement": "theorem gibbs_sum_eq_one : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype α] [inst_1 : Fintype ι] [Nonempty α] (lam : ι → ℝ) (O : ι → α → ℝ),\n  ∑ x, QatlibQuantumMeasurement.Papers.LocalDataQST14.gibbs lam O x = 1",
     "statement_sha256": "3d65b5014775bb210aaf3ed515ef1f127ed37fdbb0a541a0c51958df81bc56fa"
   },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.ground_support": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Quantum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum",
+    "note": "Equations (8)–(10). The shifted energy is positive semidefinite,\nand the target has zero shifted expectation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem ground_support : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] (A : ι → Matrix (Fin d) (Fin d) ℂ) (e : ℝ) {ρ X : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState ρ →\n    X ∈ QatlibQuantumMeasurement.Papers.LocalDataQST14.fiber A ρ →\n      (∑ i, A i - e • 1).PosSemidef → ((∑ i, A i - e • 1) * ρ).trace = 0 → (∑ i, A i - e • 1) * X = 0",
+    "statement_sha256": "92e5239db73de616884385739211aec152fa1aff7d2428648e76eb378da60c5d"
+  },
   "QatlibQuantumMeasurement.Papers.LocalDataQST14.local_error_expectation_bound": {
     "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/LocalDataReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction",
@@ -57275,6 +57464,22 @@
     ],
     "statement": "theorem local_expectation_eq_of_marginal_eq : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (p q : α × β → ℝ) (f : α → ℝ),\n  (∀ (a : α), ∑ b, p (a, b) = ∑ b, q (a, b)) → ∑ x, p x * f x.1 = ∑ x, q x * f x.1",
     "statement_sha256": "647c2486f76671ced0c692bacdaa9a19b1a29251a1da1009a9f30b2978f2eeae"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.polynomial_overlap": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Gap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Gap",
+    "note": "If Δ≥L⁻ᵏ and ε≤L⁻⁽ᴰ⁺ᵏ⁺¹⁾, the excited weight tends to zero.\nThis makes the sufficient inverse-polynomial accuracy explicit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem polynomial_overlap : ∀ (D k : ℕ) (c : ℝ),\n  0 ≤ c →\n    ∀ (ε Δ weight : ℕ → ℝ),\n      (∀ᶠ (L : ℕ) in Filter.atTop,\n          0 ≤ ε L ∧ ε L ≤ (↑L ^ (D + k + 1))⁻¹ ∧ (↑L ^ k)⁻¹ ≤ Δ L ∧ 0 ≤ weight L ∧ weight L ≤ ↑L ^ D * c * ε L / Δ L) →\n        Filter.Tendsto weight Filter.atTop (nhds 0)",
+    "statement_sha256": "2fadfa91e8a2fe92fa0e08332d4aa99ec58907f66f0c596eb0c5bf45c317f9da"
   },
   "QatlibQuantumMeasurement.Papers.LocalDataQST14.reconstruction_functional_eq_entropy": {
     "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/LocalDataReconstruction.lean",
@@ -57366,6 +57571,22 @@
     "statement": "theorem thermal_state_sum_eq_one : ∀ {α : Type u_1} [inst : Fintype α] [Nonempty α] {T : ℝ} (H : α → ℝ),\n  ∑ x, QatlibQuantumMeasurement.Papers.LocalDataQST14.thermal_state T H x = 1",
     "statement_sha256": "033de067d6498284f87106e1584286dcc48fe03dbddabcdc0cc013fd9e658796"
   },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.thermal_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Quantum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum",
+    "note": "Equations (11)–(15) for the full quantum exponential with arbitrary\nreal coefficients on Hermitian terms, including −1/T.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem thermal_unique : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι],\n  QatlibQuantumMeasurement.Papers.LocalDataQST14.midpointBound d →\n    0 < d →\n      ∀ (A : ι → Matrix (Fin d) (Fin d) ℂ),\n        (∀ (i : ι), (A i).IsHermitian) →\n          ∀ (a : ι → ℝ) (hh : (∑ i, ↑(a i) • A i).IsHermitian),\n            have G := QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState (∑ i, ↑(a i) • A i) hh;\n            QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState G ∧\n              ∀ σ ∈ QatlibQuantumMeasurement.Papers.LocalDataQST14.fiber A G,\n                (∀ X ∈ QatlibQuantumMeasurement.Papers.LocalDataQST14.fiber A G,\n                    QatlibQuantumMeasurement.Papers.LocalDataQST14.S X ≤\n                      QatlibQuantumMeasurement.Papers.LocalDataQST14.S σ) →\n                  σ = G",
+    "statement_sha256": "a63c65aaaadf0b7d74296c8ab0692f49fd7776bce094ad9b12fedf2bd499eb49"
+  },
   "QatlibQuantumMeasurement.Papers.LocalDataQST14.trace_cyclic": {
     "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/LocalDataReconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction",
@@ -57395,6 +57616,22 @@
     ],
     "statement": "theorem trace_projection_complement : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (sigma P : Matrix n n ℂ),\n  (sigma * (1 - P)).trace = sigma.trace - (sigma * P).trace",
     "statement_sha256": "d7bab47931edc79bbd3a61b254a0a832ccb2c529dbaebcce129cfd7868d312eb"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalDataQST14.unique_ground": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalDataQST14/Quantum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalDataQST14.Quantum",
+    "note": "With a one-dimensional ground space, the reconstructed matrix is\nthe ground ray itself. No entropy premise is needed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LocalDataQST14"
+      }
+    ],
+    "statement": "theorem unique_ground : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] (A : ι → Matrix (Fin d) (Fin d) ℂ) (e : ℝ) (v : Fin d → ℂ)\n  {X : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.LocalDataQST14.IsState (Matrix.vecMulVec v (star v)) →\n    X ∈ QatlibQuantumMeasurement.Papers.LocalDataQST14.fiber A (Matrix.vecMulVec v (star v)) →\n      (∑ i, A i - e • 1).PosSemidef →\n        ((∑ i, A i - e • 1) * Matrix.vecMulVec v (star v)).trace = 0 →\n          (∀ (u : Fin d → ℂ), (∑ i, A i - e • 1).mulVec u = 0 → (Matrix.vecMulVec v (star v)).mulVec u = u) →\n            X = Matrix.vecMulVec v (star v)",
+    "statement_sha256": "1538d477a9065724e17292cf2419e7c7e2c127f9e84123d3408dd134956275e3"
   },
   "QatlibQuantumMeasurement.Papers.LocalMLE11.RStarStar_dense_in_RStar": {
     "file": "QatlibQuantumMeasurement/Papers/LocalMLE11/CholeskyLandscape.lean",
@@ -85031,6 +85268,22 @@
     "statement": "theorem chordal_half : ∀ {n : ℕ} [NeZero n] (P Q : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        Q.IsHermitian →\n          Q * Q = Q →\n            Q.rank = l →\n              ((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n                      QatlibQuantumMeasurement.Papers.ProjOptQST20.centered Q l).trace =\n                  0 →\n                2 * l = n → QatlibQuantumMeasurement.Papers.ProjOptQST20.chordalSq P Q l = ↑n / 4",
     "statement_sha256": "5c7088a64b4b804a807e6ef733476143ee39b931bb7b0979b95c9bd317a987ea"
   },
+  "QatlibQuantumMeasurement.Papers.ProjOptQST20.extra_trial": {
+    "file": "QatlibQuantumMeasurement/Papers/ProjOptQST20/Volume.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.Volume",
+    "note": "One extra repetition really does compensate the rounded value in\n(6) even when compared to the exact upper bound (2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProjOptQST20"
+      }
+    ],
+    "statement": "theorem extra_trial : QatlibQuantumMeasurement.Papers.ProjOptQST20.info 35 100000 √((3 / 2) ^ 35) ≤\n  QatlibQuantumMeasurement.Papers.ProjOptQST20.info 35 100001 (120653 / 100)",
+    "statement_sha256": "7f6cb3161ef9ca59eb2e336993cd79438329e9e2b5ee21835d58e6d8a5d31a98"
+  },
   "QatlibQuantumMeasurement.Papers.ProjOptQST20.orth_iff": {
     "file": "QatlibQuantumMeasurement/Papers/ProjOptQST20/ProjectorOverlap.lean",
     "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
@@ -85046,6 +85299,22 @@
     ],
     "statement": "theorem orth_iff : ∀ {n : ℕ} [NeZero n] (P Q : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        Q.IsHermitian →\n          Q * Q = Q →\n            Q.rank = l →\n              (((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n                      QatlibQuantumMeasurement.Papers.ProjOptQST20.centered Q l).trace =\n                  0 ↔\n                (P * Q).trace = ↑l ^ 2 / ↑n)",
     "statement_sha256": "0503378b9659b682c3a2ab6311205ee2b4635563e8a4d8c29f7b8015825b3217"
+  },
+  "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions": {
+    "file": "QatlibQuantumMeasurement/Papers/ProjOptQST20/Volume.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.Volume",
+    "note": "Equation (9) as an exact ratio under the fixed-information model.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProjOptQST20"
+      }
+    ],
+    "statement": "theorem repetitions : ∀ {m : ℕ},\n  0 < m →\n    ∀ {N N' Q Q' : ℝ},\n      0 < N →\n        0 < N' →\n          0 < Q →\n            0 < Q' →\n              (QatlibQuantumMeasurement.Papers.ProjOptQST20.info m N Q =\n                  QatlibQuantumMeasurement.Papers.ProjOptQST20.info m N' Q' ↔\n                N' / N = (Q' / Q) ^ (-2 / ↑m))",
+    "statement_sha256": "9fcc637f0d2315a98592db7d7cd20ab9749cfc2279fb1954b22d72ce3918f2a3"
   },
   "QatlibQuantumMeasurement.Papers.ProjOptQST20.trace_center": {
     "file": "QatlibQuantumMeasurement/Papers/ProjOptQST20/ProjectorOverlap.lean",
@@ -85077,6 +85346,22 @@
     ],
     "statement": "theorem trace_rank : ∀ {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ), P.IsHermitian → P * P = P → P.trace = ↑P.rank",
     "statement_sha256": "a57559ce8f2730fc6afee4fa848419aa60170acb49f36386b9a5fe26703f732b"
+  },
+  "QatlibQuantumMeasurement.Papers.ProjOptQST20.volume_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/ProjOptQST20/Volume.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.Volume",
+    "note": "Equation (2) and its equality criterion with m=n²−1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ProjOptQST20"
+      }
+    ],
+    "statement": "theorem volume_bound : ∀ {n m : ℕ} [NeZero n] (P : Fin m → Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  0 < m →\n    m = n ^ 2 - 1 →\n      (∀ (i : Fin m), (P i).IsHermitian) →\n        (∀ (i : Fin m), P i * P i = P i) →\n          (∀ (i : Fin m), (P i).rank = l) →\n            QatlibQuantumMeasurement.Papers.ProjOptQST20.quality P l ≤ √((↑l * (1 - ↑l / ↑n)) ^ (n ^ 2 - 1)) ∧\n              (QatlibQuantumMeasurement.Papers.ProjOptQST20.quality P l = √((↑l * (1 - ↑l / ↑n)) ^ (n ^ 2 - 1)) ↔\n                ∀ (i j : Fin m),\n                  i ≠ j →\n                    ((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered (P i) l).conjTranspose *\n                          QatlibQuantumMeasurement.Papers.ProjOptQST20.centered (P j) l).trace =\n                      0)",
+    "statement_sha256": "d47a1b99824add2eddb19875274d276c524807396b0f8e864d3b80b9c1f62a48"
   },
   "QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection_isState": {
     "file": "QatlibQuantumMeasurement/Papers/ProjTomog25/NormalizedProjection.lean",

@@ -17,11 +17,36 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2–3, Eqs. (5)–(10)",
-      "statement": "Matching the local expectations at ground energy forces the state into the ground space of the corresponding Hamiltonian.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–3, Eqs. (5)–(10)",
+      "statement": "Local data on each Hamiltonian term force any consistent density into the ground space. For a unique ground state the reconstruction is exact."
+    },
+    {
+      "id": "c002",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 3, after (10) and Eqs. (11)–(15)",
+      "statement": "When the entire ground space is locally indistinguishable the reconstruction is the normalized ground projector. At positive temperature the consistent maximum-entropy state is exactly the Gibbs state."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "locator": "p. 3, (16)–(18) and p. 6, (37)–(41), (45)",
+      "statement": "Local trace norm error ε bounds the energy excess by εLᴰ times the largest local term norm. Dividing by the gap controls the excited weight, giving high overlap for sufficiently accurate inverse-polynomial data. The paper extends this to trace norm control for approximately indistinguishable low-energy spaces."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 4, inequality (22)",
+      "statement": "The squared trace norm error is at most eight times the entropy excess of a maximum-entropy approximately consistent reconstruction."
     }
   ],
   "theorem_bindings": [
@@ -132,6 +157,55 @@
       "claims": [],
       "supplemental": "s018",
       "note": "Projection identity `tr(σ (1 - P)) = tr σ - tr(σ P)` behind Eq. (18) of\n1407.2658v1, where `1 - ρ` projects onto the orthogonal complement of the ground\nstate."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.ground_support",
+      "claims": [
+        "c001"
+      ],
+      "note": "Upgrades the zero shifted energy to a matrix support identity using positivity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.unique_ground",
+      "claims": [
+        "c001"
+      ],
+      "note": "Identifies the entire compatible density with the ground projector, independently of an exponential ansatz."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.degenerate",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves exact normalized ground projection from the ground support and entropy comparison under [19]."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.thermal_unique",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the unique thermal reconstruction for arbitrary real weights on Hermitian terms, using [19] to exclude a second maximizer."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.gap_estimate",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves (17) and (18) for the shifted Hamiltonian and any indicated excited projector, including the estimate in (38)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.polynomial_overlap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Gives a sufficient error exponent for vanishing excited weight at the stated size and gap scaling."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.certificate",
+      "claims": [
+        "c004"
+      ],
+      "note": "Proves (22) with the unhalved trace norm and spectral von Neumann entropy from the cited midpoint bound."
     }
   ],
   "supplemental_results": [
@@ -283,39 +357,139 @@
       "scope": "Auxiliary theorem of the formalized finite model. The original paper Claim boundaries are recorded separately."
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The zero-temperature expression needs a partition function or an explicit energy shift.",
+      "source": {
+        "locator": "p. 2, Eq. (6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1407.2658v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For diagonal H with levels 1 and 2 the unnormalized exponential tends to zero. Its normalized limit is the unique ground ray. The support proof (7)–(10) uses the shifted Hamiltonian and is unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "Joint maximization over unrestricted multipliers in (2) is unbounded off the feasible set. Finite multipliers also cannot represent all boundary solutions.",
+      "source": {
+        "locator": "p. 2, Eqs. (1)–(4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1407.2658v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With target occupation one and a trial state with occupation zero, taking the scalar multiplier in (1) to positive infinity gives unbounded objective. For exact pure occupation, every finite Gibbs exponential has positive weight on the other level. The constrained maximum and reconstruction theorems use neither unrestricted joint maximization nor finite multipliers at the boundary."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "The contribution of the low sector in the trace-norm sum omits its multiplicity N.",
+      "source": {
+        "locator": "p. 6, Appendix 3, Eq. (45)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1407.2658v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In an exactly degenerate ground space at energy zero each of N diagonal entries contributes 1/N−1/Z. The total contribution is N(1/N−1/Z), before adding (Z−N)/Z from the other levels. This changes the displayed formula for N>1. It does not affect the separate gap bound."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Matching the local expectations at ground energy forces the state into the ground space of the corresponding Hamiltonian.",
-      "boundary": "The ground-space implication for general noncommuting Hamiltonians remains open. The finite diagonal argument assumes a scalar nonnegative energy excess with zero expectation.",
+      "rank": "B",
+      "target": "Ground-space support and exact maximum-entropy reconstruction, thermal states, local errors, spectral gaps and the trace-norm certificate.",
+      "boundary": "The finite-dimensional proofs start at the local term expectations or the corresponding reduced matrices. The midpoint entropy input [19] is explicit. The high-energy weight is controlled. The approximate degenerate trace-distance argument and the thermal partition-function argument are incomplete.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.support_subset_nullspace",
-          "note": "For a nonnegative finite weight vector and nonnegative energy-excess function, zero weighted energy forces zero excess at each positive-weight entry.",
-          "coverage": "partial_support"
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.certificate",
+          "coverage": "full",
+          "note": "Proves (22) with the unhalved trace norm and spectral von Neumann entropy from the cited midpoint bound."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.degenerate",
+          "coverage": "full",
+          "note": "Proves exact normalized ground projection from the ground support and entropy comparison under [19]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.gap_estimate",
+          "coverage": "partial_support",
+          "note": "Proves (17) and (18) for the shifted Hamiltonian and any indicated excited projector, including the estimate in (38)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.ground_support",
+          "coverage": "full",
+          "note": "Upgrades the zero shifted energy to a matrix support identity using positivity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.polynomial_overlap",
+          "coverage": "partial_support",
+          "note": "Gives a sufficient error exponent for vanishing excited weight at the stated size and gap scaling."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.thermal_unique",
+          "coverage": "full",
+          "note": "Proves the unique thermal reconstruction for arbitrary real weights on Hermitian terms, using [19] to exclude a second maximizer."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.unique_ground",
+          "coverage": "full",
+          "note": "Identifies the entire compatible density with the ground projector, independently of an exponential ansatz."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The extension to ground states of gapless systems with finite-size control.",
-      "boundary": "The registered results do not establish a bound or limit in the stated asymptotic model."
+      "rank": "B",
+      "target": "The overlap limit for inverse-polynomial gaps and sufficiently small local errors, and the proposed extension to approximately degenerate spaces.",
+      "boundary": "The polynomial regime yields a c/L bound on excited weight. The trace norm claim for the approximate subspace requires further analysis of its internal entropy and normalization.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalDataQST14.polynomial_overlap",
+          "coverage": "partial_support",
+          "note": "Gives a sufficient error exponent for vanishing excited weight at the stated size and gap scaling."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source obligation concerns tomography statistics or operator identities without a gate-level circuit claim."
+      "reason": "There is no quantum circuit construction in the local consistency proof."
     },
     "resource": {
-      "rank": "D",
-      "target": "The radius and error requirements for obtaining sufficient local data.",
-      "boundary": "The operational guarantee in the stated cost model is outside the registered evidence."
+      "rank": "not_applicable",
+      "reason": "The article disclaims an efficient general reconstruction method. Locality and spectral assumptions do not supply a resource guarantee for computing the entropy maximizer."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
-    "note": "The ground-space implication for general noncommuting Hamiltonians remains open. The finite diagonal argument assumes a scalar nonnegative energy excess with zero expectation."
-  }
+    "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8"
+  },
+  "summary": "Matching local expectations determines a unique ground ray. For exactly indistinguishable ground states or a Gibbs state the maximum-entropy reconstruction follows using the cited midpoint inequality. The spectral gap bounds excited weight under trace-norm errors. The approximate degenerate case remains partial."
 }

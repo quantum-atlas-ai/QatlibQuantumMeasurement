@@ -41,12 +41,14 @@
       ]
     },
     {
-      "id": "c004",
-      "locator": "PDF p. 5, half-dimensional packing, imported constructions, and Section E",
-      "statement": "Determine when a half-dimensional measurement quorum attaining the orthoplex value exists and relate it to a maximal packing and higher-rank designs. The article also reports numerical optimized quorums.",
+      "id": "c005",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "p. 6, after (8), Eq. (9) and the next paragraph",
+      "statement": "At fixed average information in (8), required repetitions are proportional to Q raised to −2/(n²−1). For n=6 the stated fractional quality shortfall can be covered by one extra repetition per measurement at a baseline of 100000."
     }
   ],
   "supplemental_results": [
@@ -106,65 +108,121 @@
       "claims": [],
       "supplemental": "s001",
       "note": "A Hermitian idempotent has trace equal to its rank, because its eigenvalues\nare the indicators of its nonzero eigenspaces."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.volume_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the square-root determinant bound and both directions of equality for n²−1 projectors."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions",
+      "claims": [
+        "c005"
+      ],
+      "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.extra_trial",
+      "claims": [
+        "c005"
+      ],
+      "note": "Verifies the additional repetition against the exact ideal benchmark."
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "PDF p. 5, Eq. (1) and centered-projector definition and PDF p. 5, Eqs. (3)–(4) and mutually unbiased subspaces paragraph",
-      "boundary": "The Gram determinant volume bound and its equality criterion still require formalization. Packing existence, the imported design constructions, and numerical optimization results remain outside the proved pairwise identities.",
+      "rank": "A",
+      "target": "Centered-projector geometry, a sharp Gram volume inequality with equality criterion and the fixed-information repetition calculation.",
+      "boundary": "The volume result is uniform over all finite quorums of the specified size. It makes no existence claim for orthogonal quorums in dimension six. The numerical input for the compensation example is taken from (6).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.trace_center",
-          "coverage": "partial_support",
-          "note": "Subtracting the trace component gives a trace-zero operator."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.center_norm_sq",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The squared Hilbert–Schmidt norm of a centered rank-`l` projector is\n`l - l^2/n`, the diagonal Gram entry used in Eq. (1)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.center_overlap",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Centering two projectors of the same rank subtracts `l^2/n` from their\nHilbert–Schmidt trace pairing."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.orth_iff",
-          "coverage": "partial_support",
-          "note": "Centered projectors are Hilbert–Schmidt orthogonal exactly when their\nuncentered trace overlap is the mutual-unbiasedness value used in Eq. (3)."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.chordal_eq",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "For centered orthogonal projectors the chordal distance has the value in\nEq. (3). This is the pairwise identity used for the subspace construction."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.chordal_half",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "At half dimension the pairwise value in Eq. (3) reduces to Eq. (4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.extra_trial",
+          "coverage": "full",
+          "note": "Verifies the additional repetition against the exact ideal benchmark."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.orth_iff",
+          "coverage": "full",
+          "note": "Centered projectors are Hilbert–Schmidt orthogonal exactly when their\nuncentered trace overlap is the mutual-unbiasedness value used in Eq. (3)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions",
+          "coverage": "full",
+          "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.trace_center",
+          "coverage": "full",
+          "note": "Subtracting the trace component gives a trace-zero operator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.volume_bound",
+          "coverage": "full",
+          "note": "Proves the square-root determinant bound and both directions of equality for n²−1 projectors."
         }
       ]
     },
     "asymptotic": {
-      "rank": "not_applicable",
-      "reason": "The mathematical target is a finite identity, with no limiting estimate in the formal scope."
+      "rank": "A",
+      "target": "The explicit power law in (9) for repetitions versus the quality measure.",
+      "boundary": "This is the stated scaling at fixed information in (8), proved as exact proportionality in that model. No convergence of the numerical search is inferred.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions",
+          "coverage": "full",
+          "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The target is a finite measurement identity with no gate synthesis claim."
+      "reason": "Assuming arbitrary unitaries for the projection model does not specify a circuit guarantee."
     },
     "resource": {
-      "rank": "D",
-      "target": "Setting design cost and optimization quality",
-      "boundary": "The Gram determinant volume bound and its equality criterion still require formalization. Packing existence, the imported design constructions, and numerical optimization results remain outside the proved pairwise identities."
+      "rank": "A",
+      "target": "Repetition count at fixed average information under (8).",
+      "boundary": "Equation (9) is verified as a ratio at positive quality. The comparison uses the reported value 1206.53, with the ideal quorum only a benchmark.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.extra_trial",
+          "coverage": "full",
+          "note": "Verifies the additional repetition against the exact ideal benchmark."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions",
+          "coverage": "full",
+          "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
-    "note": "The Gram determinant volume bound and its equality criterion still require formalization. Packing existence, the imported design constructions, and numerical optimization results remain outside the proved pairwise identities."
-  }
+    "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8"
+  },
+  "summary": "The centered Gram volume meets (2) exactly for pairwise orthogonal traceless parts. The implied repetition power law and the one-trial compensation at the reported quality are verified. Exact attainability in dimension six is explicitly left open in the source."
 }

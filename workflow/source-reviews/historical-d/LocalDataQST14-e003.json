@@ -1,0 +1,8 @@
+{
+  "paper_id": "LocalDataQST14",
+  "source_sha256": "df467d2b6ee89e6dba1baf2106553e44963bd451c1a60d95530bea1d2ae9a11b",
+  "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8",
+  "scope": "e003",
+  "passed": true,
+  "assessment": "confirmed"
+}

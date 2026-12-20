@@ -1,0 +1,190 @@
+{
+  "paper_id": "ProjOptQST20",
+  "source_sha256": "3b349fcf32431885fe699b2d8824b1ea618aa3c87be5c1587d321bd53b6b43fa",
+  "dimensions": {
+    "math": {
+      "target": "Centered-projector geometry, a sharp Gram volume inequality with equality criterion and the fixed-information repetition calculation.",
+      "boundary": "The volume result is uniform over all finite quorums of the specified size. It makes no existence claim for orthogonal quorums in dimension six. The numerical input for the compensation example is taken from (6).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.trace_center": {
+              "coverage": "full",
+              "note": "Subtracting the trace component gives a trace-zero operator."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.center_norm_sq": {
+              "coverage": "full",
+              "note": "The squared Hilbert–Schmidt norm of a centered rank-`l` projector is\n`l - l^2/n`, the diagonal Gram entry used in Eq. (1)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.center_overlap": {
+              "coverage": "full",
+              "note": "Centering two projectors of the same rank subtracts `l^2/n` from their\nHilbert–Schmidt trace pairing."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.orth_iff": {
+              "coverage": "full",
+              "note": "Centered projectors are Hilbert–Schmidt orthogonal exactly when their\nuncentered trace overlap is the mutual-unbiasedness value used in Eq. (3)."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.chordal_eq": {
+              "coverage": "full",
+              "note": "For centered orthogonal projectors the chordal distance has the value in\nEq. (3). This is the pairwise identity used for the subspace construction."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.chordal_half": {
+              "coverage": "full",
+              "note": "At half dimension the pairwise value in Eq. (3) reduces to Eq. (4)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.volume_bound": {
+              "coverage": "full",
+              "note": "Proves the square-root determinant bound and both directions of equality for n²−1 projectors."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions": {
+              "coverage": "full",
+              "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.extra_trial": {
+              "coverage": "full",
+              "note": "Verifies the additional repetition against the exact ideal benchmark."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The explicit power law in (9) for repetitions versus the quality measure.",
+      "boundary": "This is the stated scaling at fixed information in (8), proved as exact proportionality in that model. No convergence of the numerical search is inferred.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions": {
+              "coverage": "full",
+              "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Assuming arbitrary unitaries for the projection model does not specify a circuit guarantee."
+    },
+    "resource": {
+      "target": "Repetition count at fixed average information under (8).",
+      "boundary": "Equation (9) is verified as a ratio at positive quality. The comparison uses the reported value 1206.53, with the ideal quorum only a benchmark.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.repetitions": {
+              "coverage": "full",
+              "note": "Solves the fixed-information equality for the ratio of the two repetition counts."
+            },
+            "QatlibQuantumMeasurement.Papers.ProjOptQST20.extra_trial": {
+              "coverage": "full",
+              "note": "Verifies the additional repetition against the exact ideal benchmark."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Center by subtracting the identity component. Use the spectral rank of each Hermitian idempotent to get the exact trace and squared length.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Expand the pairwise trace and impose half rank only in the specialization.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Vectorize each centered matrix to form the positive Gram matrix. Its fixed trace fixes the arithmetic mean eigenvalue. Apply the arithmetic-geometric mean inequality including its equality case. Constant spectrum forces the scalar Gram matrix, also at zero length.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Cancel the common constant, compare the logarithms for two positive qualities and exponentiate. For the reported example clear all logarithms by comparing rational powers with the exact squared upper bound (3/2)^35.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF p. 5, Eq. (1) and centered-projector definition": [
+        "c001"
+      ],
+      "PDF p. 5, Eqs. (3)–(4) and mutually unbiased subspaces paragraph": [
+        "c002"
+      ],
+      "PDF pp. 3 and 5, quality as volume and Eq. (2)": [
+        "c003"
+      ],
+      "p. 6, after (8), Eq. (9) and the next paragraph": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF p. 5, Eq. (1) and centered-projector definition — Equation (1) fixes all centered squared lengths at l−l²/n."
+      },
+      "c002": {
+        "math": "PDF p. 5, Eqs. (3)–(4) and mutually unbiased subspaces paragraph — The authors derive the chordal distance in (3)–(4) from orthogonality."
+      },
+      "c003": {
+        "math": "PDF pp. 3 and 5, quality as volume and Eq. (2) — Equation (2) states the general quality bound with the orthogonality condition for equality."
+      },
+      "c005": {
+        "math": "p. 6, after (8), Eq. (9) and the next paragraph — At fixed information (8) leads to (9).",
+        "asymptotic": "p. 6, after (8), Eq. (9) and the next paragraph — The paper explicitly gives scaling exponent −2/(n²−1) in (9).",
+        "resource": "p. 6, after (8), Eq. (9) and the next paragraph — At the measured quality it claims compensation by 100001 instead of 100000 repetitions."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "4e1cc73b6b09e87d170add4b0839247434d380ea",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c004": {
+        "kind": "prior_result",
+        "locator": "§II D.1–2 pp. 5–6, Refs. [28,55,56] and §III",
+        "reason": "The cited maximal orthoplex construction is for powers of two. The paper explicitly leaves exact attainability for 35 projectors in dimension six open. Equation (6) is the best numerical value found, without a global optimization guarantee."
+      }
+    },
+    "locator": "pp. 5–6, Eqs. (1)–(4), (6) and (8)–(9), discussion",
+    "disposition": "Keep the attainable-volume criterion and repetition scaling. Drop the attributed packing result, exact construction open problem and any optimization guarantee inferred from numerical work.",
+    "reason": "The authors apply a geometric volume criterion to constraints on the measured subsystem. The optimal packing for powers of two and the design connection are references [28,55,56]. They say that exact construction in dimension six is open. They do give a concrete repetition comparison by applying the information formula [19].",
+    "added_from_source": {
+      "c005": "The fixed-information scaling law and compensation count in the paragraph after (9)."
+    }
+  },
+  "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8"
+}

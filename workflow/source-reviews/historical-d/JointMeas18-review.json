@@ -1,0 +1,168 @@
+{
+  "paper_id": "JointMeas18",
+  "source_sha256": "941b09b323e7593fb9e5e8e331ab1809b295c399e56b747dcbfca967ee7f5529",
+  "dimensions": {
+    "math": {
+      "target": "Separate concavity, the state bounds, identification from measurement effects and the detector stopping calculation.",
+      "boundary": "Blockwise concavity and the compact physical optimization hold. The span condition suffices. Its necessity for a fixed boundary fiber and the printed calibration stopping inequality both have counterexamples.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.JointMeas18.state_concave": {
+              "coverage": "full",
+              "note": "Applies concavity directly to the Born means of arbitrary states and fixed effects."
+            },
+            "QatlibQuantumMeasurement.Papers.JointMeas18.detector_concave": {
+              "coverage": "full",
+              "note": "Applies concavity to the stochastic transition table at fixed latent populations."
+            },
+            "QatlibQuantumMeasurement.Papers.JointMeas18.logLikelihood_eq_sum": {
+              "coverage": "full",
+              "note": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.JointMeas18.known": {
+              "coverage": "full",
+              "note": "Establishes the identification direction by linear span induction."
+            },
+            "QatlibQuantumMeasurement.Papers.JointMeas18.reduce_rows": {
+              "coverage": "full",
+              "note": "Provides at most d² independent measurement rows with equality of each probability fiber."
+            },
+            "QatlibQuantumMeasurement.Papers.JointMeas18.attained_bounds": {
+              "coverage": "full",
+              "note": "Shows attainment of both endpoints on the physical fiber."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The discussion of alternating optimization explicitly disclaims a guarantee of reaching the joint maximum. Bootstrap comparisons are empirical."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The unitaries and measurement effects form the assumed measurement model. No gate implementation is claimed as a result."
+    },
+    "resource": {
+      "target": "Number of independent equality constraints for the state SDP in (17).",
+      "boundary": "A basis of the actual effect span uses at most d² rows. This does not promise a runtime, a number of experimental settings or the success of a numerical rank threshold.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.JointMeas18.reduce_rows": {
+              "coverage": "full",
+              "note": "Provides at most d² independent measurement rows with equality of each probability fiber."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "In each block the responses mix linearly. Apply log concavity on the positive half-line and sum with nonnegative weights. Each experiment retains its own preparation and outcome labels.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Bound density operator norm by unit trace and intersect the closed density set with the trace hyperplanes. Both linear-objective extrema are attained. A basis of the effect span leaves the full feasible fiber invariant. This proves existence of the reduction without making the row choice depend on a numerical singular-value cutoff.",
+        "errata": []
+      },
+      "c004": {
+        "test": "The computational qubit measurement at |0⟩ produces a singleton physical fiber. The expectation of Pauli X is fixed although X lies outside the span.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "For a two-bin row with one count in each bin, the maximum occurs at (1/2,1/2). At (1/32,31/32), test the actual two partial derivatives against all candidate rows. Even the supremum, attained at the second bin, is too small.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 6–7, Eqs. (10), (12), (16)": [
+        "c001"
+      ],
+      "§V, pp. 7–8, (17), (18) and the intervening constraint reduction": [
+        "c003"
+      ],
+      "§V, p. 8, discussion of Fig. 4, before and after (18)": [
+        "c004"
+      ],
+      "Appendix C, p. 12, (C2)–(C3)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 6–7, Eqs. (10), (12), (16) — Equations (10)–(16) optimize a separately concave likelihood at fixed states or detector."
+      },
+      "c003": {
+        "math": "§V, pp. 7–8, (17), (18) and the intervening constraint reduction — The physical constrained optimizations (17) give the tight range, and (18) fixes a span observable.",
+        "resource": "§V, pp. 7–8, (17), (18) and the intervening constraint reduction — At most d² independent equalities are needed, as stated before (18)."
+      },
+      "c004": {
+        "math": "§V, p. 8, discussion of Fig. 4, before and after (18) — The text around (18) asserts necessity of the span for identification on the MLE state set."
+      },
+      "c005": {
+        "math": "Appendix C, p. 12, (C2)–(C3) — Appendix C claims the maximum in (C3) bounds the optimization gap of the second subproblem."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c002": {
+        "kind": "merged",
+        "locator": "§IV pp. 5–6, (8)–(10)",
+        "reason": "The elementary logarithm of a product supplies the expression used in the separate likelihood optimizations. Treat it as support for that single result.",
+        "into": "c001"
+      }
+    },
+    "locator": "§§IV–V, pp. 5–8, Eqs. (8)–(18) and Appendix C, pp. 11–12",
+    "disposition": "Retain the two block updates, physical-state optimization, row count and stopping test. Test the two converse assertions independently.",
+    "reason": "The paper explicitly declines a global convergence guarantee for the alternating method. The reported simulations, bootstrap and bin sizes do not imply a sample complexity law. Section V explicitly bounds the number of independent SDP constraints. The state stopping rule (C1) is imported from [26]. The detector bound (C2)–(C3) is presented as the authors’ extension.",
+    "added_from_source": {
+      "c003": "The compatible-state extrema, independent constraint count and (18).",
+      "c004": "Claimed necessity of span membership for a fixed fitted fiber.",
+      "c005": "The explicit calibration-block stopping rule."
+    }
+  },
+  "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8"
+}

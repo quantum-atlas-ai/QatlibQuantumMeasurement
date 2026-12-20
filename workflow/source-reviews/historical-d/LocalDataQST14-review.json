@@ -1,0 +1,169 @@
+{
+  "paper_id": "LocalDataQST14",
+  "source_sha256": "df467d2b6ee89e6dba1baf2106553e44963bd451c1a60d95530bea1d2ae9a11b",
+  "dimensions": {
+    "math": {
+      "target": "Ground-space support and exact maximum-entropy reconstruction, thermal states, local errors, spectral gaps and the trace-norm certificate.",
+      "boundary": "The finite-dimensional proofs start at the local term expectations or the corresponding reduced matrices. The midpoint entropy input [19] is explicit. The high-energy weight is controlled. The approximate degenerate trace-distance argument and the thermal partition-function argument are incomplete.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.ground_support": {
+              "coverage": "full",
+              "note": "Upgrades the zero shifted energy to a matrix support identity using positivity."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.unique_ground": {
+              "coverage": "full",
+              "note": "Identifies the entire compatible density with the ground projector, independently of an exponential ansatz."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.degenerate": {
+              "coverage": "full",
+              "note": "Proves exact normalized ground projection from the ground support and entropy comparison under [19]."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.thermal_unique": {
+              "coverage": "full",
+              "note": "Proves the unique thermal reconstruction for arbitrary real weights on Hermitian terms, using [19] to exclude a second maximizer."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.gap_estimate": {
+              "coverage": "partial_support",
+              "note": "Proves (17) and (18) for the shifted Hamiltonian and any indicated excited projector, including the estimate in (38)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.polynomial_overlap": {
+              "coverage": "partial_support",
+              "note": "Gives a sufficient error exponent for vanishing excited weight at the stated size and gap scaling."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.certificate": {
+              "coverage": "full",
+              "note": "Proves (22) with the unhalved trace norm and spectral von Neumann entropy from the cited midpoint bound."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The overlap limit for inverse-polynomial gaps and sufficiently small local errors, and the proposed extension to approximately degenerate spaces.",
+      "boundary": "The polynomial regime yields a c/L bound on excited weight. The trace norm claim for the approximate subspace requires further analysis of its internal entropy and normalization.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalDataQST14.polynomial_overlap": {
+              "coverage": "partial_support",
+              "note": "Gives a sufficient error exponent for vanishing excited weight at the stated size and gap scaling."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "There is no quantum circuit construction in the local consistency proof."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The article disclaims an efficient general reconstruction method. Locality and spectral assumptions do not supply a resource guarantee for computing the entropy maximizer."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Local consistency fixes the expectation of each term in the Hamiltonian. The shifted positive Hamiltonian has zero pairing with the candidate, so its product with the candidate vanishes. A one-dimensional kernel fixes the full matrix by trace one.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "Assume the normalized ground projector is locally consistent and the usual ground kernel condition. Every compatible state factors through the projector, so its entropy is bounded by the logarithm of the ground multiplicity. The normalized projector attains it. In the thermal case the matrix Gibbs theorem supplies the maximum. The cited midpoint inequality forces uniqueness in both cases.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "Combine each actual reduced trace norm with the local operator norm. Sum over the terms. Pair the positive difference H−ΔP with the reconstructed density. With a gap at least L⁻ᵏ and local error at most L⁻⁽ᴰ⁺ᵏ⁺¹⁾ the excited weight tends to zero. A high-energy bound alone does not control coherences within an approximately degenerate space.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "Take the feasible midpoint of the true state and the maximizer. The entropy at the midpoint is bounded by the maximum. Combine this with the precise inequality attributed to [19].",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 2–3, Eqs. (5)–(10)": [
+        "c001"
+      ],
+      "p. 3, after (10) and Eqs. (11)–(15)": [
+        "c002"
+      ],
+      "p. 3, (16)–(18) and p. 6, (37)–(41), (45)": [
+        "c003"
+      ],
+      "p. 4, inequality (22)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–3, Eqs. (5)–(10) — Equations (7)–(10) force ground support and give exact recovery for a unique ground ray."
+      },
+      "c002": {
+        "math": "p. 3, after (10) and Eqs. (11)–(15) — The p. 3 arguments identify the maximum-entropy consistent state in the degenerate and thermal cases."
+      },
+      "c003": {
+        "math": "p. 3, (16)–(18) and p. 6, (37)–(41), (45) — The energy and gap bounds are used in (16)–(18), (38) and the approximation claims (41), (45).",
+        "asymptotic": "p. 3, (16)–(18) and p. 6, (37)–(41), (45) — Page 3 explicitly claims sufficiently accurate inverse-polynomial local data give high overlap under inverse-polynomial gaps. Appendix 2 seeks convergence in trace norm."
+      },
+      "c004": {
+        "math": "p. 4, inequality (22) — The authors state the universal trace-norm certificate (22)."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "5afac6bb4977b2a9c74de2f22ffd76c197c91299",
+    "previous_ids": [
+      "c001"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–4 (1)–(22), Appendices 1–3 pp. 5–6",
+    "disposition": "Prove the actual finite-dimensional quantum reconstruction implications and keep the explicit gap and error laws. Drop inferred cost and general gapless-lattice targets.",
+    "reason": "Page 2 explicitly says there is no efficient computation supplied. The gapless free-fermion chain is an illustration, not a uniform size-dependent theorem for arbitrary gapless systems. The ETH and gravitational discussion assumes thermalization and holographic identifications. The polynomial-overlap sufficient regime and the certificate are explicit. Reference [19] is the input entropy inequality.",
+    "added_from_source": {
+      "c002": "Degenerate and thermal reconstruction in the abstract and p. 3.",
+      "c003": "Local error and inverse-polynomial gap in (16)–(18), and extensions in the appendices.",
+      "c004": "The operational certificate of (22)."
+    }
+  },
+  "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8"
+}

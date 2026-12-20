@@ -1,0 +1,53 @@
+{
+  "paper_id": "JointMeas18",
+  "source_sha256": "941b09b323e7593fb9e5e8e331ab1809b295c399e56b747dcbfca967ee7f5529",
+  "library_commit": "b855ae54b7299b64fca086f5ac3fb1496d8423b8",
+  "scope": "paper",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [
+    "c004",
+    "c005"
+  ],
+  "verified_scope": [
+    "c001",
+    "c003",
+    "c004",
+    "c005"
+  ],
+  "passed": false
+}
