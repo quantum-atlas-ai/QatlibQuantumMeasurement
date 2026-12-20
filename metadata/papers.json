@@ -276,14 +276,15 @@
       "A. C. Doherty"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 6,
     "file": "metadata/papers/AmplifiedPos18.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance",
-      "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain"
+      "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+      "QatlibQuantumMeasurement.Papers.AmplifiedPos18.Strength"
     ],
-    "supplemental_results": 0,
-    "theorems": 14,
+    "supplemental_results": 3,
+    "theorems": 18,
     "title": "Tomography of an optomechanical oscillator via parametrically amplified position measurement",
     "year": "2018"
   },
@@ -2083,14 +2084,17 @@
       "Bei Zeng"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 7,
     "file": "metadata/papers/GHZUnique25.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.GHZUnique25.EvenSpectrum",
+      "QatlibQuantumMeasurement.Papers.GHZUnique25.FiveDimensions",
       "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+      "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit",
       "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction"
     ],
-    "supplemental_results": 0,
-    "theorems": 28,
+    "supplemental_results": 2,
+    "theorems": 34,
     "title": "Investigating Pure State Uniqueness in Tomography via Optimization",
     "year": "2025"
   },

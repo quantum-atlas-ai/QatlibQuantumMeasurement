@@ -44,20 +44,28 @@
     },
     {
       "id": "c004",
-      "locator": "PDF Secs. 3–5, Eq. (10), phase misalignment and simultaneous amplification and measurement",
-      "statement": "Derive the effective generalized measurement for imperfect phase alignment and simultaneous amplification and readout, with the cavity and measurement dynamics included.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "locator": "§§4–5 and Appendix A, pp. 17–25, 32–35, (14)–(26)",
+      "statement": "The authors derive composite and simultaneous quadrature variances for zero and blue detuning, long measurement and weak probing limits, and the efficiency of the effective homodyne measurement."
     },
     {
-      "id": "c005",
-      "locator": "PDF Sec. 6, numerical state reconstruction and sample sizes",
-      "statement": "Establish the comparative reconstruction precision and sample budgets studied numerically for the source measurement protocols.",
+      "id": "c006",
       "aspects": [
-        "resource"
-      ]
+        "math"
+      ],
+      "locator": "§3.1 pp. 15–16, Eqs. (11)–(12)",
+      "statement": "The source gives the variance at nonzero phase mismatch and derives the optimal preamplification duration by differentiating (11)."
+    },
+    {
+      "id": "c007",
+      "aspects": [
+        "math"
+      ],
+      "locator": "§4.2 p. 20, below (19), compare (18) and (9)",
+      "statement": "The one-step zero-detuned variance is claimed to decrease with measurement strength below χdel=2γ(1+nth)+γ(√η−1) and increase above this threshold."
     }
   ],
   "theorem_bindings": [
@@ -158,9 +166,68 @@
         "c003"
       ],
       "note": "The thermal floor tends to the coherent-state homodyne limit 1/2 at large drive."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.weak_limit",
+      "claims": [
+        "c004"
+      ],
+      "note": "Takes the right-hand weak-strength limit at both detunings from the separate rate expressions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.off_axis_zero",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.threshold_fails",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample e004 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.corrected_threshold",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Correction of the printed strength comparison. This is kept separate from the failed claim c007."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Equation (11) assigns the wrong zero-delay variance to the rotated noise model.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 15, §3.1, (11), compared with pp. 12 and 14, (8)",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Below the printed strength threshold, the long-time variance (18) can increase as the measurement strengthens.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 20, §4.2, strength threshold following (19) and p. 19, (18)",
+        "note": "Counterexample e004 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "For (18) and η=h² with h>0, increasing positive μ raises the variance exactly when χ>γ+hγ(1+2nth), and lowers it exactly when the reverse inequality holds.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 20, comparison following Eq. (19)",
+        "note": "Correction of the printed strength comparison. This is kept separate from the failed claim c007."
+      }
+    }
+  ],
   "errata": [
     {
       "id": "e001",
@@ -179,14 +246,91 @@
         "status": "confirmed",
         "basis": "inverseGain_mul_meanGain and estimateFromRecord_variance_eq give the mean and variance calibrations under the stipulated two-step model."
       }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "Equation (11) assigns the wrong zero-delay variance to the rotated noise model.",
+      "source": {
+        "locator": "p. 15, §3.1, (11), compared with pp. 12 and 14, (8)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1811.08444v1#page=15",
+          "https://arxiv.org/pdf/1811.08444v1#page=12"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At τ=0 the two terms of the squeezed component add to 1/η minus γ(1+2nth)/(χ+γ). This produces a deficit for every nonzero sine of the half-angle, despite equal unsqueezed initial variances. The coefficient multiplying the growing exponential would have a plus thermal term on substituting −χ into (8)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.off_axis_zero",
+          "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/Strength.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "The stated optimum need not minimize even the printed function (11).",
+      "source": {
+        "locator": "p. 16, Eq. (12), differentiated against (11)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1811.08444v1#page=16"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take γ=1, χ=3, ηhet=1, nth=0 and cot(θ/2)=5. In (12) the logarithm is zero. Differentiating (11) on the right at τ=0 gives −2·(1/4)·25/26 + 4·(3/8)·1/26 = −11/26. Positive duration improves the variance. The claimed optimum fails independently of which zero-delay baseline is used."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "Below the printed strength threshold, the long-time variance (18) can increase as the measurement strengthens.",
+      "source": {
+        "locator": "p. 20, §4.2, strength threshold following (19) and p. 19, (18)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1811.08444v1#page=20",
+          "https://arxiv.org/pdf/1811.08444v1#page=19"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For γ=1, nth=1 and η=1/4, the proposed threshold is 7/2. With χ=3 the formula gives 13/10 at μ=5/18 and 7/5 at μ=30/19. These are positive strengths in increasing order. The threshold consistent with (18) is γ+√η·γ(1+2nth). This affects the direction of the one-step strength comparison, not the aligned two-step condition (9)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.threshold_fails",
+          "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/Strength.lean"
+        }
+      ]
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Two-step anti-squeezed quadrature dynamics and calibrated estimate variance under the source noise model.",
-      "boundary": "For the fixed v1 source, the stipulated two-step anti-squeezed quadrature model gives an unbiased gain-referred noisy record and verified variance Eq. (8). The oscillation-threshold branch, finite-delay threshold and sequential long-duration and large-drive limits are verified. The physical derivation of the stipulated detector noise, generalized POVM, off-axis and one-step dynamics, and tomography simulation remain open.",
+      "rank": "C",
+      "target": "Coherent-state quadrature variances, thresholds, limits and comparisons for parametric amplification and optomechanical readout.",
+      "boundary": "The two-step noise model and the one-step weak-probe reductions are verified. Equations (11) and the threshold below (19) fail direct tests. The stochastic evolution and continuous filter derivations leading to (17)–(19) and (24)–(26) remain incomplete.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance_solves",
@@ -235,12 +379,12 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain_mul_meanGain",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The gain product verifies the correction to the detector mean calibration."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain_squared",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The squared calibration gives the full exponential appearing in Eq. (8)."
         },
         {
@@ -257,13 +401,18 @@
           "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_lt_heterodyne_iff",
           "coverage": "full",
           "note": "The thermal floor is strictly below ideal heterodyne variance exactly above the upper drive threshold in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.weak_limit",
+          "coverage": "restricted",
+          "note": "Takes the right-hand weak-strength limit at both detunings from the separate rate expressions."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
-      "target": "Long-duration and large-drive precision of the optical estimation protocols.",
-      "boundary": "Above oscillation, the two-step thermal floor and its large-drive homodyne limit are verified. More general phase and simultaneous-measurement regimes remain open.",
+      "target": "Long preamplification, strong-drive and weak-probing limits.",
+      "boundary": "The long-time floor and strong-drive result use the aligned model. The two detuning cases in the weak-probe limit use the explicit long-readout variances as inputs. A full stochastic derivation and finite-time filter limits are not included.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_long_time",
@@ -279,22 +428,26 @@
           "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_lt_heterodyne_iff",
           "coverage": "full",
           "note": "The thermal floor is strictly below ideal heterodyne variance exactly above the upper drive threshold in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.weak_limit",
+          "coverage": "partial_support",
+          "note": "Takes the right-hand weak-strength limit at both detunings from the separate rate expressions."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The protocol uses optical amplification and heterodyne readout without circuit compilation claims."
+      "reason": "The optical protocols and their filters do not include a discrete gate synthesis result."
     },
     "resource": {
-      "rank": "D",
-      "target": "Comparative number of measurement records required for the simulated tomography in Sec. 6.",
-      "boundary": "The simulation, finite-data reconstruction performance and resource comparisons remain open."
+      "rank": "not_applicable",
+      "reason": "Section 6 uses simulated trial counts and compares reconstructions. The authors give no general sampling guarantee or reconstruction cost law there."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22",
-    "note": "For the fixed v1 source, the stipulated two-step anti-squeezed quadrature model gives an unbiased gain-referred noisy record and verified variance Eq. (8). The oscillation-threshold branch, finite-delay threshold and sequential long-duration and large-drive limits are verified. The physical derivation of the stipulated detector noise, generalized POVM, off-axis and one-step dynamics, and tomography simulation remain open."
-  }
+    "library_commit": "5842b154583baa68e142bb805355df35fdec07fe",
+    "status": "reviewed"
+  },
+  "summary": "The aligned two-step equations and the weak-probe limits for both detunings are verified. The printed phase-dependent variance and the one-step strength threshold fail exact tests. The corrected strength comparison is separate. The full stochastic readout derivations remain incomplete."
 }

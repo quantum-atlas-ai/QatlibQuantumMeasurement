@@ -1,0 +1,261 @@
+{
+  "paper_id": "AmplifiedPos18",
+  "source_sha256": "8358cfd377c55c334bd6617202e0ca3b866dd4fcc2d86521d02456ab1ba5947b",
+  "dimensions": {
+    "math": {
+      "target": "Coherent-state quadrature variances, thresholds, limits and comparisons for parametric amplification and optomechanical readout.",
+      "boundary": "The two-step noise model and the one-step weak-probe reductions are verified. Equations (11) and the threshold below (19) fail direct tests. The stochastic evolution and continuous filter derivations leading to (17)–(19) and (24)–(26) remain incomplete.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain_solves": {
+              "coverage": "full",
+              "note": "The actual gain function solves the aligned quadrature mean equation."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance_solves": {
+              "coverage": "full",
+              "note": "The integrated thermal diffusion yields the amplified variance equation."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain_mul_meanGain": {
+              "coverage": "full",
+              "note": "The gain product verifies the correction to the detector mean calibration."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain_squared": {
+              "coverage": "full",
+              "note": "The squared calibration gives the full exponential appearing in Eq. (8)."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_eq": {
+              "coverage": "full",
+              "note": "The amplified variance and gain-rescaled heterodyne noise simplify to the printed Eq. (8)."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_mean": {
+              "coverage": "full",
+              "note": "The calibrated noisy random variable has the original mean under centered readout noise."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_variance": {
+              "coverage": "full",
+              "note": "For independent finite-second-moment signal and detector noise, the variance of the actual record equals the referred model variance."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_variance_eq": {
+              "coverage": "full",
+              "note": "The actual noisy random variable has variance Eq. (8) under the stated signal and detector moments."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_at_threshold": {
+              "coverage": "full",
+              "note": "At zero net gain the initially referred variance grows linearly from the heterodyne baseline."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_at_zero": {
+              "coverage": "full",
+              "note": "Zero delay recovers the imperfect heterodyne variance 1/η."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_delay_iff": {
+              "coverage": "full",
+              "note": "The exact finite-time improvement condition is χ > χ_del above oscillation."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_long_time": {
+              "coverage": "full",
+              "note": "The detector transient disappears in the long-duration limit above oscillation."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_lt_heterodyne_iff": {
+              "coverage": "full",
+              "note": "The thermal floor is strictly below ideal heterodyne variance exactly above the upper drive threshold in Eq. (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_large_drive": {
+              "coverage": "full",
+              "note": "The thermal floor tends to the coherent-state homodyne limit 1/2 at large drive."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.weak_limit": {
+              "coverage": "restricted",
+              "note": "Takes the right-hand weak-strength limit at both detunings from the separate rate expressions."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Long preamplification, strong-drive and weak-probing limits.",
+      "boundary": "The long-time floor and strong-drive result use the aligned model. The two detuning cases in the weak-probe limit use the explicit long-readout variances as inputs. A full stochastic derivation and finite-time filter limits are not included.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_long_time": {
+              "coverage": "full",
+              "note": "The detector transient disappears in the long-duration limit above oscillation."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_lt_heterodyne_iff": {
+              "coverage": "full",
+              "note": "The thermal floor is strictly below ideal heterodyne variance exactly above the upper drive threshold in Eq. (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_large_drive": {
+              "coverage": "full",
+              "note": "The thermal floor tends to the coherent-state homodyne limit 1/2 at large drive."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AmplifiedPos18.weak_limit": {
+              "coverage": "partial_support",
+              "note": "Takes the right-hand weak-strength limit at both detunings from the separate rate expressions."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The optical protocols and their filters do not include a discrete gate synthesis result."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "Section 6 uses simulated trial counts and compares reconstructions. The authors give no general sampling guarantee or reconstruction cost law there."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Solve the two scalar drift laws with thermal diffusion and insert independent readout noise. Refer the outcome to the initial mean using inverse amplitude gain and its variance using the squared gain.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "At zero duration both quadratures have variance 1/η. Separate zero net gain before dividing by it. In the positive net-gain regime solve the strict threshold inequality.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Use exponential decay at positive net gain, retaining the finite thermal term. Compare the floor at fixed drive with one before taking the strong-drive limit.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Starting at the long-time expressions in (18) and (26), rationalize the small differences of square roots. The apparent singularity is removable when χ>γ. Both branches approach the floor (20), giving (10) under the efficiency convention. The derivations of the input variance and filter equations from the dynamics are still open.",
+        "errata": []
+      },
+      "c006": {
+        "test": "At zero preamplification duration the estimate must be independent of the rotation angle. The term proportional to sine squared in (11) violates this condition. Also test the candidate duration on (11) itself.",
+        "errata": [
+          "e002",
+          "e003"
+        ]
+      },
+      "c007": {
+        "test": "Take γ=1, nth=1, η=1/4, χ=3. The printed threshold is 7/2. The two values at μ=5/18 and 30/19 increase from 13/10 to 7/5.",
+        "errata": [
+          "e004"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 11–12, Eqs. (4)–(8), two-step protocol with aligned quadratures": [
+        "c001"
+      ],
+      "PDF pp. 12–13, Eq. (9) and preceding coherent-state heterodyne baseline": [
+        "c002"
+      ],
+      "PDF pp. 12–14, Eq. (8), Eq. (9) and the discussion of Figures 2–3": [
+        "c003"
+      ],
+      "§§4–5 and Appendix A, pp. 17–25, 32–35, (14)–(26)": [
+        "c004"
+      ],
+      "§3.1 pp. 15–16, Eqs. (11)–(12)": [
+        "c006"
+      ],
+      "§4.2 p. 20, below (19), compare (18) and (9)": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 11–12, Eqs. (4)–(8), two-step protocol with aligned quadratures — The aligned two-step dynamics and calibrated variance are explicit in (4)–(8)."
+      },
+      "c002": {
+        "math": "PDF pp. 12–13, Eq. (9) and preceding coherent-state heterodyne baseline — Equation (9) compares the two-step variance against the unsqueezed baseline."
+      },
+      "c003": {
+        "math": "PDF pp. 12–14, Eq. (8), Eq. (9) and the discussion of Figures 2–3 — The limiting variance falls below unity exactly above the heterodyne threshold.",
+        "asymptotic": "PDF pp. 12–14, Eq. (8), Eq. (9) and the discussion of Figures 2–3 — The authors evaluate long preamplification and the strong-drive limit of its thermal floor."
+      },
+      "c004": {
+        "math": "§§4–5 and Appendix A, pp. 17–25, 32–35, (14)–(26) — Sections 4 and 5 develop the composite readout variances for zero and blue detunings.",
+        "asymptotic": "§§4–5 and Appendix A, pp. 17–25, 32–35, (14)–(26) — The one-step models approach the long-preamplification efficiency at weak probing above the oscillation threshold."
+      },
+      "c006": {
+        "math": "§3.1 pp. 15–16, Eqs. (11)–(12) — The authors state an off-axis variance (11) and the duration (12) obtained by differentiating it."
+      },
+      "c007": {
+        "math": "§4.2 p. 20, below (19), compare (18) and (9) — Section 4.2 explicitly asserts the sign of the derivative on either side of χdel."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c005": {
+        "kind": "empirical",
+        "locator": "§6, pp. 25–30, Figs. 4–5 and simulation procedure",
+        "reason": "The numbers of simulated trials specify the reconstructions studied. No quantitative theorem links an arbitrary sample budget to reconstruction precision."
+      }
+    },
+    "locator": "§§3–5, pp. 11–25, (4)–(26), §6 pp. 25–30",
+    "disposition": "Remove the inferred sample-budget claim. Check the two subprotocols and separate the incorrect phase and measurement-strength formulas from the analytic limits.",
+    "reason": "The authors draw conclusions from the simulated trials in §6. They state analytic formulas for the weak-probe limit, phase sensitivity and the derivative threshold in §§3–5. These can be tested directly against the variance expressions.",
+    "added_from_source": {
+      "c006": "The phase-sensitive construction in former c004.",
+      "c007": "Explicit monotonicity threshold in the one-step discussion."
+    }
+  },
+  "library_commit": "5842b154583baa68e142bb805355df35fdec07fe"
+}

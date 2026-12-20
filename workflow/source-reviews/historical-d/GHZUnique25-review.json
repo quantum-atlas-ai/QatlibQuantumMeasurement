@@ -1,0 +1,319 @@
+{
+  "paper_id": "GHZUnique25",
+  "source_sha256": "557270b7362c27228b1bf4a066cc4ab6031039680942fb537531dc06eb88874b",
+  "dimensions": {
+    "math": {
+      "target": "The low-rank UDA reduction, four-qubit marginal fidelity and symmetry, the even-weight spectrum and reduced Gell-Mann uniqueness tests.",
+      "boundary": "The A₆ biconditional in the printed Theorem 2 is false. Its corrected version is separate. The other qutrit assertion, the characteristic determinant and the symmetric rank-five bound are verified. Support for a general operator on the density support is two-sided in Theorem 5.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector_isHermitian": {
+              "coverage": "full",
+              "note": "The pure-state projector |ψ⟩⟨ψ| is Hermitian, allowing it to be adjoined as an observable in Corollary 1."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density": {
+              "coverage": "full",
+              "note": "Theorem 1: a density matrix of rank satisfying rank(σ)² < m + 2 reproducing all observable expectation values."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_lt_sqrt": {
+              "coverage": "full",
+              "note": "Square-root form rank(σ) < √(m+2) of Theorem 1."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_with_observable": {
+              "coverage": "full",
+              "note": "Extended low-rank existence theorem preserving an additional Hermitian observable."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_with_fidelity": {
+              "coverage": "full",
+              "note": "Corollary 1: adjoining |ψ⟩⟨ψ| yields rank(σ)² < m + 3 while preserving fidelity and all expectation values."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_with_fidelity_lt_sqrt": {
+              "coverage": "full",
+              "note": "Square-root form rank(σ) < √(m+3) of Corollary 1."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity_eq_norm_sq": {
+              "coverage": "full",
+              "note": "Rewrites pure-state fidelity as ‖⟨ψ|ϕ⟩‖²."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.dicke_orthonormal": {
+              "coverage": "full",
+              "note": "The five 4-qubit Dicke basis states |ω₀⟩, …, |ω₄⟩ are orthonormal."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd_symState": {
+              "coverage": "full",
+              "note": "Inner products of symmetric states reduce to the Dicke coefficient inner product."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.isNormalized_symState_iff": {
+              "coverage": "full",
+              "note": "Normalization of a symmetric state in terms of its Dicke coefficients, Eq. (B5)."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM_symState_eq": {
+              "coverage": "full",
+              "note": "Every 2-RDM of a symmetric state equals the common explicit matrix, independently of the qubit pair."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.symState_same_twoRDM_eqB4": {
+              "coverage": "full",
+              "note": "All six coefficient constraints of Eq. (B4) for two symmetric states sharing a 2-RDM."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState_eq_symState": {
+              "coverage": "full",
+              "note": "Identifies the generalized GHZ state with Dicke coefficients (sinΘ, 0, 0, 0, cosΘ), Eq. (B7)."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer_eq_symState": {
+              "coverage": "full",
+              "note": "Identifies the optimal competitor with Dicke coefficients (sinΘ, 0, 0, 0, −cosΘ), Eq. (B8)."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.isNormalized_ghzState": {
+              "coverage": "full",
+              "note": "The generalized GHZ state is normalized for every real Θ."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.isNormalized_ghzMinimizer": {
+              "coverage": "full",
+              "note": "The optimal competitor is normalized for every real Θ."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM_ghzState": {
+              "coverage": "full",
+              "note": "Every 2-RDM of the generalized GHZ state is diagonal with entries sin²Θ and cos²Θ."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM_ghzMinimizer_eq": {
+              "coverage": "full",
+              "note": "The optimal competitor shares every 2-RDM with the generalized GHZ state."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity_ghzState_ghzMinimizer": {
+              "coverage": "full",
+              "note": "The fidelity between the GHZ state and its optimal competitor is exactly cos²(2Θ)."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_density_same_twoRDM_support": {
+              "coverage": "full",
+              "note": "Any 4-qubit density matrix sharing the GHZ 2-RDMs is supported on {|0000⟩, |1111⟩} with diagonal sin²Θ, cos²Θ."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_pure_same_twoRDM_support": {
+              "coverage": "full",
+              "note": "Any 4-qubit pure state sharing the GHZ 2-RDMs vanishes outside {|0000⟩, |1111⟩} with squared amplitudes sin²Θ, cos²Θ."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_fidelity_lower_bound": {
+              "coverage": "full",
+              "note": "Universal lower bound cos²(2Θ) on the fidelity of every 4-qubit pure competitor sharing the 2-RDMs."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_udp_optimal_fidelity": {
+              "coverage": "full",
+              "note": "Theorem 3 (strengthened to all pure states): cos²(2Θ) is the exact least fidelity, attained by the optimal competitor."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_udp_iff": {
+              "coverage": "full",
+              "note": "Corollary 2: UDP holds if and only if Θ = kπ/2 for some integer k."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_udp_iff_endpoints": {
+              "coverage": "full",
+              "note": "Corollary 2 in state form: UDP holds if and only if the state is ±|ω₀⟩ or ±|ω₄⟩."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_endpoints_uda": {
+              "coverage": "full",
+              "note": "At the endpoints Θ = kπ/2, uniqueness even holds among all 4-qubit density matrices (UDA)."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_pi_div_four_orthogonal_competitor": {
+              "coverage": "full",
+              "note": "At Θ = π/4 the optimal competitor is orthogonal to the GHZ state, witnessing non-UDP."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.partialTraceP_support_containment": {
+              "coverage": "full",
+              "note": "Theorem 4: support containment (ker ρ ⊆ ker H) is preserved under partial traces."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.pauli_constraints": {
+              "coverage": "full",
+              "note": "Derives exchange of the two local factors and the Pauli trace sum on each reduced operator."
+            },
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.rank_five": {
+              "coverage": "full",
+              "note": "Provides the rank-five witness from the actual two-body matrices, preserving the target overlap and all observations."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.seven_unique": {
+              "coverage": "full",
+              "note": "Proves A₇ uniqueness at the projector level from the real and imaginary means of (A3)."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.even_spectrum": {
+              "coverage": "full",
+              "note": "Computes the full characteristic determinant with precisely the four roots (B14) and (B17)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The convergence and category frequencies in §IV are numerical assessments of the optimization, without a theorem giving a convergence or sampling rate."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The work uses expectation constraints and a classical search. It gives no gate synthesis theorem."
+    },
+    "resource": {
+      "target": "The upper bound five for the rank of the variable density in the specified UDA optimization.",
+      "boundary": "This rank bound holds with all two-body marginals fixed as in Appendix B.3. No claim about the number of optimization steps, the random initialization count or accuracy is inferred.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.GHZUnique25.rank_five": {
+              "coverage": "full",
+              "note": "Provides the rank-five witness from the actual two-body matrices, preserving the target overlap and all observations."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Preserve all constraints along a Hermitian kernel perturbation up to a rank drop. Include the target projector in the constraints before applying the rank bound.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Zero intermediate-weight populations force support on the endpoints. Reverse the relative phase to attain the fidelity lower bound and check the endpoint degeneracies.",
+        "errata": []
+      },
+      "c003": {
+        "test": "A zero partial-trace quadratic form is a sum of nonnegative terms. All the corresponding lifted vectors lie in the density kernel. Apply support containment and sum over the discarded factor.",
+        "errata": []
+      },
+      "c004": {
+        "test": "The two-body swap expectation equals the trace. Positivity annihilates every difference of two swapped computational columns. This also holds for H and its adjoint under two-sided support. Exchange of local factors gives the six Pauli comparisons. Summing XX, YY and ZZ gives the trace. The density factors through five Hamming weights, so it itself is a rank-at-most-five witness.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c005": {
+        "test": "With x=(0,3/5,4/5), the printed criterion predicts a second pure state. The measured coherences and diagonal difference instead determine the full pure projector, even among complex competitors.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c006": {
+        "test": "From the 01 product and population difference recover the two populations. Normalization gives the last one. All off-diagonal components are known.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Reindex the actual marginal into two blocks with index pairs 00,11 and 01,10. Factor the characteristic determinant for complex spectral parameter z. This tracks multiplicities including coincidences without using the wrong intermediate sign.",
+        "errata": [
+          "e003"
+        ]
+      }
+    },
+    "contributions": {
+      "PDF pp. 3–4, Sec. II, Theorem 1 and Corollary 1": [
+        "c001"
+      ],
+      "PDF p. 11, Appendix B.1, Theorem 3 and Corollary 2, Eqs. (B1)–(B8)": [
+        "c002"
+      ],
+      "PDF p. 12, Appendix B.3, Theorem 4": [
+        "c003"
+      ],
+      "Appendix B.3 pp. 12–13, Theorems 5–6": [
+        "c004"
+      ],
+      "Appendix A, p. 10, Theorem 2, A₆ clause, compare §IV A p. 5": [
+        "c005"
+      ],
+      "Appendix A, p. 10, Theorem 2, A₇ clause and (A3)": [
+        "c006"
+      ],
+      "Appendix B.2, pp. 11–12, Eqs. (B9)–(B17)": [
+        "c007"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 3–4, Sec. II, Theorem 1 and Corollary 1 — Theorem 1 and Corollary 1 apply the rank reduction with a target-projector constraint for UDA."
+      },
+      "c002": {
+        "math": "PDF p. 11, Appendix B.1, Theorem 3 and Corollary 2, Eqs. (B1)–(B8) — Theorem 3 and Corollary 2 give the optimal fidelity and UDP criterion for generalized GHZ targets."
+      },
+      "c003": {
+        "math": "PDF p. 12, Appendix B.3, Theorem 4 — Theorem 4 transfers the support containment through partial trace."
+      },
+      "c004": {
+        "math": "Appendix B.3 pp. 12–13, Theorems 5–6 — Theorems 5–6 give the exchange identities and a compatible representative.",
+        "resource": "Appendix B.3 pp. 12–13, Theorems 5–6 — Appendix B.3 states that the search rank can be reduced from eight to five for these targets."
+      },
+      "c005": {
+        "math": "Appendix A, p. 10, Theorem 2, A₆ clause, compare §IV A p. 5 — The printed A₆ equivalence in Theorem 2 uses a₀=0."
+      },
+      "c006": {
+        "math": "Appendix A, p. 10, Theorem 2, A₇ clause and (A3) — The A₇ clause of Theorem 2 states pure-state uniqueness."
+      },
+      "c007": {
+        "math": "Appendix B.2, pp. 11–12, Eqs. (B9)–(B17) — The paper computes all four marginal eigenvalues for (B9)."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "0b2362c3cff12f6c9489cd69d8681f761eeae41a",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§II, pp. 3–4, §IV A, p. 5 and Appendices A–B, pp. 10–13, Theorems 1–6",
+    "disposition": "Separate the two qutrit assertions and the spectral calculation. Keep the five-dimensional rank cap used in the search, and remove distribution and convergence targets inferred from experiments.",
+    "reason": "The paper explicitly uses the rank cap as the size of the low-rank UDA search. It does not give a rate for convergence or a theorem about the fractions in the numerical plots. The sufficiency of nondegeneracy for UDP is attributed to previous work at (B10). The calculations of the particular roots and the symmetry and rank theorems are stated here.",
+    "added_from_source": {
+      "c006": "The A₇ part of the former composite c005.",
+      "c007": "The actual marginal eigenvalues from the former composite c004."
+    }
+  },
+  "library_commit": "5842b154583baa68e142bb805355df35fdec07fe"
+}

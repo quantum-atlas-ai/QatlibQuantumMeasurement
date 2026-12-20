@@ -1,0 +1,78 @@
+{
+  "paper_id": "GHZUnique25",
+  "source_sha256": "557270b7362c27228b1bf4a066cc4ab6031039680942fb537531dc06eb88874b",
+  "library_commit": "5842b154583baa68e142bb805355df35fdec07fe",
+  "scope": "paper",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e003"
+      ]
+    }
+  },
+  "open_claims": [
+    "c005"
+  ],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007"
+  ],
+  "passed": false
+}

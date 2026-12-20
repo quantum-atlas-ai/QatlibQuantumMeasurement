@@ -13654,6 +13654,21 @@
     "statement": "theorem amplifiedVariance_solves : ∀ (χ γ nth initial τ : ℝ),\n  HasDerivAt (QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance χ γ nth initial)\n    ((χ - γ) * QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance χ γ nth initial τ +\n      QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalDiffusion γ nth)\n    τ",
     "statement_sha256": "bd6304d24163d43ee24b6cb5a7ecc1b9514f3ec240db4005fc47a7ee256c0756"
   },
+  "QatlibQuantumMeasurement.Papers.AmplifiedPos18.corrected_threshold": {
+    "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/Strength.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.Strength",
+    "note": "Separate correction of the monotonicity test for (18). Here h=√η.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AmplifiedPos18",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem corrected_threshold : ∀ (χ γ n h u v : ℝ),\n  0 ≤ γ →\n    0 ≤ n →\n      0 < h →\n        0 < u →\n          u < v →\n            (QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n (h ^ 2) u <\n                  QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n (h ^ 2) v ↔\n                γ + h * (γ + 2 * γ * n) < χ) ∧\n              (QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n (h ^ 2) v <\n                  QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n (h ^ 2) u ↔\n                χ < γ + h * (γ + 2 * γ * n))",
+    "statement_sha256": "f2178562fad015866cc2dba63ba8f1ffa09e2cfcbf7eb9a26953787b9a4f9c49"
+  },
   "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_mean": {
     "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/MeasuredVariance.lean",
     "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance",
@@ -13830,6 +13845,21 @@
     "statement": "theorem meanGain_solves : ∀ (χ γ y₀ τ : ℝ),\n  HasDerivAt (fun t => y₀ * QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain χ γ t)\n    ((χ - γ) / 2 * (y₀ * QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain χ γ τ)) τ",
     "statement_sha256": "c25da7f84f669e6b8fb9d680e01901bc74b861d5ab2e4744d32492d4ab7c2aad"
   },
+  "QatlibQuantumMeasurement.Papers.AmplifiedPos18.off_axis_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/Strength.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.Strength",
+    "note": "The thermal error in (11) is already present at zero duration.\nThis tests the printed value against the aligned noise model (8).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AmplifiedPos18",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem off_axis_zero : ∀ (χ γ n η θ : ℝ),\n  γ < χ →\n    0 < γ →\n      0 ≤ n →\n        0 < η →\n          Real.sin (θ / 2) ≠ 0 →\n            have u := Real.cos (θ / 2) ^ 2;\n            have v := Real.sin (θ / 2) ^ 2;\n            have z := (χ - 2 * γ * n) / (2 * (χ + γ)) + ((2 - η) / (2 * η) - γ * (1 + 2 * n) / (2 * (χ + γ)));\n            QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ n η 0 * u + z * v <\n              QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ n η 0 * u +\n                QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance (-χ) γ n η 0 * v",
+    "statement_sha256": "c1523133a2572c6dbeb6345b418604bc10768cd42173c4a9542abcba2a4499cd"
+  },
   "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_large_drive": {
     "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/ParametricGain.lean",
     "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
@@ -13861,6 +13891,37 @@
     ],
     "statement": "theorem thermalFloor_lt_heterodyne_iff : ∀ (χ γ nth : ℝ), γ < χ → ((χ + 2 * γ * nth) / (2 * (χ - γ)) < 1 ↔ 2 * γ * (1 + nth) < χ)",
     "statement_sha256": "4cda8fe53130a90681a5ef6749b5bb336630473a9043bbbc35b7d164b109dab0"
+  },
+  "QatlibQuantumMeasurement.Papers.AmplifiedPos18.threshold_fails": {
+    "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/Strength.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.Strength",
+    "note": "Equation (20) cannot be combined with the printed monotonicity\nthreshold on p. 20. Here increasing μ increases the variance strictly,\nalthough χ is below that threshold.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AmplifiedPos18",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem threshold_fails : have χ := 3;\nhave γ := 1;\nhave n := 1;\nhave η := 1 / 4;\nχ < 2 * γ * (1 + n) + γ * (√η - 1) ∧\n  0 < 5 / 18 ∧\n    5 / 18 < 30 / 19 ∧\n      QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n η (5 / 18) = 13 / 10 ∧\n        QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n η (30 / 19) = 7 / 5 ∧ 13 / 10 < 7 / 5",
+    "statement_sha256": "f5c2c7d13c80f9806c49f3234ece1f32331b91200d25e5384d6e921b804c24e8"
+  },
+  "QatlibQuantumMeasurement.Papers.AmplifiedPos18.weak_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/AmplifiedPos18/Strength.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.Strength",
+    "note": "Equation (20) for (18) and the same weak-probe limit for (26).\nBoth equal the long-amplification variance of the two-step model.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AmplifiedPos18"
+      }
+    ],
+    "statement": "theorem weak_limit : ∀ (χ γ n η : ℝ),\n  γ < χ →\n    0 ≤ γ →\n      0 ≤ n →\n        0 < η →\n          η ≤ 1 →\n            Filter.Tendsto (QatlibQuantumMeasurement.Papers.AmplifiedPos18.zeroDetuned χ γ n η)\n                (nhdsWithin 0 (Set.Ioi 0)) (nhds ((χ + 2 * γ * n) / (2 * (χ - γ)))) ∧\n              Filter.Tendsto (QatlibQuantumMeasurement.Papers.AmplifiedPos18.blueDetuned χ γ n η)\n                (nhdsWithin 0 (Set.Ioi 0)) (nhds ((χ + 2 * γ * n) / (2 * (χ - γ))))",
+    "statement_sha256": "fa1d25300f09cac69a1ad4212b79c721fcbad2b13592ae4152689752ae0fa651"
   },
   "QatlibQuantumMeasurement.Papers.ApproxRecov17.binaryEntropy_one": {
     "file": "QatlibQuantumMeasurement/Papers/ApproxRecov17/ApproximateRecovery.lean",
@@ -44800,6 +44861,52 @@
     "statement": "theorem theorem_eq27_exists_unique_lambda : ∀ (s_hat xi_hat : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      1 < ∑ i, xi_hat i ^ 2 →\n        ∃! lam, 0 < lam ∧ ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot (lam * s_hat i) (xi_hat i) ^ 2 = 1",
     "statement_sha256": "cd12f3b4a34305ceb687cb044f706e7d7494ad1e4d5b2d643e0315de381e3978"
   },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.printed_six_fails": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/Qutrit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit",
+    "note": "A real normalized qutrit violates the printed A₆ biconditional.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GHZUnique25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem printed_six_fails : ∃ a,\n  (QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.unit fun i => ↑(a i)) ∧\n    a 0 = 0 ∧ a 1 ≠ 0 ∧ a 2 ≠ 0 ∧ QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.udp false fun i => ↑(a i)",
+    "statement_sha256": "043f8b63b504409838cb0150d5fcbe6e5347509654903702c1d84ce5cde045fd"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.seven_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/Qutrit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit",
+    "note": "The positive A₇ assertion in Theorem 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem seven_unique : ∀ {x : Fin 3 → ℂ},\n  QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.unit x →\n    QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.udp true x",
+    "statement_sha256": "b049f7f745c858a00537f8a04f7fcf2ea632c29eb6f60198ca6a6d7b367c3c96"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.six_criterion": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/Qutrit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit",
+    "note": "The A₆ criterion in the proof of Theorem 2 and §IV A.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GHZUnique25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem six_criterion : ∀ (a : Fin 3 → ℝ),\n  (QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.unit fun i => ↑(a i)) →\n    ((¬QatlibQuantumMeasurement.Papers.GHZUnique25.Qutrit.udp false fun i => ↑(a i)) ↔ a 1 = 0 ∧ a 0 ≠ 0 ∧ a 2 ≠ 0)",
+    "statement_sha256": "bfb1e6bd57152cd23824b2a38612595f4b860f2ac47eb0b334d98d3c9813c6a5"
+  },
   "QatlibQuantumMeasurement.Papers.GHZUnique25.dicke_orthonormal": {
     "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
     "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
@@ -44815,6 +44922,22 @@
     ],
     "statement": "theorem dicke_orthonormal : ∀ (k l : Fin 5),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd (QatlibQuantumMeasurement.Papers.GHZUnique25.dicke k)\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.dicke l) =\n    if k = l then 1 else 0",
     "statement_sha256": "f6cfae59380bdb7260d06ad1ce9990188514b9f2a3993e3350df50cc0a25003b"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.even_spectrum": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/EvenSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.EvenSpectrum",
+    "note": "The characteristic equation of the actual two-body marginal,\nwith all four roots of (B14), (B17), counted with multiplicity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem even_spectrum : ∀ (a b c : ℝ) (i j : Fin 4),\n  i ≠ j →\n    ∀ (z : ℂ),\n      have t := a ^ 2 + c ^ 2 + b ^ 2 / 3;\n      have s := √((a + c) ^ 2 * ((a - c) ^ 2 + 2 * b ^ 2 / 3));\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n              (QatlibQuantumMeasurement.Papers.GHZUnique25.symState ![↑a, 0, ↑b, 0, ↑c]) -\n            z • 1).det =\n        z * (z - 2 * ↑b ^ 2 / 3) * (z - ↑((t + s) / 2)) * (z - ↑((t - s) / 2))",
+    "statement_sha256": "98ad9d54ac0fdb05b48e6649e7dca545ac5f6506007665bf2d22f05d96ce2aad"
   },
   "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density": {
     "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
@@ -45136,6 +45259,22 @@
     "statement": "theorem partialTraceP_support_containment : ∀ {P : Type u_1} {Q : Type u_2} [inst : Fintype P] [DecidableEq P] [inst_2 : Fintype Q] [DecidableEq Q]\n  {ρ H : Matrix (P × Q) (P × Q) ℂ},\n  ρ.PosSemidef →\n    (∀ (w : P × Q → ℂ), ρ.mulVec w = 0 → H.mulVec w = 0) →\n      ∀ (v : Q → ℂ),\n        (QatlibQuantumMeasurement.Papers.GHZUnique25.partialTraceP ρ).mulVec v = 0 →\n          (QatlibQuantumMeasurement.Papers.GHZUnique25.partialTraceP H).mulVec v = 0",
     "statement_sha256": "1cb98e95feb5f56e36b5dde38b24b74d49a95e1e970b7b948456009db62ee23c"
   },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.pauli_constraints": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/FiveDimensions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.FiveDimensions",
+    "note": "Theorem 5. Exchanging the two local factors covers the six single\nand mixed comparisons. The last equality is the diagonal sum rule.\nSupport on the subspace is imposed on both sides of H.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem pauli_constraints : ∀\n  {ρ H :\n    Matrix QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis\n      QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis ℂ},\n  ρ.PosSemidef →\n    ∀ (c : Fin 5 → ℂ) (i j : Fin 4),\n      i ≠ j →\n        QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDMMatrix i j ρ =\n            QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n              (QatlibQuantumMeasurement.Papers.GHZUnique25.symState c) →\n          (∀ (v : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis → ℂ), ρ.mulVec v = 0 → H.mulVec v = 0) →\n            (∀ (v : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis → ℂ),\n                ρ.mulVec v = 0 → H.conjTranspose.mulVec v = 0) →\n              have t := QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDMMatrix i j H;\n              (∀ (A C : Matrix Bool Bool ℂ),\n                  QatlibQuantumMeasurement.Papers.GHZUnique25.moment t A C =\n                    QatlibQuantumMeasurement.Papers.GHZUnique25.moment t C A) ∧\n                H.trace =\n                  QatlibQuantumMeasurement.Papers.GHZUnique25.moment t\n                        QatlibQuantumMeasurement.Papers.GHZUnique25.pauliX\n                        QatlibQuantumMeasurement.Papers.GHZUnique25.pauliX +\n                      QatlibQuantumMeasurement.Papers.GHZUnique25.moment t\n                        QatlibQuantumMeasurement.Papers.GHZUnique25.pauliY\n                        QatlibQuantumMeasurement.Papers.GHZUnique25.pauliY +\n                    QatlibQuantumMeasurement.Papers.GHZUnique25.moment t\n                      QatlibQuantumMeasurement.Papers.GHZUnique25.pauliZ\n                      QatlibQuantumMeasurement.Papers.GHZUnique25.pauliZ",
+    "statement_sha256": "96e2df4f0c7f1db720c71a8bd9f7aef9864f6e74d14980730f6d584d07622413"
+  },
   "QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity_eq_norm_sq": {
     "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
     "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
@@ -45183,6 +45322,22 @@
     ],
     "statement": "theorem pureProjector_isHermitian : ∀ {n : Type u_1} (ψ : n → ℂ), (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ).IsHermitian",
     "statement_sha256": "c0f56ef5660190a9853ac940cba3a2991fcb1c481c2939112e632d39e6f23055"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.rank_five": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/FiveDimensions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.FiveDimensions",
+    "note": "Theorem 6. The compatible density itself has rank at most five.\nIt can serve as the representative preserving every listed expectation\nand the overlap with the target.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem rank_five : ∀\n  (ρ :\n    Matrix QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis\n      QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis ℂ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsFourQubitDensity ρ →\n    ∀ (c : Fin 5 → ℂ),\n      (∀ (i j : Fin 4),\n          i ≠ j →\n            QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDMMatrix i j ρ =\n              QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n                (QatlibQuantumMeasurement.Papers.GHZUnique25.symState c)) →\n        ∃ σ,\n          QatlibQuantumMeasurement.Papers.GHZUnique25.IsFourQubitDensity σ ∧\n            σ.rank ≤ 5 ∧\n              (∀\n                  (A :\n                    Matrix QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis\n                      QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis ℂ),\n                  (A * σ).trace = (A * ρ).trace) ∧\n                (QatlibQuantumMeasurement.Papers.GHZUnique25.pureDensity\n                        (QatlibQuantumMeasurement.Papers.GHZUnique25.symState c) *\n                      σ).trace =\n                  (QatlibQuantumMeasurement.Papers.GHZUnique25.pureDensity\n                        (QatlibQuantumMeasurement.Papers.GHZUnique25.symState c) *\n                      ρ).trace",
+    "statement_sha256": "c59adea23e2f805c0f5c19d2756d67454fc2864386c1778246ac2acd6cf58dfc"
   },
   "QatlibQuantumMeasurement.Papers.GHZUnique25.symState_same_twoRDM_eqB4": {
     "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",

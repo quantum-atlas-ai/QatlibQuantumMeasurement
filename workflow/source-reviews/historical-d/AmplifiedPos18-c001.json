@@ -1,0 +1,68 @@
+{
+  "paper_id": "AmplifiedPos18",
+  "source_sha256": "8358cfd377c55c334bd6617202e0ca3b866dd4fcc2d86521d02456ab1ba5947b",
+  "library_commit": "5842b154583baa68e142bb805355df35fdec07fe",
+  "scope": "c001",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "B"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002",
+        "e003"
+      ]
+    },
+    "c007": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e004"
+      ]
+    }
+  },
+  "open_claims": [
+    "c006",
+    "c007"
+  ],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}
