@@ -1,0 +1,259 @@
+paper,source,prior_D_dimensions,prior_open_claims,result,work,new_modules,removed_ids,added_ids,A,B,C,D,added_errata,current_D_dimensions,review,sha256
+AbstainQST12,1205.5479v1,,c002,D,reassessment,0,,,c003 c004 c005 c006,c001,,c002,,,AbstainQST12-review.json,04e09c60a51f63c59231ed99af2f5a1c26ad969619558ae5a4ec94a15d713c68
+Acharya25,2502.18170v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,8b90b7cbdd9d0436aa0fa50bc4016a507000afc8cae1e34182cc8a26802d9efc
+AdaptCompQST18,1812.05289v1,resource,,D,new_support,3,,c002 c003 c004 c005 c006,c001 c003,,c002,c004 c005 c006,e001 e002 e003 e004,,AdaptCompQST18-review.json,c9a8fc40b295e1eb30af982a68782804f471079c1efce839790ccd5700f4a9d0
+AdaptHelp22,2206.05265v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,2acc985474fde668833b08cec7870af06c908d013842d3879dac820fafd05c66
+AdaptPurity18,1805.04808v1,asymptotic resource,,C,new_support,2,,c002 c003,c003,c001,c002,,,,AdaptPurity18-review.json,54df27d42a66d60a2084431783a098a8b0125ddf43432090d9106834beb7226d
+AdaptQubit12,1203.3391v2,,c002,B,reassessment,0,c002,,c003 c004 c005 c006,c001,,,,,AdaptQubit12-review.json,ba2b60de0f98c1266df56e91f743ff17ba51c9b921245795bea1197c6ee4e9bb
+AdaptiveDim20,2009.04791v1,asymptotic circuit resource,c003,D,new_support,1,,c004,c001,c002,c003,c004,e001 e002 e003,,AdaptiveDim20-review.json,310aa034ee10d971400b44288b18afa31c8e15adf0e7b4e0f6ada1796e2a021e
+AdjointMLE15,1510.01726v1,asymptotic resource,c004 c005,pending,pending,0,,,,,,,,asymptotic resource,,b080bda8cc088394a5b21513b79e45209b4d3c7ddaeb3c87b3f7f7131f37f2de
+AmplifiedPos18,1811.08444v1,resource,c004 c005,D,new_support,1,c005,c006 c007,c001 c002 c003,,c004,c006 c007,e002 e003 e004,,AmplifiedPos18-review.json,8358cfd377c55c334bd6617202e0ca3b866dd4fcc2d86521d02456ab1ba5947b
+AubryHomodyne08,0804.2434v2,asymptotic resource,c003 c004 c005,pending,pending,0,,,,,,,,asymptotic resource,,46dc5ab30c12855a3974ca32c3ac57a29b90a98744103cdfa7e5faedff1eefec
+AuxSystem25,2507.16532v1,asymptotic,c004,pending,pending,0,,,,,,,,asymptotic,,953aff41475cefc6e021350d44e58fc260ae871b95d72004c855f2f779094b8b
+BaganMixed03,quant-ph/0307199v1,resource,c004,D,new_support,1,,c005,c003,c001,c002 c004,c005,e002,,BaganMixed03-review.json,2cfb367cae92a1825babf0d2083c24469274270cb286fda07b17ea8fff6cf5f0
+BaganPure04,quant-ph/0412027v2,asymptotic resource,,C,new_support,1,,c003 c004,c001,c003,c002 c004,,e001,,BaganPure04-review.json,cdc067af2789df68b77aa9733ac7322266de1fb6635dac7286c6a9cdaa664165
+BathPositive18,1810.12540v1,resource,c003,pending,pending,0,,,,,,,,resource,,47726abb4c3a821fd8677ab1de72e0a545c33282fbcd0fc317be034cc1026143
+BayesCredCert19,1902.02602v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,db2678a8dae88143fe540d587c1b8b11de5afd4439fe1be529badb283b66ad64
+BayesHom22,2202.03499v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,d03782d75775e12aefdd92688e3382c487059af2320237c14c1cb8aa95745b8b
+BehavMLE16,1609.04385v1,asymptotic,,B,new_support,2,,,,c001,,,,,BehavMLE16-review.json,46451c1db500f9c9a14ff0c1e60d91e62e6ad16f15efa1abda2b8a62db8bfdb7
+BiasedTomog06,quant-ph/0606042v1,asymptotic,c004,pending,pending,0,,,,,,,,asymptotic,,2a3f2983506af3fab668e207b296e2bd08a5447bbcd0ccda00c7ab35c08707ca
+BlindQST20,2006.03069v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,b4d8fec80c91771fbcc6540229a668537aaedbcafa515defb64cc04fdc98575f
+BlochWigner11,1101.4131v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,b66826489ee5965ea3904abe637a207b363a42e847912777c030f3e68c842c53
+BlumeKohout10,1001.2029v1,,c002,B,new_support,2,,,c001,c002,,,e003 e004,,BlumeKohout10-review.json,6a61779bbacff14a2455f601f77bbe04ded18a7db913f598e11a03b99cf772de
+BlumeKohout12,1202.5270v1,,c002,D,new_finding,1,,,c001,c003 c004 c005,,c002,e004,,BlumeKohout12-review.json,5477fd874d3eb4e607486e249d82d9a4185e20d5bf1275e892f0b280bbd48715
+BoundedJoint26,2609.10514v2,asymptotic resource,c004 c005 c006 c007,pending,pending,0,,,,,,,,asymptotic resource,,b5c8b557fb86269b1ac643a150c35930b92c2139197a9e3d6b54504896557dd5
+BrussOpt98,quant-ph/9812016v1,resource,,B,new_support,1,,,c002,c001 c003,,,,,BrussOpt98-review.json,abdc4f92d554b53839dd5b7f62aa51f14b0323b6283b9d58d0b7db12e121d988
+BuresRank16,1612.04581v2,,c001 c002 c003 c004 c006 c007 c008 c009 c010 c011 c012 c013,D,new_support,7,c001 c013 c014 c015 c016,,c004 c005 c007 c008 c010 c012,c002 c003 c006 c011,,c009,e001,,BuresRank16-review.json,729c910817d8ce036ab0617d3cf15cc11f1cdba6f92f4118c995f777e292e9f5
+CSBounds12,1205.2300v2,,c002,C,new_support,1,,,c003 c005 c006,c001 c004,c002,,,,CSBounds12-review.json,58d89ad5a1a2204cf83ba0e4170b6b796f553f95b46bc198e322e223f7f82bb0
+CSQST10,0909.3304v4,,c005,C,new_support,5,c005,,,c001 c002,c003 c004,,e002,,CSQST10-review.json,617996f892b3fddb95fe7802660e3b22bd3c8635f77a27c5f0b9ae23ecb00486
+CVCompSens11,1111.0853v1,,c005,D,new_support,4,,c006 c007,,c001,c002 c003 c004 c007,c005 c006,e003 e004 e005 e006 e007 e008 e009,,CVCompSens11-review.json,51c78deda677bca608fd958e984ce2051643eea50ecae9512844c72186157094
+CVShadow22,2211.05149v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,42cfaa19b35aeb95ea51d942072a86f13605370f578aeff818b8441413d1b0f5
+CavityDecay16,1610.03036v1,asymptotic,c004,pending,pending,0,,,,,,,,asymptotic,,98063609880ff4ed018ad42c777a7c77b67b8ac9cf7768173bbb7c39717cbb0f
+CavityWeak17,1706.07150v1,asymptotic,c003 c004,pending,pending,0,,,,,,,,asymptotic,,e15b33787e8bcfe1ffb597ae34669885fedb0fe158045c661bdb39d22d7fb99e
+ChannelFree17,1710.02296v1,,c003 c004,B,new_support,7,,,c001 c002,c003 c004,,,e001 e002,,ChannelFree17-review.json,64a3ed7cd0feeb13c010fb2d01b8c344eb7b7760ea57869341369a5bce00bdc7
+ChrRenner12,1108.5329v2,,c004,B,new_support,4,,c005,c004,c001 c002 c003 c005,,,e002,,ChrRenner12-review.json,17fe3a4dd4dedc68d0b94b274898c524908e6acd5daf6ac7c00386135b5e1ed9
+CollectQST25,2510.25466v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,4887ef828e05b9e572c7fded63acf9c93fb668933b8aeb34f5f4e2c33cc6d775
+ConfRegion23,2308.01851v3,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,50246469bfc3745116ff773237bc18cfaac9490dde28d6cb55e91e3b3b66a69e
+CookProj13,1301.6193v1,asymptotic,c003 c004 c005,pending,pending,0,,,,,,,,asymptotic,,20ec78ece35f74fd1999b00a82c226e8e64ef35dfd87590d8b86967c2ccc2975
+CramerMPS10,1101.4366v1,,c005,C,new_support,2,,,c002 c004,c001,c003 c005,,e003 e004,,CramerMPS10-review.json,2919e7365a27797cae47550bc7aba79375164f0a208d32532b69f6fa178177e0
+CriticalMERA14,1412.0686v1,asymptotic,c004 c005 c006,pending,pending,0,,,,,,,,asymptotic,,ae2d8b7bed422ac9129b22c8663ba45be71704e5993009755f58210830a2ef02
+CryptMet17,1708.01357v2,circuit math resource,,pending,pending,0,,,,,,,,circuit math resource,,066fcd2986553d3273de40546c7d59e0ec99d6401e208dc196a5831f27c01d9e
+CryptoDisting99,quant-ph/9712042v2,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,ab8a0efa881ef98eacbb347158254bfb96b85ec099914b1aec8ff10a715f4a21
+DarkPulsed19,1901.11232v1,resource,,pending,pending,0,,,,,,,,resource,,534310cbf39f01b39260f48f712cc90de8ca8ed9c8303d82c78e2a1126fb3ac3
+DeFinettiQST10,1010.1875v1,,c003,B,reassessment,0,c003 c004,,,c001 c002,,,,,DeFinettiQST10-review.json,2e348a55d1bf44e972191f936f96e56d998008a8c7d801ba5b221d974e02793a
+DefPtrQST16,1512.03652v1,resource,,pending,pending,0,,,,,,,,resource,,6900a8843ae15269b93dc82c9e5aaa9a8447029603a1545f9151e320e6ee0b9f
+DeltaQuench19,1906.00474v1,resource,,D,new_support,2,,,c001,,c002,c003,e001 e002,,DeltaQuench19-review.json,96c3c3b361e884b4c55cfe09bb98706b4ff47254f569be347bfab22223787b56
+DerkaFinite97,quant-ph/9707028v2,resource,c004 c005,C,new_support,3,c003,c006,c001 c002,c006,c004 c005,,e002,,DerkaFinite97-review.json,ce6738a8c7cdfabfe0e8d1426fbe596381a7a9e0a06f394d1ade5b89dae8f7f9
+DetectorMitig19,1907.08518v2,asymptotic circuit math resource,,A,new_support,5,,c008,c001 c002 c003 c004 c005 c006 c007 c008,,,,e001,,DetectorMitig19-review.json,e3f7e76540090bbcc3858e756082da2e5ee9afc70cf516b7643f976a601b757b
+DetectorNoise26,2601.04020v1,asymptotic resource,,C,new_support,2,,c003,c001,,c002 c003,,e001,,DetectorNoise26-review.json,3a3863b22f5c154f820a966028e9a61e9714b43b1bc1eaa4e523e9192284b255
+DilutedMLE06,quant-ph/0611244v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,ea54d300a35bc7f1eb43889e61e44222d46cf644cf7a216740dc92276d97cd42
+DirectErr16,1607.07764v1,asymptotic circuit,c003 c004 c005 c006,pending,pending,0,,,,,,,,asymptotic circuit,,54b61520e494a7f6116dad88d595861b79ebce57adc801c7f0ad93120c9528e4
+DispPhoton09,0910.3571v1,,c003,B,new_support,5,,c004 c005 c006 c007 c008,c001 c002 c003 c006 c008,c004 c005 c007,,,e001,,DispPhoton09-review.json,4bde43164abd03f583b0001c053de002381a4da1c4557917d3a6a9b01832b0d9
+DistPLS26,2604.09775v1,,c006,D,reassessment,0,c006,,c005,c001 c002 c003,,c004,e005,,DistPLS26-review.json,ef80d2e9f3d0169d3cb4e910c0a99684b482a7a082becd606f309df88bc189e0
+DualMeter23,2303.06903v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,e7441631e95a2272673778d4e245b184192a70db171079d527ad5499bc635109
+DynChannel24,2402.05431v1,circuit resource,,pending,pending,0,,,,,,,,circuit resource,,a028f0045a51d8f915eeef9d29100a78384a39936c0bcc435296bac37d2eb49f
+DynDecohQST20,2001.08167v1,resource,,D,new_support,5,,c003 c004 c005,c001 c002 c004 c005,,,c003,e001 e002 e003,,DynDecohQST20-review.json,716e34236f3025cfcfbc2df134ebceb171ffe8e8b1b51493232923c0d0404223
+EdgeBlock08,0806.1032v1,,c003 c004 c005,B,new_support,7,c005,,c001 c002,c003 c004,,,e001 e002,,EdgeBlock08-review.json,1c4ddf65068a0bcf57b6806363884f1d2814bed75799e7ba6c28a60902718001
+EffQSTII16,1612.00034v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,42d69537eafb8b2b567e78f98d6642eab1034d8eba26a58170f5bdfbe29eca71
+EigenOptQST25,2501.07404v1,resource,c002 c003,pending,pending,0,,,,,,,,resource,,1b3247f7d391aeeb4942d97c36441d0d1563abd5bf2f286cc32ee46cfe3ad983
+EntAssistQST11,1107.5545v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ce4d1282a651193df59d1160521bd3f82635c9a116f776162d63b17456022222
+EntHamTom20,2009.09000v1,asymptotic resource,c005 c006 c007 c008,pending,pending,0,,,,,,,,asymptotic resource,,943a8e4b32c830412adc8460ba4240c7682a0641709a9004e7f6712ef4a146af
+EntTradeoff24,2402.16353v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ac2e99b35773ea3b4b6755f59dc90c6ef49856085967ffaa701af4bf1eeef5c8
+ExcRing16,1606.07554v1,asymptotic resource,c002,pending,pending,0,,,,,,,,asymptotic resource,,95b8cab8eccc793963f395350d5d954c389e424da2ddc517f6f84b119827f39e
+FastOptQST18,1809.11162v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ba72d9d7fa8f8db0803ace4735d64015326c6159f59be23970f87e01ec3593a5
+FastSimple19,1912.05754v2,asymptotic resource,,B,new_support,5,,c003 c004,c002 c003,c001 c004,,,e001 e002 e003,,FastSimple19-review.json,1da43fa43f7f82413fa49c1d23aa6b666201e699ed6a71073151b97d1b258ac5
+FerrieMLE18,1808.01072v1,math,,D,new_support,3,,,c004 c005,,,c001 c002 c003,e003 e004,,FerrieMLE18-review.json,3bfa23a611b6386fc7a40af594a25a6e8352ef1e909f530c844df7e072043bd0
+FewBasisQST20,2009.08216v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ebc7d74e5bf10e1a098cdaae1536f7dcfe975fb7c089b4ac94d47e8590ba9915
+FidLower22,2206.11185v2,asymptotic resource,,C,new_support,1,c002,c003,c001,,c003,,e001 e002,,FidLower22-review.json,5c2c34a9fef623498ff2b4128bcef3d99e00b0298f7804958a574747ac55bc87
+FidSuscQFI14,1401.3154v1,,c001 c003 c004 c007 c008 c009 c011 c012,D,new_support,5,c001,,c004 c008 c009 c011 c012,c002 c003 c007 c010,,c005 c006,e004 e005,,FidSuscQFI14-review.json,31d709facf23e77606239325733bde0337af5e654b6bcdb58b297f6ebed21de7
+FilterConf12,1207.3942v1,math,,A,new_support,1,,,c001,,,,,,FilterConf12-review.json,9c2428892db657e147d14e72e5275e3221ad0549b04b93bba8ab2258f9dff6bd
+FiniteDisc12,1204.0711v4,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,11547d74a0fb098bf3151ef49c4b09590f926df8233263643435fdd792df55e2
+FinitePureEst05,quant-ph/0410207v3,resource,c003 c004,D,new_support,2,,c005,c001,c003 c004,c002,c005,e001,,FinitePureEst05-review.json,632dd28f856cf689a6dcb51b5ea30a7f558b10975bb35f99af9d03405c678fc7
+FirstOrder10,1005.4759v1,,c002,C,new_support,3,,c003 c004 c005 c006,,c003 c004 c006,c001 c002 c005,,e002,,FirstOrder10-review.json,37288618e3682561da02ea025bd34804316d954fb27a394c9c9c7a10596c9fcb
+FiveBasesPure14,1411.2789v1,resource,,D,new_support,4,,c003 c004 c005,c002 c004,c001,c005,c003,e001 e002 e003 e004 e005,,FiveBasesPure14-review.json,2f21dd5e81e49c9b22172a356917329558c44b06471e55e7386a3cdcc2b77638
+FourDMin3P19,1903.05709v1,resource,,A,new_support,1,,c003,c001 c002 c003,,,,e001 e002,,FourDMin3P19-review.json,cd7ddc653647c3e34ae2ae7853c12ff4c9c0304271e71b41e2d7ed92f28b6175
+FourierPure20,2008.09079v1,circuit resource,,D,new_support,2,,c003 c004,c001 c002 c004,,,c003,e001 e002 e003,circuit,FourierPure20-review.json,169dad8109d4599902a1df6b12db7a1d9c7da25f95fbe490f9e83d5295e96781
+FourierPurity21,2101.05860v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,b877967a8cb88ff9da16a55299c89f0d49c68ae38f999abf97774280bc99f5a4
+FrameLip21,2109.14522v1,asymptotic,c005,pending,pending,0,,,,,,,,asymptotic,,31406b2a4f3e0260323aa50a3da4eae0c9eb97fc95a253cb24ea307dc570a965
+GHZUnique25,2501.00327v1,asymptotic resource,c004 c005,D,new_support,3,,c006 c007,c001 c002 c003 c004 c006 c007,,,c005,e003,,GHZUnique25-review.json,557270b7362c27228b1bf4a066cc4ab6031039680942fb537531dc06eb88874b
+GateSetTomo20,2009.07301v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,d49400a6635eb6fb6d1aa19f5df25e72cfadeeb60254edc039833e0d71943648
+GaussJam26,2607.12983v1,asymptotic circuit resource,c002 c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,e7b1418923eadf037d127f63b04eefbfcf780461cedd67a90255b4dcafd0ae3b
+GaussPNR20,2004.06649v1,circuit resource,c003 c004 c005,pending,pending,0,,,,,,,,circuit resource,,c416b37dd28b8057cb40e8d99eb03729d31bfa3dc399ee8ee65ecc5b90da3a97
+GenModelQST18,1810.10584v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,7b219bc15a0ca1ae5c6aed14336129bef39314dc4cb1c3030cd39ace363f2ae2
+GenTomoMap12,1203.5833v1,,c002,D,new_finding,2,,,c004 c006,c001 c003 c005,,c002,e003,,GenTomoMap12-review.json,62b94eda34aec40956eeb16ac5b90009172c2e40919a3a49082374f52721afc3
+GenericPure17,1711.10878v1,resource,,pending,pending,0,,,,,,,,resource,,b2e8cc30f73adb1d6a02292a7931f957e7d008bd160d3f216c22a082649f9dbe
+GibbsKernel21,2112.10418v1,asymptotic circuit resource,c004 c005,pending,pending,0,,,,,,,,asymptotic circuit resource,,bfb0380475eca92daee83b8c0c8e92484317a034f3642df922c25036670cbb92
+GillMassar00,quant-ph/9902063v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,84641491da4a603b01b9afd88946dcccb0c68dcd9aade4ba2603a70357fd5329
+HOMQudit22,2205.11160v1,circuit,c004,pending,pending,0,,,,,,,,circuit,,aa39207f5f97098149d1cd25cc413d89de3cd10b8f501ecf19195cbc28d13886
+HaarBayes23,2310.20565v1,asymptotic resource,c004 c005,pending,pending,0,,,,,,,,asymptotic resource,,d1f1b20245c831a3207cddd01e06a48c1e2bb842f772cbc9955b42a3e45ee5f9
+HamProtocol21,2102.10132v1,asymptotic resource,c004 c005 c006 c007 c008 c009,pending,pending,0,,,,,,,,asymptotic resource,,4bfdf075a36ac4b78dcca855b6abff01be410d720dbbdb3ff037cc45e8dc395f
+HanGuoWang22,2204.12383v1,asymptotic resource,,A,new_support,2,,c003,c001 c002 c003,,,,e001,,HanGuoWang22-review.json,38c3fed61852a1f2a245694836d5dd15334492de6009844b3b05570680699712
+HeisenbergEst25,2510.25750v1,circuit resource,,pending,pending,0,,,,,,,,circuit resource,,b84812464526ac31ebf172ea2b3532ab5eb447f1a85ad4cc4cd5d6fc4b5d9604
+HeraldedQST10,1002.3839v2,,c003,C,new_support,4,,,c002,,c001 c003,,e001 e002,,HeraldedQST10-review.json,2baa9bb7180ddce897c4aa54cb073a2d7370aee953a2f070578a35ddd4cbc313
+HighEffQST10,1009.4252v1,asymptotic,c002,pending,pending,0,,,,,,,,asymptotic,,685055ec38900140b6b7e9f925b1a56d6151dbaf8d108e8b0c1c3a1a4ec1fd2e
+HolevoQubit15,1505.06437v1,asymptotic,,D,new_support,4,,c002 c003 c004 c005,c002,c001 c003 c004,,c005,e001,,HolevoQubit15-review.json,75b66b325e23aa065178e7e8ba3dcd993397f526cff7bc397d121cbd54736c87
+HomRecursion21,2106.12353v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,8bc43020a5d95f6bc3d5f48e472729dc1f28ea570c63b503d0ec278eb92ca754
+IncompLowRank15,1510.03229v1,asymptotic resource,c003 c004 c005,pending,pending,0,,,,,,,,asymptotic resource,,a8609c3210de1444d111c3d33df3ee4bc32a033ee898fe0cd556811372bb166c
+InlinePhoton18,1808.05038v1,,c004 c005 c006 c007 c008,D,new_support,5,c007 c008,,c001 c003,c002,c004 c005,c006,e002 e003,,InlinePhoton18-review.json,f31391fda839c8bbf2feb22bdff851022b58478b5d436fc31b6915a5c604432a
+Innocenti23,2301.13229v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,f65b176471e2247cb27acbaf5e27c890f79ec26602b9ee6c31ae1e26e34eef36
+InterferoQST20,2002.07446v1,resource,,C,new_support,2,,c003 c004,c001 c002,,c003 c004,,e001 e002 e003,,InterferoQST20-review.json,733d76c32e68eb007eb2a84c91751a23d704e67387e5f032c1623e1f4aa54f89
+IntrinBayes19,1902.02599v1,resource,,pending,pending,0,,,,,,,,resource,,d1d6c39eda867c9d0ef66d3dcc3815e33fa8b9d9cffd3128c8ed9af2dc38e857
+IonSideband22,2205.11444v1,,c005,D,new_support,6,c003 c004,c006 c007,,c001 c002 c006,c005,c007,e001 e002 e003 e004 e005,,IonSideband22-review.json,c55b82f41871ead2f02af053f2723f54e3d47b3ea787d57cf6e959db86847d89
+IterState07,0712.4018v1,,c004,B,reassessment,0,c004,,c001,c002 c003,,,e003,,IterState07-review.json,41dd5749a9f0d7f19cd01a875d85ed82c8c2934dbd464edae84bb221727ba862
+JamesQubit01,quant-ph/0103121v1,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,6573f5680d5d687a1b6810e886f1b66da1228e0f3c552ed77df60c09747401c0
+JointMeas18,1803.08245v1,resource,,D,new_support,2,c002,c003 c004 c005,c001 c003,,,c004 c005,e001 e002,,JointMeas18-review.json,941b09b323e7593fb9e5e8e331ab1809b295c399e56b747dcbfca967ee7f5529
+JointSIC11,1105.4561v1,,c005,B,new_support,3,,,,c001 c002 c003 c004 c005,,,,,JointSIC11-review.json,592ad218bbe7eb7dc2076d190fe1240978e7d80ac78c7ee295b00bacffadbc56
+KerrProbe22,2212.14627v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,ffd44cf5e61844ef1c1815800a8dfed6c6f604da893f51532a67172a94b4a674
+LaplaceQST16,1607.00948v1,resource,c002,pending,pending,0,,,,,,,,resource,,b4cea8dcfefb3cc5eeaff2dde4258bb054d2df5531cc217dc211a5e589656ed1
+LearnMarg23,2303.08938v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,adcbeed240dcb7c4311c9ff6d657c421bc7e8c32d68b17b547863802c523ce6e
+LeastBiasQST15,1509.07614v1,resource,,B,new_support,5,,c002 c003 c004 c005,c002 c003 c004 c005,c001,,,e001 e002,,LeastBiasQST15-review.json,debf584e05963d5ee25209555aa7632fcce28ed5f67f0b673149332253e66571
+LeastSqQST97,quant-ph/9703026v1,asymptotic resource,c002 c003,pending,pending,0,,,,,,,,asymptotic resource,,4c386a0d32125f6cabffbfb22d3a07a956d1dc750f71a160f87948d7a14bdf66
+Li23,2308.06900v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,b8ee9c8bb1d4cda58855c42ef47d45b7269aefe31ba6e7cd2fe04f0efbbe85d8
+LinearPhoton18,1806.02436v1,asymptotic,c005 c006 c007 c008,pending,pending,0,,,,,,,,asymptotic,,b9b7c96e63a96b49214671a316a71684b6848d706753f8d6049c30fe7bdcd0c3
+Ling08,0807.0991v1,,c003,A,reassessment,0,c003,,c001 c002,,,,,,Ling08-review.json,7471faa6a8d445fda85902e4e11de954b784e40ae646502c4a03b4aedb639602
+LocalDataQST14,1407.2658v1,asymptotic resource,,B,new_support,2,,c002 c003 c004,c001 c002 c004,c003,,,e001 e002 e003,,LocalDataQST14-review.json,df467d2b6ee89e6dba1baf2106553e44963bd451c1a60d95530bea1d2ae9a11b
+LocalMinimax26,2610.05374v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,d19a3218b626f39913975d483df70758bee2b0a1528c0748e416ac412741c522
+LocalPOVM23,2302.05140v1,asymptotic circuit resource,c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,c16963d4201f5ee35ac8e687f5e52ede1501aff461144bab7e55246e51cbba18
+LocalRandQST19,1909.09980v1,resource,,B,new_support,2,c002,,,c001,,,e001 e002,,LocalRandQST19-review.json,e83ef45cb84719176201c1c6cfdb8a107ccdcab2266c7bc1a33af7944b9fa7b3
+LocalSICTomo24,2408.07115v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,9b9a332856d2c4f9ed5df8cddcc8c838acaf98c0521f45c3e76d2ae94301ef51
+LowRankAlg26,2602.15202v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,4a01fa44fc571ef2fad0785aa5f89a7d27f5ff7505f30926d7f8a7974383877f
+MSEAdaptPure20,2008.09931v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,599505cc214b8c1c614f99e46529fe161b668d09afb94279e9b699679442fe52
+MarginalFix22,2209.14154v1,asymptotic resource,c005,A,new_support,5,,c006 c007 c008,c001 c002 c003 c004 c005 c006 c007 c008,,,,e001 e002,,MarginalFix22-review.json,5d3ae35c032c075f322f378dfbaa9310b1e63b64a1df139bf49808c1a4438f3f
+MeanKing05,quant-ph/0502138v1,resource,,pending,pending,0,,,,,,,,resource,,164337cc601bce5990188051adc456b892911b303a49da911bdde6eea46fbedf
+Medlock20,2012.05355v1,asymptotic resource,,D,new_support,2,c001,c003 c004,c002 c003,,,c004,e001 e002,,Medlock20-review.json,bc7c48cb58b5c641f357d382af48b86d0aa0874758e2942e5b712de49b598881
+MeleCV24,2405.01431v4,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,5bc0c0f932a73cb9bbe087b6a15d7f67f9c60eebadf929a6b3ec3345239ac2a3
+MeraLearn12,1204.0792v1,asymptotic circuit resource,,pending,pending,0,,,,,,,,asymptotic circuit resource,,988565661497d56c5e739414e8add5685ec1b6a9e5902e4c57abf01323851750
+Microwave12,1206.3405v1,asymptotic circuit resource,c002 c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,06dae187b9d8f07459c7d001734c4106ac786484efebe0476fddc258cf998156
+MinPureQudit17,1707.03306v1,resource,,A,new_support,1,,c002 c003,c001 c002 c003,,,,,,MinPureQudit17-review.json,77b5f2c4911dbc0238e4715e3fbf83e72494cfa7755ac7101825565c0f1f8ed2
+MinimalONB23,2305.08774v2,asymptotic resource,,D,new_support,4,,c003 c004 c005,c001 c005,c003 c004,,c002,e001 e002 e003,,MinimalONB23-review.json,13100d3079cd4eed506e75772ebf9311c8a5d9d6cea2bfba9871cb87ee49beb0
+MinimaxQST15,1503.03100v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,4cf6645813a5a154309054700fdc87bbe56ded9e1015a4fd6dc1349f1f323bc8
+MixedToPure25,2511.15806v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,41de033085c3deb8339e911d03aeaa834b261b4aa9cfb3bc3e5b980a2431f992
+MolFourier21,2107.13310v1,asymptotic resource,c004,pending,pending,0,,,,,,,,asymptotic resource,,1f22487ed593ed0d9f2647a226cffe7d5a9c4cc6daf190fa0163be8e3fe3c566
+MotkaWillful21,2106.11850v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,d73ac6d19593ba7c245902b47af72e8e5e79922f4364442ac29f3e281319fc2a
+Mu19,1904.11839v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,7f67d490df835649b21cbca8713a46f9371c05237fc17d1395fd02ff13e5b483
+MubRing14,1412.4358v1,asymptotic,c004 c005 c006 c007 c008 c009,pending,pending,0,,,,,,,,asymptotic,,516fb4a84cf15736dedde0e9598ca355e89d0b8fe43ecc0344848e308d87fee4
+MultiParam26,2609.35975v1,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,0b5620f635f2e52edd46c2f54e21c5a07918f7e7cf3b9c91babb738b887b9800
+NanoEmitter12,1201.1765v1,,c003 c004,A,new_support,1,c003,,c001 c002 c004,,,,,,NanoEmitter12-review.json,99de9eab22d1e705bd6917fc6f58007bced9ac475f6ed7f5d0dce9137086822e
+NeuralShadow24,2305.01078v2,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,b3e8fc89278c28375399ac1458efef9001f093b52168ffdb518382bd8dbb4093
+NgEnglert12,1202.5136v1,,c004,A,new_support,2,c001 c002,,c003 c004,,,,,,NgEnglert12-review.json,66d9015efbdc9eb6980293047865f488e9e7062f396ffa11a578d0c7ae8a53a9
+NgTrine12,1207.0183v1,,c002,C,reassessment,0,c002,,c001 c004 c006,c003 c005,c007,,,,NgTrine12-review.json,e46492690ea809178f1ceb7e53d3cf5a90ed57c01630549b965b77745c5e0774
+NoisyChanQST17,1701.01853v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,f9707b41f28ab558ebab68db09b41448ca77978254e1ca7312e74f13a0f30e97
+NoisyFour21,2101.00016v1,,c003 c004 c005 c006,screened,screened,0,c001 c002 c003 c004 c005 c006,,,,,,,,NoisyFour21-review.json,21ccaf067314ffdec9b64ab3472a9ca97b44bc6f4da1346fcdc5c53cc8a0d5d4
+NonConvexQST17,1711.02524v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,05a5ca9b61d4b5ae98574531a99c152138eb8dd409cb61d0cd9da5f02eff1f53
+NonRwaDisc23,2302.08073v2,resource,,pending,pending,0,,,,,,,,resource,,c112248d89c8dcc180bbd14dba98303fc12e9661484fbc99e100443e63316aef
+Norkin24,2307.12823v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,f370b437819f64d29ddfb4793f500c88b89c86458f783ffa6b55883033d3fa62
+Nunn09,0911.4310v1,,c003,B,new_support,2,,,,c001 c002 c003,,,e002 e003,,Nunn09-review.json,14ff0a49ba99eea9cf1a8a8c8c0848badf7f02b2d85e352892330076e640f4cf
+ObsWeakQST10,1007.3911v1,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,a8a5e9e438ad0e99435203b795bd8bd7b10512f905077379664563d143b319f9
+OneObs23,2301.11121v1,circuit resource,c004,pending,pending,0,,,,,,,,circuit resource,,04397e2880822b36435567434387a12df31bffcd9613d27bfe94af9bc2c39a35
+OptConstQST13,1311.1516v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,1955a8e6df065f69aeed7226ae910f3f0f26f8f3e677174ff3b1912da8ee6f2c
+OptOscNet16,1606.07007v1,asymptotic,c003 c004 c005 c006,pending,pending,0,,,,,,,,asymptotic,,d950dfcd6b9d5924b86ec30049fe2beb30531b81bffbdf3525a84db773b06b27
+OptSeqWeak18,1805.01012v1,asymptotic resource,,C,new_support,3,,c002,,,c001 c002,,e001 e002,,OptSeqWeak18-review.json,aee1169b623bbf4bbc6a17e45f3249a147baa1119b79b1183576d5ea244fca2c
+OptTwoQubit14,1409.4622v1,resource,,B,new_support,4,,c002 c003 c004,c001 c002 c003,c004,,,e001,,OptTwoQubit14-review.json,bdc3cb95d1b60439ae3be68671eb8dd31f757c0bb0ddd0b42e04e11939574fc0
+Optomech14,1406.1013v1,resource,c005,pending,pending,0,,,,,,,,resource,,e3163e40a4116f446ac84190ea7fadf068038baf5968dae095b397239069de2f
+OverlapTomo17,1708.08463v1,circuit,c004,pending,pending,0,,,,,,,,circuit,,6eb649760a31f0fc31dd52d661bb394097ccd37cbd6a50ee8d69e433cde4296b
+OverlapTomo21,2112.03924v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,9ffb76c90305fbef4a4ce4c83f8c5efc4ebb4c4717d2eb14169a88da040c4714
+PACChannel18,1810.10938v1,resource,c003 c004,pending,pending,0,,,,,,,,resource,,912827858a7cf137a7549391e2baf575fefd0db3a25622c3c6b24b6f987ca427
+ParamQST24,2407.12916v1,,c005,D,reassessment,0,,,,c001 c003,,c002 c004 c005,e005,,ParamQST24-review.json,85dff30a1623821d547761652701791e9b024318ea73e5f4dab1afaeae8b8033
+PartialMUB08,0812.0636v1,,c003,B,new_support,1,,,c002 c003,c001,,,,,PartialMUB08-review.json,ea4d597fa72557d4a682f58283244c07519a451651c4fc1c4f4b5cdc23a60662
+PathStokes23,2308.12813v1,circuit resource,c004,pending,pending,0,,,,,,,,circuit resource,,80ff716dfd2aef3bd4c3f3b2c70bc48a84f1bf643450e636cd63371eccc24e60
+PauliAlloc24,2411.04452v1,asymptotic,c003,pending,pending,0,,,,,,,,asymptotic,,68f65e6442b606eddd52acbfb0579a5a807e8a2302aef4dbb0ee8070dea30207
+PauliBounds23,2309.13461v3,circuit,,pending,pending,0,,,,,,,,circuit,,7ff4744005272a4bb7c4b49aa498c07b2bcfc5a3632137bd474d329d872745ef
+PauliChen21,2108.08488v2,asymptotic circuit resource,,pending,pending,0,,,,,,,,asymptotic circuit resource,,18fa0677972ce90fc779b6ab2efbfcf57b8d66877809b02b6b0b52eca71a70c1
+PauliEvol16,1601.02002v1,resource,c005 c006 c007,pending,pending,0,,,,,,,,resource,,5cea26215f11c544805dad4b08ed18d65ba8d744847294f4858b94d04752e7fe
+PauliLowRank11,1103.2816v1,,c005,D,new_support,5,,c006,c001 c002,c003 c005,c004,c006,e001 e002 e003,,PauliLowRank11-review.json,81b58c4a34060b603f5a4ccd6d8301c9940b96a07f389b5c324e20575ebea130
+PauliMom15,1512.06866v1,asymptotic resource,c004,pending,pending,0,,,,,,,,asymptotic resource,,85479f029501a8342041257cffad302a0c82616bdca547d0798fe0a4ed153e41
+PauliPureOpt26,2601.04444v1,asymptotic,c003,pending,pending,0,,,,,,,,asymptotic,,145c923f28cb5c7defd29b4b3ca4e176d042e715c447c91077a80b730b836d57
+PauliSample20,2009.04610v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,c6a8c7ea16b85e910466fe137d1613cae69f79625ab6a0e579908dfe7e708f59
+Pepstomo25,2509.16852v1,asymptotic resource,c004 c005 c006 c007 c008,pending,pending,0,,,,,,,,asymptotic resource,,b6a8c9d73d53fd079519ecb49465eeae6863b89f667615fe4f48e33da4dcfcfb
+PereiraPure21,2107.05691v1,asymptotic circuit resource,,D,new_support,3,c004,c005,c001 c002 c003,,,c005,e001 e002,,PereiraPure21-review.json,7319977cae8a1d0512b95450d8497fabd34802e9f725ea867c0b1814e64348a6
+PetzMatrix17,1709.04538v1,resource,c003 c004 c005,pending,pending,0,,,,,,,,resource,,1cb0bf44aca4c3631dde865d11be16cbaf600578763de6394cdb62319d1e4ba9
+PetzRuppert12,1011.5210v2,asymptotic,c004,D,new_support,1,,c005,c001 c004,c002 c003,,c005,e002,asymptotic,PetzRuppert12-review.json,8640c1bf136d85df83e226fe8713555dacdacd0ff224e01ba4e571839720e840
+PetzSmooth25,2501.15986v1,asymptotic resource,c002,pending,pending,0,,,,,,,,asymptotic resource,,963d4e688880a3ccce3b55b1e33dae9883a8db6092fe27d61b08dddad123568f
+PhaseDamp15,1509.09318v1,resource,c004,pending,pending,0,,,,,,,,resource,,3ffb9a364af333ab83bc8c2d0634b327f166cdf80ab113781e3d307ae3917968
+PhotonEffQST13,1311.1410v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,8b89e459e87cfd693d8106645743ce115b512b44617536ea7c973f698a8a0375
+PhysSector16,1609.02797v1,asymptotic,c004 c005,pending,pending,0,,,,,,,,asymptotic,,a8432758c04071b5547a14712dc1f4ee87db6fbde673eaa058aa9427ee2c04fb
+PolTomo16,1605.08287v1,asymptotic circuit resource,c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,b5acebddcd912ecf1d7b6e97e92b8dfcd7f3b3d7ca092ccd868659398953d066
+ProjOptQST20,2012.14494v1,resource,,A,new_support,1,c004,c005,c001 c002 c003 c005,,,,,,ProjOptQST20-review.json,3b349fcf32431885fe699b2d8824b1ea618aa3c87be5c1587d321bd53b6b43fa
+ProjTomog25,2510.07699v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,89d9787ace644de2e1257e74584fa1e1c2b90308133d512f1d1feecf6990382f
+ProjectiveIC21,2112.13052v1,,c004,A,new_support,5,,c005 c006 c007,c001 c002 c003 c004 c005 c006 c007,,,,e001 e002 e003 e004,,ProjectiveIC21-review.json,8307377cad1a73c4b14800861ac793650275574059931e0da7e23207faa4df2b
+PureEntEst07,0707.4398v1,asymptotic resource,c003,C,new_support,1,,,c002,c001,c003,,,,PureEntEst07-review.json,90e2e26e8f5cca2ff8b9b7b0fbdee6b4a6817bd037f6688d35671ded53a01a89
+PureNoRegret24,2406.18370v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,9091478a7581b70e73fd255a62a91d0880a40a364b0ad456ee5df373ca3bdc9b
+PureUDA23,2308.11089v1,,c004,A,new_support,4,,c005 c006 c007,c001 c002 c003 c004 c005 c006 c007,,,,,,PureUDA23-review.json,6cd6742c791a9833df85d772aec8af17b07aa0e721bf30552e57772cfa600be0
+PurifyRate26,2601.14023v1,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,fd78cba6528056f60ac57e2b2d7cc8155f64f6ba628bc215117ccbf812f4db01
+QinJameson23,2306.09432v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,2662987afb1ab115cc98eeb416799160f59cc43212243bbffb75c8d64cde1014
+Quadeer18,1808.08984v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,dd002be72e164626045d5ffdf276ac1f249256fb34b402693a447e08e712a2e5
+QuantCVQST17,1706.07816v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,7d74bb129aaf4da7da45510393d67636845ca35edccd724c408db7c07664fd6a
+QuantumChernoff,quant-ph/0610027v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,04eeea6ecf6e06da6453e1fe360cec03ca34b716199b2589059da0611c3be785
+QuartitNmr14,1410.2440v1,circuit,c004 c005 c006 c007,pending,pending,0,,,,,,,,circuit,,c18bc76bcfab3f982bcef202499a031213d2b6990a471e6feb4a8426617e9ac5
+QutritOpt21,2107.03923v1,resource,c004,pending,pending,0,,,,,,,,resource,,4620fb167dd35700d57fe5e0244e551e665d666144c1b1d0a12c1b8f2c5117ab
+RandLinearGST20,2010.12235v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,e5b459b7b97851196afb699f94fe1bdb919531d392f319cfc89d43c4cef4bb57
+RandMeas18,1812.02624v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,9faadf10288190d34502f395150a37744c6d92144f1a88cf4984c11d8fcb376a
+RandUnitary09,0912.2101v1,,c003,B,new_support,8,,,c003,c001 c002,,,e002,,RandUnitary09-review.json,11ad0738adeb9e62c67fa7b31620b093e4eb5c49228f230b12d2046dfda94244
+RankModel12,1206.4032v1,,c002,B,new_support,1,,,c005 c006,c001 c002 c003 c004,,,,,RankModel12-review.json,8a6467ec8ab6d4903aa81c143e505b7b4e6207dfb6341c598b1bdbace5708512
+ReadoutModel20,2012.09738v3,circuit resource,,pending,pending,0,,,,,,,,circuit resource,,a2557effad4dcf05342dd82554b2edc5ae6002cd4d78eae14253848dd9961cc5
+ReapedQST22,2206.09562v1,asymptotic circuit resource,c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,2186218e9867ad2152bb38c84c791393d3b31421f8bbe7199a6f02b2f25f6747
+ReducedTomo16,1604.02046v1,circuit resource,c003,pending,pending,0,,,,,,,,circuit resource,,071b28b49d147fceaf3e39a4a0936621418a906e7a7d0042ecb5587ee54bfe9c
+RehacekInv01,quant-ph/0111115v1,asymptotic resource,,D,new_support,2,,c003 c004,c001,c002,c004,c003,e001 e002 e003 e004,,RehacekInv01-review.json,6980e3592fae670edccf10eab12e76f2c89e9c7925cc615950edf5d88ecaa4cd
+RehacekMin04,quant-ph/0405084v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,605b7859fece7ee68d8b7fee744bbee81e36e6a7af2d8dfcc9543a355fc847db
+ReliableQST06,quant-ph/0611080v1,resource,c002 c004,pending,pending,0,,,,,,,,resource,,676ae17f6eb6270d1c1a4ac0e910253abfe0a41f9928599116efe599df4605e0
+ReservoirQST20,2008.06378v1,resource,,A,new_support,1,,,c001 c002,,,,e001,,ReservoirQST20-review.json,6e6aa254e2788b1a27d41434dec6173cae40be0cd37491956777f1e331fc934a
+RigMLE25,2506.16646v2,resource,,pending,pending,0,,,,,,,,resource,,13fdb36ffd7d20ae4b86bd9e81c4d254472025008539a40ccb05093ecfeb2578
+RootEst03,quant-ph/0310011v1,asymptotic circuit resource,c002 c003 c004 c005 c006 c007,pending,pending,0,,,,,,,,asymptotic circuit resource,,a83bb8dcc7af1bbbf130d0e16b34bd9cc1a0ee392a2bc669978d44592c274324
+RootInv03,quant-ph/0312042v1,asymptotic,c006,pending,pending,0,,,,,,,,asymptotic,,c01a8c7b0330fc9f71e5067352ac2d7db0a6fff0c2cd7c027c66ab138d2d060b
+RotorDiffract20,2012.11899v1,asymptotic resource,c002,pending,pending,0,,,,,,,,asymptotic resource,,7d2a3e0185e6c85d42142bace136d945ac0f3aa5a79c44120ed104548aae43dc
+RuleOfThree20,2001.10559v1,asymptotic,,A,new_support,3,,c005,c001 c002 c003 c004 c005,,,,,,RuleOfThree20-review.json,d087836a3852e703c18f2ef62322b730767cefa2d16251fb4e9eec8a363d450f
+SDistRecon09,0909.3416v1,math,,B,new_support,3,,,,c001 c002,,,,,SDistRecon09-review.json,57fd35f8bb1bf4e18d7387406b8d2f31207d69ad0009325f06d5289440b34cf8
+Saini25,2512.15428v1,asymptotic resource,,B,new_support,2,,c003,c001 c002,c003,,,e001 e002,,Saini25-review.json,ca8044d3e8b3421e48b491010267ee72030fa47d08dde605ddfac68187672036
+ScalReadout21,2108.12518v1,asymptotic circuit math resource,,B,new_support,4,,,c002 c003 c004 c005 c007,c001 c006,,,e001,,ScalReadout21-review.json,70b49440f26ed9a35d4d4d67d7a9bf5aa49471cc08340b3589df6437f9a661ba
+SchattenConv07,0711.0721v1,,c003,B,new_support,4,c003,,,c001 c002,,,,,SchattenConv07-review.json,58ea6a89e928aca7a42cb54fed2e8ec7f7cd24841b5aecf06687102e53fc55e7
+SelEffQST25,2503.20979v2,circuit resource,,pending,pending,0,,,,,,,,circuit resource,,5761b4fb3292d75c2f99fd85266fbebd580b8d1914eb53458e7a31ff9196ae8d
+SelectQST19,1909.05880v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,fffbf73c4334095db945b5bfa93c28002d920d6fab1587777a09d50eafc63022
+SelfConsProc12,1211.0322v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,3e56b6e38b8ea901aae6f974d0cd7d718a3c370a72cd72aab27f073516db86d1
+SelfTelep07,0709.3250v1,asymptotic circuit math resource,,D,new_support,4,,c003,,,c001 c002,c003,e001 e002,,SelfTelep07-review.json,12235ee085d1f96f3b798616fd1224fed416022f5cea56586cf14f038ea8da88
+SemiAlgQST15,1507.00903v1,resource,,pending,pending,0,,,,,,,,resource,,d9dd8a7844a0a0cad8e1277d2369d5b7c098a151561e60946268f48260404807
+SeqQsdJeong26,2604.15393v1,circuit,,pending,pending,0,,,,,,,,circuit,,a4bc8612f990819423d27846ef614e9b81839d15424030eb35d1a8ca43d6dd81
+SingleParty17,1703.01612v1,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,6a6dfd6f97b66971415b306ab583cfe3e76a848e7eb3bcab240acf373c7fed62
+SinglePrep21,2101.01442v1,,c003,A,reassessment,0,c003,,c001 c002,,,,,,SinglePrep21-review.json,578aa69dcac14f2e9b07df818644bc2bf2d626c62786dab2b885aa2ccc68aaa5
+SingleSIC22,2206.00019v1,circuit,c004,pending,pending,0,,,,,,,,circuit,,74cd6493211056b9ae2c37820fe38f2d2683a3baa556b4a164e2a9e68b633e40
+SketchTomo25,2512.03333v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,f7bab56ed52e86bbc81bd8015ad345112718664c525281506abe7082c1ffc467
+SparseState26,2609.12219v1,asymptotic circuit resource,c003 c004,pending,pending,0,,,,,,,,asymptotic circuit resource,,4bf09c6d5ef96f6e0d6c86cf53bedb582c46abbb016e2785dad0564c43184c5d
+SpectralTomo13,1310.2427v1,resource,c004,pending,pending,0,,,,,,,,resource,,c7dd207c6fc12486146820d20c2f949afa14b67899ea9fb229587604d4ffcbbf
+SternGerlach99,quant-ph/9903067v1,resource,,pending,pending,0,,,,,,,,resource,,2270e1efbeda04c473f368b2b026149df132b2342753a7b1114488cf82c25b61
+SternSpin20,2009.01877v1,asymptotic resource,c002 c003 c004,pending,pending,0,,,,,,,,asymptotic resource,,3c2e00b908bd35ec62bcd97705bbe8de1f92c225d311a6b8f8a37735fb65ce33
+StochMLE22,2211.12880v1,asymptotic resource,c002 c003 c004,pending,pending,0,,,,,,,,asymptotic resource,,c185eeddb31604855a90b945d308a2f547973582b43e684b8b7128597f3dca31
+StreamTomog24,2410.16220v2,asymptotic,,pending,pending,0,,,,,,,,asymptotic,,ff17d00dc60329ffab4d2968acd34f8396646e71d8f36495747dda6fdfe88e5b
+StructShadow25,2501.03144v2,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,169e9f0a76d23093a250979208a0642d8918cb0c94e18b2f10ce3ffaf0a42b5a
+Subcycle23,2307.13090v1,asymptotic resource,c002 c003,pending,pending,0,,,,,,,,asymptotic resource,,aeee2e3353ea4323efefde768bdc0af6b2effdca13a2f981d60b082e5ca10006
+Sugiyama12,1205.2976v2,,c002,B,reassessment,0,c002,,c001 c003 c005 c006,c004,,,,,Sugiyama12-review.json,0e2ac0d49b1f2c8f6c7fb135ffe80d8387fbc7fd54659c1f6a5a703635cc4747
+SwapNPA14,1407.5911v1,circuit,c004,pending,pending,0,,,,,,,,circuit,,a849657e837cd2541816e2d0b1ef1b9ee4b125bf8b1e3da70b44f529517e8e72
+SymMaxEnt21,2109.10806v1,resource,c004 c005,B,new_support,1,c001 c002 c004 c005,c006,c006,c003,,,e001 e002,,SymMaxEnt21-review.json,c894fccbd2d86f66add4a5bbafc84e14f9330a0d61b4cc0ead19f90b70cc34a5
+TTCrossQST22,2207.06397v1,resource,,D,new_support,5,,c003 c004 c005,c002 c004 c005,c001,,c003,e001,,TTCrossQST22-review.json,f265859be6f1531ad84098de7a46dc6cebe10456db22955e3f08d76111e02ef2
+Tasnadi08,0803.1946v1,,c004,C,new_support,2,,c005 c006,c001 c002 c003,c004 c006,c005,,e001 e002 e003 e004,,Tasnadi08-review.json,cce4749a6d558a0a67cc37aa1de1ae233b7d4537fe36c8e472d3c89a55a61e8f
+TelepBench10,1004.1843v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ae5f09e51a2a0a38e600d7eaa08e0c349745bb5173044845f262d071a215e731
+TemplMatch01,quant-ph/0102020v1,circuit resource,,pending,pending,0,,,,,,,,circuit resource,,2c579594226ad8da948448312f28d60835a932605a726f1a1bcc7f276c4c225b
+TightICPOVM,quant-ph/0604049v6,resource,,pending,pending,0,,,,,,,,resource,,0fcb26ff3253d639112a8ca41f59b81a4fe257a471231806079e02ea2e63164b
+TimeDomain20,2010.13777v1,resource,,A,new_support,3,c002,c003 c004 c005,c001 c003 c004 c005,,,,e001,,TimeDomain20-review.json,64bd66eaade96efaf3c3cbe8d969357cb2419a105771c8c505a82361b082f81e
+TopoTherm23,2311.14524v2,asymptotic circuit resource,,pending,pending,0,,,,,,,,asymptotic circuit resource,,5d3133d44ddcafa8ed53b4d4b8c1ba41b2ac7c634c149164bc4cbd103bc281a8
+Toth10,1005.3313v4,,c004,A,reassessment,0,c004,,c001 c002 c003,,,,,,Toth10-review.json,92557e6a311d038551541119175dfc5870ef3a8916c515378a2fb73fdc3bcc57
+TrustCV19,1905.12700v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ff98d3a384185a39724c1498c295396862a77160448eee594ba9c9914b81504f
+UDStability23,2305.10811v1,resource,c003 c004,B,new_support,2,,,c001 c002 c003,c004,,,e001,,UDStability23-review.json,19139ac59b3b84ef7df20058a085d9b2ecf33a9890a31b531d13d3dfb8c5245f
+UlamGraph18,1802.00783v1,resource,c003,pending,pending,0,,,,,,,,resource,,88a3e30e422876abd68a209fdba8eb008aeecc3a4d3dd26778cc3227daa4db73
+UltPrecQST18,1802.07587v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,02323b59e8251f285a799947bfdc3d8527d3aea0f3c82980ca4b8d7eaf4b6701
+UnseenPhoton22,2211.10304v1,circuit resource,c004,pending,pending,0,,,,,,,,circuit resource,,ebf87427c262a8dcfa4f471bc0bec48453b7bca524d1953d0a2d0246254efa30
+VargasFSM24,2412.04555v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,4845bdc7a871c00655ce7ceba294048b2582482926ff48e7b053cb6d09be679e
+VectorSqpt12,1212.0105v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,a839596f2130da9375eee0071e2d1167b7a9fa7ca033738f1b73a6b0d5c95694
+VerdeilPure22,2208.04013v1,asymptotic resource,,A,new_support,2,,c003,c001 c002 c003,,,,e001,,VerdeilPure22-review.json,60354413a20af84420a03871bd2005a7b1b2a96990073ee98a612b8b2a6ab183
+WangFidelity18,1712.03213v3,asymptotic resource,c003 c004,pending,pending,0,,,,,,,,asymptotic resource,,a6a64f1c12b7d212a1b922f5f6e49c0210aef598e13374c88cf10fbbd993e91b
+WangScholz19,1808.09988v1,asymptotic resource,,B,new_support,3,,c003 c004,c001 c003,c002 c004,,,e001 e002,,WangScholz19-review.json,baef3292778470f13a60ffea83d06e8901cb78b2729794b353ccb771dc786837
+WavePrec19,1911.07674v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,031d666523a76e09cd3d7f4bf73ef27ea8ad10ec9d4eb334e340b7087a01e5c7
+WeakBloch23,2305.04579v1,asymptotic circuit resource,c004,pending,pending,0,,,,,,,,asymptotic circuit resource,,0447f0f32def98a1136a0f09f9c69fbfcff824ed4e383e79b86544650d361d7e
+WeakCircuit16,1606.04659v1,asymptotic circuit resource,c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,862cfda469fab45a1c0c0162a28f8e45c2b33d3424315925026867cd790a6478
+WeakMoment21,2107.00573v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,91ff3088b72c9268017644fbd0f8aa2d69c498d694b627dd8b653702bf709125
+WeakTrans17,1710.05779v1,asymptotic resource,c003,pending,pending,0,,,,,,,,asymptotic resource,,1b65ce125de942d787ee2d7f705f2fa0153a8fb75e34c871151bdc4ce02ab07d
+WignerMin05,math/0504058v3,asymptotic resource,c004 c005 c006 c007,pending,pending,0,,,,,,,,asymptotic resource,,4660e5a9fbfee01c77c0c268d775e637d63d4561c58e4f99fa9885b369e274ba
+WignerMulti17,1707.08465v1,resource,c001 c005 c006 c007 c008,pending,pending,0,,,,,,,,resource,,43c5bba66855dd8299678837b44747ec57b6dade550df1f7bfe6dede64a16342
+WongPolyDFE25,2503.00255v1,asymptotic circuit resource,c002 c003,pending,pending,0,,,,,,,,asymptotic circuit resource,,9d133dac82e847a7756a028aaf541006444d1e0a0712dd2757e438a0824fdb0c
+Yamagata11,1010.3813v2,,c004,A,reassessment,0,c004,,c001 c002 c003,,,,,,Yamagata11-review.json,1840ca58b0c62e511c76739f0d9d1a896e97f6e2fd260da314ae189e7ff38d8f
+YoshidaSIC22,2208.00578v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,5d7f2f14dd8d98266fa219838813632e2e4c4d3b15f391fbee9a599d43ad4d37
+Yu21,2104.00519v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,0da98aea2551fff9753aeb3a2181bf29c978f61495d22df2c1211db4682d55e5
+Zambrano26,2602.22057v1,asymptotic resource,,pending,pending,0,,,,,,,,asymptotic resource,,ddbc4f473db52eef500ccf0667c1a5aa5b6c843f8dbfe74bc4ba704e8a3513b2

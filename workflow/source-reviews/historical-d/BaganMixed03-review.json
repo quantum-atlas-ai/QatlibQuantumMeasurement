@@ -1,0 +1,221 @@
+{
+  "paper_id": "BaganMixed03",
+  "source_sha256": "2cfb367cae92a1825babf0d2083c24469274270cb286fda07b17ea8fff6cf5f0",
+  "dimensions": {
+    "math": {
+      "target": "The physical optimal report, likelihood stationarity, prior convention and the boundary contribution.",
+      "boundary": "The result uses squared fidelity (2). The discriminating example for (1) and the printed normalization in (3) are separate findings. The stationary equation is verified away from the axis singularities.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot_le_eucNorm_mul": {
+              "coverage": "partial_support",
+              "note": "Cauchy–Schwarz inequality for finite Euclidean inner product."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift_unit_and_fidelity_eq": {
+              "coverage": "partial_support",
+              "note": "Eqs. (1)–(2): 4-vector Bloch lift unit-sphere property and exact Bures fidelity identity."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity_bounds": {
+              "coverage": "partial_support",
+              "note": "Exact Bures fidelity bounds (1 - ‖r‖)/2 ≤ f ≤ 1 and f(r,r) = 1."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4_physical": {
+              "coverage": "partial_support",
+              "note": "Physicality (unit norm and nonnegative 0-th coordinate) of R*_x = V_x / ‖V_x‖."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity_eq_half_one_add_sum_dot": {
+              "coverage": "partial_support",
+              "note": "Eq. (7): exact average fidelity F = (1/2)(1 + ∑ V_x · R_x)."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.optimal_guess_maximizes_fidelity_eq8_eq9": {
+              "coverage": "partial_support",
+              "note": "Eqs. (8)–(9): global optimality and uniqueness of R*_x = V_x / ‖V_x‖ for arbitrary prior and POVM."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.local_binomial_dist_sum_eq_one": {
+              "coverage": "restricted",
+              "note": "Eq. (13): exact binomial normalization for local N-copy orthogonal measurements."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.ml_boundary_stationarity_eq16": {
+              "coverage": "restricted",
+              "note": "Eq. (16): maximum-likelihood boundary stationarity equations."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.invalid_fraction": {
+              "coverage": "restricted",
+              "note": "Establishes a positive fraction of invalid records under explicit projected moment bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.boundary_rates": {
+              "coverage": "restricted",
+              "note": "Integrates an invalid fraction and its associated unit-boundary loss over a shrinking layer."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Loss rates and leading constants for the stated collective and two-axis schemes.",
+      "boundary": "The power comparison and a boundary lower estimate under moment hypotheses are proved. The exact leading constants and matching upper bounds remain open.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.collective_vs_local_asymptotic_hierarchy": {
+              "coverage": "full",
+              "note": "Sec. V: strict asymptotic rate hierarchy O(1/N) ≪ O(N^{-3/4}) ≪ O(N^{-1/4})."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.invalid_fraction": {
+              "coverage": "restricted",
+              "note": "Establishes a positive fraction of invalid records under explicit projected moment bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.boundary_rates": {
+              "coverage": "restricted",
+              "note": "Integrates an invalid fraction and its associated unit-boundary loss over a shrinking layer."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The fixed axes and the collective probability law do not specify a quantum circuit theorem."
+    },
+    "resource": {
+      "target": "Dependence on the total copy count and allocation between the two axes.",
+      "boundary": "The region of prior width s with fluctuation scale s² gives contributions of orders s and s³. The moment estimates have not been derived from the exact binomial laws at s=N^(−1/4).",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.invalid_fraction": {
+              "coverage": "restricted",
+              "note": "Establishes a positive fraction of invalid records under explicit projected moment bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganMixed03.boundary_rates": {
+              "coverage": "restricted",
+              "note": "Integrates an invalid fraction and its associated unit-boundary loss over a shrinking layer."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Use the first nonnegative coordinate of the posterior vector, the unit norm identity and the integral Schwarz inequality. Distinguish the two powers of fidelity in the first two equations.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c002": {
+        "test": "Normalize the two binomial counts and differentiate the boundary log likelihood for nonzero sine and cosine. Integrate the two priors separately after the sine substitution.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Divide the stated leading terms and check the two limits for nonzero denominators. This comparison by itself does not establish any of the expansions.",
+        "errata": []
+      },
+      "c004": {
+        "test": "With z=√(1−r²) the equatorial prior is uniform in z. On s/128≤z≤s/64 prove a lower bound for the frequency of outlying reports from centered projected fluctuations with bounded fourth moment. Integrate the probability and the loss lower bound over that layer. This controls one contribution only.",
+        "errata": []
+      },
+      "c005": {
+        "test": "The optimizer formula reduces the computation to averages of posterior norms in (12) and (18). The calculation of their leading coefficients from the normalized priors remains open.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "pp. 1–2, Eqs. (1)–(2) and (5)–(9)": [
+        "c001"
+      ],
+      "pp. 1–3, Eqs. (3)–(4), (14)–(16)": [
+        "c002"
+      ],
+      "pp. 3–4, comparison after (18) and conclusion": [
+        "c003"
+      ],
+      "p. 3, (14)–(17) and paragraph below (15)": [
+        "c004"
+      ],
+      "pp. 2–3, (10)–(13) and (18)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 1–2, Eqs. (1)–(2) and (5)–(9) — The physical normalized posterior direction gives (9) using the fidelity of (2)."
+      },
+      "c002": {
+        "math": "pp. 1–3, Eqs. (3)–(4), (14)–(16) — The stated priors and the likelihood equation provide the two-axis model for the comparison."
+      },
+      "c003": {
+        "asymptotic": "pp. 3–4, comparison after (18) and conclusion — The comparison after (18) orders the three stated loss powers."
+      },
+      "c004": {
+        "math": "p. 3, (14)–(17) and paragraph below (15) — Section IV B places outlying ML reports on the unit circle and computes the average loss.",
+        "asymptotic": "p. 3, (14)–(17) and paragraph below (15) — The authors attribute the two orders to the discard and boundary treatments of invalid records.",
+        "resource": "p. 3, (14)–(17) and paragraph below (15) — The paper specifies two equally sized groups of copies and the resulting loss orders."
+      },
+      "c005": {
+        "asymptotic": "pp. 2–3, (10)–(13) and (18) — Equations (13) and (18) state the two leading terms.",
+        "resource": "pp. 2–3, (10)–(13) and (18) — The comparison quantifies loss for a total budget N of copies in the two specified experiments."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "c4f4861c437a9b585f66ae35bc0c45d597372a58",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "Fixed four-page PDF, §§II–V, Eqs. (1)–(18)",
+    "disposition": "Correct the old page numbers and exchange of the two priors. Retain the explicit leading rates. Drop the requirement to follow a particular asymptotic derivation and the extrapolation to arbitrary local schemes.",
+    "reason": "Sections IV A and B explicitly leave details for [14]. They state particular coefficients and orders but prescribe no Clebsch–Gordan and Laplace derivation here. The final paragraph calls the extension to all local strategies a conjecture. The prior in (3) is three-dimensional and that in (4) is equatorial."
+  },
+  "library_commit": "bb91f54ee03e5f08afd5afe47cec786be13ab9a6"
+}

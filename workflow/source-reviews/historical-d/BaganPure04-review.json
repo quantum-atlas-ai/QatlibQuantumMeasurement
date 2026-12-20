@@ -1,0 +1,221 @@
+{
+  "paper_id": "BaganPure04",
+  "source_sha256": "cdc067af2789df68b77aa9733ac7322266de1fb6635dac7286c6a9cdaa664165",
+  "dimensions": {
+    "math": {
+      "target": "The optimal report, isotropic and fixed-axis information, greedy projectivity and the one-step estimator.",
+      "boundary": "The greedy reduction and report optimizer are general. The local calculations use the stated efficient-risk expansion. The finite two- and three-copy optimizations, the reduction to the angular integrand and control of adaptive remainders are incomplete.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.isUnitReport_normedReport": {
+              "coverage": "full",
+              "note": "The normalized report is a unit report when the fallback direction is unit."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.inner_normedReport": {
+              "coverage": "full",
+              "note": "The normalized report attains the pointwise Cauchy–Schwarz bound at each outcome."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.isGreatest_guessFidelity": {
+              "coverage": "full",
+              "note": "Main theorem, fidelity form: over all unit reports the fidelity is maximized by `(1 + ∑ χ, ‖V χ‖)/2`, and the maximum is attained."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.azimuth_average": {
+              "coverage": "partial_support",
+              "note": "Evaluates the azimuthal mean of the transformed rational loss."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.tomography_average": {
+              "coverage": "partial_support",
+              "note": "Integrates the remaining polar cosine and applies the ratio of sample sizes."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.isotropic_information": {
+              "coverage": "partial_support",
+              "note": "Derives (93) from the two-sign Fisher integrand and quarter-turn symmetry."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.projective_suffices": {
+              "coverage": "partial_support",
+              "note": "Optimizes over finite one-copy effects by comparison to a projective pair for every posterior vector and linear second-moment map."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.pilot_limit": {
+              "coverage": "restricted",
+              "note": "Obtains the three-dimensional adaptive limit from the displayed expansion with an explicit remainder premise."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Leading local infidelities in (79)–(95) and the one-step limit of Appendix A.",
+      "boundary": "The angular and radial integrals for the fixed-axis coefficient and the isotropic information are verified. The likelihood efficiency, its transfer to the optimal report and the small pilot remainders are inputs.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.azimuth_average": {
+              "coverage": "restricted",
+              "note": "Evaluates the azimuthal mean of the transformed rational loss."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.tomography_average": {
+              "coverage": "restricted",
+              "note": "Integrates the remaining polar cosine and applies the ratio of sample sizes."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.isotropic_information": {
+              "coverage": "restricted",
+              "note": "Derives (93) from the two-sign Fisher integrand and quarter-turn symmetry."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.pilot_limit": {
+              "coverage": "restricted",
+              "note": "Obtains the three-dimensional adaptive limit from the displayed expansion with an explicit remainder premise."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The implementation is specified by measurement directions and classical conditioning. No gate compilation result is claimed."
+    },
+    "resource": {
+      "target": "Single-copy direction choices, communication and the adaptive pilot fraction.",
+      "boundary": "The optimal one-step greedy objective needs only an antipodal pair. The information is evaluated for the isotropic design. The conclusion about attainment without communication uses the efficiency assumptions.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.tomography_average": {
+              "coverage": "restricted",
+              "note": "Integrates the remaining polar cosine and applies the ratio of sample sizes."
+            },
+            "QatlibQuantumMeasurement.Papers.BaganPure04.isotropic_information": {
+              "coverage": "restricted",
+              "note": "Derives (93) from the two-sign Fisher integrand and quarter-turn symmetry."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.projective_suffices": {
+              "coverage": "partial_support",
+              "note": "Optimizes over finite one-copy effects by comparison to a projective pair for every posterior vector and linear second-moment map."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BaganPure04.pilot_limit": {
+              "coverage": "restricted",
+              "note": "Obtains the three-dimensional adaptive limit from the displayed expansion with an explicit remainder premise."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Apply Schwarz to each summand, choosing the normalized vector at every nonzero outcome and an arbitrary unit at a zero outcome.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Use u=|cos θ| and t=tan(2φ) on a quadrant to integrate the rational angular factor. The radial primitive gives 13/18, hence 13/12 for three measurements per group. Isotropic rotation exchanges the two diagonal information entries and negates the cross term. Regularity and the equatorial loss step remain.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Among the given directions take one with maximal antipodal average. The difference of squared norms is linear in the direction. Its weighted sum vanishes by POVM completeness, so this pair dominates the entire measurement. This proves projectivity and leaves the small-copy comparisons separate.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Insert the total pilot size and two equal transverse allocations in the final three-dimensional expression. Take the limit with a vanishing pilot fraction and vanishing pilot loss. No uniform prelimit expansion is assumed proved.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "Sec. II, Eqs. (6)–(8)": [
+        "c001"
+      ],
+      "§III–IV pp. 4–12, Eqs. (79)–(95)": [
+        "c002"
+      ],
+      "§III pp. 7–9, §V p. 12 and Appendix B": [
+        "c003"
+      ],
+      "§III and Appendix A, pp. 12–14": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Sec. II, Eqs. (6)–(8) — The authors optimize the guess for every outcome with a given prior-weighted vector in (6)–(8)."
+      },
+      "c002": {
+        "math": "§III–IV pp. 4–12, Eqs. (79)–(95) — The authors compute the Fisher matrices and the loss integral from (79) to (95).",
+        "asymptotic": "§III–IV pp. 4–12, Eqs. (79)–(95) — The fixed-axis and isotropic schedules are compared at first order in 1/N.",
+        "resource": "§III–IV pp. 4–12, Eqs. (79)–(95) — They specify the fixed measurement counts and give the random schedule attaining the collective coefficient without communication."
+      },
+      "c003": {
+        "math": "§III pp. 7–9, §V p. 12 and Appendix B — Appendix B proves the sufficiency of von Neumann measurements at a greedy step. The conclusion specifies the initial optimal axes.",
+        "resource": "§III pp. 7–9, §V p. 12 and Appendix B — The authors reduce the local POVM to a projective pair and state the finite-copy measurement directions."
+      },
+      "c004": {
+        "math": "§III and Appendix A, pp. 12–14 — Appendix A derives the adaptive risk expansion from the transverse counts.",
+        "asymptotic": "§III and Appendix A, pp. 12–14 — For λ=1 the authors pass to the collective limit as the pilot becomes accurate.",
+        "resource": "§III and Appendix A, pp. 12–14 — The pilot size is sublinear and the remaining measurements are divided between transverse axes."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§§II–V pp. 2–12, Apps. A–B pp. 12–15",
+    "disposition": "Retain the unified report rule, local estimation rates, sequential optimum and adaptive construction. Remove an unrestricted search over all collective and individual strategies.",
+    "reason": "On p. 12 the authors call the collective benchmarks well known. Their local comparisons, the two appendices and finite-copy assertions are explicit. The comparison with the greedy simulations at N=20 or N=45 and the partially numerical optimizations on p. 9 do not assert exact transition points."
+  },
+  "library_commit": "bb91f54ee03e5f08afd5afe47cec786be13ab9a6"
+}

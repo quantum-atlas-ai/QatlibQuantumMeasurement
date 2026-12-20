@@ -18,40 +18,89 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 2–4, Sec. II, Eqs. (4), (10)–(11) and Sec. III, Eq. (13)",
-      "statement": "On the N-copy tensor register the symmetric projector S_N is the orthogonal projector onto vectors fixed by all tensor-factor permutations. For a finite family of pure guess kets and nonnegative weights, the weighted sum of the N-fold tensor powers of the guess states equals S_N/d_N, where d_N is the binomial dimension factor. This identity is equivalent to the balanced coordinate moments of Eq. (13) with that target. It gives positive effects Eₐ=d_N wₐ times the N-fold tensor power of ρₐ whose sum is S_N.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–4, Eqs. (4), (10), (11) and (13)",
+      "statement": "For the permutation average S_N the coordinate quadrature (13) is equivalent to (11). The weighted identical-copy projectors in (10) then form a POVM on the symmetric support."
     },
     {
       "id": "c002",
-      "locator": "PDF p. 5, Sec. III, Eqs. (20)–(21)",
-      "statement": "For the finite measurement given by the order-N moment condition, the actual unaveraged fidelity is the Born-weighted pure-state overlap. It equals d_N times the pairing with the weighted order-(N+1) moment. When that stronger moment equals S_(N+1)/d_(N+1), the fidelity attained on every unit input is d_N/d_(N+1)=(N+1)/(N+d).",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 5, Eqs. (20)–(23)",
+      "statement": "The Born fidelity equals the pairing with the next tensor moment. An optimal estimator is universal exactly under (21), and a higher-order optimal estimator can be used on fewer copies, also after the indicated optimal cloning."
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 2–3, Sec. II, Eqs. (7)–(12) and p. 5, Sec. III, after Eq. (21)",
-      "statement": "The paper gives the upper bound (N+1)/(N+d) on mean fidelity for arbitrary finite measurements and estimators, characterizes the equality case, and states that an optimum for higher copy order gives a universal estimator at lower copy order.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–3, Eqs. (4)–(12)",
+      "statement": "The mean fidelity of any finite POVM with pure reports is bounded by (N+1)/(N+d). Equality requires and is attained by effects proportional to the corresponding tensor powers with (11)."
     },
     {
       "id": "c004",
-      "locator": "PDF pp. 4–5, Sec. III, Eqs. (14)–(19), and Sec. IV",
-      "statement": "The source constructs finite positive quadrature nodes for arbitrary dimension and copy count through the angular integration rules and discusses the resulting finite measurement outcomes.",
       "aspects": [
         "math",
         "resource"
+      ],
+      "locator": "pp. 2, 4–5, introduction, Eqs. (11), (20)–(21) and Sec. IV",
+      "statement": "For arbitrary d and N there exists a finite optimal estimator, which can even be chosen universal."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "pp. 4–5, (14)–(19) and the first paragraph of p. 5",
+      "statement": "For the I_{m−3} integral the stated nodes 2π(2κ−1)/n and weights π/n are claimed exact at total shifted degree at most 2(N+1)<2n."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The printed angular nodes are not exact for I_{m−3}.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 4, (14), (19) and p. 5, first paragraph",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The printed angular nodes are not exact for I_{m−3}.",
+      "source": {
+        "locator": "p. 4, (14), (19) and p. 5, first paragraph",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/0410207v3#page=5",
+          "https://arxiv.org/pdf/quant-ph/0410207v3#page=4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For d=2, N=1 and χ₁² the integral is ∫₀^π sin²θ cos²θ dθ = π/8. With n=4 the nodes 2π(2κ−1)/4 have zero cosine. The rule gives zero despite 4<8. This invalidates this rule, without precluding the finite cubature in c004."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.printed_nodes",
+          "file": "QatlibQuantumMeasurement/Papers/FinitePureEst05/Cubature.lean"
+        }
       ]
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
   "relations": [],
   "theorem_bindings": [
     {
@@ -137,37 +186,57 @@
         "c002"
       ],
       "note": "Proves input-independent attained fidelity from the stronger order-(N+1) moment."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.mean_upper",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves (9) and equality on the joint register for the mean (6), using the trace in (4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.finite_universal",
+      "claims": [
+        "c004"
+      ],
+      "note": "Produces a finite family with positive weights summing to one, POVM completeness and the exact universal fidelity from the compact prior and its two moments."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.printed_nodes",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Finite exact quadrature, symmetric-subspace POVM and finite state-independent fidelity.",
-      "boundary": "The finite exact moment gives a positive complete POVM in the actual symmetric tensor subspace. The stronger moment gives the attained fidelity on each unit input. Global optimality, necessity and inheritance of the moment conditions, and the general hyperspherical construction and outcome yields remain open.",
+      "target": "Optimal finite estimation, its joint-register equality condition, universality and the angular formula.",
+      "boundary": "Equation (4) and its trace factor enter as inputs. Joint support and finite universal attainment are verified. The reduction of the equality case to (10), necessity in (21) and the cloning step (23) remain incomplete. The angular formula has a separate counterexample.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector_entry",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Evaluates the exact balanced coordinate monomials."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector_isProjection",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Verifies that a unit copy ket gives a Hermitian projection."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector_trace_one",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Computes the trace of the repeated pure state for unit input."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.copy_overlap_trace",
-          "coverage": "partial_support",
+          "coverage": "restricted",
           "note": "Evaluates the trace overlaps of the actual pure tensor powers."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.dimensionFactor_ratio",
-          "coverage": "partial_support",
+          "coverage": "restricted",
           "note": "Derives the exact ratio of consecutive binomial factors."
         },
         {
@@ -182,48 +251,65 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.fidelity_moment",
-          "coverage": "full",
+          "coverage": "restricted",
           "note": "Derives Eq. (20) from the actual finite outcome probabilities and guessed fidelities."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_fixed_iff",
+          "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.finite_universal",
           "coverage": "partial_support",
+          "note": "Produces a finite family with positive weights summing to one, POVM completeness and the exact universal fidelity from the compact prior and its two moments."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.mean_upper",
+          "coverage": "partial_support",
+          "note": "Proves (9) and equality on the joint register for the mean (6), using the trace in (4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_fixed_iff",
+          "coverage": "full",
           "note": "Identifies the symmetric range by the actual tensor-factor permutations."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_isProjection",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Constructs the self-adjoint idempotent from permutation matrices."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_mul_copy",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Shows that each identical-copy ket operator is supported on the symmetric range."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.universal_fidelity",
-          "coverage": "full",
+          "coverage": "restricted",
           "note": "Proves input-independent attained fidelity from the stronger order-(N+1) moment."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The audited estimates and moment conditions are exact at finite copy order."
+      "reason": "These are finite-copy results. The concluding design discussion gives no new limiting claim."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The audited results specify measurement effects and moments in a tensor register."
+      "reason": "Equations (22)–(23) concern performance of a cited channel, with no gate construction."
     },
     "resource": {
-      "rank": "D",
-      "target": "Outcome yields from the angular quadrature construction at fixed copy count and dimension.",
-      "boundary": "The general rule’s node and outcome counts remain open."
+      "rank": "B",
+      "target": "A finite number of outcomes suffices in every finite dimension at every copy number.",
+      "boundary": "A single positive discrete rule reproduces the two moments on a compact pure-state prior with (4). The proof gives existence. It asserts no minimal outcome count.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FinitePureEst05.finite_universal",
+          "coverage": "partial_support",
+          "note": "Produces a finite family with positive weights summing to one, POVM completeness and the exact universal fidelity from the compact prior and its two moments."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "bbd1379d271ea5b3f7f84d84b62197c8f559b71c",
-    "note": "The finite exact moment gives a positive complete POVM in the actual symmetric tensor subspace. The stronger moment gives the attained fidelity on each unit input. Global optimality, necessity and inheritance of the moment conditions, and the general hyperspherical construction and outcome yields remain open."
-  }
+    "library_commit": "bb91f54ee03e5f08afd5afe47cec786be13ab9a6",
+    "status": "reviewed"
+  },
+  "summary": "The mean bound and joint support criterion follow from the symmetric projector. Two adjacent prior moments admit a common positive finite rule and give universal attainment. The printed angular rule fails already for one qubit."
 }

@@ -1,0 +1,203 @@
+{
+  "paper_id": "FinitePureEst05",
+  "source_sha256": "632dd28f856cf689a6dcb51b5ea30a7f558b10975bb35f99af9d03405c678fc7",
+  "dimensions": {
+    "math": {
+      "target": "Optimal finite estimation, its joint-register equality condition, universality and the angular formula.",
+      "boundary": "Equation (4) and its trace factor enter as inputs. Joint support and finite universal attainment are verified. The reduction of the equality case to (10), necessity in (21) and the cloning step (23) remain incomplete. The angular formula has a separate counterexample.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_fixed_iff": {
+              "coverage": "full",
+              "note": "Identifies the symmetric range by the actual tensor-factor permutations."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_isProjection": {
+              "coverage": "full",
+              "note": "Constructs the self-adjoint idempotent from permutation matrices."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector_entry": {
+              "coverage": "full",
+              "note": "Evaluates the exact balanced coordinate monomials."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_mul_copy": {
+              "coverage": "full",
+              "note": "Shows that each identical-copy ket operator is supported on the symmetric range."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector_trace_one": {
+              "coverage": "full",
+              "note": "Computes the trace of the repeated pure state for unit input."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector_isProjection": {
+              "coverage": "full",
+              "note": "Verifies that a unit copy ket gives a Hermitian projection."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.exactMoment_iff_coordinates": {
+              "coverage": "full",
+              "note": "Proves the equivalence of the operator moment and the coordinate criterion."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.exactMoment_povm": {
+              "coverage": "full",
+              "note": "Derives positive effects and complete normalization from an exact finite moment."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.copy_overlap_trace": {
+              "coverage": "restricted",
+              "note": "Evaluates the trace overlaps of the actual pure tensor powers."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.dimensionFactor_ratio": {
+              "coverage": "restricted",
+              "note": "Derives the exact ratio of consecutive binomial factors."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.fidelity_moment": {
+              "coverage": "restricted",
+              "note": "Derives Eq. (20) from the actual finite outcome probabilities and guessed fidelities."
+            },
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.universal_fidelity": {
+              "coverage": "restricted",
+              "note": "Proves input-independent attained fidelity from the stronger order-(N+1) moment."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.mean_upper": {
+              "coverage": "partial_support",
+              "note": "Proves (9) and equality on the joint register for the mean (6), using the trace in (4)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.finite_universal": {
+              "coverage": "partial_support",
+              "note": "Produces a finite family with positive weights summing to one, POVM completeness and the exact universal fidelity from the compact prior and its two moments."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "These are finite-copy results. The concluding design discussion gives no new limiting claim."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Equations (22)–(23) concern performance of a cited channel, with no gate construction."
+    },
+    "resource": {
+      "target": "A finite number of outcomes suffices in every finite dimension at every copy number.",
+      "boundary": "A single positive discrete rule reproduces the two moments on a compact pure-state prior with (4). The proof gives existence. It asserts no minimal outcome count.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.FinitePureEst05.finite_universal": {
+              "coverage": "partial_support",
+              "note": "Produces a finite family with positive weights summing to one, POVM completeness and the exact universal fidelity from the compact prior and its two moments."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Take the average of the actual tensor permutations. Identify its fixed vectors, multiply the coordinate monomials and sum the weighted positive effects.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Compute the fidelity using the tensor overlap trace. Under the order N+1 moment, the symmetric projector fixes the input and the ratio of dimensions gives the constant. Necessity and the channel calculation are outstanding.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Tensor each arbitrary effect with its report projector. Compress against the orthogonal complement of the symmetric projector. Positivity makes the trace loss nonnegative, and zero trace forces exact joint support for each effect. The step identifying its single direction remains.",
+        "errata": []
+      },
+      "c004": {
+        "test": "In the finite product of matrix-entry spaces, form the convex hull of the compact joint moment image. Carathéodory bounds the support for compactness. Put the prior mean in that hull and apply the two moment identities to the same positive atomic family.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Take m=4, N=1 and the monomial χ₁². The shifted degree is 4 and n=4 satisfies the strict cutoff. Compare the four point values with the exact integral.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "pp. 2–4, Eqs. (4), (10), (11) and (13)": [
+        "c001"
+      ],
+      "p. 5, Eqs. (20)–(23)": [
+        "c002"
+      ],
+      "pp. 2–3, Eqs. (4)–(12)": [
+        "c003"
+      ],
+      "pp. 2, 4–5, introduction, Eqs. (11), (20)–(21) and Sec. IV": [
+        "c004"
+      ],
+      "pp. 4–5, (14)–(19) and the first paragraph of p. 5": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–4, Eqs. (4), (10), (11) and (13) — The coordinate equations (13) implement (11), making the operators in (10) a POVM on the symmetric register."
+      },
+      "c002": {
+        "math": "p. 5, Eqs. (20)–(23) — The source states the universal iff condition and its use for higher orders and for the channel of (22)."
+      },
+      "c003": {
+        "math": "pp. 2–3, Eqs. (4)–(12) — The mean computed in (6) is bounded as in (9), with equality specified in (10)–(11)."
+      },
+      "c004": {
+        "math": "pp. 2, 4–5, introduction, Eqs. (11), (20)–(21) and Sec. IV — The authors establish finite existence for two consecutive moments and uniform attainment.",
+        "resource": "pp. 2, 4–5, introduction, Eqs. (11), (20)–(21) and Sec. IV — The two main results on p. 2 specify a finite realization for arbitrary dimension and copy number."
+      },
+      "c005": {
+        "math": "pp. 4–5, (14)–(19) and the first paragraph of p. 5 — The first paragraph of p. 5 states exactness with these weights, angles and degree range."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "bbd1379d271ea5b3f7f84d84b62197c8f559b71c",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–5, Eqs. (4)–(23) and Sec. IV",
+    "disposition": "Separate finite existence from the angular rule. Retain optimality, universality and the cloning comparison with their own hypotheses.",
+    "reason": "The introduction explicitly identifies finite existence and universal attainment as the two main results. Sec. IV disclaims minimality of the construction and attributes the independent design result to [16]. The proposed third-to-last angular rule is a precise assertion used in the construction."
+  },
+  "library_commit": "bb91f54ee03e5f08afd5afe47cec786be13ab9a6"
+}

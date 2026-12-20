@@ -14941,6 +14941,22 @@
     "statement": "theorem blochLift_unit_and_fidelity_eq : ∀ {r R : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq r ≤ 1 →\n    QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r) =\n        1 ∧\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r) =\n          1 ∧\n        0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r 0 ∧\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R =\n            (1 +\n                QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r)\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift R)) /\n              2",
     "statement_sha256": "bc97379b1da777163445cf01c2f505d3a58e1f8f7a72751668f1923f1e34444b"
   },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.boundary_rates": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BoundaryLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BoundaryLoss",
+    "note": "A unit-boundary report loses at least z²/4. Integrating on\n[s/128,s/64] gives contributions of orders s and s³, respectively, to\ndiscard probability and ML infidelity at s = N^(−1/4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem boundary_rates : ∀ (s : ℝ),\n  0 < s →\n    ∀ (p L : ℝ → ℝ),\n      IntervalIntegrable p MeasureTheory.volume (s / 128) (s / 64) →\n        IntervalIntegrable L MeasureTheory.volume (s / 128) (s / 64) →\n          (∀ z ∈ Set.Icc (s / 128) (s / 64), 1 / 16384 ≤ p z ∧ p z * (z ^ 2 / 4) ≤ L z) →\n            s / 2097152 ≤ ∫ (z : ℝ) in s / 128..s / 64, p z ∧ s ^ 3 / 137438953472 ≤ ∫ (z : ℝ) in s / 128..s / 64, L z",
+    "statement_sha256": "36ca8cfdbc9c4794527f02ad0849bb92770171eb0620d29b7097aff9e4f03b31"
+  },
   "QatlibQuantumMeasurement.Papers.BaganMixed03.bures_priors_eq3_erratum_eq4_and_frand": {
     "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
     "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
@@ -14948,10 +14964,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "BaganMixed03"
+        "claims": [],
+        "paper_id": "BaganMixed03",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem bures_priors_eq3_erratum_eq4_and_frand : 4 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 = 1 ∧\n  (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 = 1 / 2 ∧\n      2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 ≠ 1) ∧\n    ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ = 1 ∧\n      4 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 * Real.cos θ = 4 / (3 * Real.pi) ∧\n        1 / 2 * (1 + (4 / (3 * Real.pi)) ^ 2) = 1 / 2 + 8 / (9 * Real.pi ^ 2) ∧ 1 / 2 < 1 / 2 + 8 / (9 * Real.pi ^ 2)",
@@ -14988,6 +15003,22 @@
     ],
     "statement": "theorem eucDot_le_eucNorm_mul : ∀ {n : ℕ} (u v : Fin n → ℝ),\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot u v ≤\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm u * QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm v ∧\n    |QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot u v| ≤\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm u * QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm v",
     "statement_sha256": "969c4aa8f7e2825b3e2c7f32c38d684a98c197e0d198d9e375399e50b4311fec"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.invalid_fraction": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BoundaryLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BoundaryLoss",
+    "note": "The boundary sector. The projected fluctuation, in units of s²,\nhas bounded fourth moment and nondegenerate variance. A positive fraction\nof the raw reports therefore lie outside the physical disk.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem invalid_fraction : ∀ {I : Type} [inst : Fintype I] (p x : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∑ i, p i * x i = 0 →\n        1 / 4 ≤ ∑ i, p i * x i ^ 2 →\n          ∑ i, p i * x i ^ 4 ≤ 16 →\n            ∀ {s r z : ℝ},\n              0 < s →\n                0 ≤ r →\n                  r ^ 2 + z ^ 2 = 1 →\n                    z ∈ Set.Icc (s / 128) (s / 64) →\n                      ∀ (R : I → ℝ),\n                        (∀ (i : I), r + s ^ 2 * x i ≤ R i) → 1 / 16384 ≤ ∑ i, p i * if 1 < R i then 1 else 0",
+    "statement_sha256": "e5504cacb692cdf0b2075c3e78bd705156a364e38fa49bcfa1fd1261c6e98077"
   },
   "QatlibQuantumMeasurement.Papers.BaganMixed03.local_binomial_dist_sum_eq_one": {
     "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
@@ -15068,6 +15099,37 @@
     ],
     "statement": "theorem qubitBuresFidelity_bounds : ∀ {r R : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq r ≤ 1 →\n    QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq R ≤ 1 →\n      (1 - QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm r) / 2 ≤\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R ∧\n        QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R ≤ 1 ∧\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r r = 1",
     "statement_sha256": "95571ae19736001281728120b6f6aa415bfd00452ee28b70e5a244e37d00f627"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.root_convention": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BoundaryLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BoundaryLoss",
+    "note": "The formulas (1) and (2) use different powers of fidelity, already\nfor the maximally mixed state and a pure report.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BaganMixed03",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem root_convention : √(1 / 2) + √0 ≠ QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity 0 ![1, 0, 0] ∧\n  (√(1 / 2) + √0) ^ 2 = QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity 0 ![1, 0, 0]",
+    "statement_sha256": "1e56fff02a61eefba7bd4df59a6632fbbd6b6d6bbc13b0f3601fec5dbe7717f4"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganPure04.azimuth_average": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganPure04/Projective.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganPure04.Projective",
+    "note": "Azimuthal integration in (85) for 0 < u = |cos θ|. On a quadrant\nof 2φ, set t = tan (2φ). The loss integrand includes dt/(1+t²).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BaganPure04"
+      }
+    ],
+    "statement": "theorem azimuth_average : ∀ (u : ℝ),\n  0 < u →\n    Filter.Tendsto\n      (fun R =>\n        2 / Real.pi *\n          ∫ (t : ℝ) in 0..R, 3 / 4 * ((1 - u ^ 2) * (1 + t ^ 2)⁻¹ + 4 * u ^ 4 / (4 * u ^ 2 + (1 + 3 * u ^ 2) * t ^ 2)))\n      Filter.atTop (nhds (3 / 4 * (1 - u ^ 2 + 2 * u ^ 3 / √(1 + 3 * u ^ 2))))",
+    "statement_sha256": "540a6695fd454435a77159b69fc97d6acb1ae568c8d0294f49f30cfdc4849d0e"
   },
   "QatlibQuantumMeasurement.Papers.BaganPure04.guessFidelity_le": {
     "file": "QatlibQuantumMeasurement/Papers/BaganPure04/BestGuess.lean",
@@ -15177,6 +15239,22 @@
     "statement": "theorem isUnitReport_normedReport : ∀ {ι : Type u_1} {e : QatlibQuantumMeasurement.Papers.BaganPure04.Bloch},\n  ‖e‖ = 1 →\n    ∀ (V : ι → QatlibQuantumMeasurement.Papers.BaganPure04.Bloch),\n      QatlibQuantumMeasurement.Papers.BaganPure04.IsUnitReport\n        (QatlibQuantumMeasurement.Papers.BaganPure04.normedReport e V)",
     "statement_sha256": "ca555928eb0e9872ed4b42acf2339811c79098ff9077a228a65afe47f1efa5e1"
   },
+  "QatlibQuantumMeasurement.Papers.BaganPure04.isotropic_information": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganPure04/Projective.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganPure04.Projective",
+    "note": "Equations (89)–(93). The two spin signs have been summed. A\nquarter-turn around the true state preserves the isotropic law, exchanges\nthe diagonal entries and negates the cross entry.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BaganPure04"
+      }
+    ],
+    "statement": "theorem isotropic_information : ∀ {X : Type} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (T : X ≃ᵐ X),\n  MeasureTheory.MeasurePreserving (⇑T) μ μ →\n    ∀ (x y z : X → ℝ),\n      (∀ (t : X), x (T t) = x t ∧ y (T t) = z t ∧ z (T t) = -y t) →\n        (∀ᵐ (t : X) ∂μ, x t ^ 2 + y t ^ 2 + z t ^ 2 = 1 ∧ x t ^ 2 ≠ 1) →\n          MeasureTheory.Integrable (fun t => y t ^ 2 / (1 - x t ^ 2)) μ →\n            MeasureTheory.Integrable (fun t => z t ^ 2 / (1 - x t ^ 2)) μ →\n              ∫ (t : X), y t ^ 2 / (1 - x t ^ 2) ∂μ = 1 / 2 ∧\n                ∫ (t : X), z t ^ 2 / (1 - x t ^ 2) ∂μ = 1 / 2 ∧ ∫ (t : X), y t * z t / (1 - x t ^ 2) ∂μ = 0",
+    "statement_sha256": "0ae7743210f26af44ae9b514e9b39410e6f72e0f347c4b803aeab6a8e91c8226"
+  },
   "QatlibQuantumMeasurement.Papers.BaganPure04.norm_unitVec": {
     "file": "QatlibQuantumMeasurement/Papers/BaganPure04/BestGuess.lean",
     "module": "QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess",
@@ -15191,6 +15269,38 @@
     ],
     "statement": "theorem norm_unitVec : ‖QatlibQuantumMeasurement.Papers.BaganPure04.unitVec‖ = 1",
     "statement_sha256": "322059acef2f348d3316f52b9ed50d17e46bce55fc867ab653c636dadbebc99a"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganPure04.pilot_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganPure04/Projective.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganPure04.Projective",
+    "note": "The final adaptive expression (A23)–(A25) for λ=1 gives the\nthree-dimensional collective limit with a vanishing pilot fraction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BaganPure04"
+      }
+    ],
+    "statement": "theorem pilot_limit : ∀ {pilot loss₀ rem : ℕ → ℝ},\n  Filter.Tendsto (fun n => pilot n / ↑n) Filter.atTop (nhds 0) →\n    Filter.Tendsto loss₀ Filter.atTop (nhds 0) →\n      Filter.Tendsto (fun n => ↑n * rem n) Filter.atTop (nhds 0) →\n        Filter.Tendsto (fun n => ↑n * ((1 - 4 * loss₀ n) / (↑n - pilot n) + rem n)) Filter.atTop (nhds 1)",
+    "statement_sha256": "822e7640b703122e9974a01a93520598c3cae5a8e5977cab482135de05ca71d4"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganPure04.projective_suffices": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganPure04/Projective.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganPure04.Projective",
+    "note": "Appendix B. Among the directions of any rank-one POVM there is a\ndirection whose antipodal pair, with equal weights, is at least as good.\nThe posterior vector and second-moment map are arbitrary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BaganPure04"
+      }
+    ],
+    "statement": "theorem projective_suffices : ∀ {I : Type} [Nonempty I] [inst : Fintype I] (c : I → ℝ) (u : I → QatlibQuantumMeasurement.Papers.BaganPure04.Bloch),\n  (∀ (i : I), 0 ≤ c i) →\n    ∑ i, c i = 1 →\n      (∀ (i : I), ‖u i‖ = 1) →\n        ∑ i, c i • u i = 0 →\n          ∀ (v : QatlibQuantumMeasurement.Papers.BaganPure04.Bloch)\n            (A :\n              QatlibQuantumMeasurement.Papers.BaganPure04.Bloch →ₗ[ℝ]\n                QatlibQuantumMeasurement.Papers.BaganPure04.Bloch),\n            ∃ i, ‖u i‖ = 1 ∧ ∑ j, c j * ‖v + A (u j)‖ ≤ (‖v + A (u i)‖ + ‖v - A (u i)‖) / 2",
+    "statement_sha256": "066bbd760bd835928868ac31bf577544b57af35d946f20c930e607c0d3bd694d"
   },
   "QatlibQuantumMeasurement.Papers.BaganPure04.reportedDelta_le_totalNorm": {
     "file": "QatlibQuantumMeasurement/Papers/BaganPure04/BestGuess.lean",
@@ -15236,6 +15346,22 @@
     ],
     "statement": "theorem reportedDelta_zero_outcome : ∀ {ι : Type u_1} [inst : Fintype ι] (m : ι → QatlibQuantumMeasurement.Papers.BaganPure04.Bloch),\n  (QatlibQuantumMeasurement.Papers.BaganPure04.reportedDelta m fun x => 0) = 0",
     "statement_sha256": "4a06b377cce3996b42bb617db0bd40cd20bfbed77ef24d34c4fc9373ab866e85"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganPure04.tomography_average": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganPure04/Projective.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganPure04.Projective",
+    "note": "The radial average in (86) after the azimuthal average of the\npositive loss coefficient. Here u is the absolute polar cosine.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BaganPure04"
+      }
+    ],
+    "statement": "theorem tomography_average : ∫ (u : ℝ) in 0..1, 3 / 4 * (1 - u ^ 2 + 2 * u ^ 3 / √(1 + 3 * u ^ 2)) = 13 / 18 ∧ 3 / 2 * (13 / 18) = 13 / 12",
+    "statement_sha256": "5b1d99272adef46ccc6716ae79275eb00c3dc417c29bb4b67322d4d406532cad"
   },
   "QatlibQuantumMeasurement.Papers.BaganPure04.totalNorm_zero_outcome": {
     "file": "QatlibQuantumMeasurement/Papers/BaganPure04/BestGuess.lean",
@@ -27829,7 +27955,8 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c001",
+          "c004"
         ],
         "paper_id": "DerkaFinite97"
       }
@@ -27965,6 +28092,38 @@
     "statement": "theorem overlap_moment : ∀ (μ : MeasureTheory.Measure QatlibQuantumMeasurement.Papers.DerkaFinite97.Spinor),\n  QatlibQuantumMeasurement.Papers.DerkaFinite97.IsotropicQubit μ →\n    ∀ (v : QatlibQuantumMeasurement.Papers.DerkaFinite97.Spinor),\n      star v ⬝ᵥ v = 1 →\n        ∀ (n : ℕ),\n          ∫ (u : QatlibQuantumMeasurement.Papers.DerkaFinite97.Spinor),\n              QatlibQuantumMeasurement.Papers.DerkaFinite97.overlapSq v u ^ n ∂μ =\n            1 / ↑(n + 1)",
     "statement_sha256": "f1d3e5086c42d159ffc970cb01fd5b30b349f03ad0aa39361ed7d99a16cf6539"
   },
+  "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/Phase.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.Phase",
+    "note": "The bound holds for all finite POVMs, including arbitrary-rank effects.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DerkaFinite97"
+      }
+    ],
+    "statement": "theorem phase_bound : ∀ {N : ℕ} {A : Type} [inst : Fintype A] (w : Fin N → ℝ),\n  (∀ (i : Fin N), 0 ≤ w i) →\n    ∀ (E : A → Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),\n      (∀ (a : A), (E a).PosSemidef) →\n        ∑ a, E a = 1 →\n          ∀ (z : A → ℂ),\n            (∀ (a : A), ‖z a‖ = 1) → QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseScore w E z ≤ ∑ i, w i",
+    "statement_sha256": "b69107d044f8a3173a073fba3155395faee0d4ce3bda8eb24fe551998837cd76"
+  },
+  "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_measurement": {
+    "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/Phase.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.Phase",
+    "note": "The N+1 rotations are a projective POVM, and their phase reports\nattain the global bound for every choice of the edge weights.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DerkaFinite97"
+      }
+    ],
+    "statement": "theorem phase_measurement : ∀ {N : ℕ} (w : Fin N → ℝ),\n  (∀ (s : Fin (N + 1)),\n      (QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseEffect N s).PosSemidef ∧\n        QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseEffect N s *\n            QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseEffect N s =\n          QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseEffect N s) ∧\n    ∑ s, QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseEffect N s = 1 ∧\n      (∀ (s : Fin (N + 1)), ‖QatlibQuantumMeasurement.Papers.DerkaFinite97.azimuthRoot N ^ ↑s‖ = 1) ∧\n        (QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseScore w\n            (QatlibQuantumMeasurement.Papers.DerkaFinite97.phaseEffect N) fun s =>\n            QatlibQuantumMeasurement.Papers.DerkaFinite97.azimuthRoot N ^ ↑s) =\n          ∑ i, w i",
+    "statement_sha256": "99eea839b0e4dd86b2ff8443a6f224997f334ec0e862bc9e3e434c1026e33de9"
+  },
   "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_formula": {
     "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/AngularDesign.lean",
     "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign",
@@ -27997,6 +28156,53 @@
     "statement": "theorem polar_population_sum : ∀ (N : ℕ) (θ : ℝ), ∑ k, Complex.normSq (QatlibQuantumMeasurement.Papers.DerkaFinite97.polarAmplitude N θ k) = 1",
     "statement_sha256": "003ef9a18381774e9f7739f1106edc73dd9f00745cdc2d0684a82c67e5e54b5d"
   },
+  "QatlibQuantumMeasurement.Papers.DerkaFinite97.qubit_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/Extension.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.Extension",
+    "note": "Apply (5) to the eigenvalues in (10), after rotating each effect\ninto its report's frame. Unitary conjugation preserves the total trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DerkaFinite97"
+      }
+    ],
+    "statement": "theorem qubit_bound : ∀ {R : Type} [inst : Fintype R] (N : ℕ) (E : R → Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),\n  (∀ (r : R), (E r).PosSemidef) →\n    ∑ r, (E r).trace.re = ↑N + 1 → ∑ r, ∑ i, (E r i i).re * ((↑↑i + 1) / ((↑N + 2) * (↑N + 1))) ≤ (↑N + 1) / (↑N + 2)",
+    "statement_sha256": "f2e9450c08ccfa866cc5d30806fedc3f1b9c89a8bb8e2d1babe5a1fa3c27fe5a"
+  },
+  "QatlibQuantumMeasurement.Papers.DerkaFinite97.rotation_extension": {
+    "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/Extension.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.Extension",
+    "note": "Diagonal completion by d rotations is valid under the required\nFourier orthogonality. No assumption about the subgroup spectrum is used.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DerkaFinite97"
+      }
+    ],
+    "statement": "theorem rotation_extension : ∀ {D R : Type} [inst : Fintype D] [Nonempty D] [inst_2 : DecidableEq D] [inst_3 : Fintype R] (U : D → D → ℂ)\n  (E : R → Matrix D D ℂ),\n  (∀ (i j : D), ∑ s, U s i * (starRingEnd ℂ) (U s j) = if i = j then ↑(Fintype.card D) else 0) →\n    (∀ (r : R), (E r).PosSemidef) →\n      (∀ (i : D), ∑ r, E r i i = 1) →\n        have B := fun r s =>\n          (↑(Fintype.card D))⁻¹ • (Matrix.diagonal (U s) * E r * (Matrix.diagonal (U s)).conjTranspose);\n        (∀ (r : R) (s : D), (B r s).PosSemidef) ∧ ∑ r, ∑ s, B r s = 1",
+    "statement_sha256": "c014d33444cac361797a120b6cdcaa7d09719488212109ca77700f9004ca58e4"
+  },
+  "QatlibQuantumMeasurement.Papers.DerkaFinite97.sparse_generator_obstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/SparseFrequencies.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.SparseFrequencies",
+    "note": "The three required Fourier cancellations are incompatible even for\narbitrary nonzero complex numbers, hence also for subgroup phases.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DerkaFinite97",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem sparse_generator_obstruction : ∀ (z : Fin 3 → ℂ), (∀ (s : Fin 3), z s ≠ 0) → ¬(∑ s, z s = 0 ∧ ∑ s, z s ^ 2 = 0 ∧ ∑ s, z s ^ 3 = 0)",
+    "statement_sha256": "1555c4c80d0cd7dfdfd5fb14757cdfed7ef139aa526c6e0391c27c72dd879261"
+  },
   "QatlibQuantumMeasurement.Papers.DerkaFinite97.symmetric_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/AngularDesign.lean",
     "module": "QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign",
@@ -28020,10 +28226,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c003"
-        ],
-        "paper_id": "DerkaFinite97"
+        "claims": [],
+        "paper_id": "DerkaFinite97",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem two_polar_complete : QatlibQuantumMeasurement.Papers.DerkaFinite97.PolarComplete 2 QatlibQuantumMeasurement.Papers.DerkaFinite97.twoAngles\n    QatlibQuantumMeasurement.Papers.DerkaFinite97.twoWeights ∧\n  ∀ (r : Fin 3), 0 ≤ QatlibQuantumMeasurement.Papers.DerkaFinite97.twoWeights r",
@@ -33850,8 +34055,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥(Matrix.unitaryGroup (Fin n) ℂ)), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
-    "statement_sha256": "21eeb4af7d84321c9fcb9012ae9ba8933f53851f5583a00e0d2390a59c8dda3e"
+    "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥𝐔[Fin n]), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
+    "statement_sha256": "72747e0e123c4cdcfe930b319d5f64a34e9664f9f60b985b34eccf0f99321d2e"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.exists_takagi_factorization": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/ReducedSpectrum.lean",
@@ -35254,8 +35459,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
-    "statement_sha256": "897fdc77cf4a4cf047a18fd4d77085402666cf5dc3d5a430720da10604107ded"
+    "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
+    "statement_sha256": "29e8ff110ea1be306f6230cfe52909248f4b25cf650609eb932bec5713559ae3"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_one": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/ReducedSpectrum.lean",
@@ -35700,8 +35905,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
-    "statement_sha256": "208e9ced0f357b297a597b3ae7841c9365d4c151c4d9859147d7f55e0b4675eb"
+    "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
+    "statement_sha256": "86eee3e7091241628a9d04a9d13be049f93a760903216490f43c7c2e838972f8"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.theorem61_bosons": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/HodgeDuality.lean",
@@ -35988,8 +36193,8 @@
         "paper_id": "EntSecant13"
       }
     ],
-    "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
-    "statement_sha256": "7663f62e3761b53a9993889b19ab16ac5d1e60fe3e0719f85b359c66cf52aedd"
+    "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥𝐔[Fin (n k)])\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
+    "statement_sha256": "bc8676b49d67bce6cfef595edb81efe7e4436c2febad35bec535514f2dccabd9"
   },
   "QatlibQuantumMeasurement.Papers.EntSecant13.wApprox_eq_scaled_difference": {
     "file": "QatlibQuantumMeasurement/Papers/EntSecant13/WState.lean",
@@ -41342,6 +41547,53 @@
     ],
     "statement": "theorem fidelity_moment : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : Fintype A] (N : ℕ) (φ : A → ι → ℂ) (w : A → ℝ) (ψ : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.FinitePureEst05.estimateFidelity N φ w ψ =\n    ↑(QatlibQuantumMeasurement.Papers.FinitePureEst05.dimensionFactor (Fintype.card ι) N) *\n      (QatlibQuantumMeasurement.Papers.FinitePureEst05.tensorMoment (N + 1) φ w *\n            QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector (N + 1) ψ).trace.re",
     "statement_sha256": "c5241c80ba62d2bd76a78efbcda75196fde0d93d60af921577fb9695d57b3634"
+  },
+  "QatlibQuantumMeasurement.Papers.FinitePureEst05.finite_universal": {
+    "file": "QatlibQuantumMeasurement/Papers/FinitePureEst05/Cubature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FinitePureEst05.Cubature",
+    "note": "Simultaneous positive quadrature on any compact representation of the\npure-state prior with moments (4) at N and N+1. The same finite family gives\na POVM on the symmetric support and the optimal fidelity at every input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "FinitePureEst05"
+      }
+    ],
+    "statement": "theorem finite_universal : ∀ {X ι : Type} [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X]\n  [inst_4 : Fintype ι] [inst_5 : DecidableEq ι] (N : ℕ) (μ : MeasureTheory.Measure X)\n  [MeasureTheory.IsProbabilityMeasure μ] (ψ : X → ι → ℂ),\n  Continuous ψ →\n    (∀ (x : X), ∑ i, Complex.normSq (ψ x i) = 1) →\n      0 < Fintype.card ι →\n        (∀ n ∈ {N, N + 1},\n            ∀ (i j : QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis ι n),\n              ∫ (x : X), QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector n (ψ x) i j ∂μ =\n                (↑(QatlibQuantumMeasurement.Papers.FinitePureEst05.dimensionFactor (Fintype.card ι) n))⁻¹ *\n                  QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector ι n i j) →\n          ∃ A x φ w,\n            (∀ (a : A), ∑ i, Complex.normSq (φ a i) = 1) ∧\n              (∀ (a : A), 0 < w a) ∧\n                ∑ a, w a = 1 ∧\n                  QatlibQuantumMeasurement.Papers.FinitePureEst05.ExactMoment N φ w ∧\n                    QatlibQuantumMeasurement.Papers.FinitePureEst05.ExactMoment (N + 1) φ w ∧\n                      (∀ (a : A),\n                          (QatlibQuantumMeasurement.Papers.FinitePureEst05.quadratureEffect N (φ a) (w a)).PosSemidef) ∧\n                        ∑ a, QatlibQuantumMeasurement.Papers.FinitePureEst05.quadratureEffect N (φ a) (w a) =\n                            QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector ι N ∧\n                          ∀ (v : ι → ℂ),\n                            ∑ i, Complex.normSq (v i) = 1 →\n                              QatlibQuantumMeasurement.Papers.FinitePureEst05.estimateFidelity N φ w v =\n                                (↑N + 1) / (↑N + ↑(Fintype.card ι))",
+    "statement_sha256": "c426c752bbe0e5a2893c6c7f0261cb5b43abcbd621a6ac6292efd6fa6d1ea651"
+  },
+  "QatlibQuantumMeasurement.Papers.FinitePureEst05.mean_upper": {
+    "file": "QatlibQuantumMeasurement/Papers/FinitePureEst05/Upper.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FinitePureEst05.Upper",
+    "note": "The arbitrary finite measurement bound (9) with equality characterized\non the joint register. The Haar moment and trace of S_N enter as in (4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FinitePureEst05"
+      }
+    ],
+    "statement": "theorem mean_upper : ∀ {ι A : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype A] (N : ℕ) (v : A → ι → ℂ)\n  (E :\n    A →\n      Matrix (QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis ι N)\n        (QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis ι N) ℂ),\n  (∀ (a : A), ∑ i, Complex.normSq (v a i) = 1) →\n    (∀ (a : A), (E a).PosSemidef) →\n      ∑ a, E a = QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector ι N →\n        0 < Fintype.card ι →\n          (QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector ι N).trace.re =\n              ↑(QatlibQuantumMeasurement.Papers.FinitePureEst05.dimensionFactor (Fintype.card ι) N) →\n            have F :=\n              (∑ a,\n                  (QatlibQuantumMeasurement.Papers.FinitePureEst05.joint N (v a) (E a) *\n                        QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector ι (N + 1)).trace.re) /\n                ↑(QatlibQuantumMeasurement.Papers.FinitePureEst05.dimensionFactor (Fintype.card ι) (N + 1));\n            F ≤ (↑N + 1) / (↑N + ↑(Fintype.card ι)) ∧\n              (F = (↑N + 1) / (↑N + ↑(Fintype.card ι)) ↔\n                ∀ (a : A),\n                  QatlibQuantumMeasurement.Papers.FinitePureEst05.joint N (v a) (E a) *\n                      QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector ι (N + 1) =\n                    QatlibQuantumMeasurement.Papers.FinitePureEst05.joint N (v a) (E a))",
+    "statement_sha256": "b6be751e76a72d28b423dee1d2e587804720f7407bcf4c93ce4e354c33b7b116"
+  },
+  "QatlibQuantumMeasurement.Papers.FinitePureEst05.printed_nodes": {
+    "file": "QatlibQuantumMeasurement/Papers/FinitePureEst05/Cubature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FinitePureEst05.Cubature",
+    "note": "At d=2, N=1 and n=4 the shifted degree is four. For the monomial\nχ₁² the stated I₁ rule uses four zero cosines. Its integral is π/8.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FinitePureEst05",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem printed_nodes : ∑ k,\n      Real.pi / 4 *\n        (Real.sin (2 * Real.pi * (2 * (↑↑k + 1) - 1) / 4) ^ 2 * Real.cos (2 * Real.pi * (2 * (↑↑k + 1) - 1) / 4) ^ 2) =\n    0 ∧\n  ∫ (x : ℝ) in 0..Real.pi, Real.sin x ^ 2 * Real.cos x ^ 2 = Real.pi / 8 ∧ 0 < Real.pi / 8",
+    "statement_sha256": "e482ef09b14fb76e7342e201d7da3838a511d263a087206188acdbb03b394535"
   },
   "QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector_fixed_iff": {
     "file": "QatlibQuantumMeasurement/Papers/FinitePureEst05/FiniteQuadrature.lean",

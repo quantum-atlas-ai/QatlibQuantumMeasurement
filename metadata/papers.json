@@ -375,13 +375,14 @@
       "A. Rodriguez"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 5,
     "file": "metadata/papers/BaganMixed03.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.BaganMixed03.BoundaryLoss",
       "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess"
     ],
-    "supplemental_results": 0,
-    "theorems": 10,
+    "supplemental_results": 2,
+    "theorems": 13,
     "title": "Collective vs local measurements in qubit mixed state estimation",
     "year": "2003"
   },
@@ -393,14 +394,15 @@
       "R. Muñoz-Tapia"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "doi": "10.1103/PhysRevA.71.062318",
     "file": "metadata/papers/BaganPure04.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess"
+      "QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess",
+      "QatlibQuantumMeasurement.Papers.BaganPure04.Projective"
     ],
     "supplemental_results": 9,
-    "theorems": 12,
+    "theorems": 17,
     "title": "Estimation of qubit pure states with collective and individual measurements",
     "year": "2005"
   },
@@ -1190,10 +1192,13 @@
     "file": "metadata/papers/DerkaFinite97.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign",
-      "QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity"
+      "QatlibQuantumMeasurement.Papers.DerkaFinite97.Extension",
+      "QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity",
+      "QatlibQuantumMeasurement.Papers.DerkaFinite97.Phase",
+      "QatlibQuantumMeasurement.Papers.DerkaFinite97.SparseFrequencies"
     ],
-    "supplemental_results": 0,
-    "theorems": 14,
+    "supplemental_results": 2,
+    "theorems": 19,
     "title": "Universal Algorithm for Optimal Estimation of Quantum States from Finite Ensembles",
     "year": "1997"
   },
@@ -1871,13 +1876,15 @@
       "M. Horibe"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 5,
     "file": "metadata/papers/FinitePureEst05.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature"
+      "QatlibQuantumMeasurement.Papers.FinitePureEst05.Cubature",
+      "QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature",
+      "QatlibQuantumMeasurement.Papers.FinitePureEst05.Upper"
     ],
-    "supplemental_results": 0,
-    "theorems": 12,
+    "supplemental_results": 1,
+    "theorems": 15,
     "title": "Reexamination of optimal quantum state estimation of pure states",
     "year": "2005"
   },

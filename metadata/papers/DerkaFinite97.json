@@ -18,11 +18,12 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 1–3, Eq. (1) and Example A, Eqs. (11)–(12)",
-      "statement": "On the symmetric N-copy qubit sector, assign N+1 equally spaced azimuths to each selected polar angle and split the polar weight equally among them. The Fourier sum cancels every nonzero excitation-number difference. Nonnegative polar weights that satisfy the binomial population equations (12) give positive effects summing to identity, as required by Eq. (11).",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "resource"
+      ],
+      "locator": "pp. 1–3, Example A, (10)–(12)",
+      "statement": "For any solution of the polar equations, splitting the weights among N+1 azimuths yields a complete positive angular measurement. The off-diagonal excitation differences cancel."
     },
     {
       "id": "c002",
@@ -33,30 +34,31 @@
       ]
     },
     {
-      "id": "c003",
-      "locator": "PDF p. 3, Example A, equidistant polar choices and Eq. (12), N=2",
-      "statement": "For the equidistant two-copy polar angles 0, π/2 and π, the weights 1/2, 2 and 1/2 satisfy (12). These weights give a feasible two-copy polar solution for the nine-label angular construction.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
       "id": "c004",
-      "locator": "PDF pp. 2–3, Eqs. (5)–(9) and Example A after Eq. (12)",
-      "statement": "For arbitrary N, verify nonnegative solvability of (12) on the prescribed equidistant polar grid and prove the global mean-fidelity upper bound over all allowed POVMs.",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "locator": "pp. 2–3, (5), (10)–(12), Example A",
+      "statement": "The N+1 equally spaced polar angles have nonnegative weights solving (12). The resulting qubit fidelity saturates the bound from the largest eigenvalue of F."
     },
     {
       "id": "c005",
-      "locator": "PDF pp. 2–4, general finite-dimensional construction and Example B",
-      "statement": "Establish the general geometric construction for higher-dimensional state families and the separate finite-ensemble phase estimation problem of Example B.",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "locator": "pp. 2–3, (3)–(9) and note [6]",
+      "statement": "The algorithm uses the diagonal constraints to find seeds and asserts that d subgroup phases can always impose the missing constraints for any nondegenerate generator on the d-dimensional sector."
+    },
+    {
+      "id": "c006",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "pp. 3–4, Example B, (13)–(14) and list of values",
+      "statement": "For phase estimation the N+1 rotations yield a projective measurement maximizing mean fidelity. The authors give the first six maxima for N=1 through 6."
     }
   ],
   "theorem_bindings": [
@@ -98,9 +100,10 @@
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.angular_effect_complete",
       "claims": [
-        "c001"
+        "c001",
+        "c004"
       ],
-      "note": "The polar population equation yields the actual resolution of identity."
+      "note": "Given the polar equations, N+1 azimuthal rotations at each node suffice."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_sum",
@@ -125,10 +128,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.two_polar_complete",
-      "claims": [
-        "c003"
-      ],
-      "note": "The concrete two-copy polar choices have the displayed feasible nonnegative weights."
+      "claims": [],
+      "note": "Computed instance of (12). The paper gives no explicit N=2 weights in Example A.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.overlap_law",
@@ -157,9 +159,66 @@
         "c002"
       ],
       "note": "The weighted trace-based fidelity equals (N+1)/(N+2) under (12) and the stated isotropic input law."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.qubit_bound",
+      "claims": [
+        "c004"
+      ],
+      "note": "Bounds the score in the rotated eigenbasis for every finite POVM from its trace budget."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.rotation_extension",
+      "claims": [
+        "c005"
+      ],
+      "note": "Constructs positive rotated effects with total identity under the displayed phase-table condition."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_bound",
+      "claims": [
+        "c006"
+      ],
+      "note": "Proves the global inequality for all positive effects, unit reports and nonnegative edge weights."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_measurement",
+      "claims": [
+        "c006"
+      ],
+      "note": "Verifies the N+1 Fourier projectors, completeness, and simultaneous attainment of all adjacent terms."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.sparse_generator_obstruction",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The concrete two-copy polar choices have the displayed feasible nonnegative weights.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, Eq. (12)",
+        "note": "Computed instance of (12). The paper gives no explicit N=2 weights in Example A."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Nondegeneracy alone does not guarantee cancellation by d equally weighted phases.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2 immediately after (6), note [6] on p. 4",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
   "errata": [
     {
       "id": "e001",
@@ -178,14 +237,41 @@
         "status": "confirmed",
         "basis": "azimuth_sum checks every pair of excitation indices in Fin (N+1), whose differences have the full integer range."
       }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Nondegeneracy alone does not guarantee cancellation by d equally weighted phases.",
+      "source": {
+        "locator": "p. 2 immediately after (6), note [6] on p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/9707028v2#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The subgroup diag(1,z,z³) has three distinct frequencies. The positive differences are 1,2,3. Vanishing of all three power sums of three unit phases forces six times their product to vanish. The example has no degeneracy, and the consecutive-frequency constructions are unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.sparse_generator_obstruction",
+          "file": "QatlibQuantumMeasurement/Papers/DerkaFinite97/SparseFrequencies.lean"
+        }
+      ]
     }
   ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Finite covariant estimation from identical pure-state copies and its achievable fidelity.",
-      "boundary": "The finite angular identity resolution and mean fidelity are proved under the polar completeness equation and the stated isotropic overlap law. The paper’s equidistant polar solution is proved for N=2. General equidistant-weight positivity, global optimality, higher-dimensional geometry, and Example B remain open.",
+      "target": "The diagonal extension, qubit grid and phase optimization.",
+      "boundary": "The qubit bound uses the spectrum in (10). Polar feasibility for all N is open. The phase score from (13) has an optimal projective measurement for every N. Equation (6) needs Fourier orthogonality, which can fail for nondegenerate spectra.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.angular_born",
@@ -209,7 +295,7 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.angular_weight_sum",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The trace of the completed measurement fixes the total polar weight to N+1."
         },
         {
@@ -224,58 +310,125 @@
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.guess_normalized",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Every angular spinor is normalized."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.overlap_law",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Unitary invariance transfers the uniform reference squared-overlap distribution to each normalized guess."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.overlap_moment",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The isotropic degree-n overlap moment equals 1/(n+1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_formula",
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_bound",
           "coverage": "partial_support",
+          "note": "Proves the global inequality for all positive effects, unit reports and nonnegative edge weights."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_measurement",
+          "coverage": "partial_support",
+          "note": "Verifies the N+1 Fourier projectors, completeness, and simultaneous attainment of all adjacent terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_formula",
+          "coverage": "full",
           "note": "The symmetric polar populations are the binomial masses of the qubit spinor."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_sum",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The polar binomial coefficients are the populations of a normalized symmetric product ket."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.symmetric_overlap",
-          "coverage": "partial_support",
-          "note": "The symmetric excitation coordinates have exactly the Nth power of the single-qubit inner product."
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.qubit_bound",
+          "coverage": "restricted",
+          "note": "Bounds the score in the rotated eigenbasis for every finite POVM from its trace budget."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.two_polar_complete",
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.rotation_extension",
+          "coverage": "restricted",
+          "note": "Constructs positive rotated effects with total identity under the displayed phase-table condition."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.symmetric_overlap",
           "coverage": "full",
-          "note": "The concrete two-copy polar choices have the displayed feasible nonnegative weights."
+          "note": "The symmetric excitation coordinates have exactly the Nth power of the single-qubit inner product."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The selected source results specify exact finite-ensemble measurements and fidelity values."
+      "reason": "The maxima in Example B refer to fixed copy numbers. No new limiting assertion is made."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected source claims are formulated as POVM operators and have no gate-level compilation target."
+      "reason": "The last paragraph appeals to Neumark for possible realizability and gives no gate construction."
     },
     "resource": {
-      "rank": "D",
-      "target": "Feasibility of a finite number of outcomes for the full prescribed constructions.",
-      "boundary": "A concrete nine-label construction is verified for N=2. Uniform feasibility of the full polar grid and higher-dimensional constructions remain open."
+      "rank": "C",
+      "target": "Numbers of angular labels in both examples and the d rotations in (6).",
+      "boundary": "The N+1 phase labels are sufficient in Example B. The qubit construction uses N+1 azimuths per polar node conditional on the polar equations. General d-phase cancellation is false.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.angular_effect_complete",
+          "coverage": "restricted",
+          "note": "Given the polar equations, N+1 azimuthal rotations at each node suffice."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.angular_effect_positive",
+          "coverage": "full",
+          "note": "Nonnegative polar weights give positive effects."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.azimuth_projector_sum",
+          "coverage": "full",
+          "note": "The sum of angular projectors is diagonal with precisely the polar populations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.azimuth_sum",
+          "coverage": "full",
+          "note": "The exact primitive-root sum cancels nonzero differences over the source azimuth grid."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.guess_normalized",
+          "coverage": "full",
+          "note": "Every angular spinor is normalized."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.phase_measurement",
+          "coverage": "full",
+          "note": "Verifies the N+1 Fourier projectors, completeness, and simultaneous attainment of all adjacent terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_formula",
+          "coverage": "full",
+          "note": "The symmetric polar populations are the binomial masses of the qubit spinor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.polar_population_sum",
+          "coverage": "full",
+          "note": "The polar binomial coefficients are the populations of a normalized symmetric product ket."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.rotation_extension",
+          "coverage": "restricted",
+          "note": "Constructs positive rotated effects with total identity under the displayed phase-table condition."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DerkaFinite97.symmetric_overlap",
+          "coverage": "full",
+          "note": "The symmetric excitation coordinates have exactly the Nth power of the single-qubit inner product."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "bbd1379d271ea5b3f7f84d84b62197c8f559b71c",
-    "note": "The finite angular identity resolution and mean fidelity are proved under the polar completeness equation and the stated isotropic overlap law. The paper’s equidistant polar solution is proved for N=2. General equidistant-weight positivity, global optimality, higher-dimensional geometry, and Example B remain open."
-  }
+    "library_commit": "bb91f54ee03e5f08afd5afe47cec786be13ab9a6"
+  },
+  "summary": "Fourier rotation solves the diagonal extension when the character columns are orthogonal. Three nonconsecutive frequencies refute the unrestricted claim. Example B has a projective maximizer. Example A still requires a general polar-grid existence proof."
 }

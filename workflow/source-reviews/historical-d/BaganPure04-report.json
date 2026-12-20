@@ -1,0 +1,52 @@
+{
+  "paper_id": "BaganPure04",
+  "source_sha256": "cdc067af2789df68b77aa9733ac7322266de1fb6635dac7286c6a9cdaa664165",
+  "library_commit": "bb91f54ee03e5f08afd5afe47cec786be13ab9a6",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "C",
+        "resource": "C"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "C",
+        "resource": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004"
+  ],
+  "passed": true
+}
