@@ -90976,6 +90976,22 @@
     "statement": "theorem recover_j1 : ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  (QatlibQuantumMeasurement.Papers.RotorDiffract20.blockSignal ρ 1 1 +\n          QatlibQuantumMeasurement.Papers.RotorDiffract20.blockSignal ρ 1 (-1) -\n        2 * QatlibQuantumMeasurement.Papers.RotorDiffract20.blockSignal ρ 0 1) /\n      3 =\n    ρ 1 1",
     "statement_sha256": "61d2216e54159aa101091a4512e058f94258c48162d9ad3f693f5e3cc14a4699"
   },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.ambiguous": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/Higher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.Higher",
+    "note": "Proposition 2. The ambiguity relation is equality of multiplicities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem ambiguous : ∀ {ι : Type u_1} [inst : DecidableEq ι] {p q : ℝ},\n  q < p →\n    0 < q →\n      ∀ (x : List ι) (i j : ι),\n        QatlibQuantumMeasurement.Papers.RuleOfThree20.likelihood p q x i =\n            QatlibQuantumMeasurement.Papers.RuleOfThree20.likelihood p q x j ↔\n          List.count i x = List.count j x",
+    "statement_sha256": "08d931443afcfcc7f2963d4cefaddd85a5747caef0e487dbe3c133aaa78944e8"
+  },
   "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_luders_record_law": {
     "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/LudersLikelihood.lean",
     "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood",
@@ -91006,6 +91022,38 @@
     ],
     "statement": "theorem binary_success_one_two_three : ∀ (p : ℝ),\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p 1 = p ∧\n        QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p 2 = p ∧\n          QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p 3 = 3 * p ^ 2 - 2 * p ^ 3",
     "statement_sha256": "2da2ea3635942418860faa752199de730fc7367b8397aedd35064367909177c4"
+  },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.extremal": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/Extremal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.Extremal",
+    "note": "Proposition 1, (7)–(9), allowing mixed density matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem extremal : ∀ {N d : ℕ},\n  1 < N →\n    ∀ (A R : Fin N → Qatlib.Foundations.PureStateMath.Operator d) (p q : ℝ),\n      (∀ (j : Fin N), Matrix.PosSemidef (A j)) →\n        ∑ j, A j = 1 →\n          (∀ (i : Fin N), Qatlib.Foundations.PureStateMath.IsDensityOperator (R i)) →\n            (∀ (j : Fin N) (X : Qatlib.Foundations.PureStateMath.Operator d),\n                Qatlib.Foundations.PureStateMath.IsDensityOperator X → q ≤ (Matrix.trace (A j * X)).re) →\n              (∀ (j : Fin N) (X : Qatlib.Foundations.PureStateMath.Operator d),\n                  Qatlib.Foundations.PureStateMath.IsDensityOperator X → (Matrix.trace (A j * X)).re ≤ p) →\n                (∀ (j i : Fin N), (A j * R i).trace.re = if j = i then p else q) →\n                  1 / ↑N ≤ p ∧ q = (1 - p) / (↑N - 1) ∧ ∀ (j i : Fin N), A j * R i = ↑(if j = i then p else q) • R i",
+    "statement_sha256": "368216327b13728d40c1a87a729b89eee0fe1e7fd43cefd1eb62df80809c0d5f"
+  },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.higher_success": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/Higher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.Higher",
+    "note": "Propositions 3 and 4, including the expression for the fourth\nmeasurement. The normalization is the equal prior.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem higher_success : ∀ {N : ℕ} [inst : NeZero N] (p : ℝ),\n  2 < N →\n    1 / ↑N < p →\n      p < 1 →\n        have n := ↑N;\n        have q := (1 - p) / (n - 1);\n        have S₂ := (∑ a, ∑ b, QatlibQuantumMeasurement.Papers.RuleOfThree20.peak p q [a, b]) / n;\n        have S₃ := (∑ a, ∑ b, ∑ c, QatlibQuantumMeasurement.Papers.RuleOfThree20.peak p q [a, b, c]) / n;\n        have S₄ := (∑ a, ∑ b, ∑ c, ∑ d, QatlibQuantumMeasurement.Papers.RuleOfThree20.peak p q [a, b, c, d]) / n;\n        S₂ = p ∧\n          S₃ = p / (n - 1) * (n - 2 + (n + 1) * p - n * p ^ 2) ∧\n            S₄ =\n                p / (n - 1) ^ 2 *\n                  ((n - 2) * (n - 3) + 3 * (n ^ 2 - 3) * p + (4 + 7 * n - 5 * n ^ 2) * p ^ 2 +\n                    2 * n * (n - 2) * p ^ 3) ∧\n              p < S₃ ∧ S₃ < S₄",
+    "statement_sha256": "ae72b9d12651fab0a17bd72e23aa17eada9e484c9a8c81a76c53207d2ab21cc9"
   },
   "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_min_record_error": {
     "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/RuleOfThreeRisk.lean",
@@ -91038,6 +91086,70 @@
     "statement": "theorem luders_smul_of_effect_smul : ∀ {d : ℕ} (E X : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.PosSemidef E → Matrix.IsHermitian X → ∀ (p : ℝ), 0 ≤ p → E * X = ↑p • X → CFC.sqrt E * X * CFC.sqrt E = ↑p • X",
     "statement_sha256": "558038f9491a5221153d0b4c49f3baa966a24b80f42f861e4f1d1ba3c827e6cc"
   },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_theorem_one": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/OddDepth.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.OddDepth",
+    "note": "The odd polynomial and unchanged even success hold for all\npost-processings of the repeated Lüders branches at their optimum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem luders_theorem_one : ∀ {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument (Fin 2) d d)\n  (E X Y : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.PosSemidef E →\n    Matrix.PosSemidef (1 - E) →\n      Qatlib.Foundations.PureStateMath.IsDensityOperator X →\n        Qatlib.Foundations.PureStateMath.IsDensityOperator Y →\n          ∀ (p : ℝ),\n            1 / 2 ≤ p →\n              p ≤ 1 →\n                E * X = ↑p • X →\n                  E * Y = ↑(1 - p) • Y →\n                    (∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n                        (I.branch 0) A = CFC.sqrt E * A * CFC.sqrt E) →\n                      (∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n                          (I.branch 1) A = CFC.sqrt (1 - E) * A * CFC.sqrt (1 - E)) →\n                        ∀ (m : ℕ),\n                          have z :=\n                            ∑ u ∈ Finset.range (m + 1),\n                              ↑((2 * m + 1).choose u) * p ^ (2 * m + 1 - u) *\n                                ((-1) ^ (m - u) * ↑((2 * m - u).choose (m - u)));\n                          IsGreatest (QatlibQuantumMeasurement.Papers.RuleOfThree20.recordSuccessSet I X Y (2 * m + 1))\n                              z ∧\n                            IsGreatest\n                              (QatlibQuantumMeasurement.Papers.RuleOfThree20.recordSuccessSet I X Y (2 * m + 2)) z",
+    "statement_sha256": "e5739db4492df01b30e4459e876e19c617c26058243a324d1f408b101d82f979"
+  },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.odd_even": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/OddDepth.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.OddDepth",
+    "note": "The odd-to-even equality of Theorem 1 for the actual record laws.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem odd_even : ∀ (p : ℝ),\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (m : ℕ),\n        QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p (2 * m + 1) =\n          QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p (2 * m + 2)",
+    "statement_sha256": "88fa8c2ee68dff3bbf58fa57d51905c1ce267d37cafc6c496099e5017aa8d665"
+  },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.peak_optimal": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/Higher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.Higher",
+    "note": "Any array of words, including the complete arrays at depths two\nthrough four. Maximum likelihood attains the optimum over all Markov\npost-processings, including arbitrary randomization at ties.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem peak_optimal : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] [inst_2 : Nonempty ι] {Ω : Type u_2} [inst_3 : Fintype Ω]\n  (p q : ℝ) (word : Ω → List ι),\n  IsGreatest\n    {s |\n      ∃ W,\n        (∀ (x : Ω) (i : ι), 0 ≤ W x i) ∧\n          (∀ (x : Ω), ∑ i, W x i = 1) ∧\n            (∑ x, ∑ i, W x i * QatlibQuantumMeasurement.Papers.RuleOfThree20.likelihood p q (word x) i) /\n                ↑(Fintype.card ι) =\n              s}\n    ((∑ x, QatlibQuantumMeasurement.Papers.RuleOfThree20.peak p q (word x)) / ↑(Fintype.card ι))",
+    "statement_sha256": "39d9949cd8f78078a5ce029ce334d53021a10289da67c24705d9d2b6f7905d63"
+  },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.record_likelihood": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/Extremal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.Extremal",
+    "note": "The record likelihood of (27) from actual Lüders branches.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem record_likelihood : ∀ {N d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument (Fin N) d d)\n  (A : Fin N → Qatlib.Foundations.PureStateMath.Operator d) (R : Qatlib.Foundations.PureStateMath.Operator d),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator R →\n    ∀ (i : Fin N) (p q : ℝ),\n      0 ≤ p →\n        0 ≤ q →\n          (∀ (j : Fin N), Matrix.PosSemidef (A j)) →\n            (∀ (j : Fin N), A j * R = ↑(if j = i then p else q) • R) →\n              (∀ (j : Fin N) (X : Qatlib.Foundations.PureStateMath.Operator d),\n                  (I.branch j) X = CFC.sqrt (A j) * X * CFC.sqrt (A j)) →\n                ∀ (n : ℕ) (w : Fin n → Fin N),\n                  (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n w) R)).re =\n                    QatlibQuantumMeasurement.Papers.RuleOfThree20.likelihood p q (List.ofFn w) i",
+    "statement_sha256": "dc9454fcfdbb14bf58174138e32331a0869f1c250b69adf0641607e5442a82ab"
+  },
   "QatlibQuantumMeasurement.Papers.RuleOfThree20.repeatBranch_scalar": {
     "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/LudersLikelihood.lean",
     "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood",
@@ -91068,6 +91180,22 @@
     ],
     "statement": "theorem rule_of_three : ∀ {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument (Fin 2) d d)\n  (E X Y : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.PosSemidef E →\n    Matrix.PosSemidef (1 - E) →\n      Qatlib.Foundations.PureStateMath.IsDensityOperator X →\n        Qatlib.Foundations.PureStateMath.IsDensityOperator Y →\n          ∀ (p : ℝ),\n            1 / 2 ≤ p →\n              p ≤ 1 →\n                E * X = ↑p • X →\n                  E * Y = ↑(1 - p) • Y →\n                    (∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n                        (I.branch 0) A = CFC.sqrt E * A * CFC.sqrt E) →\n                      (∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n                          (I.branch 1) A = CFC.sqrt (1 - E) * A * CFC.sqrt (1 - E)) →\n                        IsGreatest (QatlibQuantumMeasurement.Papers.RuleOfThree20.recordSuccessSet I X Y 1) p ∧\n                          IsGreatest (QatlibQuantumMeasurement.Papers.RuleOfThree20.recordSuccessSet I X Y 2) p ∧\n                            IsGreatest (QatlibQuantumMeasurement.Papers.RuleOfThree20.recordSuccessSet I X Y 3)\n                              (3 * p ^ 2 - 2 * p ^ 3)",
     "statement_sha256": "6b7f3999339e1e179df25ae576b6bd633aef4821df0eb67eda3d049d4f7cb428"
+  },
+  "QatlibQuantumMeasurement.Papers.RuleOfThree20.theorem_one": {
+    "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/OddDepth.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.OddDepth",
+    "note": "Equation (22), indexed by the complementary count u=n−i.\nHere i−(n+1)/2=m−u and C(i−1,m−u)=C(i−1,m).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RuleOfThree20"
+      }
+    ],
+    "statement": "theorem theorem_one : ∀ (p : ℝ),\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (m : ℕ),\n        QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p (2 * m + 1) =\n            QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p (2 * m + 2) ∧\n          QatlibQuantumMeasurement.Papers.RuleOfThree20.binarySuccess p (2 * m + 1) =\n            ∑ u ∈ Finset.range (m + 1),\n              ↑((2 * m + 1).choose u) * p ^ (2 * m + 1 - u) * ((-1) ^ (m - u) * ↑((2 * m - u).choose (m - u)))",
+    "statement_sha256": "86174e5e500403f7e304e82ebd9c7418bfa18dde4038765804fac7c6cc1cf2a5"
   },
   "QatlibQuantumMeasurement.Papers.RuleOfThree20.third_success_strict": {
     "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/RuleOfThreeRisk.lean",
@@ -108852,7 +108980,7 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c003"
         ],
         "paper_id": "SymMaxEnt21"
       }
@@ -108868,13 +108996,28 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SymMaxEnt21"
       }
     ],
     "statement": "theorem cyclic_pairing : ∀ {n : Type u_1} [inst : Fintype n] (ρ Q O : Matrix n n ℂ),\n  (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q O * ρ).trace =\n    (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary ρ Q * O).trace",
     "statement_sha256": "07e4f21dd702c6ef735241eebe1e3da15d246e0fc5f61fb81b7fe599cf95d202"
+  },
+  "QatlibQuantumMeasurement.Papers.SymMaxEnt21.discrete_generator": {
+    "file": "QatlibQuantumMeasurement/Papers/SymMaxEnt21/ThreeQubits.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.ThreeQubits",
+    "note": "Section III needs a Hermitian choice of generators for its\nobservable construction. The order-four phase gate is unitary but\nits commutator test with X is not Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SymMaxEnt21",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem discrete_generator : ∃ Q O,\n  Q.conjTranspose * Q = 1 ∧\n    Q * Q.conjTranspose = 1 ∧\n      Q ^ 4 = 1 ∧ O.IsHermitian ∧ ¬(QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q O).IsHermitian",
+    "statement_sha256": "b83e2ba444ec1855ab1fd0f24a2cf77ecfacc57a552fbd10e7f5cbf42f6feffd"
   },
   "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_aux": {
     "file": "QatlibQuantumMeasurement/Papers/SymMaxEnt21/Auxiliary.lean",
@@ -108884,7 +109027,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SymMaxEnt21"
       }
@@ -108900,7 +109043,7 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c003"
         ],
         "paper_id": "SymMaxEnt21"
       }
@@ -108916,13 +109059,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SymMaxEnt21"
       }
     ],
     "statement": "theorem identity_test : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (Q : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q 1 = 0",
     "statement_sha256": "06cd34afbebaa7eb84444b1c4bf5c1a8e5f861a5d49bd984c81bd041f603b832"
+  },
+  "QatlibQuantumMeasurement.Papers.SymMaxEnt21.independent_count": {
+    "file": "QatlibQuantumMeasurement/Papers/SymMaxEnt21/ThreeQubits.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.ThreeQubits",
+    "note": "Section IV. The two sets of commutators impose 44 independent\nreal constraints on the 64 coordinates, for every test basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "SymMaxEnt21"
+      }
+    ],
+    "statement": "theorem independent_count : ∀ {J : Type u_1} [inst : Fintype J]\n  (O :\n    J →\n      Matrix (QatlibQuantumMeasurement.Papers.Toth10.QubitBasis 3) (QatlibQuantumMeasurement.Papers.Toth10.QubitBasis 3)\n        ℂ),\n  (∀\n      (H :\n        Matrix (QatlibQuantumMeasurement.Papers.Toth10.QubitBasis 3)\n          (QatlibQuantumMeasurement.Papers.Toth10.QubitBasis 3) ℂ),\n      H.IsHermitian → ∃ c, H = ∑ j, c j • O j) →\n    Module.finrank ℝ ↥(QatlibQuantumMeasurement.Papers.SymMaxEnt21.table O).range = 44 ∧\n      Module.finrank ℝ ↥(QatlibQuantumMeasurement.Papers.SymMaxEnt21.table O).ker = 20",
+    "statement_sha256": "fdb9b90e659ccbb69924dffc4e600e82c3ec6c2161a0c1679242cefeef172759"
   },
   "QatlibQuantumMeasurement.Papers.SymMaxEnt21.product_commutes": {
     "file": "QatlibQuantumMeasurement/Papers/SymMaxEnt21/Auxiliary.lean",
@@ -108948,7 +109107,7 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c003"
         ],
         "paper_id": "SymMaxEnt21"
       }
@@ -114641,6 +114800,38 @@
     "statement": "theorem gain_perturbation : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (M N : E →ₗ[ℝ] F) {K : Set E},\n  K.Nonempty →\n    ∀ {ε : ℝ},\n      (∀ x ∈ K, ‖M x - N x‖ ≤ ε) →\n        QatlibQuantumMeasurement.Papers.UDStability23.gain M K - ε ≤\n          QatlibQuantumMeasurement.Papers.UDStability23.gain N K",
     "statement_sha256": "98bd3b3dff07d74e2d31ec7477ca067ab51ae4ce9a230ebbd5fd0f03a25017b2"
   },
+  "QatlibQuantumMeasurement.Papers.UDStability23.inertia": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
+    "note": "The spectral count in the inclusion below (5). Positive eigenvalues\nof X are counted as negative ones of −X.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem inertia : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {udp : Bool} {X : Matrix n n ℂ}\n  (h : X ∈ QatlibQuantumMeasurement.Papers.UDStability23.directions udp),\n  (∃! i, ⋯.eigenvalues i < 0) ∧ (udp = true → ∃! i, ⋯.eigenvalues i < 0)",
+    "statement_sha256": "9e5a9f1eb69c84e0e6738455016c6c7a202fb33a7dcf322e0cf91bfcba536344"
+  },
+  "QatlibQuantumMeasurement.Papers.UDStability23.local_optimality": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Deletion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Deletion",
+    "note": "Starting at F={I}, one pass suffices for inclusion-minimality\namong subsets retaining the identity, with an exact monotone test.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem local_optimality : ∀ {ι : Type u_1} [inst : DecidableEq ι] {A B : Finset ι} {k : ℕ} {test : Finset ι → Prop},\n  ∀ id ∈ A,\n    test A →\n      Monotone test →\n        QatlibQuantumMeasurement.Papers.UDStability23.Run test A {id} B k →\n          k < A.card ∧ id ∈ B ∧ B ⊆ A ∧ test B ∧ ∀ C ⊆ B, id ∈ C → test C → C = B",
+    "statement_sha256": "3ea95b16d70fb31c1cde89fb31a26b6ebd065100235e989401250f20cb6fac99"
+  },
   "QatlibQuantumMeasurement.Papers.UDStability23.minimizer_bound": {
     "file": "QatlibQuantumMeasurement/Papers/UDStability23/SecantGain.lean",
     "module": "QatlibQuantumMeasurement.Papers.UDStability23.SecantGain",
@@ -114656,6 +114847,54 @@
     ],
     "statement": "theorem minimizer_bound : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (M : E →ₗ[ℝ] F) {K S : Set E} {σ Y : E},\n  QatlibQuantumMeasurement.Papers.UDStability23.secants S σ ⊆ K →\n    0 < QatlibQuantumMeasurement.Papers.UDStability23.gain M K →\n      Y ∈ S →\n        σ ∈ S →\n          ∀ (b : F),\n            (∀ X ∈ S, ‖M Y - b‖ ≤ ‖M X - b‖) →\n              ‖Y - σ‖ ≤ 2 * ‖b - M σ‖ / QatlibQuantumMeasurement.Papers.UDStability23.gain M K",
     "statement_sha256": "3339b1365e642699d99ab34f67f37a92b5e1ad62895e291592011b84e4b0dc6a"
+  },
+  "QatlibQuantumMeasurement.Papers.UDStability23.persistence": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
+    "note": "Theorem 1, uniformly over all pure targets. The strict perturbation\ntest is imposed on the Hermitian unit sphere.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem persistence : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {F : Type u_2} [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (A : Matrix n n ℂ →ₗ[ℝ] F) (udp : Bool),\n  QatlibQuantumMeasurement.Papers.UDStability23.kernelTest A udp →\n    ∃ ε,\n      0 < ε ∧\n        ∀ (B : Matrix n n ℂ →ₗ[ℝ] F),\n          (∀ (Z : Matrix n n ℂ), Z.IsHermitian → ‖Z‖ = 1 → ‖A Z - B Z‖ < ε) →\n            ∀ (X Y : Matrix n n ℂ),\n              QatlibQuantumMeasurement.Papers.UDStability23.pure X →\n                X.PosSemidef ∧ X.trace = 1 →\n                  Y ∈ QatlibQuantumMeasurement.Papers.UDStability23.feasible udp → B Y = B X → Y = X",
+    "statement_sha256": "60ffe04aa043f6c894f03b50dedbd8b938ba85f324e12dd468bdc377649a65fe"
+  },
+  "QatlibQuantumMeasurement.Papers.UDStability23.positive_gain": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
+    "note": "The response infimum is positive. We minimize first on the compact\nenlargement that includes semidefinite endpoints.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem positive_gain : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {F : Type u_2} [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (A : Matrix n n ℂ →ₗ[ℝ] F) (udp : Bool),\n  QatlibQuantumMeasurement.Papers.UDStability23.kernelTest A udp →\n    (QatlibQuantumMeasurement.Papers.UDStability23.directions udp).Nonempty →\n      0 <\n        QatlibQuantumMeasurement.Papers.UDStability23.gain A\n          (QatlibQuantumMeasurement.Papers.UDStability23.directions udp)",
+    "statement_sha256": "1e32c364baa7aeb01ed1f15ec71e5e826d767e2780500419fd92189ccbe029de"
+  },
+  "QatlibQuantumMeasurement.Papers.UDStability23.recovery": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
+    "note": "Theorem 2 with nonzero observed error plus residual. The admissible\ncompetitor need not be the global minimizer of (4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem recovery : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {F : Type u_2} [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (A : Matrix n n ℂ →ₗ[ℝ] F) (udp : Bool),\n  QatlibQuantumMeasurement.Papers.UDStability23.kernelTest A udp →\n    ∀ {X Y : Matrix n n ℂ},\n      QatlibQuantumMeasurement.Papers.UDStability23.pure X →\n        X.PosSemidef ∧ X.trace = 1 →\n          Y ∈ QatlibQuantumMeasurement.Papers.UDStability23.feasible udp →\n            ∀ (b : F),\n              0 < ‖A Y - b‖ + ‖b - A X‖ →\n                ‖Y - X‖ / (‖A Y - b‖ + ‖b - A X‖) ≤\n                  (QatlibQuantumMeasurement.Papers.UDStability23.gain A\n                      (QatlibQuantumMeasurement.Papers.UDStability23.directions udp))⁻¹",
+    "statement_sha256": "1a49937e36169bf419d252169542a1fc99b567d8e2054c1cdcb97f3ee12674db"
   },
   "QatlibQuantumMeasurement.Papers.UDStability23.recovery_bound": {
     "file": "QatlibQuantumMeasurement/Papers/UDStability23/SecantGain.lean",
@@ -114673,6 +114912,22 @@
     "statement": "theorem recovery_bound : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (M : E →ₗ[ℝ] F) {K S : Set E} {σ Y : E},\n  QatlibQuantumMeasurement.Papers.UDStability23.secants S σ ⊆ K →\n    0 < QatlibQuantumMeasurement.Papers.UDStability23.gain M K →\n      Y ∈ S → ∀ (b : F), ‖Y - σ‖ ≤ (‖M Y - b‖ + ‖b - M σ‖) / QatlibQuantumMeasurement.Papers.UDStability23.gain M K",
     "statement_sha256": "6abd193886b09e8ec2cfc775900833d257c1e3d4fa33b01b73d4da19c0c37676"
   },
+  "QatlibQuantumMeasurement.Papers.UDStability23.secant_inclusion": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
+    "note": "Section V A, the inclusion used in Theorem 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem secant_inclusion : ∀ {n : Type u_1} [inst : Fintype n] {X : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.UDStability23.pure X →\n    X.PosSemidef ∧ X.trace = 1 →\n      ∀ (udp : Bool),\n        QatlibQuantumMeasurement.Papers.UDStability23.secants\n            (QatlibQuantumMeasurement.Papers.UDStability23.feasible udp) X ⊆\n          QatlibQuantumMeasurement.Papers.UDStability23.directions udp",
+    "statement_sha256": "e20f108c2ebe90b5bdb27d2dfa299f93c293947b36799e13149873bf3aaaf79f"
+  },
   "QatlibQuantumMeasurement.Papers.UDStability23.secant_norm": {
     "file": "QatlibQuantumMeasurement/Papers/UDStability23/SecantGain.lean",
     "module": "QatlibQuantumMeasurement.Papers.UDStability23.SecantGain",
@@ -114688,6 +114943,22 @@
     ],
     "statement": "theorem secant_norm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {S : Set E} {σ v : E},\n  v ∈ QatlibQuantumMeasurement.Papers.UDStability23.secants S σ → ‖v‖ = 1",
     "statement_sha256": "f3ae5defffd432e87f228befd28a0c4b5c242f5f37a983c1fc100ff986c66b9b"
+  },
+  "QatlibQuantumMeasurement.Papers.UDStability23.spectral_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
+    "note": "The direction set is exactly the one specified by the eigenvalue\ncounts, including eigenvalue multiplicity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem spectral_iff : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {udp : Bool} {X : Matrix n n ℂ} (hh : X.IsHermitian),\n  ‖X‖ = 1 →\n    (X ∈ QatlibQuantumMeasurement.Papers.UDStability23.directions udp ↔\n      (∃! i, hh.eigenvalues i < 0) ∧ (udp = true → ∃! i, ⋯.eigenvalues i < 0))",
+    "statement_sha256": "fb0cd14da26c3fdbfc18cda38cb4c05aa2e531cbf40f550ba96aa89806a2a02b"
   },
   "QatlibQuantumMeasurement.Papers.UDStability23.stability_ratio": {
     "file": "QatlibQuantumMeasurement/Papers/UDStability23/SecantGain.lean",
@@ -114720,6 +114991,22 @@
     ],
     "statement": "theorem stable_unique : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (M N : E →ₗ[ℝ] F) {K S : Set E} {σ Y : E},\n  QatlibQuantumMeasurement.Papers.UDStability23.secants S σ ⊆ K →\n    ∀ {ε : ℝ},\n      ε < QatlibQuantumMeasurement.Papers.UDStability23.gain M K →\n        (∀ x ∈ K, ‖M x - N x‖ ≤ ε) → Y ∈ S → N Y = N σ → Y = σ",
     "statement_sha256": "f3b491ef1b97f5f49ff2117f262d99100c179b4e7d091b572f5fa85bbe6f07a3"
+  },
+  "QatlibQuantumMeasurement.Papers.UDStability23.step_count": {
+    "file": "QatlibQuantumMeasurement/Papers/UDStability23/Deletion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.UDStability23.Deletion",
+    "note": "Every nonterminal choice in line 11 strictly decreases the loop\nmeasure for either possible outcome of the numerical test.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "UDStability23"
+      }
+    ],
+    "statement": "theorem step_count : ∀ {ι : Type u_1} [inst : DecidableEq ι] (A F : Finset ι),\n  ∀ x ∈ A, x ∉ F → F ⊆ A → (A.erase x).card - F.card < A.card - F.card ∧ A.card - (insert x F).card < A.card - F.card",
+    "statement_sha256": "68adf59be22527e879c3e7368b4084546d8490b306b26299d145d7cd0cab97b3"
   },
   "QatlibQuantumMeasurement.Papers.UDStability23.unique_of_gain": {
     "file": "QatlibQuantumMeasurement/Papers/UDStability23/SecantGain.lean",

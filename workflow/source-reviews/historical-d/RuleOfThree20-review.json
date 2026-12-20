@@ -1,0 +1,220 @@
+{
+  "paper_id": "RuleOfThree20",
+  "source_sha256": "d087836a3852e703c18f2ef62322b730767cefa2d16251fb4e9eec8a363d450f",
+  "dimensions": {
+    "math": {
+      "target": "The extremal-effect equations, repeated Lüders probabilities, equal-prior optimum at all odd/even pairs and the higher-outcome formulas.",
+      "boundary": "The physical record laws follow on the stipulated states. The polynomial (22) is indexed by the complementary count. For N>2 with 1/N<λ<1 the formulas cover two, three and four rounds and all post-processing kernels.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_luders_record_law": {
+              "coverage": "full",
+              "note": "The probability of an actual binary Lüders record on a normalized input equals the product of the complementary scalar masses from its support equation."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_min_record_error": {
+              "coverage": "full",
+              "note": "An ordinary decision on the actual record has the same range of errors as a classical decision on the complementary product outcome indices."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.rule_of_three": {
+              "coverage": "full",
+              "note": "The best attainable success of the actual repeated Lüders instrument has the claimed values at each of the first three depths."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.odd_even": {
+              "coverage": "full",
+              "note": "Proves the no-improvement step for every odd depth, including the endpoint parameters."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.theorem_one": {
+              "coverage": "full",
+              "note": "Evaluates the finite polynomial in (22) from the binary laws."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_theorem_one": {
+              "coverage": "full",
+              "note": "Proves simultaneous optimality of the same value on the two physical Lüders record spaces."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.record_likelihood": {
+              "coverage": "full",
+              "note": "Obtains (27) from a repeated instrument for any record length."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.ambiguous": {
+              "coverage": "full",
+              "note": "Proves both directions of Proposition 2."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.peak_optimal": {
+              "coverage": "full",
+              "note": "Gives the maximum over Markov decisions on any finite record array."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.higher_success": {
+              "coverage": "full",
+              "note": "Derives (36)–(38) from the complete arrays of depths two through four, including the strict inequalities."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.extremal": {
+              "coverage": "full",
+              "note": "Derives both support equations, q=(1−p)/(N−1) and p≥1/N from the extremal probabilities."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Theorem 1 and Propositions 3–4 make finite-depth comparisons. The infinite information-content statement is prior work [14]."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper specifies repeated instruments and classical decisions, without a gate realization theorem."
+    },
+    "resource": {
+      "target": "The effect of the number of repetitions on the optimal success probability for the specified instruments.",
+      "boundary": "One and two trials have the same optimum. Every odd binary depth and the next even depth share their optimum. Three and four rounds strictly improve it successively for the stated N>2 model.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.rule_of_three": {
+              "coverage": "full",
+              "note": "The best attainable success of the actual repeated Lüders instrument has the claimed values at each of the first three depths."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.odd_even": {
+              "coverage": "full",
+              "note": "Proves the no-improvement step for every odd depth, including the endpoint parameters."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.theorem_one": {
+              "coverage": "full",
+              "note": "Evaluates the finite polynomial in (22) from the binary laws."
+            },
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_theorem_one": {
+              "coverage": "full",
+              "note": "Proves simultaneous optimality of the same value on the two physical Lüders record spaces."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RuleOfThree20.higher_success": {
+              "coverage": "full",
+              "note": "Derives (36)–(38) from the complete arrays of depths two through four, including the strict inequalities."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Check CFC square roots on each supported state and transport the record probabilities to the ordinary discrete decision problem.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The extrema run over all randomized record tests, including the ties in the even case. The cubic exceeds p in the open interval.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Sum the word laws by multiplicity. Appending one bit cannot reverse a strict majority. Pair complementary counts, expand the majority tail, interchange triangular sums and apply the alternating partial binomial identity. The variable u in the result is n−i.",
+        "errata": []
+      },
+      "c004": {
+        "test": "The scalar branch law gives the likelihood in (27). Its exponent is strictly ordered by the count. Sum maximum likelihood over the coincidence classes. Arbitrary post-processing kernels cannot exceed it. With q=(1−p)/(N−1), the gains from two to three and from three to four are strictly positive in the stated interior.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Test each operator difference on its eigenvectors. Positive matrices with zero trace pairing annihilate one another. Summing over all outcomes gives q and the lower bound on p.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "Section IV, Eq. (16) and n-round probabilities": [
+        "c001"
+      ],
+      "Section IV, Theorem 1 at n=1 and n=3": [
+        "c002"
+      ],
+      "§IV, pp. 7–10, Theorem 1 and Eq. (22)": [
+        "c003"
+      ],
+      "§V, pp. 10–14, Propositions 2–4, (26)–(38)": [
+        "c004"
+      ],
+      "pp. 4–5, Proposition 1, (7)–(9)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Section IV, Eq. (16) and n-round probabilities — Equation (16) gives the complementary product law of the repeated records."
+      },
+      "c002": {
+        "math": "Section IV, Theorem 1 at n=1 and n=3 — The binary first three values are computed explicitly in the spin example and §IV.",
+        "resource": "Section IV, Theorem 1 at n=1 and n=3 — A second use leaves the optimum unchanged and the third gives 3p²−2p³."
+      },
+      "c003": {
+        "math": "§IV, pp. 7–10, Theorem 1 and Eq. (22) — Theorem 1 asserts equality and gives polynomial (22) for all odd depths.",
+        "resource": "§IV, pp. 7–10, Theorem 1 and Eq. (22) — Each pair of depths 2m+1 and 2m+2 is compared in the theorem."
+      },
+      "c004": {
+        "math": "§V, pp. 10–14, Propositions 2–4, (26)–(38) — Propositions 2–4 give the ambiguity equivalence and higher-outcome optima.",
+        "resource": "§V, pp. 10–14, Propositions 2–4, (26)–(38) — Sections V and VI explicitly compare the increase at each of the first four uses."
+      },
+      "c005": {
+        "math": "pp. 4–5, Proposition 1, (7)–(9) — Proposition 1 derives the spectral support conditions from common outcome extrema."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "ae80f570478c8c354946c5937b8b21d20b561227",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "asymptotic"
+    ],
+    "new_proof": true,
+    "locator": "pp. 4–15, Propositions 1–4 and Theorem 1 with (16), (22), (27), (36)–(38)",
+    "disposition": "Close the odd-depth formula and N-valued repetition cases, including support and ambiguity. Drop an inferred limit theorem.",
+    "reason": "The theorem compares each odd depth with the next even one. Its explicit finite sum does not give a separate asymptotic rate claim. The introduction attributes an infinite-repetition information result to [14]. The additional N-valued probabilities and the extremal support hypotheses are numbered statements.",
+    "added_from_source": {
+      "c005": "Proposition 1 supplies the exact support identities used by the likelihood calculation."
+    }
+  },
+  "library_commit": "cf26320d2828ebbae4df4398267b27d8fed5a348"
+}

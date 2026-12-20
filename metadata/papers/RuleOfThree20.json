@@ -35,22 +35,29 @@
     },
     {
       "id": "c003",
-      "locator": "Section IV, Theorem 1 and Eq. (22)",
-      "statement": "For every odd depth the next even depth has the same optimal success, with the common value given by the stated polynomial.",
       "aspects": [
         "math",
-        "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "§IV, pp. 7–10, Theorem 1 and Eq. (22)",
+      "statement": "For each odd n, the equal-prior binary optimum is unchanged on passing to n+1 repetitions, and is given by the finite polynomial in (22)."
     },
     {
       "id": "c004",
-      "locator": "Section V",
-      "statement": "For the commutative multi-valued family meeting the specified distinguishability assumptions, a third measurement improves success while a second does not.",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "locator": "§V, pp. 10–14, Propositions 2–4, (26)–(38)",
+      "statement": "For the commutative symmetric N-outcome model the paper relates ambiguity to counts and computes the optimum after two, three and four measurements, including the improvement at the third."
+    },
+    {
+      "id": "c005",
+      "aspects": [
+        "math"
+      ],
+      "locator": "pp. 4–5, Proposition 1, (7)–(9)",
+      "statement": "If the correct states attain the common maximal outcome probability and the others the common minimum, the effects act by the maximal or the complementary scalar on the corresponding states and the maximum is at least 1/N."
     }
   ],
   "theorem_bindings": [
@@ -98,6 +105,62 @@
         "c002"
       ],
       "note": "The best attainable success of the actual repeated Lüders instrument has the claimed values at each of the first three depths."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.odd_even",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the no-improvement step for every odd depth, including the endpoint parameters."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.theorem_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "Evaluates the finite polynomial in (22) from the binary laws."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_theorem_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves simultaneous optimality of the same value on the two physical Lüders record spaces."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.record_likelihood",
+      "claims": [
+        "c004"
+      ],
+      "note": "Obtains (27) from a repeated instrument for any record length."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.ambiguous",
+      "claims": [
+        "c004"
+      ],
+      "note": "Proves both directions of Proposition 2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.peak_optimal",
+      "claims": [
+        "c004"
+      ],
+      "note": "Gives the maximum over Markov decisions on any finite record array."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.higher_success",
+      "claims": [
+        "c004"
+      ],
+      "note": "Derives (36)–(38) from the complete arrays of depths two through four, including the strict inequalities."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.extremal",
+      "claims": [
+        "c005"
+      ],
+      "note": "Derives both support equations, q=(1−p)/(N−1) and p≥1/N from the extremal probabilities."
     }
   ],
   "supplemental_results": [
@@ -134,52 +197,111 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B-",
-      "target": "Repeated Lüders measurement and state discrimination.",
-      "boundary": "Equations for complementary binary record laws and the exact optimum at depths one, two and three are proved for finite-dimensional states. The general parity formula and multi-valued cases remain open.",
+      "rank": "A",
+      "target": "The extremal-effect equations, repeated Lüders probabilities, equal-prior optimum at all odd/even pairs and the higher-outcome formulas.",
+      "boundary": "The physical record laws follow on the stipulated states. The polynomial (22) is indexed by the complementary count. For N>2 with 1/N<λ<1 the formulas cover two, three and four rounds and all post-processing kernels.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.ambiguous",
+          "coverage": "full",
+          "note": "Proves both directions of Proposition 2."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_luders_record_law",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "The probability of an actual binary Lüders record on a normalized input equals the product of the complementary scalar masses from its support equation."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.extremal",
+          "coverage": "full",
+          "note": "Derives both support equations, q=(1−p)/(N−1) and p≥1/N from the extremal probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.higher_success",
+          "coverage": "full",
+          "note": "Derives (36)–(38) from the complete arrays of depths two through four, including the strict inequalities."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_min_record_error",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "An ordinary decision on the actual record has the same range of errors as a classical decision on the complementary product outcome indices."
         },
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_theorem_one",
+          "coverage": "full",
+          "note": "Proves simultaneous optimality of the same value on the two physical Lüders record spaces."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.odd_even",
+          "coverage": "full",
+          "note": "Proves the no-improvement step for every odd depth, including the endpoint parameters."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.peak_optimal",
+          "coverage": "full",
+          "note": "Gives the maximum over Markov decisions on any finite record array."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.record_likelihood",
+          "coverage": "full",
+          "note": "Obtains (27) from a repeated instrument for any record length."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.rule_of_three",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "The best attainable success of the actual repeated Lüders instrument has the claimed values at each of the first three depths."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.theorem_one",
+          "coverage": "full",
+          "note": "Evaluates the finite polynomial in (22) from the binary laws."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Dependence on arbitrarily many repetitions.",
-      "boundary": "The general all-depth binomial formula and its limiting analysis remain open."
+      "rank": "not_applicable",
+      "reason": "Theorem 1 and Propositions 3–4 make finite-depth comparisons. The infinite information-content statement is prior work [14]."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The claims use instruments abstractly and do not establish a gate synthesis result."
+      "reason": "The paper specifies repeated instruments and classical decisions, without a gate realization theorem."
     },
     "resource": {
-      "rank": "B-",
-      "target": "Success attainable after a fixed number of repeated uses.",
-      "boundary": "The exact first three depths are proved. Arbitrary-depth and multi-valued resource comparisons remain open.",
+      "rank": "A",
+      "target": "The effect of the number of repetitions on the optimal success probability for the specified instruments.",
+      "boundary": "One and two trials have the same optimum. Every odd binary depth and the next even depth share their optimum. Three and four rounds strictly improve it successively for the stated N>2 model.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.higher_success",
+          "coverage": "full",
+          "note": "Derives (36)–(38) from the complete arrays of depths two through four, including the strict inequalities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_theorem_one",
+          "coverage": "full",
+          "note": "Proves simultaneous optimality of the same value on the two physical Lüders record spaces."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.odd_even",
+          "coverage": "full",
+          "note": "Proves the no-improvement step for every odd depth, including the endpoint parameters."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.rule_of_three",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "The best attainable success of the actual repeated Lüders instrument has the claimed values at each of the first three depths."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.theorem_one",
+          "coverage": "full",
+          "note": "Evaluates the finite polynomial in (22) from the binary laws."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ae80f570478c8c354946c5937b8b21d20b561227",
-    "note": "Compared the actual Lean statement with the selected equations and cases of arXiv:2001.10559v1. Coverage is scoped by dimension and by the stated quantum model."
-  }
+    "library_commit": "cf26320d2828ebbae4df4398267b27d8fed5a348"
+  },
+  "summary": "Extremal probabilities imply the support identities and the exact Lüders record laws. Every odd binary depth shares the optimum (22) with the next even depth. For more than two outcomes the multiplicity criterion yields (36)–(38), including strict improvements at the third and fourth uses."
 }

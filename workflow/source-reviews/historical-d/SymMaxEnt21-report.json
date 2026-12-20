@@ -1,0 +1,34 @@
+{
+  "paper_id": "SymMaxEnt21",
+  "source_sha256": "c894fccbd2d86f66add4a5bbafc84e14f9330a0d61b4cc0ead19f90b70cc34a5",
+  "library_commit": "cf26320d2828ebbae4df4398267b27d8fed5a348",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c003",
+    "c006"
+  ],
+  "passed": true
+}

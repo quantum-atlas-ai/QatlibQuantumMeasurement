@@ -5414,15 +5414,18 @@
       "Teiko Heinosaari"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 5,
     "doi": "10.1007/s40509-020-00233-7",
     "file": "metadata/papers/RuleOfThree20.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.RuleOfThree20.Extremal",
+      "QatlibQuantumMeasurement.Papers.RuleOfThree20.Higher",
       "QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood",
+      "QatlibQuantumMeasurement.Papers.RuleOfThree20.OddDepth",
       "QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk"
     ],
     "supplemental_results": 4,
-    "theorems": 7,
+    "theorems": 15,
     "title": "Quantum State Discrimination via Repeated Measurements and the Rule of Three",
     "year": "2021"
   },
@@ -6394,13 +6397,14 @@
       "Federico Holik"
     ],
     "cited_by": [],
-    "claims": 5,
+    "claims": 2,
     "file": "metadata/papers/SymMaxEnt21.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary"
+      "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+      "QatlibQuantumMeasurement.Papers.SymMaxEnt21.ThreeQubits"
     ],
-    "supplemental_results": 0,
-    "theorems": 8,
+    "supplemental_results": 1,
+    "theorems": 10,
     "title": "Performance of the quantum MaxEnt estimation in the presence of physical symmetries",
     "year": "2021"
   },
@@ -6745,10 +6749,12 @@
     "claims": 4,
     "file": "metadata/papers/UDStability23.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.UDStability23.Deletion",
+      "QatlibQuantumMeasurement.Papers.UDStability23.Directions",
       "QatlibQuantumMeasurement.Papers.UDStability23.SecantGain"
     ],
     "supplemental_results": 0,
-    "theorems": 10,
+    "theorems": 18,
     "title": "A Variational Approach to Unique Determinedness in Pure-state Tomography",
     "year": "2023"
   },

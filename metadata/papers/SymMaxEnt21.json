@@ -16,93 +16,130 @@
     "kind": "paper",
     "version": "v1"
   },
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Using arbitrary discrete representation matrices as generators can produce non-Hermitian auxiliary operators.",
+      "source": {
+        "locator": "p. 2, §III, second through fourth steps",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2109.10806v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The phase gate diag(1,i) is a unitary representation of a cyclic generator of order four. With the Hermitian Pauli X test, i[Q,X] fails the Hermitian identity. This affects the claim of observable inputs for general discrete actions. The swaps used in the three-qubit example are Hermitian."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.discrete_generator",
+          "file": "QatlibQuantumMeasurement/Papers/SymMaxEnt21/ThreeQubits.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c006"
+      ],
+      "classification": "boundary",
+      "summary": "The number 20 includes the trace coordinate. The unit-trace parameter count in the preceding formula gives 19.",
+      "source": {
+        "locator": "p. 5, paragraph comparing three-qubit parameter counts",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2109.10806v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The 20 word-count classes include the all-identity word. Its coefficient is fixed by unit trace. Equivalently, the formula printed with a subtraction of one evaluates to 20−1. The rank 44 and the simulation records are unaffected."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "claims": [
     {
-      "id": "c001",
-      "locator": "PDF p. 2, Sec. II, Eq. (4), auxiliary observables",
-      "statement": "For Hermitian generators and Hermitian tests, the auxiliary observables are Hermitian. Testing the identity gives zero and cyclicity moves the commutator onto the state.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "c002",
-      "locator": "PDF p. 2, Sec. II, Eq. (4) and Sec. III, basis and generator selection",
-      "statement": "In finite dimension the auxiliary expectations vanish for every generator and every basis test exactly when the Hermitian state commutes with every Hermitian generator. A real spanning family suffices.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
       "id": "c003",
-      "locator": "PDF pp. 2–3, Sec. III, discrete generators in Algorithm 1",
-      "statement": "Products of the listed Hermitian generators commute with a feasible state. For unitary products this commutation is equivalent to invariance by conjugation.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§III p. 2, Algorithm 1 and §IV p. 4, exchange operators",
+      "statement": "The algorithm turns symmetry generators into auxiliary observables i[Q,O]. Their vanishing expectations against a spanning Hermitian test basis enforce the symmetry, including for the proposed use of discrete group generators."
     },
     {
-      "id": "c004",
-      "locator": "PDF pp. 2–3, Eqs. (5)–(6) and Algorithm 1",
-      "statement": "Find the entropy-maximizing state from the exponential model and moment equations, including existence and boundary conditions for the multipliers.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "c005",
-      "locator": "Sec. IV, simulations and photonic noise",
-      "statement": "Quantify fidelity and measurement savings in the sampled three-qubit ensembles and assess robustness in the photonic model.",
+      "id": "c006",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "locator": "§IV, p. 4, permutationally invariant states, pp. 4–5, discussion after (7)",
+      "statement": "For three qubits the two swaps of the first particle with the others give 44 independent auxiliary observables, leaving 20 real operator coordinates before trace normalization."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Using arbitrary discrete representation matrices as generators can produce non-Hermitian auxiliary operators.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, §III, second through fourth steps",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_aux",
       "note": "The adjoint reverses the two products and conjugates the imaginary scalar.",
       "claims": [
-        "c001"
+        "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.identity_test",
       "note": "An identity test has zero commutator for any generator.",
       "claims": [
-        "c001"
+        "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.cyclic_pairing",
       "note": "The trace of i[Q,O]ρ equals the trace of i[ρ,Q]O, with the operator order fixed.",
       "claims": [
-        "c001"
+        "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_separation",
       "note": "Real expansion of a Hermitian matrix and faithfulness of the squared Hilbert–Schmidt norm give separation.",
       "claims": [
-        "c002"
+        "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.zero_iff_commute",
       "note": "Apply separation to the Hermitian operator i[ρ,Q], without a rank assumption.",
       "claims": [
-        "c002"
+        "c003"
       ]
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.constraint_family",
       "note": "The equivalence holds simultaneously for an arbitrary index set of Hermitian generators.",
       "claims": [
-        "c002"
+        "c003"
       ]
     },
     {
@@ -118,73 +155,98 @@
       "claims": [
         "c003"
       ]
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.independent_count",
+      "claims": [
+        "c006"
+      ],
+      "note": "Proves both dimensions for the trace table formed from the actual swap matrices and Pauli expansion."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.discrete_generator",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Symmetry constraints, entropy optimization and reconstruction fidelity",
-      "boundary": "The proof treats the finite-dimensional auxiliary table and Hermitian generator words. It does not establish the Gibbs optimizer, multiplier existence at a rank boundary, simulation averages, fidelity gains or measurement savings.",
+      "rank": "B",
+      "target": "The auxiliary constraints used in the symmetry algorithm and their three-qubit exchange rank.",
+      "boundary": "The implementation works for Hermitian generators and for unitary words generated by them. A general discrete representation generator can fail to give Hermitian auxiliary observables. The three-qubit rank is verified on the real Pauli coordinates.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.conjugation_iff",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3, Sec. III, discrete generators in Algorithm 1. Use both unitary identities to obtain equivalence with state invariance."
+          "coverage": "partial_support",
+          "note": "Use both unitary identities to obtain equivalence with state invariance."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.constraint_family",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Sec. II, Eq. (4) and Sec. III, basis and generator selection. The equivalence holds simultaneously for an arbitrary index set of Hermitian generators."
+          "coverage": "partial_support",
+          "note": "The equivalence holds simultaneously for an arbitrary index set of Hermitian generators."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.cyclic_pairing",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Sec. II, Eq. (4), auxiliary observables. The trace of i[Q,O]ρ equals the trace of i[ρ,Q]O, with the operator order fixed."
+          "coverage": "partial_support",
+          "note": "The trace of i[Q,O]ρ equals the trace of i[ρ,Q]O, with the operator order fixed."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_aux",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Sec. II, Eq. (4), auxiliary observables. The adjoint reverses the two products and conjugates the imaginary scalar."
+          "coverage": "partial_support",
+          "note": "The adjoint reverses the two products and conjugates the imaginary scalar."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_separation",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Sec. II, Eq. (4) and Sec. III, basis and generator selection. Real expansion of a Hermitian matrix and faithfulness of the squared Hilbert–Schmidt norm give separation."
+          "coverage": "partial_support",
+          "note": "Real expansion of a Hermitian matrix and faithfulness of the squared Hilbert–Schmidt norm give separation."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.identity_test",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Sec. II, Eq. (4), auxiliary observables. An identity test has zero commutator for any generator."
+          "coverage": "partial_support",
+          "note": "An identity test has zero commutator for any generator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.independent_count",
+          "coverage": "full",
+          "note": "Proves both dimensions for the trace table formed from the actual swap matrices and Pauli expansion."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.product_commutes",
-          "coverage": "restricted",
-          "note": "PDF pp. 2–3, Sec. III, discrete generators in Algorithm 1. Induct on the ordered word, allowing repeated and noncommuting generators."
+          "coverage": "partial_support",
+          "note": "Induct on the ordered word, allowing repeated and noncommuting generators."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.zero_iff_commute",
-          "coverage": "restricted",
-          "note": "PDF p. 2, Sec. II, Eq. (4) and Sec. III, basis and generator selection. Apply separation to the Hermitian operator i[ρ,Q], without a rank assumption."
+          "coverage": "partial_support",
+          "note": "Apply separation to the Hermitian operator i[ρ,Q], without a rank assumption."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The fixed study reports finite three-qubit simulations without a limiting rate theorem."
+      "reason": "The general parameter formula on p. 5 is attributed to [32]. The examples here are fixed three-qubit samples."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The specified observables and photonic noise model carry no target for a gate decomposition or depth."
+      "reason": "Algorithm 1 describes numerical MaxEnt fitting. It does not specify a quantum circuit theorem."
     },
     "resource": {
-      "rank": "D",
-      "target": "Reduction in the measured observables needed to reach a specified fidelity",
-      "boundary": "The proof treats the finite-dimensional auxiliary table and Hermitian generator words. It does not establish the Gibbs optimizer, multiplier existence at a rank boundary, simulation averages, fidelity gains or measurement savings."
+      "rank": "A",
+      "target": "The independent auxiliary constraints for three-qubit exchange symmetry.",
+      "boundary": "Two swaps give 44 independent real constraints. The remaining dimension 20 includes normalization. No sampled fidelity or noise comparison is used as a rigorous measurement budget.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.independent_count",
+          "coverage": "full",
+          "note": "Proves both dimensions for the trace table formed from the actual swap matrices and Pauli expansion."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e60929416fcc18e52c6812589d6c79d4825703ae",
-    "note": "The proof treats the finite-dimensional auxiliary table and Hermitian generator words. It does not establish the Gibbs optimizer, multiplier existence at a rank boundary, simulation averages, fidelity gains or measurement savings."
-  }
+    "library_commit": "cf26320d2828ebbae4df4398267b27d8fed5a348"
+  },
+  "summary": "For Hermitian symmetry generators, zero auxiliary expectations enforce commutation and invariance. The three-qubit swap table has rank 44 and kernel dimension 20 before normalization. General discrete generators can produce non-Hermitian tests. The fidelity and measurement-savings comparisons are simulations."
 }

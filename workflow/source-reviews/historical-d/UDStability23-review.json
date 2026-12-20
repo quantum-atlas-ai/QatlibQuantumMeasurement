@@ -1,0 +1,204 @@
+{
+  "paper_id": "UDStability23",
+  "source_sha256": "19139ac59b3b84ef7df20058a085d9b2ecf33a9890a31b531d13d3dfb8c5245f",
+  "dimensions": {
+    "math": {
+      "target": "The perturbation and recovery theorems, feasible spectral directions and the deletion procedure.",
+      "boundary": "The two stability theorems use the cited kernel criteria. The infimum is positive on the exact nonempty unit direction set. The greedy procedure is inclusion-minimal with a correct test. Global minimum size or correctness of a finite random optimization is not shown.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.UDStability23.persistence": {
+              "coverage": "full",
+              "note": "Derives a single positive perturbation radius valid for every pure target and allowed competitor."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.secant_norm": {
+              "coverage": "full",
+              "note": "Every nonzero feasible difference is normalized to a unit vector."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.gain_le": {
+              "coverage": "full",
+              "note": "A pointwise upper bound on the infimum follows without an attained minimum."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.gain_perturbation": {
+              "coverage": "full",
+              "note": "The restricted infimum decreases by at most the uniform measurement perturbation."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.difference_bound": {
+              "coverage": "full",
+              "note": "Rescaling recovers the norm of the original difference and separately covers equality."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.unique_of_gain": {
+              "coverage": "full",
+              "note": "A positive restricted gain excludes a distinct feasible point with identical data."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.stable_unique": {
+              "coverage": "full",
+              "note": "Uniform perturbations smaller than the gain preserve the singleton measurement fiber."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.UDStability23.recovery": {
+              "coverage": "full",
+              "note": "Proves the ratio (5) for UDP and UDA with the actual unit spectral direction sets and the cited nullspace criterion."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.recovery_bound": {
+              "coverage": "full",
+              "note": "A triangle inequality in data space gives the bound before division by the ratio denominator."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.stability_ratio": {
+              "coverage": "full",
+              "note": "The stated coefficient bound holds when the residual plus noise is positive."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.minimizer_bound": {
+              "coverage": "full",
+              "note": "Feasibility of the true target bounds the optimum residual by the noise."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.density_recovery": {
+              "coverage": "full",
+              "note": "Finite density matrices with the Frobenius norm and the real trace readout with Euclidean norm give the UDA minimization bound."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.UDStability23.secant_inclusion": {
+              "coverage": "full",
+              "note": "Proves the required unit-direction inclusion from a rank-one target and a density competitor."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.inertia": {
+              "coverage": "full",
+              "note": "Counts negative eigenvalues with multiplicity, and positive ones in the pure-pure case."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.spectral_iff": {
+              "coverage": "full",
+              "note": "Identifies the hyperplane model exactly with the eigenvalue conditions in §V A."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.positive_gain": {
+              "coverage": "full",
+              "note": "Establishes strictly positive infimum for nonempty direction sets using the kernel criteria."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.UDStability23.local_optimality": {
+              "coverage": "partial_support",
+              "note": "With an exact monotone test derives inclusion-minimality among subsets containing the identity, and the stated iteration bound."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The deterioration of observed losses and apparent Pauli thresholds comes from numerical searches. There is no established large-dimension rate here."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The search over operator subsets does not assert a gate implementation."
+    },
+    "resource": {
+      "target": "The iteration budget for the deletion loop on an input containing the identity.",
+      "boundary": "All branches consume a candidate. There are at most the initial number of observables in iterations, irrespective of the variational test outcomes. The count is for the outer loop.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.UDStability23.step_count": {
+              "coverage": "full",
+              "note": "Proves strict decrease for either result in line 12."
+            },
+            "QatlibQuantumMeasurement.Papers.UDStability23.local_optimality": {
+              "coverage": "full",
+              "note": "With an exact monotone test derives inclusion-minimality among subsets containing the identity, and the stated iteration bound."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Use the kernel characterizations of §II. On both feasible sets choose half the positive restricted gain. An empty direction set has no distinct feasible competitor. Test the perturbation on the Hermitian unit sphere.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Normalize a nonzero difference and use the triangle inequality on the two data residuals. The zero difference is handled separately. Minimization bounds the residual by the norm of the noise.",
+        "errata": []
+      },
+      "c003": {
+        "test": "A density minus a pure state is nonnegative on the orthogonal hyperplane. A trace-zero nonzero difference is not semidefinite. Two negative eigenvectors would give a negative vector in that hyperplane. Conversely, diagonalization gives the hyperplane from the unique negative eigendirection. Compactness of the enlargement with possible semidefinite endpoints gives a strictly positive lower bound.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Each iteration decreases the size difference between active and frozen sets by one. For an exact upward-closed test every failed deletion remains impossible in a smaller feasible set. This gives inclusion-minimality. The randomized threshold test is not an exact oracle.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "§II p. 2, §V A p. 5, Theorem 1": [
+        "c001"
+      ],
+      "§V A, pp. 5–6, (4)–(5), Theorem 2": [
+        "c002"
+      ],
+      "§V A, pp. 5–6, K₁ and K₂ before (4) and the inclusion below (5)": [
+        "c003"
+      ],
+      "§III pp. 3–4, Algorithm 1 and paragraph immediately before it": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II p. 2, §V A p. 5, Theorem 1 — Theorem 1 gives an open neighborhood of uniquely determining schemes."
+      },
+      "c002": {
+        "math": "§V A, pp. 5–6, (4)–(5), Theorem 2 — The bound in Theorem 2 uses a response infimum and positive noise denominator."
+      },
+      "c003": {
+        "math": "§V A, pp. 5–6, K₁ and K₂ before (4) and the inclusion below (5) — The paper specifies K₁ and K₂ by inertia, asserts positive response under the kernel criteria and invokes the feasible-difference inclusion."
+      },
+      "c004": {
+        "math": "§III pp. 3–4, Algorithm 1 and paragraph immediately before it — The described output is locally or globally optimal after the random removals.",
+        "resource": "§III pp. 3–4, Algorithm 1 and paragraph immediately before it — The text directly above Algorithm 1 states the loop bound for input size n."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001"
+  ],
+  "scope_revision": {
+    "previous_commit": "e60929416fcc18e52c6812589d6c79d4825703ae",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "§§II–V, pp. 2–7, Algorithm 1, Theorems 1–2 and (4)–(5)",
+    "disposition": "Keep stability, the spectral inclusion and the deletion-loop bound. Restrict search optimality to the documented scope of the oracle. Remove inferred Pauli and polynomial scaling laws.",
+    "reason": "Section II cites [24,30] for the kernel criteria. Theorems 1 and 2 give their Frobenius/Euclidean stability application. The algorithm explicitly counts deletion attempts. Section III disclaims global convergence of gradient search. Table I reports sizes found. Polynomial-basis losses are sampled, and Section VI calls the UDP/UDA coincidence unresolved."
+  },
+  "library_commit": "cf26320d2828ebbae4df4398267b27d8fed5a348"
+}
