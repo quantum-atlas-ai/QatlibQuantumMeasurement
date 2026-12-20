@@ -19,21 +19,27 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Proposition 2, Eqs. (11)–(13), symmetrized tangent",
-      "statement": "For Hermitian state and direction matrices the symmetrized SLD tangent is Hermitian. Its complex trace equals the state-direction trace, and the associated real affine path preserves unit trace for a mean-zero direction.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "Proposition 2, pp. 2–3, (11)–(13)",
+      "statement": "For a full-rank density every centered Hermitian direction is a valid SLD for a local affine density model. Frame eigenvectors with eigenvalue different from one are centered and yield such models."
     },
     {
       "id": "c002",
-      "locator": "Remaining conclusions of the fixed edition",
-      "statement": "The full-rank condition for neighborhood positivity, the frame spectrum and Rayleigh bounds, and the optimal directions in the Fisher ratio remain open.",
       "aspects": [
-        "math",
-        "asymptotic",
-        "resource"
-      ]
+        "math"
+      ],
+      "locator": "Proposition 1, pp. 2–3 (5)–(10) and supplemental proof on p. 5",
+      "statement": "The full-rank IC measurement frame is positive and self-adjoint in the weighted real space, with spectrum in (0,1] and the identity spanning the top eigenspace."
+    },
+    {
+      "id": "c003",
+      "aspects": [
+        "math"
+      ],
+      "locator": "Theorem 1, p. 3, (14)–(19)",
+      "statement": "The ratio of classical and quantum Fisher information lies between the minimum and second-largest frame eigenvalues. The corresponding eigenspaces give exactly the two extremal sets of nonzero centered directions."
     }
   ],
   "theorem_bindings": [
@@ -69,6 +75,56 @@
         "c001"
       ],
       "note": "The finite Hermitian tangent identity of the audit: `tr(D_X(ρ)) = tr(ρ * X)`. Both sides are complex traces, i.e. elements of `ℂ`, not `ℝ`; the paper's `Re Tr(ρ A B)` inner product is recovered by taking `Complex.re` below."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.local_model",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves a two-sided neighborhood of positive semidefinite trace-one states for (13)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.spectrum_control",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Gives the mean-zero identity for every eigenvector off the top eigenspace, and the spectral bounds."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.pairing",
+      "claims": [
+        "c002"
+      ],
+      "note": "Shows equality of the metric pairing with (7), including symmetry."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.identity_vector",
+      "claims": [
+        "c002"
+      ],
+      "note": "The identity is fixed by the frame."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.strict_information",
+      "claims": [
+        "c002"
+      ],
+      "note": "The frame form is strictly positive on each nonzero Hermitian direction in the real effect span."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.frame_contraction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Establishes the contraction bound and scalar rigidity using the operator span."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Saini25.directions",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves both inequalities and both equality equivalences using an orthonormal eigenbasis of the centered space."
     }
   ],
   "supplemental_results": [
@@ -87,59 +143,125 @@
       ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "Ruling out two orthogonal groups of effects does not rule out every orthogonal pair.",
+      "source": {
+        "locator": "p. 5, paragraph following (21)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.15428v1#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Use the six rank-one Pauli eigenprojectors divided by three. They sum to I and span the Hermitian matrices. Opposite outcomes on the same axis have zero overlap. Thus some p(i|j) vanish even for an IC measurement. The scalarity conclusion follows by commutation with the full span. Also the superposition probabilities displayed there require a factor 1/2 for normalized orthogonal components."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "As printed the illustrative qubit reference matrix is not normalized.",
+      "source": {
+        "locator": "p. 3, caption to Fig. 1",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.15428v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The identity coefficient is 2 and all three Pauli matrices have trace zero, so the displayed trace is 4. The written example requires normalization before using the trace-one convention. The theorem concerns a normalized full-rank reference."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "For Hermitian state and direction matrices the symmetrized SLD tangent is Hermitian. Its complex trace equals the state-direction trace, and the associated real affine path preserves unit trace for a mean-zero direction.",
-      "boundary": "For Hermitian state and direction matrices the symmetrized SLD tangent is Hermitian. Its complex trace equals the state-direction trace, and the associated real affine path preserves unit trace for a mean-zero direction. The full-rank condition for neighborhood positivity, the frame spectrum and Rayleigh bounds, and the optimal directions in the Fisher ratio remain open.",
+      "rank": "B",
+      "target": "Full-rank validity of centered directions, the weighted frame inequalities, rigidity and both endpoints of the directional Fisher ratio.",
+      "boundary": "All outcomes must have nonzero effects, as in the supplement. The spectrum statements apply to the concrete matrix frame. The final ratio proof uses the orthonormal centered eigenbasis and expansion supplied by the finite-dimensional spectral theorem. The construction of that basis for the weighted Hermitian space is not included.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.tangentMap_isHermitian",
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.directions",
           "coverage": "partial_support",
+          "note": "Proves both inequalities and both equality equivalences using an orthonormal eigenbasis of the centered space."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.frame_contraction",
+          "coverage": "full",
+          "note": "Establishes the contraction bound and scalar rigidity using the operator span."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.identity_vector",
+          "coverage": "full",
+          "note": "The identity is fixed by the frame."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.local_model",
+          "coverage": "full",
+          "note": "Proves a two-sided neighborhood of positive semidefinite trace-one states for (13)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.pairing",
+          "coverage": "full",
+          "note": "Shows equality of the metric pairing with (7), including symmetry."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.spectrum_control",
+          "coverage": "full",
+          "note": "Gives the mean-zero identity for every eigenvector off the top eigenspace, and the spectral bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.strict_information",
+          "coverage": "full",
+          "note": "The frame form is strictly positive on each nonzero Hermitian direction in the real effect span."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.tangentMap_isHermitian",
+          "coverage": "full",
           "note": "Hermiticity of the tangent: the `1/2` is a real scalar, so it preserves self-adjointness."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.tangentSum_isHermitian",
-          "coverage": "partial_support",
-          "note": "`X * ρ + ρ * X` is Hermitian whenever `X` and `ρ` are: the two non-Hermitian cross terms are adjoints of each other."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.Saini25.trace_affine_path",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "A real affine path through a trace-one Hermitian matrix in a centered Hermitian SLD direction preserves trace exactly."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Saini25.trace_product_im_zero",
-          "coverage": "partial_support",
-          "note": "For Hermitian state and direction matrices the state-direction trace is real, so the SLD mean is exactly its real trace."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.Saini25.trace_tangentMap",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The finite Hermitian tangent identity of the audit: `tr(D_X(ρ)) = tr(ρ * X)`. Both sides are complex traces, i.e. elements of `ℂ`, not `ℝ`; the paper's `Re Tr(ρ A B)` inner product is recovered by taking `Complex.re` below."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The broader statistical guarantees of the fixed edition.",
-      "boundary": "The statistical asymptotic guarantee remains open."
+      "rank": "not_applicable",
+      "reason": "The local encoding expansion and the cited estimation bound introduce the model. There is no original large-sample efficiency claim."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result concerns measurement statistics and does not give a gate-level circuit."
+      "reason": "The article does not propose a quantum circuit for implementing the eigenvectors."
     },
     "resource": {
-      "rank": "D",
-      "target": "The operational sample or computational claims of the fixed edition.",
-      "boundary": "The operational sample or implementation guarantee remains open."
+      "rank": "not_applicable",
+      "reason": "The two extremal values concern sensitivity at a fixed measurement. The article does not derive a measurement budget for an accuracy target."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ba5aad20207874beaf30abc45d3c8d51d0c4055f",
-    "note": "For Hermitian state and direction matrices the symmetrized SLD tangent is Hermitian. Its complex trace equals the state-direction trace, and the associated real affine path preserves unit trace for a mean-zero direction. The full-rank condition for neighborhood positivity, the frame spectrum and Rayleigh bounds, and the optimal directions in the Fisher ratio remain open."
-  }
+    "library_commit": "2dbef1cd3aa5e8473d0e39f753f0af76b7177fff"
+  },
+  "summary": "Centered directions give valid local states. The weighted frame is a positive contraction with simple top eigenspace. Conditional on the centered spectral expansion, both extremal Fisher ratios and the full equality criteria follow. A gap in the supplemental proof is avoided by a commutant argument."
 }

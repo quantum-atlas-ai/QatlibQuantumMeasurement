@@ -17,31 +17,38 @@
   },
   "claims": [
     {
-      "id": "c001",
-      "locator": "Sec. 2.3, Eq. (2.7) and dual symmetry",
-      "statement": "An analysis operator with a synthesis left inverse is injective on states. The adjoint identity reverses a dual reconstruction identity for real Hilbert-space analysis and synthesis.",
+      "id": "c002",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§5.1, pp. 18–19, (5.2)–(5.5), (5.8)",
+      "statement": "The additive coefficient errors give the reconstruction error by dual synthesis. Under the uncorrelated-error approximation, equal norms and tightness give the canonical expression (5.8)."
     },
     {
-      "id": "c002",
-      "locator": "Remaining main results of the fixed edition",
-      "statement": "Characterization of all overcomplete duals, optimization of the classical decision rule and quantum detection performance.",
+      "id": "c003",
       "aspects": [
         "math",
-        "asymptotic",
         "resource"
-      ]
+      ],
+      "locator": "§5.1 (5.7a)–(5.7b) and Appendix B, (B.2)–(B.3)",
+      "statement": "For L independent uses, the normalized frequency error in outcome k is centered and has variance p(k)(1−p(k))/(L tr(Eₖ))."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "locator": "§5.1 (5.7b) and Appendix B, p. 25, (B.6)–(B.7)",
+      "statement": "For distinct outcomes j,k the printed mixed count moment is −L p(j)p(k). The printed normalized error covariance is −p(j)p(k)(L−1)/(L√(tr(Eⱼ)tr(Eₖ)))."
     }
   ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_dual",
-      "claims": [
-        "c001"
-      ],
-      "note": "Frame form of injectivity: if `g` is dual to `f` in the sense of Eq. (2.7), then the analysis operator of `f` is injective."
+      "claims": [],
+      "note": "Background about the analysis map in the explicitly reviewed §2, retained as a supporting lemma.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_leftInverse",
@@ -51,10 +58,9 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_reconstruction",
-      "claims": [
-        "c001"
-      ],
-      "note": "Pointwise form of `dual_frame_symmetry`, matching Eq. (2.7) directly: if `F_g (A_f v) = v` for all `v`, then `F_f (A_g v) = v` for all `v`."
+      "claims": [],
+      "note": "Background about the analysis map in the explicitly reviewed §2, retained as a supporting lemma.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_symmetry",
@@ -73,6 +79,39 @@
       "claims": [],
       "note": "Coordinate form of the adjoint identity for the synthesis operator: `⟪F_f c, v⟫ = ∑ k, c k * ⟪f k, v⟫`. For real scalars the right-hand side is the pairing of `c` with the analysis output `A_f v`.",
       "supplemental": "s004"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.reconstruction_error",
+      "claims": [
+        "c002"
+      ],
+      "note": "Verifies the error decomposition on the centered operator space for any exact dual."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.canonical_risk",
+      "claims": [
+        "c002"
+      ],
+      "note": "Computes (5.8) for the diagonal covariance model."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.diagonal_error",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact centering and single-coordinate variance for every positive trial count."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.one_trial",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.mixed_moment",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Correction for the cross terms, including the rescaling in (5.7)."
     }
   ],
   "supplemental_results": [
@@ -103,66 +142,151 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s005",
+      "statement": "Frame form of injectivity: if `g` is dual to `f` in the sense of Eq. (2.7), then the analysis operator of `f` is injective.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.3, (2.7)",
+        "note": "Background about the analysis map in the explicitly reviewed §2, retained as a supporting lemma."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Pointwise form of `dual_frame_symmetry`, matching Eq. (2.7) directly: if `F_g (A_f v) = v` for all `v`, then `F_f (A_g v) = v` for all `v`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2.3, (2.7)",
+        "note": "Background about the analysis map in the explicitly reviewed §2, retained as a supporting lemma."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "The distinct-count covariance is substituted for a raw moment in (B.6), and the final frequency covariance is incorrect.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§5.1, p. 19, (5.7b), Appendix B, p. 25, (B.6)–(B.7)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "For distinct outcomes E[ℓⱼℓₖ]=L(L−1)pⱼpₖ. The unscaled frequency covariance is −pⱼpₖ/L.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B, (B.6)–(B.7)",
+        "note": "Correction for the cross terms, including the rescaling in (5.7)."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "The distinct-count covariance is substituted for a raw moment in (B.6), and the final frequency covariance is incorrect.",
+      "source": {
+        "locator": "§5.1, p. 19, (5.7b), Appendix B, p. 25, (B.6)–(B.7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2012.05355v1#page=25",
+          "https://arxiv.org/pdf/2012.05355v1#page=19"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a single fair binary draw, the mixed count moment is zero but (B.6) gives −1/4. The centered frequency cross moment is −1/4 but (B.7b) gives zero. For a tetrahedral qubit measurement on the maximally mixed state, the four probabilities are 1/4 and the effect traces are 1/2. With one trial each distinct pair of scaled errors has covariance −1/8 instead of zero. The error is confined to the mixed moments. The actual ones are −pⱼpₖ/(L√(tr(Eⱼ)tr(Eₖ)))."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.one_trial",
+          "file": "QatlibQuantumMeasurement/Papers/Medlock20/Frequency.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "The displayed squared norm in (5.6) subtracts I/d, whereas the preceding error and subsequent simulations subtract ρ.",
+      "source": {
+        "locator": "p. 18 (5.6) and p. 19 after (5.8)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2012.05355v1#page=18"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a noiseless exact estimate of a nonmaximally mixed state the error in (5.5) vanishes, while the printed quantity in (5.6) is positive. The verification uses the error in (5.5) as in the computation on p. 19."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "An analysis operator with a synthesis left inverse is injective on states. The adjoint identity reverses a dual reconstruction identity for real Hilbert-space analysis and synthesis.",
-      "boundary": "An analysis operator with a synthesis left inverse is injective on states. The adjoint identity reverses a dual reconstruction identity for real Hilbert-space analysis and synthesis. Open scope: Characterization of all overcomplete duals, optimization of the classical decision rule and quantum detection performance.",
+      "target": "Coefficient propagation and mean squared error under the diagonal approximation. Single-outcome and mixed frequency moments.",
+      "boundary": "The canonical error formula uses an uncorrelated covariance model. The marginal means and variances hold for actual counts. The printed cross moment and covariance fail even for one trial. Their corrected forms are separate.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_dual",
-          "coverage": "partial_support",
-          "note": "Frame form of injectivity: if `g` is dual to `f` in the sense of Eq. (2.7), then the analysis operator of `f` is injective."
+          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.canonical_risk",
+          "coverage": "full",
+          "note": "Computes (5.8) for the diagonal covariance model."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_leftInverse",
-          "coverage": "partial_support",
-          "note": "If a map `L` is a left inverse of the analysis operator `A_f`, then `A_f` is injective. The left inverse is assumed, not constructed: existence of such an `L` is exactly the rank hypothesis that `A_f` have full rank."
+          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.diagonal_error",
+          "coverage": "full",
+          "note": "Exact centering and single-coordinate variance for every positive trial count."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_reconstruction",
-          "coverage": "partial_support",
-          "note": "Pointwise form of `dual_frame_symmetry`, matching Eq. (2.7) directly: if `F_g (A_f v) = v` for all `v`, then `F_f (A_g v) = v` for all `v`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_symmetry",
-          "coverage": "partial_support",
-          "note": "Abstract adjoint form of the symmetry stated after Eq. (2.7). If `F_g` is a left inverse of `A_f`, and `F_f`, `F_g` are the Hilbert adjoints of `A_f`, `A_g`, then `F_f` is a left inverse of `A_g`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.inner_synthesis_eq_analysis_pairing",
-          "coverage": "partial_support",
-          "note": "The same adjoint identity written directly against the analysis operator."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.inner_synthesis_eq_sum",
-          "coverage": "partial_support",
-          "note": "Coordinate form of the adjoint identity for the synthesis operator: `⟪F_f c, v⟫ = ∑ k, c k * ⟪f k, v⟫`. For real scalars the right-hand side is the pairing of `c` with the analysis output `A_f v`."
+          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.reconstruction_error",
+          "coverage": "full",
+          "note": "Verifies the error decomposition on the centered operator space for any exact dual."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "The paper’s broader statistical or analytical guarantees.",
-      "boundary": "The statistical asymptotic guarantee remains open."
+      "rank": "not_applicable",
+      "reason": "The tradeoff in Examples 5.1 and 5.2 is an observed trend. The finite multinomial formulas do not establish the suggested law in the number of Platonic vertices."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result concerns measurement statistics and does not give a gate-level circuit."
+      "reason": "The paper analyzes repeated POVM outcomes without a quantum circuit implementation claim."
     },
     "resource": {
-      "rank": "D",
-      "target": "The paper’s operational scope and efficiency claims.",
-      "boundary": "The operational sample or implementation guarantee remains open."
+      "rank": "C",
+      "target": "Explicit dependence of the coefficient covariances in (5.7) on the number L of repeated trials.",
+      "boundary": "The diagonal variance is inversely proportional to L. For distinct outcomes the printed (L−1)/L factor fails. No count for attaining a universal decision fidelity follows from the plotted likelihood-ratio curves.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Medlock20.diagonal_error",
+          "coverage": "full",
+          "note": "Exact centering and single-coordinate variance for every positive trial count."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "7e4947100d5af260d437e11dcca7158cd60c0d27",
-    "note": "An analysis operator with a synthesis left inverse is injective on states. The adjoint identity reverses a dual reconstruction identity for real Hilbert-space analysis and synthesis. Open scope: Characterization of all overcomplete duals, optimization of the classical decision rule and quantum detection performance."
-  }
+    "library_commit": "2dbef1cd3aa5e8473d0e39f753f0af76b7177fff",
+    "status": "reviewed"
+  },
+  "summary": "The finite-frequency model gives exact diagonal variances. The predicted canonical risk follows under the diagonal approximation. The distinct-count moment in Appendix B and the off-diagonal coefficient covariance fail for one trial. Their corrected expressions are proved separately."
 }

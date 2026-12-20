@@ -3307,13 +3307,15 @@
       "Petros Boufounos"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "file": "metadata/papers/Medlock20.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse"
+      "QatlibQuantumMeasurement.Papers.Medlock20.CanonicalRisk",
+      "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+      "QatlibQuantumMeasurement.Papers.Medlock20.Frequency"
     ],
-    "supplemental_results": 4,
-    "theorems": 6,
+    "supplemental_results": 8,
+    "theorems": 11,
     "title": "Informationally Overcomplete POVMs for Quantum State Estimation and Binary Detection",
     "year": "2020"
   },
@@ -5286,13 +5288,15 @@
       "Zdeněk Hradil"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 4,
     "file": "metadata/papers/RehacekInv01.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.RehacekInv01.DirectRisk",
+      "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
       "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance"
     ],
-    "supplemental_results": 0,
-    "theorems": 9,
+    "supplemental_results": 5,
+    "theorems": 19,
     "title": "Invariant information and quantum state estimation",
     "year": "2001"
   },
@@ -5476,13 +5480,15 @@
       "Alexei Gilchrist"
     ],
     "cited_by": [],
-    "claims": 2,
+    "claims": 3,
     "file": "metadata/papers/Saini25.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.Saini25.Directions",
+      "QatlibQuantumMeasurement.Papers.Saini25.Metric",
       "QatlibQuantumMeasurement.Papers.Saini25.Tangent"
     ],
     "supplemental_results": 2,
-    "theorems": 5,
+    "theorems": 12,
     "title": "Characterizing Fisher information of quantum measurement",
     "year": "2025"
   },

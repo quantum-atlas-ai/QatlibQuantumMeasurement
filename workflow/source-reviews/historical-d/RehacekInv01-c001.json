@@ -1,0 +1,56 @@
+{
+  "paper_id": "RehacekInv01",
+  "source_sha256": "6980e3592fae670edccf10eab12e76f2c89e9c7925cc615950edf5d88ecaa4cd",
+  "library_commit": "2dbef1cd3aa5e8473d0e39f753f0af76b7177fff",
+  "scope": "c001",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c004": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "C",
+        "resource": "C"
+      },
+      "errata": [
+        "e003",
+        "e004"
+      ]
+    }
+  },
+  "open_claims": [
+    "c003"
+  ],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}

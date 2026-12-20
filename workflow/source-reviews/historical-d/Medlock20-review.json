@@ -1,0 +1,146 @@
+{
+  "paper_id": "Medlock20",
+  "source_sha256": "bc7c48cb58b5c641f357d382af48b86d0aa0874758e2942e5b712de49b598881",
+  "dimensions": {
+    "math": {
+      "target": "Coefficient propagation and mean squared error under the diagonal approximation. Single-outcome and mixed frequency moments.",
+      "boundary": "The canonical error formula uses an uncorrelated covariance model. The marginal means and variances hold for actual counts. The printed cross moment and covariance fail even for one trial. Their corrected forms are separate.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Medlock20.reconstruction_error": {
+              "coverage": "full",
+              "note": "Verifies the error decomposition on the centered operator space for any exact dual."
+            },
+            "QatlibQuantumMeasurement.Papers.Medlock20.canonical_risk": {
+              "coverage": "full",
+              "note": "Computes (5.8) for the diagonal covariance model."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Medlock20.diagonal_error": {
+              "coverage": "full",
+              "note": "Exact centering and single-coordinate variance for every positive trial count."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The tradeoff in Examples 5.1 and 5.2 is an observed trend. The finite multinomial formulas do not establish the suggested law in the number of Platonic vertices."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper analyzes repeated POVM outcomes without a quantum circuit implementation claim."
+    },
+    "resource": {
+      "target": "Explicit dependence of the coefficient covariances in (5.7) on the number L of repeated trials.",
+      "boundary": "The diagonal variance is inversely proportional to L. For distinct outcomes the printed (L−1)/L factor fails. No count for attaining a universal decision fidelity follows from the plotted likelihood-ratio curves.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Medlock20.diagonal_error": {
+              "coverage": "full",
+              "note": "Exact centering and single-coordinate variance for every positive trial count."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c002": {
+        "test": "Subtract the exact synthesis from the perturbed one. Expand the squared norm of the weighted dual sum. With zero mixed moments the diagonal terms remain. Use the equal norms and canonical scaling N/(Ma²), leaving the stated weighted sum.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "Expand the finite expectation as a sum over pairs of trial indices. Equal trial indices are indicator squares. Distinct trials have product probabilities. Subtract the empirical mean terms and insert the square root of the effect trace.",
+        "errata": []
+      },
+      "c004": {
+        "test": "For L=1 the two counts cannot both be one. Their product is identically zero. The product of the centered equal-probability errors is negative on both outcomes, while (B.7b) gives zero.",
+        "errata": [
+          "e001"
+        ]
+      }
+    },
+    "contributions": {
+      "§5.1, pp. 18–19, (5.2)–(5.5), (5.8)": [
+        "c002"
+      ],
+      "§5.1 (5.7a)–(5.7b) and Appendix B, (B.2)–(B.3)": [
+        "c003"
+      ],
+      "§5.1 (5.7b) and Appendix B, p. 25, (B.6)–(B.7)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c002": {
+        "math": "§5.1, pp. 18–19, (5.2)–(5.5), (5.8) — Section 5.1 derives (5.5) and evaluates the canonical reconstruction under the explicitly discussed uncorrelated approximation in (5.8)."
+      },
+      "c003": {
+        "math": "§5.1 (5.7a)–(5.7b) and Appendix B, (B.2)–(B.3) — The first line of (5.7b) follows from the mean and variance of the empirical proportion.",
+        "resource": "§5.1 (5.7a)–(5.7b) and Appendix B, (B.2)–(B.3) — The variance contains one inverse factor of the ensemble size L."
+      },
+      "c004": {
+        "math": "§5.1 (5.7b) and Appendix B, p. 25, (B.6)–(B.7) — Appendix B uses the raw product of distinct counts in (B.6) to derive the off-diagonal entry in (5.7b).",
+        "resource": "§5.1 (5.7b) and Appendix B, p. 25, (B.6)–(B.7) — The printed formula assigns the ensemble factor (L−1)/L to the mixed moment."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "7e4947100d5af260d437e11dcca7158cd60c0d27",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "withdrawn_claims": {
+      "c001": {
+        "kind": "prior_result",
+        "locator": "pp. 2–6, §§2.1–2.3",
+        "reason": "The introduction explicitly calls this a review of the basic frame tools. Dual reconstruction and injectivity belong to that review."
+      }
+    },
+    "locator": "Introduction p. 2, §§2, 4.4 and 5 pp. 17–22, Appendices A–B, pp. 23–25",
+    "disposition": "Keep the coefficient model, its formal diagonal approximation and the specific covariance claims. Withdraw the teaching example on dual frames and inferred optimization of a binary test.",
+    "reason": "The text calls §§2.1–2.3 a review. The canonical dual in white noise is explicitly known and the binary likelihood-ratio test on p. 21 is also identified as well known. The source gives an analytical POVM error model in (5.3)–(5.8), including an explicit derivation in Appendix B. Its discussion of inverse-square dependence on the number of outcomes refers to sampled Platonic solids, with no uniform rate theorem.",
+    "added_from_source": {
+      "c003": "The diagonal moments and use count L in (5.7).",
+      "c004": "The separate off-diagonal moment calculation in (5.7b) and Appendix B."
+    }
+  },
+  "library_commit": "2dbef1cd3aa5e8473d0e39f753f0af76b7177fff"
+}

@@ -1,0 +1,152 @@
+{
+  "paper_id": "Saini25",
+  "source_sha256": "ca8044d3e8b3421e48b491010267ee72030fa47d08dde605ddfac68187672036",
+  "dimensions": {
+    "math": {
+      "target": "Full-rank validity of centered directions, the weighted frame inequalities, rigidity and both endpoints of the directional Fisher ratio.",
+      "boundary": "All outcomes must have nonzero effects, as in the supplement. The spectrum statements apply to the concrete matrix frame. The final ratio proof uses the orthonormal centered eigenbasis and expansion supplied by the finite-dimensional spectral theorem. The construction of that basis for the weighted Hermitian space is not included.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Saini25.local_model": {
+              "coverage": "full",
+              "note": "Proves a two-sided neighborhood of positive semidefinite trace-one states for (13)."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.spectrum_control": {
+              "coverage": "full",
+              "note": "Gives the mean-zero identity for every eigenvector off the top eigenspace, and the spectral bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.tangentMap_isHermitian": {
+              "coverage": "full",
+              "note": "Hermiticity of the tangent: the `1/2` is a real scalar, so it preserves self-adjointness."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.trace_affine_path": {
+              "coverage": "full",
+              "note": "A real affine path through a trace-one Hermitian matrix in a centered Hermitian SLD direction preserves trace exactly."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.trace_tangentMap": {
+              "coverage": "full",
+              "note": "The finite Hermitian tangent identity of the audit: `tr(D_X(ρ)) = tr(ρ * X)`. Both sides are complex traces, i.e. elements of `ℂ`, not `ℝ`; the paper's `Re Tr(ρ A B)` inner product is recovered by taking `Complex.re` below."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Saini25.pairing": {
+              "coverage": "full",
+              "note": "Shows equality of the metric pairing with (7), including symmetry."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.identity_vector": {
+              "coverage": "full",
+              "note": "The identity is fixed by the frame."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.strict_information": {
+              "coverage": "full",
+              "note": "The frame form is strictly positive on each nonzero Hermitian direction in the real effect span."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.frame_contraction": {
+              "coverage": "full",
+              "note": "Establishes the contraction bound and scalar rigidity using the operator span."
+            },
+            "QatlibQuantumMeasurement.Papers.Saini25.spectrum_control": {
+              "coverage": "full",
+              "note": "Gives the mean-zero identity for every eigenvector off the top eigenspace, and the spectral bounds."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.Saini25.directions": {
+              "coverage": "partial_support",
+              "note": "Proves both inequalities and both equality equivalences using an orthonormal eigenbasis of the centered space."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The local encoding expansion and the cited estimation bound introduce the model. There is no original large-sample efficiency claim."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The article does not propose a quantum circuit for implementing the eigenvectors."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The two extremal values concern sensitivity at a fixed measurement. The article does not derive a measurement budget for an accuracy target."
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Use a positive lower bound on the full-rank density. Bound the signed Hermitian perturbation by its operator norm and preserve trace by centering. Pair the eigenvalue equation with the identity to show that every eigenvalue different from one gives a centered direction.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Expand the weighted metric against the actual frame action. Its bilinear form is symmetric. On the Hermitian span, vanishing of every outcome pairing would force a nonzero direction to have zero squared norm. The gap for each effect is the positive expectation of (X−cI)E(X−cI). Equality implies commutation with each effect. Informational completeness implies commutation with every matrix and therefore scalarity.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "In the ordered centered eigenbasis, the two quadratic forms are a sum of squared coordinates and an eigenvalue-weighted sum. Each signed endpoint gap is a sum of nonnegative terms. Equality forces every supported coordinate to have the endpoint eigenvalue and conversely. This argument allows endpoint degeneracies. The simultaneous diagonalization data are explicit premises.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "Proposition 2, pp. 2–3, (11)–(13)": [
+        "c001"
+      ],
+      "Proposition 1, pp. 2–3 (5)–(10) and supplemental proof on p. 5": [
+        "c002"
+      ],
+      "Theorem 1, p. 3, (14)–(19)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Proposition 2, pp. 2–3, (11)–(13) — Proposition 2 associates a local state model to each nonidentity frame direction."
+      },
+      "c002": {
+        "math": "Proposition 1, pp. 2–3 (5)–(10) and supplemental proof on p. 5 — Proposition 1 gives a positive self-adjoint frame, a contraction, and a simple top eigenvalue."
+      },
+      "c003": {
+        "math": "Theorem 1, p. 3, (14)–(19) — Theorem 1 gives the two-sided comparison and equality exactly on the corresponding eigenspaces."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "ba5aad20207874beaf30abc45d3c8d51d0c4055f",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–3, Propositions 1 and 2 and Theorem 1, (5)–(19), Supplemental Material p. 5",
+    "disposition": "Keep the full-rank frame result and the optimal and worst directions. Delete inferred resource and asymptotic requirements.",
+    "reason": "The paper characterizes a local Fisher ratio at a fixed full-rank state and measurement. Equations (3) and (4) recall the Cramér–Rao bound and local expansion. Neither supplies an original copy requirement or asymptotic efficiency result. The numerically selected SIC example is an illustration.",
+    "added_from_source": {
+      "c003": "The comparison and equality criteria of Theorem 1, kept distinct from the frame spectrum."
+    }
+  },
+  "library_commit": "2dbef1cd3aa5e8473d0e39f753f0af76b7177fff"
+}

@@ -63841,10 +63841,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "Medlock20"
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem analysis_injective_of_dual : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  {f g : ι → V},\n  (∀ (v : V),\n      QatlibQuantumMeasurement.Papers.Medlock20.synthesis g (QatlibQuantumMeasurement.Papers.Medlock20.analysis f v) =\n        v) →\n    Function.Injective (QatlibQuantumMeasurement.Papers.Medlock20.analysis f)",
@@ -63865,6 +63864,38 @@
     "statement": "theorem analysis_injective_of_leftInverse : ∀ {ι : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {f : ι → V}\n  {L : (ι → ℝ) → V},\n  (∀ (v : V), L (QatlibQuantumMeasurement.Papers.Medlock20.analysis f v) = v) →\n    Function.Injective (QatlibQuantumMeasurement.Papers.Medlock20.analysis f)",
     "statement_sha256": "2b493ff0c4fae8159a5089a892250e1255f7012f933ee7021876df97c2936718"
   },
+  "QatlibQuantumMeasurement.Papers.Medlock20.canonical_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/CanonicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.CanonicalRisk",
+    "note": "The diagonal covariance hypothesis used to model (5.8) is explicit.\nThe result does not assert independent frequency errors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Medlock20"
+      }
+    ],
+    "statement": "theorem canonical_risk : ∀ {J : Type u_1} {Ω : Type u_2} {V : Type u_3} [inst : Fintype J] [inst_1 : NormedAddCommGroup V]\n  [inst_2 : InnerProductSpace ℝ V] [inst_3 : Fintype Ω] [inst_4 : DecidableEq J] (w : Ω → ℝ) (e : Ω → J → ℝ)\n  (p τ : J → ℝ) (Q : J → V) (a N L : ℝ),\n  a ≠ 0 →\n    (∀ (i : J), ‖Q i‖ ^ 2 = a ^ 2) →\n      (∀ (i j : J), ∑ x, w x * (e x i * e x j) = if i = j then p i * (1 - p i) / (L * τ i) else 0) →\n        have M := ↑(Fintype.card J);\n        have T := fun i => (N / (M * a ^ 2)) • Q i;\n        ∑ x, w x * ‖QatlibQuantumMeasurement.Papers.Medlock20.synthesis T (e x)‖ ^ 2 =\n          N ^ 2 / (L * M ^ 2 * a ^ 2) * ∑ i, p i * (1 - p i) / τ i",
+    "statement_sha256": "3227cf9c7c6ebd2a829b1ed47eb8e760e87ce46f25797812f3f8c0234e914ee7"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.diagonal_error": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/Frequency.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.Frequency",
+    "note": "Centering and diagonal entries of (5.7), for sₐ = √tr(Eₐ).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Medlock20"
+      }
+    ],
+    "statement": "theorem diagonal_error : ∀ {Ω : Type u_1} {J : Type u_2} [inst : Fintype Ω] [inst_1 : DecidableEq J] {L : ℕ} {w : Ω → ℝ} {X : Fin L → Ω → J}\n  {p : J → ℝ},\n  ∑ x, w x = 1 →\n    0 < L →\n      (∀ (i : Fin L) (a : J),\n          QatlibQuantumMeasurement.Papers.Medlock20.avg w (QatlibQuantumMeasurement.Papers.Medlock20.hit X i a) = p a) →\n        (∀ (i j : Fin L),\n            i ≠ j →\n              ∀ (a b : J),\n                (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                    QatlibQuantumMeasurement.Papers.Medlock20.hit X i a x *\n                      QatlibQuantumMeasurement.Papers.Medlock20.hit X j b x) =\n                  p a * p b) →\n          ∀ (s : J → ℝ) (a : J),\n            QatlibQuantumMeasurement.Papers.Medlock20.avg w (QatlibQuantumMeasurement.Papers.Medlock20.err X p s a) =\n                0 ∧\n              (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                  QatlibQuantumMeasurement.Papers.Medlock20.err X p s a x ^ 2) =\n                p a * (1 - p a) / (↑L * s a ^ 2)",
+    "statement_sha256": "0cfcb8bdfae0398325cb632795ada594857844564db9bcbec01f788ad6740f9a"
+  },
   "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_reconstruction": {
     "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
     "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
@@ -63872,10 +63903,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "Medlock20"
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem dual_frame_reconstruction : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {W : Type u_3}\n  [inst_2 : NormedAddCommGroup W] [inst_3 : InnerProductSpace ℝ W] [inst_4 : CompleteSpace V] [inst_5 : CompleteSpace W]\n  (Af Ag : V →L[ℝ] W) (Ff Fg : W →L[ℝ] V),\n  Ff = ContinuousLinearMap.adjoint Af →\n    Fg = ContinuousLinearMap.adjoint Ag → (∀ (v : V), Fg (Af v) = v) → ∀ (v : V), Ff (Ag v) = v",
@@ -63925,6 +63955,52 @@
     ],
     "statement": "theorem inner_synthesis_eq_sum : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  (f : ι → V) (c : ι → ℝ) (v : V),\n  inner ℝ (QatlibQuantumMeasurement.Papers.Medlock20.synthesis f c) v = ∑ k, c k * inner ℝ (f k) v",
     "statement_sha256": "f43088486903cd0c075aa14d043d26c6a2225d1a2df145afab142f157d0f8450"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.mixed_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/Frequency.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.Frequency",
+    "note": "Distinct counts and the corresponding errors, correcting (B.6)–(B.7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem mixed_moment : ∀ {Ω : Type u_1} {J : Type u_2} [inst : Fintype Ω] [inst_1 : DecidableEq J] {L : ℕ} {w : Ω → ℝ} {X : Fin L → Ω → J}\n  {p : J → ℝ},\n  ∑ x, w x = 1 →\n    0 < L →\n      (∀ (i : Fin L) (a : J),\n          QatlibQuantumMeasurement.Papers.Medlock20.avg w (QatlibQuantumMeasurement.Papers.Medlock20.hit X i a) = p a) →\n        (∀ (i j : Fin L),\n            i ≠ j →\n              ∀ (a b : J),\n                (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                    QatlibQuantumMeasurement.Papers.Medlock20.hit X i a x *\n                      QatlibQuantumMeasurement.Papers.Medlock20.hit X j b x) =\n                  p a * p b) →\n          ∀ (s : J → ℝ) {a b : J},\n            a ≠ b →\n              (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                    QatlibQuantumMeasurement.Papers.Medlock20.count X a x *\n                      QatlibQuantumMeasurement.Papers.Medlock20.count X b x) =\n                  ↑L * (↑L - 1) * p a * p b ∧\n                (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                    QatlibQuantumMeasurement.Papers.Medlock20.err X p s a x *\n                      QatlibQuantumMeasurement.Papers.Medlock20.err X p s b x) =\n                  -(p a * p b) / (↑L * (s a * s b))",
+    "statement_sha256": "b83e5ce9d66af49a0f0e11a002232c58e71f89a26fa3962c745c71d900b4de1b"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.one_trial": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/Frequency.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.Frequency",
+    "note": "A single trial with two equally likely outcomes contradicts both\nprinted mixed moments. The normalized errors here have unit scale.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem one_trial : have w := fun x => 1 / 2;\nhave X := fun x => id;\n(QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n      QatlibQuantumMeasurement.Papers.Medlock20.count X 0 x * QatlibQuantumMeasurement.Papers.Medlock20.count X 1 x) =\n    0 ∧\n  (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n      QatlibQuantumMeasurement.Papers.Medlock20.err X w (fun x => 1) 0 x *\n        QatlibQuantumMeasurement.Papers.Medlock20.err X w (fun x => 1) 1 x) =\n    -1 / 4",
+    "statement_sha256": "e41a256091543b04b3639bb4b105d9073e895e8fcd22823d91825557a8fedb21"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.reconstruction_error": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/CanonicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.CanonicalRisk",
+    "note": "Equation (5.5) for any dual of the centered measurement frame.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Medlock20"
+      }
+    ],
+    "statement": "theorem reconstruction_error : ∀ {J : Type u_1} {V : Type u_3} [inst : Fintype J] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  {Q R : J → V},\n  (∀ (v : V),\n      QatlibQuantumMeasurement.Papers.Medlock20.synthesis R (QatlibQuantumMeasurement.Papers.Medlock20.analysis Q v) =\n        v) →\n    ∀ (x : V) (e : J → ℝ),\n      QatlibQuantumMeasurement.Papers.Medlock20.synthesis R\n            (QatlibQuantumMeasurement.Papers.Medlock20.analysis Q x + e) -\n          x =\n        QatlibQuantumMeasurement.Papers.Medlock20.synthesis R e",
+    "statement_sha256": "d5323f9cd0271fb643b397db5e57100611ce0d23d864634c8ef99d112a48e6bf"
   },
   "QatlibQuantumMeasurement.Papers.MeleCV24.fock_cutoff_le": {
     "file": "QatlibQuantumMeasurement/Papers/MeleCV24/PhotonTail.lean",
@@ -90644,6 +90720,100 @@
     "statement": "theorem three_qubit_mub_tables_and_complementary_fidelity_separation : (QatlibQuantumMeasurement.Papers.Rehacek13.isValidThreeQubitMUBTable\n        QatlibQuantumMeasurement.Papers.Rehacek13.table1_234 =\n      true ∧\n    QatlibQuantumMeasurement.Papers.Rehacek13.tableSignature QatlibQuantumMeasurement.Papers.Rehacek13.table1_234 =\n      (2, 3, 4)) ∧\n  (QatlibQuantumMeasurement.Papers.Rehacek13.isValidThreeQubitMUBTable\n          QatlibQuantumMeasurement.Papers.Rehacek13.table2_090 =\n        true ∧\n      QatlibQuantumMeasurement.Papers.Rehacek13.tableSignature QatlibQuantumMeasurement.Papers.Rehacek13.table2_090 =\n        (0, 9, 0)) ∧\n    (QatlibQuantumMeasurement.Papers.Rehacek13.isValidThreeQubitMUBTable\n            QatlibQuantumMeasurement.Papers.Rehacek13.table3_162 =\n          true ∧\n        QatlibQuantumMeasurement.Papers.Rehacek13.tableSignature QatlibQuantumMeasurement.Papers.Rehacek13.table3_162 =\n          (1, 6, 2)) ∧\n      (QatlibQuantumMeasurement.Papers.Rehacek13.isValidThreeQubitMUBTable\n              QatlibQuantumMeasurement.Papers.Rehacek13.table4_306 =\n            true ∧\n          QatlibQuantumMeasurement.Papers.Rehacek13.tableSignature\n              QatlibQuantumMeasurement.Papers.Rehacek13.table4_306 =\n            (3, 0, 6)) ∧\n        (QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 3\n                QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                QatlibQuantumMeasurement.Papers.Rehacek13.table1_234 =\n              7 * 24 ^ 2 ∧\n            QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 3\n                  QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                  QatlibQuantumMeasurement.Papers.Rehacek13.table2_090 =\n                7 * 24 ^ 2 ∧\n              QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 3\n                    QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                    QatlibQuantumMeasurement.Papers.Rehacek13.table3_162 =\n                  7 * 24 ^ 2 ∧\n                QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 3\n                    QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                    QatlibQuantumMeasurement.Papers.Rehacek13.table4_306 =\n                  7 * 24 ^ 2) ∧\n          (QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 5\n                  QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpAsymGHZInt\n                  QatlibQuantumMeasurement.Papers.Rehacek13.table1_234 =\n                7 * 40 ^ 2 ∧\n              QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 5\n                    QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpAsymGHZInt\n                    QatlibQuantumMeasurement.Papers.Rehacek13.table2_090 =\n                  7 * 40 ^ 2 ∧\n                QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 5\n                      QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpAsymGHZInt\n                      QatlibQuantumMeasurement.Papers.Rehacek13.table3_162 =\n                    7 * 40 ^ 2 ∧\n                  QatlibQuantumMeasurement.Papers.Rehacek13.tableHSErrorScaled 5\n                      QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpAsymGHZInt\n                      QatlibQuantumMeasurement.Papers.Rehacek13.table4_306 =\n                    7 * 40 ^ 2) ∧\n            (QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 3\n                      QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                      QatlibQuantumMeasurement.Papers.Rehacek13.table4_306 *\n                    108 =\n                  7 * 24 ^ 4 ∧\n                QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 3\n                        QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                        QatlibQuantumMeasurement.Papers.Rehacek13.table1_234 *\n                      108 =\n                    7 * 24 ^ 4 ∧\n                  QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 3\n                          QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                          QatlibQuantumMeasurement.Papers.Rehacek13.table2_090 *\n                        81 =\n                      7 * 24 ^ 4 ∧\n                    QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 3\n                            QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                            QatlibQuantumMeasurement.Papers.Rehacek13.table3_162 *\n                          81 =\n                        7 * 24 ^ 4 ∧\n                      QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 3\n                          QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                          QatlibQuantumMeasurement.Papers.Rehacek13.table4_306 <\n                        QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 3\n                          QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpWInt\n                          QatlibQuantumMeasurement.Papers.Rehacek13.table2_090) ∧\n              QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 5\n                  QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpAsymGHZInt\n                  QatlibQuantumMeasurement.Papers.Rehacek13.table2_090 <\n                QatlibQuantumMeasurement.Papers.Rehacek13.tableFidelityErrorScaled 5\n                  QatlibQuantumMeasurement.Papers.Rehacek13.pauli3ExpAsymGHZInt\n                  QatlibQuantumMeasurement.Papers.Rehacek13.table4_306",
     "statement_sha256": "57f2fc5dd6b0afcb4f732be4741e8f459969bac4921375b35581b7b22e8907ad"
   },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.asymptotic_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "Equation (18) in the stated large-sample regime, conditional on\nthe cited per-coordinate asymptotic efficiency.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem asymptotic_risk : ∀ {K : Type u_3} [inst : Fintype K] (mse : ℕ → K → ℝ) (A : Matrix K K ℝ),\n  (∀ (k : K), Filter.Tendsto (fun n => ↑n * mse n k) Filter.atTop (nhds (A k k))) →\n    Filter.Tendsto (fun n => ↑n * ∑ k, mse n k) Filter.atTop (nhds A.trace)",
+    "statement_sha256": "d9df917a3312fc152bcc6847f846431f18718754bf7157f8137b09edfd3c0d12"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.categorical_info": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "For complete categorical measurements the Fisher contribution is\nN times the one-trial expected score product.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RehacekInv01",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem categorical_info : ∀ {B : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype B] [inst_1 : Fintype J] [inst_2 : DecidableEq B]\n  [inst_3 : DecidableEq J] (p : B × J → ℝ),\n  (∀ (i : B × J), p i ≠ 0) →\n    ∀ (N : ℝ),\n      N ≠ 0 →\n        ∀ (A : Matrix (B × J) K ℝ) (k l : K),\n          QatlibQuantumMeasurement.Papers.RehacekInv01.info A (fun i => p i / N) k l =\n            N * ∑ i, p i * (A i k / p i) * (A i l / p i)",
+    "statement_sha256": "f6a7ff5ea9601cbf216432a06e13337b18d1a28a824e6432be58b331c8de342a"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.direct_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/DirectRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.DirectRisk",
+    "note": "Mean risk for N measurements of each complementary observable.\nThe joint distribution across bases is unrestricted.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem direct_risk : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V] {Ω : Type u_2} [inst_2 : Fintype Ω]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid →\n    ∀ (w : Ω → ℝ),\n      ∑ x, w x = 1 →\n        ∀ {N : ℕ},\n          0 < N →\n            ∀ (X : Fin (s.d + 1) → Fin N → Ω → Fin s.d),\n              (∀ (a : Fin (s.d + 1)), ∑ j, s.prob a j = 1) →\n                (∀ (a : Fin (s.d + 1)) (i : Fin N) (j : Fin s.d),\n                    QatlibQuantumMeasurement.Papers.Medlock20.avg w\n                        (QatlibQuantumMeasurement.Papers.Medlock20.hit (X a) i j) =\n                      s.prob a j) →\n                  (∀ (a : Fin (s.d + 1)) (i k : Fin N),\n                      i ≠ k →\n                        ∀ (j l : Fin s.d),\n                          (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                              QatlibQuantumMeasurement.Papers.Medlock20.hit (X a) i j x *\n                                QatlibQuantumMeasurement.Papers.Medlock20.hit (X a) k l x) =\n                            s.prob a j * s.prob a l) →\n                    have Δ := fun x =>\n                      ∑ a,\n                        ∑ j, (QatlibQuantumMeasurement.Papers.Medlock20.count (X a) j x / ↑N - s.prob a j) • s.proj a j;\n                    (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x => (s.hs (Δ x)) (Δ x)) =\n                      (↑s.d - (s.hs s.rho) s.rho) / ↑N",
+    "statement_sha256": "b18e1b88a496391931a114870c2d90e634a830ec801f7ccc82cba3ba7709e160"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.direct_square": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/DirectRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.DirectRisk",
+    "note": "The squared reconstruction error on one record.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem direct_square : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid →\n    ∀ (e : Fin (s.d + 1) → Fin s.d → ℝ),\n      (∀ (a : Fin (s.d + 1)), ∑ j, e a j = 0) →\n        have Δ := ∑ a, ∑ j, e a j • s.proj a j;\n        (s.hs Δ) Δ = ∑ a, ∑ j, e a j ^ 2",
+    "statement_sha256": "61d8e4e4987d7dd9d399922ab9043d599c8f84ab6eec365b401c5a054375edb1"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.effect_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "A normalized traceless direction in dimension three makes the\ncandidate effect in (21) exceed one on its first basis state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RehacekInv01",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem effect_bound : have a := 2 / √6;\nhave b := -1 / √6;\na + b + b = 0 ∧ a ^ 2 + b ^ 2 + b ^ 2 = 1 ∧ 1 < 1 / 2 + √2 / 2 * a",
+    "statement_sha256": "7398e3dd54b9da9b679fe9dfc200ed9680de9ed6c5ac44a8056ba882e397d79f"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.fisher_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "Equation (20) as a matrix identity for (17). The proof applies\nalso to the exact multinomial information with its own weights.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem fisher_trace : ∀ {B : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype B] [inst_1 : Fintype J] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq B] [inst_4 : DecidableEq J] [inst_5 : DecidableEq K] (w : B × J → ℝ),\n  (∀ (i : B × J), w i ≠ 0) →\n    (∀ (b : B), ∑ k, w (b, k) ≠ 0) →\n      ∀ (A : Matrix (B × J) K ℝ),\n        A.transpose * A = 1 →\n          (∀ (b : B) (k : K), ∑ j, A (b, j) k = 0) →\n            (∀ (i j : B × J),\n                (A * A.transpose) i j = (if i = j then 1 else 0) - if i.1 = j.1 then (↑(Fintype.card J))⁻¹ else 0) →\n              (QatlibQuantumMeasurement.Papers.RehacekInv01.info A w)⁻¹.trace =\n                ∑ b, (∑ j, w (b, j) - (∑ j, w (b, j) ^ 2) / ∑ j, w (b, j))",
+    "statement_sha256": "64064844e6db38588bcf2e4c62167db635595d82a30ebecbb3468525be016bac"
+  },
   "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_right": {
     "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
     "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
@@ -90708,6 +90878,37 @@
     "statement": "theorem invariant_information : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → ∑ a, ∑ j, (s.prob a j - (↑s.d)⁻¹) ^ 2 = (s.hs s.rho) s.rho - (↑s.d)⁻¹",
     "statement_sha256": "79cb203dc18fa2b86ff57e060804cf1990cf27a0f6e614c3639999da5bb69199"
   },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.multinomial_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "With the actual multinomial weights, the asymptotically efficient\ninverse trace equals the direct inversion risk (10).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RehacekInv01",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem multinomial_trace : ∀ {B : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype B] [inst_1 : Fintype J] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq B] [inst_4 : DecidableEq J] [inst_5 : DecidableEq K] (p : B × J → ℝ),\n  (∀ (i : B × J), p i ≠ 0) →\n    (∀ (b : B), ∑ j, p (b, j) = 1) →\n      ∀ (N : ℝ),\n        N ≠ 0 →\n          ∀ (A : Matrix (B × J) K ℝ),\n            A.transpose * A = 1 →\n              (∀ (b : B) (k : K), ∑ j, A (b, j) k = 0) →\n                (∀ (i j : B × J),\n                    (A * A.transpose) i j = (if i = j then 1 else 0) - if i.1 = j.1 then (↑(Fintype.card J))⁻¹ else 0) →\n                  (QatlibQuantumMeasurement.Papers.RehacekInv01.info A fun i => p i / N)⁻¹.trace =\n                    (∑ i, p i * (1 - p i)) / N",
+    "statement_sha256": "4305fdd56a575d51d0b04c8f0395f79f8e74aa60bd5ebbaa132cfd5bc31fd999"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.orthogonal_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "The value of (23)–(24) on the domain where (22) gives probabilities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem orthogonal_risk : ∀ {K : Type u_3} [inst : Fintype K] (a : K → ℝ) (d pur : ℝ),\n  ∑ j, a j ^ 2 = pur - 1 / d →\n    have p := fun j => 1 / 2 + √2 / 2 * a j;\n    2 * ∑ j, p j * (1 - p j) = ↑(Fintype.card K) / 2 + 1 / d - pur",
+    "statement_sha256": "f74604839dc4595eb769ca2c1c818a5107ace05f1bf86977c2ba03af2985c242"
+  },
   "QatlibQuantumMeasurement.Papers.RehacekInv01.purity_sum_rule": {
     "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
     "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
@@ -90739,6 +90940,21 @@
     ],
     "statement": "theorem reconstruction : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → s.rho = ∑ a, ∑ j, s.prob a j • s.proj a j - s.one",
     "statement_sha256": "d15509e0b310ccd3ae006339f8d744f1eadd4066df7ebafc1be2cc97bc4fb49e"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.semiaxes": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "For relative likelihood exp(−xᵀFx), a unit log drop along an axis\nwith eigenvalue four occurs at 1/2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RehacekInv01",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem semiaxes : 1 ^ 2 = 1 ∧ 4 * (1 / 2) ^ 2 = 1 ∧ 4 * (1 / 4) ^ 2 ≠ 1 ∧ 1 + 1 / 2 ≠ 1 + 1 / 4",
+    "statement_sha256": "74e6636bab04874262e8d0f76739a363b1faf6e548a0b3894d313f7e37a853f4"
   },
   "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_prob": {
     "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
@@ -90787,6 +91003,21 @@
     ],
     "statement": "theorem total_lack_of_information : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → ∑ a, ∑ j, s.prob a j * (1 - s.prob a j) = ↑s.d - (s.hs s.rho) s.rho",
     "statement_sha256": "020b29ad63c0037cd2c0f0607316e9750b7aea14f96df1ef5cdd3699a2f27356"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.uniform_qutrit": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/FisherTrace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.FisherTrace",
+    "note": "At the maximally mixed qutrit, each of the four blocks has three\nidentical frequencies. The two inverse trace formulas disagree at every\nsample size, including in the leading constant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RehacekInv01",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem uniform_qutrit : ∀ (N : ℝ),\n  N ≠ 0 →\n    have exactWeight := 1 / 3 / N;\n    have approxWeight := 1 / 3 * (1 - 1 / 3) / N;\n    have scaled := fun w => N * 4 * (3 * w - 3 * w ^ 2 / (3 * w));\n    scaled exactWeight = 8 / 3 ∧ scaled approxWeight = 16 / 9 ∧ 16 / 9 < 8 / 3",
+    "statement_sha256": "5f52e57e7dd3d6408fbca4cbde93ea29afcc07cbeb4746623ff11b09270f64a9"
   },
   "QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp_trace": {
     "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
@@ -92548,6 +92779,119 @@
     ],
     "statement": "theorem trace_eq_sum_diag : ∀ {N : ℕ} (rho : Matrix (Fin N) (Fin N) ℂ), rho.trace = ∑ i, rho i i",
     "statement_sha256": "8ad565b1fd047125639b1db35f53a8b98b937e23e4a9f85d5ab7adf0c6a4e319"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.directions": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Directions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Directions",
+    "note": "Bounds and both equality criteria in Theorem 1. The ordered\nendpoints on the centered subspace are the smallest and the second\nlargest eigenvalues on the full space by Proposition 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem directions : ∀ {d : ℕ} {K : Type u_1} {J : Type u_2} [inst : Fintype J] [inst_1 : Fintype K] [inst_2 : DecidableEq K]\n  (ρ : Matrix (Fin d) (Fin d) ℂ) (E : J → Matrix (Fin d) (Fin d) ℂ) (B : K → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i j : K), QatlibQuantumMeasurement.Papers.Saini25.metric ρ (B i) (B j) = if i = j then 1 else 0) →\n    ∀ (v : K → ℝ),\n      (∀ (i : K), QatlibQuantumMeasurement.Papers.Saini25.frame ρ E (B i) = v i • B i) →\n        ∀ (a b : K),\n          (∀ (i : K), v a ≤ v i ∧ v i ≤ v b) →\n            ∀ (X : Matrix (Fin d) (Fin d) ℂ) (c : K → ℝ),\n              X = ∑ i, c i • B i →\n                0 < QatlibQuantumMeasurement.Papers.Saini25.metric ρ X X →\n                  have R :=\n                    QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E X X /\n                      QatlibQuantumMeasurement.Papers.Saini25.metric ρ X X;\n                  v a ≤ R ∧\n                    R ≤ v b ∧\n                      (R = v a ↔ QatlibQuantumMeasurement.Papers.Saini25.frame ρ E X = v a • X) ∧\n                        (R = v b ↔ QatlibQuantumMeasurement.Papers.Saini25.frame ρ E X = v b • X)",
+    "statement_sha256": "66ff7d0f36fc491c21b3b2fb5ada612a3f841ef1909d5845094ce88c6a92f32e"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.frame_contraction": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Metric.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Metric",
+    "note": "Equation (10) and its rigidity on the full-rank cone.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem frame_contraction : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] {ρ X : Matrix (Fin d) (Fin d) ℂ},\n  ρ.PosDef →\n    X.IsHermitian →\n      ∀ (E : J → Matrix (Fin d) (Fin d) ℂ),\n        (∀ (i : J), (E i).PosSemidef) →\n          (∀ (i : J), E i ≠ 0) →\n            ∑ i, E i = 1 →\n              Submodule.span ℂ (Set.range E) = ⊤ →\n                QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E X X ≤\n                    QatlibQuantumMeasurement.Papers.Saini25.metric ρ X X ∧\n                  (QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E X X =\n                      QatlibQuantumMeasurement.Papers.Saini25.metric ρ X X →\n                    ∃ c, X = c • 1)",
+    "statement_sha256": "ba53078008893d0241fccfe882098596d3875f8a79f7928ba8231930b8a22e8c"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.identity_vector": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Metric.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Metric",
+    "note": "The frame fixes the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem identity_vector : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] {ρ : Matrix (Fin d) (Fin d) ℂ},\n  ρ.PosDef →\n    ∀ (E : J → Matrix (Fin d) (Fin d) ℂ),\n      (∀ (i : J), (E i).PosSemidef) →\n        (∀ (i : J), E i ≠ 0) → ∑ i, E i = 1 → QatlibQuantumMeasurement.Papers.Saini25.frame ρ E 1 = 1",
+    "statement_sha256": "ef7ad32d5559ca5bc9b5cdc08270d27d4f2f637ec515bd5f6a48172f513ce55f"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.local_model": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Metric.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Metric",
+    "note": "Full rank puts the affine SLD curve of (13) inside the state\nspace for a two-sided neighborhood of the origin.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem local_model : ∀ {d : ℕ} [NeZero d] {ρ X : Matrix (Fin d) (Fin d) ℂ},\n  ρ.PosDef →\n    ρ.trace = 1 →\n      X.IsHermitian →\n        QatlibQuantumMeasurement.Papers.Saini25.mass ρ X = 0 →\n          ∃ ε,\n            0 < ε ∧\n              ∀ (θ : ℝ),\n                |θ| < ε →\n                  (ρ + ↑θ • QatlibQuantumMeasurement.Papers.Saini25.tangentMap X ρ).PosSemidef ∧\n                    (ρ + ↑θ • QatlibQuantumMeasurement.Papers.Saini25.tangentMap X ρ).trace = 1",
+    "statement_sha256": "13359cbadb0f17b39a8a86356b908c8fc34b852c7a4366a78bb7002ae811f610"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.pairing": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Metric.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Metric",
+    "note": "The weighted metric realizes the symmetric frame form (7) exactly.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem pairing : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] (ρ : Matrix (Fin d) (Fin d) ℂ) (E : J → Matrix (Fin d) (Fin d) ℂ)\n  (X Y : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.Saini25.metric ρ X (QatlibQuantumMeasurement.Papers.Saini25.frame ρ E Y) =\n      QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E X Y ∧\n    QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E X Y = QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E Y X",
+    "statement_sha256": "f31200dee80e9f5fc740fa0bc4554d1201b400204c513ca3820be9d65f2affa2"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.spectrum_control": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Metric.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Metric",
+    "note": "Propositions 1–2. A nonconstant eigenvalue lies strictly between\nzero and one. All eigenvectors at one are scalar matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem spectrum_control : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] {ρ X : Matrix (Fin d) (Fin d) ℂ},\n  ρ.PosDef →\n    X.IsHermitian →\n      X ≠ 0 →\n        ∀ (E : J → Matrix (Fin d) (Fin d) ℂ),\n          (∀ (i : J), (E i).PosSemidef) →\n            (∀ (i : J), E i ≠ 0) →\n              ∑ i, E i = 1 →\n                Submodule.span ℂ (Set.range E) = ⊤ →\n                  X ∈ Submodule.span ℝ (Set.range E) →\n                    ∀ {r : ℝ},\n                      QatlibQuantumMeasurement.Papers.Saini25.frame ρ E X = r • X →\n                        0 < r ∧\n                          r ≤ 1 ∧\n                            (r = 1 → ∃ c, X = c • 1) ∧ (r ≠ 1 → QatlibQuantumMeasurement.Papers.Saini25.mass ρ X = 0)",
+    "statement_sha256": "b12f214f52a9c6687b8f6176cec9637050d47933db6dc9df9042b3fd3de5d5b7"
+  },
+  "QatlibQuantumMeasurement.Papers.Saini25.strict_information": {
+    "file": "QatlibQuantumMeasurement/Papers/Saini25/Metric.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Saini25.Metric",
+    "note": "Informational completeness on the Hermitian space makes the frame\nstrictly positive there.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Saini25"
+      }
+    ],
+    "statement": "theorem strict_information : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] {ρ X : Matrix (Fin d) (Fin d) ℂ},\n  ρ.PosDef →\n    X.IsHermitian →\n      X ≠ 0 →\n        ∀ (E : J → Matrix (Fin d) (Fin d) ℂ),\n          (∀ (i : J), (E i).PosSemidef) →\n            (∀ (i : J), E i ≠ 0) →\n              X ∈ Submodule.span ℝ (Set.range E) → 0 < QatlibQuantumMeasurement.Papers.Saini25.fisher ρ E X X",
+    "statement_sha256": "fc588564fb5d8033111142ed108eb0242329d591c6d504bff30c98432ea0b4a5"
   },
   "QatlibQuantumMeasurement.Papers.Saini25.tangentMap_isHermitian": {
     "file": "QatlibQuantumMeasurement/Papers/Saini25/Tangent.lean",

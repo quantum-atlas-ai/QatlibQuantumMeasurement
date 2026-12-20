@@ -1,0 +1,288 @@
+{
+  "paper_id": "RehacekInv01",
+  "source_sha256": "6980e3592fae670edccf10eab12e76f2c89e9c7925cc615950edf5d88ecaa4cd",
+  "dimensions": {
+    "math": {
+      "target": "Mean error of direct inversion, trace of inverse information for the two weight models, ellipsoid geometry and alternative effects.",
+      "boundary": "Direct risk and the algebraic inverse-trace formula for (17) are verified. The printed weight model gives the wrong leading risk for multinomial data. The length interpretation and unrestricted effect construction fail. Formula (24) holds as an algebraic consequence of the assumed binary probabilities.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.direct_square": {
+              "coverage": "full",
+              "note": "Computes the Hilbert–Schmidt squared error from the zero-sum basis residuals."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.direct_risk": {
+              "coverage": "full",
+              "note": "Derives (10) for independent repetitions of each complementary measurement. No cross-basis independence is needed."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_sq_sub_const": {
+              "coverage": "full",
+              "note": "Auxiliary squared-deviation expansion behind Eq. (10) and invariant information."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_right": {
+              "coverage": "full",
+              "note": "Additivity of the Hilbert–Schmidt form in its second argument."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_smul": {
+              "coverage": "full",
+              "note": "Linearity of the Hilbert–Schmidt form over finite linear combinations."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_smul₂": {
+              "coverage": "full",
+              "note": "Doubly indexed linearity of the Hilbert–Schmidt form over MUB quorums."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_prob": {
+              "coverage": "full",
+              "note": "Eq. (2) + resolution of identity: Born probabilities over d+1 MUBs sum to d+1."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.reconstruction": {
+              "coverage": "full",
+              "note": "Eqs. (4)–(7): direct linear inversion ρ = ∑_{a,j} p_{a,j} P_{a,j} - 1."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.purity_sum_rule": {
+              "coverage": "full",
+              "note": "Eq. (10): purity sum rule ∑_{a,j} p_{a,j}² = Tr(ρ²) + 1."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.total_lack_of_information": {
+              "coverage": "full",
+              "note": "Eqs. (1) and (3): total lack of information E = d - Tr(ρ²)."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.invariant_information": {
+              "coverage": "full",
+              "note": "Eqs. (3) and (10): Brukner–Zeilinger invariant information ∑_{a,j} (p_{a,j} - 1/d)² = Tr(ρ²) - 1/d."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.fisher_trace": {
+              "coverage": "partial_support",
+              "note": "Proves the inverse trace algebra of (17)–(20) for any positive diagonal weights and the centered MUB Gram identities."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.asymptotic_risk": {
+              "coverage": "partial_support",
+              "note": "Passes from the cited coordinate risk limits to the inverse trace over all coordinates."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.orthogonal_risk": {
+              "coverage": "restricted",
+              "note": "Derives the value (24) from (22)–(23) for p²−1 centered coordinates and a valid probability model."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The large-sample inverse information argument, conditional on the cited efficiency input.",
+      "boundary": "Convergence of the finitely many scaled coordinate risks implies convergence to the inverse trace. The Gaussian weight approximation cannot justify the claimed strict gain with a complete set of complementary bases. For (24) the physically valid domain of the effects is restricted.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.fisher_trace": {
+              "coverage": "partial_support",
+              "note": "Proves the inverse trace algebra of (17)–(20) for any positive diagonal weights and the centered MUB Gram identities."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.asymptotic_risk": {
+              "coverage": "partial_support",
+              "note": "Passes from the cited coordinate risk limits to the inverse trace over all coordinates."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.orthogonal_risk": {
+              "coverage": "restricted",
+              "note": "Derives the value (24) from (22)–(23) for p²−1 centered coordinates and a valid probability model."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper specifies measurement operators and reconstruction procedures. It gives no circuit synthesis claim."
+    },
+    "resource": {
+      "target": "Risk constants for N measurements per basis or per binary setting.",
+      "boundary": "The direct risk is exact at all positive N. The information calculation assumes interior probabilities. The difference between the two covariance models persists after multiplication by N. Invalid binary effects do not give a measurement budget.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.direct_square": {
+              "coverage": "full",
+              "note": "Computes the Hilbert–Schmidt squared error from the zero-sum basis residuals."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.direct_risk": {
+              "coverage": "full",
+              "note": "Derives (10) for independent repetitions of each complementary measurement. No cross-basis independence is needed."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_sq_sub_const": {
+              "coverage": "full",
+              "note": "Auxiliary squared-deviation expansion behind Eq. (10) and invariant information."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_right": {
+              "coverage": "full",
+              "note": "Additivity of the Hilbert–Schmidt form in its second argument."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_smul": {
+              "coverage": "full",
+              "note": "Linearity of the Hilbert–Schmidt form over finite linear combinations."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_smul₂": {
+              "coverage": "full",
+              "note": "Doubly indexed linearity of the Hilbert–Schmidt form over MUB quorums."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_prob": {
+              "coverage": "full",
+              "note": "Eq. (2) + resolution of identity: Born probabilities over d+1 MUBs sum to d+1."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.reconstruction": {
+              "coverage": "full",
+              "note": "Eqs. (4)–(7): direct linear inversion ρ = ∑_{a,j} p_{a,j} P_{a,j} - 1."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.purity_sum_rule": {
+              "coverage": "full",
+              "note": "Eq. (10): purity sum rule ∑_{a,j} p_{a,j}² = Tr(ρ²) + 1."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.total_lack_of_information": {
+              "coverage": "full",
+              "note": "Eqs. (1) and (3): total lack of information E = d - Tr(ρ²)."
+            },
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.invariant_information": {
+              "coverage": "full",
+              "note": "Eqs. (3) and (10): Brukner–Zeilinger invariant information ∑_{a,j} (p_{a,j} - 1/d)² = Tr(ρ²) - 1/d."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.fisher_trace": {
+              "coverage": "partial_support",
+              "note": "Proves the inverse trace algebra of (17)–(20) for any positive diagonal weights and the centered MUB Gram identities."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.RehacekInv01.orthogonal_risk": {
+              "coverage": "restricted",
+              "note": "Derives the value (24) from (22)–(23) for p²−1 centered coordinates and a valid probability model."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Within a basis the frequency errors sum to zero. Complementarity cancels cross-basis terms on every record. Sum the individual indicator variances over the finite sample law. Combining the orthogonal expansion with the supplied MUB reconstruction identity gives the purity expression.",
+        "errata": []
+      },
+      "c002": {
+        "test": "In orthonormal traceless coordinates the centered MUB row Gram matrix is the direct sum of projections off the all-ones vector. The projected diagonal inverse is the weight matrix minus a normalized rank-one term per block. Under the assumed efficiency input, the inverse trace controls the scaled risk. Test the printed weights on the uniform qutrit. The actual multinomial contribution has weight p/N instead of p(1−p)/N.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "At a unit log-likelihood drop test the diagonal quadratic form with eigenvalues one and four. The second radius is one half while its inverse eigenvalue is one quarter.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "First test the operator range in dimension three. For the formal binary model, insert (22) in (23) and use the orthonormal purity expansion. This proves the expression on its valid domain and cannot establish the claimed physical construction in all dimensions.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      }
+    },
+    "contributions": {
+      "pp. 1–2, (1)–(10)": [
+        "c001"
+      ],
+      "pp. 2–3, (13)–(18), (20)": [
+        "c002"
+      ],
+      "p. 3 after (19)": [
+        "c003"
+      ],
+      "pp. 3–4, (21)–(24)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 1–2, (1)–(10) — Equation (10) identifies the direct mean distance with the invariant total error per particle.",
+        "resource": "pp. 1–2, (1)–(10) — The claim in (10) scales the risk by the actual number N of particles per observable."
+      },
+      "c002": {
+        "math": "pp. 2–3, (13)–(18), (20) — Equations (17)–(20) give an inverse Fisher trace and infer a strictly improved non-invariant qutrit risk.",
+        "asymptotic": "pp. 2–3, (13)–(18), (20) — The authors invoke large-N efficiency to identify the leading optimal risk.",
+        "resource": "pp. 2–3, (13)–(18), (20) — The improvement term in (20) is asserted for the same sample allocation as (10)."
+      },
+      "c003": {
+        "math": "p. 3 after (19) — The paragraph after (19) identifies the trace with the sum of semiaxis lengths."
+      },
+      "c004": {
+        "math": "pp. 3–4, (21)–(24) — The authors assert effect bounds and an invariant error formula in (21)–(24).",
+        "asymptotic": "pp. 3–4, (21)–(24) — The orthogonal proposal uses the same large-sample optimal-risk calculation.",
+        "resource": "pp. 3–4, (21)–(24) — The authors give the scaled risk N times the optimal error in (24)."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003",
+    "e004"
+  ],
+  "scope_revision": {
+    "previous_commit": "8011abe1ff08ece39d1189ab5bc6b3933a4946b0",
+    "previous_ids": [
+      "c001",
+      "c002"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–4, especially (6)–(10), (13)–(20) and (21)–(24)",
+    "disposition": "Test the direct risk, the Fisher approximation, the geometric interpretation, and the proposed binary effects separately. Keep the asymptotic efficiency premise explicit.",
+    "reason": "Equation (10) and the discussion of (18)–(20) are explicitly called key results. The efficiency theorem itself is cited from [11]. The p. 3 approximation assigns each outcome a separate binomial weight even though the registered counts within one complementary basis are multinomial. The argument below (19) makes a specific axis-length claim. The alternative measurement (21) includes a positivity assertion.",
+    "added_from_source": {
+      "c003": "Claim about half-axis lengths after (19).",
+      "c004": "The proposed invariant replacement in (21)–(24)."
+    }
+  },
+  "library_commit": "2dbef1cd3aa5e8473d0e39f753f0af76b7177fff"
+}
