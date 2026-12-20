@@ -1,0 +1,41 @@
+{
+  "paper_id": "PureEntEst07",
+  "source_sha256": "90e2e26e8f5cca2ff8b9b7b0fbdee6b4a6817bd037f6688d35671ded53a01a89",
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "C",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "B",
+        "resource": "C"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

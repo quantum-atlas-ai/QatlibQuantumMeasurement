@@ -1,0 +1,322 @@
+{
+  "paper_id": "PureEntEst07",
+  "source_sha256": "90e2e26e8f5cca2ff8b9b7b0fbdee6b4a6817bd037f6688d35671ded53a01a89",
+  "dimensions": {
+    "math": {
+      "target": "Global and separable estimation by symmetric extensions, the isotropic value and Bell-state equality.",
+      "boundary": "The finite hierarchy comparisons and Bell certificate are complemented by the limit on compact feasible images. The DPS characterization is an external premise. The construction of the complete multipartite matrix hierarchy and its compactness from all constraints are not internalized.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.averageFidelity_nonneg": {
+              "coverage": "partial_support",
+              "note": "Eq. (1): average estimation fidelity is nonnegative."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.averageFidelity_le_one": {
+              "coverage": "partial_support",
+              "note": "Eq. (1): average estimation fidelity is at most 1."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.optimalFidelity_upper_bound": {
+              "coverage": "partial_support",
+              "note": "Eq. (4): every strategy fidelity is bounded by the optimum F."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.optimalFidelity_le_of_forall_le": {
+              "coverage": "partial_support",
+              "note": "Eq. (4): F is the least upper bound of strategy fidelities."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.optimalFidelity_le_of_subset": {
+              "coverage": "partial_support",
+              "note": "Eqs. (7), (11): monotonicity of optimal fidelity under strategy-set inclusion."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.trace_kron_mul": {
+              "coverage": "partial_support",
+              "note": "Eq. (3): Kronecker trace factorization Tr((A ⊗ B)(C ⊗ D)) = Tr(AC) Tr(BD)."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.trace_one_composite": {
+              "coverage": "partial_support",
+              "note": "Eq. (5): Tr(I_{d²}) = d²."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.isotropicState_trace_normalization": {
+              "coverage": "partial_support",
+              "note": "Eq. (5): isotropic state (I + V)/(d(d+1)) has unit trace."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.wernerFidelity_eq": {
+              "coverage": "partial_support",
+              "note": "Eq. (6): isotropic fidelity equals (1 + t)/(d + 1)."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.wernerFidelity_one": {
+              "coverage": "partial_support",
+              "note": "Eq. (6): at t = 1 the isotropic optimal fidelity is 2/(d + 1)."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.wernerFidelity_nonneg": {
+              "coverage": "partial_support",
+              "note": "Eq. (6): isotropic fidelity is nonnegative for t ≥ -1."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.wernerFidelity_le_two_div": {
+              "coverage": "partial_support",
+              "note": "Eq. (6): isotropic fidelity is maximized at 2/(d + 1)."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.pptExtension_subset_of_le": {
+              "coverage": "partial_support",
+              "note": "Proposition 1: nested inclusion S^{(m)} ⊆ S^{(n)} for n ≤ m."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.globalFidelity_le_pptBound": {
+              "coverage": "partial_support",
+              "note": "Proposition 1: F ≤ F^{(n)} for every hierarchy level n."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.pptBound_antitone": {
+              "coverage": "partial_support",
+              "note": "Proposition 1: F^{(n+1)} ≤ F^{(n)}."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.localFidelity_le_separableFidelity": {
+              "coverage": "partial_support",
+              "note": "Proposition 2: F_L ≤ F_S."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.separableHierarchy_bounds_local": {
+              "coverage": "partial_support",
+              "note": "Proposition 2: F_L ≤ F_S^{(n)} and F_S^{(n+1)} ≤ F_S^{(n)}."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.local_le_separable_le_global": {
+              "coverage": "partial_support",
+              "note": "Eqs. (2), (4), (11): F_L ≤ F_S ≤ F."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.kron_mul_kron": {
+              "coverage": "partial_support",
+              "note": "Kronecker mixed-product identity for concrete bipartite/multipartite operators."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.kron_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "Conjugate transpose distributes over Kronecker products."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.posSemidef_kron": {
+              "coverage": "partial_support",
+              "note": "Kronecker product of positive semidefinite matrices is positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.posSemidef_tensorPow": {
+              "coverage": "partial_support",
+              "note": "n-fold tensor power of a positive semidefinite matrix is positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.posSemidef_transpose": {
+              "coverage": "partial_support",
+              "note": "Transpose preserves positive semidefiniteness."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.posSemidef_piKron": {
+              "coverage": "partial_support",
+              "note": "Finite Kronecker product of positive semidefinite matrices is positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.posSemidef_mul_trace_re_nonneg": {
+              "coverage": "partial_support",
+              "note": "Re Tr(A B) ≥ 0 for positive semidefinite A, B (key to SDP weak duality)."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.partialTransposeSubset_tensorPow_kron": {
+              "coverage": "partial_support",
+              "note": "Partial transpose over any subset of A-copies leaves A^{⊗n} ⊗ B positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.separable_has_concretePPTSymExt": {
+              "coverage": "partial_support",
+              "note": "Proposition 1: every concrete separable operator admits an n-copy PPT symmetric extension."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.maximallyMixed_strict_pptSymExt": {
+              "coverage": "partial_support",
+              "note": "Sec. II: maximally mixed operator provides a strictly feasible interior point for Slater's condition."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.sdp_weak_duality": {
+              "coverage": "partial_support",
+              "note": "Eqs. (8)–(10): exact SDP weak duality for primal and dual feasible points."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellProj_trace": {
+              "coverage": "full",
+              "note": "Eq. (12): each Bell-state projector has trace 1."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellProj_posSemidef": {
+              "coverage": "full",
+              "note": "Eq. (12): each Bell-state projector is positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellProj_sum_eq_one": {
+              "coverage": "full",
+              "note": "Eq. (12): the four Bell-state projectors resolve the identity."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellProj_mul": {
+              "coverage": "full",
+              "note": "Eq. (12): mutual orthogonality and idempotence of the four Bell-state projectors."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.xProj_posSemidef": {
+              "coverage": "full",
+              "note": "Local X-basis projectors used in the Bell LOCC strategy are positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.xProj_sum_eq_one": {
+              "coverage": "full",
+              "note": "Local X-basis projectors resolve the single-qubit identity."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.zProj_posSemidef": {
+              "coverage": "full",
+              "note": "Local Z-basis projectors used in the Bell LOCC strategy are positive semidefinite."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.zProj_sum_eq_one": {
+              "coverage": "full",
+              "note": "Local Z-basis projectors resolve the single-qubit identity."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.localBellStrategy_primal_feasible": {
+              "coverage": "full",
+              "note": "Eqs. (12)–(16): constructive local projective strategy is primal feasible."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellEnsemble_localStrategy_fidelity": {
+              "coverage": "full",
+              "note": "Eqs. (12)–(16): local projective strategy achieves fidelity p_a + p_b on the Bell ensemble."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bell_locc_achieves_pair": {
+              "coverage": "full",
+              "note": "Eq. (16): constructive LOCC lower bound F_L ≥ p_a + p_b."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellDualA_posSemidef": {
+              "coverage": "full",
+              "note": "Eqs. (14)–(16): positive semidefiniteness of the tripartite Bell dual matrix."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellDual_slack_decomposition": {
+              "coverage": "full",
+              "note": "Eqs. (14)–(16): exact dual slack decomposition for the tripartite Bell SDP."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.tripartite_bell_weak_duality": {
+              "coverage": "full",
+              "note": "Eqs. (13)–(16): concrete tripartite SDP weak duality for the Bell-state estimation problem."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bell_ppt_bound_le_top_two": {
+              "coverage": "full",
+              "note": "Eq. (16): concrete PPT upper bound F_L ≤ F_S ≤ p_a + p_b."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellDualCertificate": {
+              "coverage": "full",
+              "note": "Eq. (16): dual inequality constraints force objective ≥ p_a + p_b."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellDualObjective_ge_two": {
+              "coverage": "full",
+              "note": "Eq. (16): uniform lower bound p_a + p_b on the Bell dual objective."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellDualObjective_at_pc": {
+              "coverage": "full",
+              "note": "Eq. (16): evaluation λ = p_c achieves dual value p_a + p_b."
+            },
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.bellDualObjective_min": {
+              "coverage": "full",
+              "note": "Eq. (16): exact minimization of the Bell dual objective equals p_a + p_b."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.hierarchy_limit": {
+              "coverage": "partial_support",
+              "note": "Proves convergence under the cited intersection characterization and compactness, for both global and separable programs."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Convergence of (7) and the local analogue to the two stated optima.",
+      "boundary": "The argument applies to continuous reduction of compact extension sets. Each hierarchy needs the corresponding nesting and cited intersection identity. The local limit is the separable bound, without assuming equality with LOCC.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.hierarchy_limit": {
+              "coverage": "partial_support",
+              "note": "Proves convergence under the cited intersection characterization and compactness, for both global and separable programs."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The explicit Bell example uses local projectors. It does not state a separate circuit synthesis result."
+    },
+    "resource": {
+      "target": "Extension matrix order and the fixed-level efficiency assertion.",
+      "boundary": "The actual index counts and a polynomial upper bound on matrix entries at fixed n are proved. This does not establish a bit-complexity guarantee for an exact SDP solver.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PureEntEst07.register_order": {
+              "coverage": "restricted",
+              "note": "Computes the two register dimensions and bounds the size of the global matrix."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Inspect the trace rewriting on encoded pure targets, the normalized isotropic objective and the separable extension. The product extension preserves positivity and marginals and the optimization is monotone on nested levels. The general representation of all operational strategies is incomplete.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Check the feasible local projectors, the positive dual slack and equality of the two objective values. Use the independently recorded normalization correction only in the certificate, without crediting the printed identity.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Project compact extension sets into the fixed strategy space. If a threshold above the optimum survived at every level, the compact upper level sets at an intermediate threshold would have a common point, contradicting the DPS intersection identity. Count tensor labels and bound the square of the matrix order at fixed n.",
+        "errata": []
+      }
+    },
+    "contributions": {
+      "PDF pp. 1–3, Eqs. (1)–(11), Propositions 1–2 (finite-level hierarchies and SDP duality)": [
+        "c001"
+      ],
+      "PDF pp. 3–4, Eqs. (12)–(16), Bell-state LOCC estimation example": [
+        "c002"
+      ],
+      "Propositions 1–2, pp. 1–3, (7)–(11)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 1–3, Eqs. (1)–(11), Propositions 1–2 (finite-level hierarchies and SDP duality) — The paper equates estimation with a constrained separable optimization and derives the nested upper bounds and the isotropic value."
+      },
+      "c002": {
+        "math": "PDF pp. 3–4, Eqs. (12)–(16), Bell-state LOCC estimation example — The ordered Bell example in (12)–(16) identifies the local and separable optima with the top two weights."
+      },
+      "c003": {
+        "math": "Propositions 1–2, pp. 1–3, (7)–(11) — The authors pass from the DPS set characterization to equality of the limiting optimized values.",
+        "asymptotic": "Propositions 1–2, pp. 1–3, (7)–(11) — Propositions 1 and 2 explicitly give both limits of the decreasing upper bounds.",
+        "resource": "Propositions 1–2, pp. 1–3, (7)–(11) — After (9) the matrix order d_Aⁿd_B is used to claim efficient calculation for fixed n."
+      }
+    }
+  },
+  "scope_revision": {
+    "previous_commit": "c33c2f637351add770a97cafa717f7fe47dd90bd",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 1–4, Propositions 1 and 2, (4), (7)–(16)",
+    "disposition": "Use the cited symmetric-extension characterization as the intersection premise. Prove convergence of the optima, distinguishing the local limit from LOCC, and retain the fixed-level dimension bound.",
+    "reason": "Pages 2–3 explicitly attribute completeness of the extension hierarchies to [8] and [13]. The optimization limit needs compactness in addition to that separability characterization. The paper explicitly gives the register dimension and an efficiency conclusion at fixed n, without an approximation error versus n guarantee."
+  },
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d"
+}

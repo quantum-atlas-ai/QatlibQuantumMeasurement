@@ -16,42 +16,42 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Fixed edition 2206.11185v2 algebraic and structural core",
-      "statement": "Fuchs-van de Graaff infidelity-to-trace-distance reduction, Holevo/Fano sample-complexity lower bound algebra, and packing-number scaling core",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "§2 pp. 2–3, Steps 3–5, support and triangle inequalities",
+      "statement": "For a rank-r output of fidelity at least 1−ε, projection onto the supported purification space succeeds with probability at least 1−ε. A high-fidelity estimate of the normalized projected state has squared overlap at least 1−16ε with the original."
     },
     {
-      "id": "c002",
-      "locator": "Fixed edition 2206.11185v2 analytic, probabilistic, and infinite-dimensional components",
-      "statement": "High-dimensional metric-entropy packing construction on pure/mixed states, quantum Fano/Holevo mutual-information upper bounds, and Haar-random ensemble analysis remain open.",
+      "id": "c003",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "Abstract and §2 pp. 1–3, reduction cost and the five steps",
+      "statement": "The mixed-state algorithm is used in a pure-state procedure on dimension rd with O(n+r²/ε) copies. From the pure-state lower bound the paper concludes that Ω(rd/ε) copies are necessary for rank-r fidelity tomography."
     }
   ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.fuchsVanDeGraaff_sq_le_infidelity",
-      "claims": [
-        "c001"
-      ],
-      "note": "Fuchs–van de Graaff inequalities (Background, p. 1): from `F(ρ, σ) ≥ 1 - ε` and the squared trace-distance bound `δ ^ 2 ≤ 1 - F`, conclude `δ ^ 2 ≤ ε`."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.traceDistanceLowerBound_implies_fidelityLowerBound",
-      "claims": [
-        "c001"
-      ],
-      "note": "Substituting `δ ^ 2 ≤ ε` into the trace-distance lower bound `n ≥ c·r·d/δ ^ 2` gives the fidelity lower bound `n ≥ c·r·d/ε` (Background, p. 1)."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reductionSampleArithmetic",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "Reduction arithmetic of §2 (p. 2): `n = Ω(rd/ε) - O(r ^ 2/ε) = Ω(rd/ε)`. In scaled form, from `c·r·d ≤ n·ε + C·r ^ 2` and `2·C·r ≤ c·d` conclude `(c/2)·r·d ≤ n·ε`."
+      "note": "Absorption under a comparison of rank and dimension. The uniform case remains outstanding."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.postMeasurementOverlap",
@@ -97,151 +97,325 @@
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.pureStateSpecialization",
-      "claims": [
-        "c001"
-      ],
-      "note": "Rank-one specialization (p. 2): the mixed-state rate `Ω(rd/ε)` at `r = 1` is the Bruß–Macchiavello pure-state rate `Ω(d/ε)`."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s003"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.gentleMeasurement_traceLowerBound",
-      "claims": [
-        "c001"
-      ],
-      "note": "Gentle Measurement Lemma route (Conclusion, p. 3): substituting `√δ`-closeness into the pure-state bound yields `c·r·d ≤ n·δ`, i.e. the `Ω(rd/δ)` lower bound for trace-distance tomography."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s004"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.sqrt_ge_self_of_le_one",
-      "claims": [
-        "c001"
-      ],
-      "note": "Conclusion remark (p. 3): for `0 ≤ δ ≤ 1`, `δ ≤ √δ`, so the Gentle Measurement Lemma yields only `O(√δ)`-closeness and hence the weaker `Ω(rd/δ)` bound rather than the conjectured `Ω(rd/δ ^ 2)` one."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s005"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.packing_card_le_net_card",
-      "claims": [
-        "c001"
-      ],
-      "note": "Packing-net counting step behind `n = Ω(rd/ε)` (Background, p. 1): a separated packing injects into the centres of a covering net, so its cardinality is at most the net size."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s006"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.fanoPackingChain",
-      "claims": [
-        "c001"
-      ],
-      "note": "Fano/packing arithmetic behind `n = Ω(rd/ε)` (Background, p. 1): packing gives `L ≤ log M - 1` and Fano gives `log M - 1 ≤ n·I`, hence `L ≤ n·I`."
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s007"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.infidelity_le_buresDistanceSq",
+      "claims": [],
+      "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result.",
+      "supplemental": "s008"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.projected_tomography",
       "claims": [
         "c001"
       ],
-      "note": "Bures-distance comparison (Background, p. 1, Fuchs–van de Graaff form): for `F ≥ 0` the infidelity is at most the squared Bures distance `2(1 - √F)`."
+      "note": "Proves the survival bound and the 1−16ε conclusion by an exact projection calculation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.enough_copies",
+      "claims": [
+        "c003"
+      ],
+      "note": "Bounds the shortage probability after twice the required number of trials."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reduction_cost",
+      "claims": [
+        "c003"
+      ],
+      "note": "Quantifies the constant-loss inference when the overhead can be absorbed."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.subtraction_gap",
+      "claims": [],
+      "supplemental": "s009",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Fuchs–van de Graaff inequalities (Background, p. 1): from `F(ρ, σ) ≥ 1 - ε` and the squared trace-distance bound `δ ^ 2 ≤ 1 - F`, conclude `δ ^ 2 ≤ ε`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Substituting `δ ^ 2 ≤ ε` into the trace-distance lower bound `n ≥ c·r·d/δ ^ 2` gives the fidelity lower bound `n ≥ c·r·d/ε` (Background, p. 1).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Rank-one specialization (p. 2): the mixed-state rate `Ω(rd/ε)` at `r = 1` is the Bruß–Macchiavello pure-state rate `Ω(d/ε)`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Gentle Measurement Lemma route (Conclusion, p. 3): substituting `√δ`-closeness into the pure-state bound yields `c·r·d ≤ n·δ`, i.e. the `Ω(rd/δ)` lower bound for trace-distance tomography.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Conclusion remark (p. 3): for `0 ≤ δ ≤ 1`, `δ ≤ √δ`, so the Gentle Measurement Lemma yields only `O(√δ)`-closeness and hence the weaker `Ω(rd/δ)` bound rather than the conjectured `Ω(rd/δ ^ 2)` one.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s006",
+      "statement": "Packing-net counting step behind `n = Ω(rd/ε)` (Background, p. 1): a separated packing injects into the centres of a covering net, so its cardinality is at most the net size.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s007",
+      "statement": "Fano/packing arithmetic behind `n = Ω(rd/ε)` (Background, p. 1): packing gives `L ≤ log M - 1` and Fano gives `log M - 1 ≤ n·I`, hence `L ≤ n·I`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s008",
+      "statement": "Bures-distance comparison (Background, p. 1, Fuchs–van de Graaff form): for `F ≥ 0` the infidelity is at most the squared Bures distance `2(1 - √F)`.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "pp. 1–3, §§1–3",
+        "note": "Legacy supplementary calculation. Section 2 uses a pure-state reduction. Packing and Fano bounds are not its argument, and prior trace-distance bounds and the final discussion do not prove the main result."
+      }
+    },
+    {
+      "id": "s009",
+      "statement": "The displayed subtraction of an O(r²/ε) cost from an Ω(rd/ε) bound is not valid uniformly in r.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2, p. 2, subtraction immediately before the five steps",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The displayed subtraction of an O(r²/ε) cost from an Ω(rd/ε) bound is not valid uniformly in r.",
+      "source": {
+        "locator": "§2, p. 2, subtraction immediately before the five steps",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2206.11185v2#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At r=d the second term can exhaust the entire lower bound. Even the scalar premises c=1, C=1, n=0 and r=d>0 are consistent with the cost inequality and imply no positive multiple of rd/ε. This is a counterexample to the inference alone. It gives no zero-copy tomography procedure and does not refute the main lower bound. A direct low-rank absorption requires quantitative separation of the two constants."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.subtraction_gap",
+          "file": "QatlibQuantumMeasurement/Papers/FidLower22/Projection.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "summary": "The prose changes the rank promises between the initial assumption and the reduction.",
+      "source": {
+        "locator": "pp. 1–2, algorithm A and Steps 1–3",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2206.11185v2#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A pure product input has rank-one marginal on Y even when r>1. Conversely, a mixed-state estimator of high fidelity can add arbitrarily small full-rank noise. Rank at most r on the input and a supported rank-at-most-r output need to be specified or justified before using the r²-dimensional subroutine."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Fuchs-van de Graaff infidelity-to-trace-distance reduction, Holevo/Fano sample-complexity lower bound algebra, and packing-number scaling core",
-      "boundary": "Proves the finite-dimensional algebraic/structural core (15 compiled public theorems); High-dimensional metric-entropy packing construction on pure/mixed states, quantum Fano/Holevo mutual-information upper bounds, and Haar-random ensemble analysis remain open.",
+      "target": "Projection fidelity in the purification space, success of the reduction, and the resulting lower bound.",
+      "boundary": "The geometric argument uses the supported purification and the final estimate guaranteed in the algorithm. The survival calculation does not derive a rank-r output from a completely unrestricted estimator. The uniform high-rank conclusion needs a separate argument.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.fuchsVanDeGraaff_sq_le_infidelity",
-          "coverage": "partial_support",
-          "note": "Fuchs–van de Graaff inequalities (Background, p. 1): from `F(ρ, σ) ≥ 1 - ε` and the squared trace-distance bound `δ ^ 2 ≤ 1 - F`, conclude `δ ^ 2 ≤ ε`."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.amplitudeSq_ge_one_sub_sixteen",
+          "coverage": "full",
+          "note": "Final fidelity amplification (p. 2–3): `|⟨φ|ψ⟩| ^ 2 ≥ (1 - 8ε) ^ 2 ≥ 1 - 16ε`; abstractly, `1 - 8ε ≤ a` and `0 ≤ a` give `1 - 16ε ≤ a ^ 2`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.traceDistanceLowerBound_implies_fidelityLowerBound",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.enough_copies",
           "coverage": "partial_support",
-          "note": "Substituting `δ ^ 2 ≤ ε` into the trace-distance lower bound `n ≥ c·r·d/δ ^ 2` gives the fidelity lower bound `n ≥ c·r·d/ε` (Background, p. 1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reductionSampleArithmetic",
-          "coverage": "partial_support",
-          "note": "Reduction arithmetic of §2 (p. 2): `n = Ω(rd/ε) - O(r ^ 2/ε) = Ω(rd/ε)`. In scaled form, from `c·r·d ≤ n·ε + C·r ^ 2` and `2·C·r ≤ c·d` conclude `(c/2)·r·d ≤ n·ε`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.postMeasurementOverlap",
-          "coverage": "partial_support",
-          "note": "Post-measurement overlap identity (p. 2): with `q = ⟨ψ|I ⊗ P|ψ⟩ > 0`, normalizing the projected state gives `q ^ 2 / q = q`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.projectionSurvival_ge_fidelity",
-          "coverage": "partial_support",
-          "note": "Cauchy–Schwarz projection step (p. 2): `|⟨ψ|φ⟩| ^ 2 = |⟨ψ|(I ⊗ P)|φ⟩| ^ 2 ≤ ⟨ψ|I ⊗ P|ψ⟩`; a lower bound `1 - ε` on the left side therefore passes to `q`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.triangleSqBound",
-          "coverage": "partial_support",
-          "note": "Triangle step in the geometric proposition (p. 2): `2 - 2|⟨φ|ψ⟩| ≤ 2‖ψ~ - e^{iα}ψ‖ ^ 2 + 2‖ψ~ - e^{iβ}φ‖ ^ 2 ≤ 8η`; abstractly `z ≤ x + y` and `x ^ 2, y ^ 2 ≤ 2η` give `z ^ 2 ≤ 8η`."
+          "note": "Bounds the shortage probability after twice the required number of trials."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.geometricProposition",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Geometric proposition (p. 2): if `|⟨ψ~|ψ⟩| ≥ 1 - η` and `|⟨φ|ψ~⟩| ≥ 1 - η`, the chain `2 - 2|⟨φ|ψ⟩| ≤ 2((2 - 2|⟨ψ~|ψ⟩|) + (2 - 2|⟨φ|ψ~⟩|))` gives `|⟨φ|ψ⟩| ≥ 1 - 4η`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.geometricProposition_infidelity",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Geometric proposition with `η = 2ε` (p. 2–3): overlaps `≥ 1 - 2ε` yield the amplitude bound `|⟨φ|ψ⟩| ≥ 1 - 8ε`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.amplitudeSq_ge_one_sub_sixteen",
-          "coverage": "partial_support",
-          "note": "Final fidelity amplification (p. 2–3): `|⟨φ|ψ⟩| ^ 2 ≥ (1 - 8ε) ^ 2 ≥ 1 - 16ε`; abstractly, `1 - 8ε ≤ a` and `0 ≤ a` give `1 - 16ε ≤ a ^ 2`."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.postMeasurementOverlap",
+          "coverage": "full",
+          "note": "Post-measurement overlap identity (p. 2): with `q = ⟨ψ|I ⊗ P|ψ⟩ > 0`, normalizing the projected state gives `q ^ 2 / q = q`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.pureStateSpecialization",
-          "coverage": "partial_support",
-          "note": "Rank-one specialization (p. 2): the mixed-state rate `Ω(rd/ε)` at `r = 1` is the Bruß–Macchiavello pure-state rate `Ω(d/ε)`."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.projected_tomography",
+          "coverage": "full",
+          "note": "Proves the survival bound and the 1−16ε conclusion by an exact projection calculation."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.gentleMeasurement_traceLowerBound",
-          "coverage": "partial_support",
-          "note": "Gentle Measurement Lemma route (Conclusion, p. 3): substituting `√δ`-closeness into the pure-state bound yields `c·r·d ≤ n·δ`, i.e. the `Ω(rd/δ)` lower bound for trace-distance tomography."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.projectionSurvival_ge_fidelity",
+          "coverage": "full",
+          "note": "Cauchy–Schwarz projection step (p. 2): `|⟨ψ|φ⟩| ^ 2 = |⟨ψ|(I ⊗ P)|φ⟩| ^ 2 ≤ ⟨ψ|I ⊗ P|ψ⟩`; a lower bound `1 - ε` on the left side therefore passes to `q`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.sqrt_ge_self_of_le_one",
-          "coverage": "partial_support",
-          "note": "Conclusion remark (p. 3): for `0 ≤ δ ≤ 1`, `δ ≤ √δ`, so the Gentle Measurement Lemma yields only `O(√δ)`-closeness and hence the weaker `Ω(rd/δ)` bound rather than the conjectured `Ω(rd/δ ^ 2)` one."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reductionSampleArithmetic",
+          "coverage": "restricted",
+          "note": "Absorption under a comparison of rank and dimension. The uniform case remains outstanding."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.packing_card_le_net_card",
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reduction_cost",
           "coverage": "partial_support",
-          "note": "Packing-net counting step behind `n = Ω(rd/ε)` (Background, p. 1): a separated packing injects into the centres of a covering net, so its cardinality is at most the net size."
+          "note": "Quantifies the constant-loss inference when the overhead can be absorbed."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.fanoPackingChain",
-          "coverage": "partial_support",
-          "note": "Fano/packing arithmetic behind `n = Ω(rd/ε)` (Background, p. 1): packing gives `L ≤ log M - 1` and Fano gives `log M - 1 ≤ n·I`, hence `L ≤ n·I`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.infidelity_le_buresDistanceSq",
-          "coverage": "partial_support",
-          "note": "Bures-distance comparison (Background, p. 1, Fuchs–van de Graaff form): for `F ≥ 0` the infidelity is at most the squared Bures distance `2(1 - √F)`."
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.triangleSqBound",
+          "coverage": "full",
+          "note": "Triangle step in the geometric proposition (p. 2): `2 - 2|⟨φ|ψ⟩| ≤ 2‖ψ~ - e^{iα}ψ‖ ^ 2 + 2‖ψ~ - e^{iβ}φ‖ ^ 2 ≤ 8η`; abstractly `z ≤ x + y` and `x ^ 2, y ^ 2 ≤ 2η` give `z ^ 2 ≤ 8η`."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and probabilistic concentration bounds claimed in the paper.",
-      "boundary": "High-dimensional metric-entropy packing construction on pure/mixed states, quantum Fano/Holevo mutual-information upper bounds, and Haar-random ensemble analysis remain open."
+      "rank": "C",
+      "target": "The claimed Ω(rd/ε) lower bound from the O(r²/ε) second stage.",
+      "boundary": "The proof absorbs the overhead when the rank is small enough relative to the dimension with explicit constants. For r=d the asymptotic subtraction in the paper is insufficient.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reductionSampleArithmetic",
+          "coverage": "restricted",
+          "note": "Absorption under a comparison of rank and dimension. The uniform case remains outstanding."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reduction_cost",
+          "coverage": "restricted",
+          "note": "Quantifies the constant-loss inference when the overhead can be absorbed."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "Hardware/circuit implementation details are outside the algebraic core."
+      "reason": "No gate realization is claimed for the projections or for the pure-state tomography subroutine."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, copy, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "High-dimensional metric-entropy packing construction on pure/mixed states, quantum Fano/Holevo mutual-information upper bounds, and Haar-random ensemble analysis remain open."
+      "rank": "B",
+      "target": "Additional projection trials and comparison with pure-state tomography in dimension rd.",
+      "boundary": "A first-moment estimate controls the number of retained copies. The pure estimation lower bound and algorithmic guarantees are cited inputs. A uniform bound in the full rank range is not obtained by this calculation.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.enough_copies",
+          "coverage": "partial_support",
+          "note": "Bounds the shortage probability after twice the required number of trials."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reductionSampleArithmetic",
+          "coverage": "restricted",
+          "note": "Absorption under a comparison of rank and dimension. The uniform case remains outstanding."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FidLower22.reduction_cost",
+          "coverage": "partial_support",
+          "note": "Quantifies the constant-loss inference when the overhead can be absorbed."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "20d96325e925862ae25cdddbc26565cfc9242063",
-    "note": "Proves 15 compiled public theorems covering the algebraic/structural core; High-dimensional metric-entropy packing construction on pure/mixed states, quantum Fano/Holevo mutual-information upper bounds, and Haar-random ensemble analysis remain open."
-  }
+    "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d"
+  },
+  "summary": "The projected purification survives with high probability and gives the desired overlap. The trial count and cost absorption are verified in the separated low-rank regime. For unrestricted rank the subtraction argument is incomplete. The note does not require a new Fano or packing theorem."
 }

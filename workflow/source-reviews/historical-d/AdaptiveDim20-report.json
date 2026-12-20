@@ -1,0 +1,55 @@
+{
+  "paper_id": "AdaptiveDim20",
+  "source_sha256": "310aa034ee10d971400b44288b18afa31c8e15adf0e7b4e0f6ada1796e2a021e",
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d",
+  "scope": "paper",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "resource": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [
+    "c004"
+  ],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004"
+  ],
+  "passed": false
+}

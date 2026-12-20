@@ -1,0 +1,34 @@
+{
+  "paper_id": "FidLower22",
+  "source_sha256": "5c2c34a9fef623498ff2b4128bcef3d99e00b0298f7804958a574747ac55bc87",
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "C",
+      "aspects": {
+        "math": "B",
+        "asymptotic": "C",
+        "resource": "B"
+      },
+      "errata": [
+        "e001",
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c003"
+  ],
+  "passed": true
+}

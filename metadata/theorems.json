@@ -12731,6 +12731,22 @@
     "statement": "theorem unconditional_divergence_counterexample_eqC2_C4 : ∀ (s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s < 1 →\n    have F_xyz := Matrix.diagonal fun i => 1 / (1 - s i ^ 2);\n    have F_T := fun m => ↑m • F_xyz;\n    have F_F := 0;\n    have F_uncond := fun m => (1 / 2) • F_T m + (1 / 2) • F_F;\n    have F_uncond_inv := fun m => (2 / ↑m) • Matrix.diagonal fun i => 1 - s i ^ 2;\n    (∀ (m : ℕ), F_uncond m = (1 / 2) • F_T m) ∧\n      (∀ (m : ℕ),\n          1 ≤ m →\n            F_uncond m * F_uncond_inv m = 1 ∧\n              (F_uncond_inv m).trace = 2 / ↑m * (3 - QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s)) ∧\n        Filter.Tendsto (fun m => (F_uncond_inv m).trace) Filter.atTop (nhds 0) ∧\n          ∀ (s1 s2 sHat : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n            1 / 8 * QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s1 s2 ≤\n              1 / 2 * (1 / 2 * QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS sHat s1) +\n                1 / 2 * (1 / 2 * QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS sHat s2)",
     "statement_sha256": "780e738b9bbdcb29c59654e3e9530e883a11cdfcd91f4a31f870832a47b15d22"
   },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_budget": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "The capacity lower bounds. Count d singleton rays and 2d(d−1)\npair rays. At odd d, at most d−1 rows of a basis can be paired.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AdaptiveDim20"
+      }
+    ],
+    "statement": "theorem basis_budget : ∀ (d m : ℕ), 2 ≤ d → d + 2 * d * (d - 1) ≤ m * d → (d % 2 = 1 → 2 * d * (d - 1) ≤ m * (d - 1)) → 2 * d - 1 + d % 2 ≤ m",
+    "statement_sha256": "99c52f9ecf9f7f98d2d863d9cacf7c9f8a09fc53f77f7554418991fbbd9252a7"
+  },
   "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_factor_lt_two": {
     "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/PairFisher.lean",
     "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher",
@@ -12747,6 +12763,37 @@
     "statement": "theorem basis_factor_lt_two : ∀ (d : ℕ), QatlibQuantumMeasurement.Papers.AdaptiveDim20.basisFactor d < 2",
     "statement_sha256": "e822439b5eb1447ed9a565b79a3c370b791d1e1daca034f84a6d6fccc525d550"
   },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.diagonal_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "At I/3, use diagonal perturbation (1/2,−1/2,0). For each of\nthe centers 0 and 1, both pair outcomes have derivative of magnitude 1/4.\nBoth phases give the same information. Center 2 contributes zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptiveDim20",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem diagonal_counterexample : have J := 2 * ((1 / 2) ^ 2 / (1 / 3));\nhave FI := 4 * ((1 / 2) ^ 2 / (1 / 3) + 2 * ((1 / 4) ^ 2 / (1 / 3))) / 6;\nFI = 3 / 4 ∧ J = 3 / 2 ∧ FI ≠ (1 + 1) * J / 6",
+    "statement_sha256": "37809d504eb6000dec78f0e00e01d6e1bd27d227b17ec4c3bd77e283b1285ae7"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.efficient_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "Equations (17)–(19), conditional on the stated information bound,\nefficient covariance and local quadratic risk formula. Taking a trace\navoids ordering products of noncommuting Hermitian matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AdaptiveDim20"
+      }
+    ],
+    "statement": "theorem efficient_risk : ∀ {d : ℕ},\n  2 ≤ d →\n    ∀ (J I C : Matrix (Fin (d ^ 2 - 1)) (Fin (d ^ 2 - 1)) ℂ) (N : ℝ),\n      0 < N →\n        C.PosSemidef →\n          I * C = 1 →\n            (↑(2 * ↑d - 1 + ↑(d % 2)) • I - J).PosSemidef →\n              (J * C).trace.re / (4 * N) ≤\n                QatlibQuantumMeasurement.Papers.AdaptiveDim20.basisFactor d * ((↑d - 1) * (↑d + 1) ^ 2 / (4 * N))",
+    "statement_sha256": "e98de937a75b63ec2356106038c0fcddfb5c3f408453192d883e8f14b85b7502"
+  },
   "QatlibQuantumMeasurement.Papers.AdaptiveDim20.equal_setting_fisher": {
     "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/PairFisher.lean",
     "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher",
@@ -12762,6 +12809,69 @@
     ],
     "statement": "theorem equal_setting_fisher : ∀ {mass settings : ℝ},\n  0 < mass →\n    0 < settings → QatlibQuantumMeasurement.Papers.AdaptiveDim20.pairFisher mass 0 / settings = 1 / (settings * mass)",
     "statement_sha256": "60a503cab55f57c8353cab6a064c59803a7b66e373adc459673a2311d4a258e9"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.even_endpoint": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "The extra endpoint allowed in (11) creates a pair with the same two\nindices. Here d=4, D=1, k=0 and μ=1. Its real minus row vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptiveDim20",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem even_endpoint : have i := ⟨(1 + 0 - 1) % 3, QatlibQuantumMeasurement.Papers.AdaptiveDim20.even_endpoint._proof_1⟩;\nhave j := ⟨(1 + 0 + 1 + 1) % 3, QatlibQuantumMeasurement.Papers.AdaptiveDim20.even_endpoint._proof_2⟩;\ni = j ∧ QatlibQuantumMeasurement.Papers.AdaptiveDim20.pairKet i j (-1) = 0",
+    "statement_sha256": "66eec7fe4e3f43e326381763b43181fb74742489e442c9d8e11f4cb5ba03b653"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.factor_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "The dimension comparison following (19).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AdaptiveDim20"
+      }
+    ],
+    "statement": "theorem factor_limit : QatlibQuantumMeasurement.Papers.AdaptiveDim20.basisFactor 2 = 1 ∧\n  Filter.Tendsto QatlibQuantumMeasurement.Papers.AdaptiveDim20.basisFactor Filter.atTop (nhds 2)",
+    "statement_sha256": "01dd35dea6c91aa1850aeabeb22b86018a64816266381687c729406af9fc9cc5"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.information_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "The omission in (15) does not invalidate the lower bound in\n(17). The pair-sum information contributes a nonnegative term.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AdaptiveDim20"
+      }
+    ],
+    "statement": "theorem information_bound : ∀ {d : ℕ},\n  2 ≤ d →\n    ∀ (D A R : ℝ),\n      0 ≤ D →\n        0 ≤ R →\n          have M := 2 * ↑d - 1 + ↑(d % 2);\n          (D + A) / M ≤ ((1 + ↑(d % 2)) * D + A + R) / M",
+    "statement_sha256": "5274c2c64058c2931d3a5269e5062cb41e453776f0378744ce6028fc12016105"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.odd_matchings": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "Every unordered pair belongs to a unique round on the odd cycle.\nIn each round the matching is an involution with one fixed vertex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AdaptiveDim20"
+      }
+    ],
+    "statement": "theorem odd_matchings : ∀ (D : ℕ),\n  let R := ZMod (2 * D + 1);\n  (∀ (i j : R), ∃! c, 2 * c - i = j) ∧ ∀ (c i : R), 2 * c - (2 * c - i) = i ∧ (2 * c - i = i ↔ i = c)",
+    "statement_sha256": "11c3cf89d91485b95082a95b46cfee3e74f349c9daf5a8cd40f4ad47e10278d9"
   },
   "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_born_quadratures": {
     "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/PairFisher.lean",
@@ -12794,6 +12904,22 @@
     ],
     "statement": "theorem pair_fisher_at_pilot : ∀ {mass : ℝ}, 0 < mass → QatlibQuantumMeasurement.Papers.AdaptiveDim20.pairFisher mass 0 = 1 / mass",
     "statement_sha256": "380c6e958e671b425ab883517c6cbe7a8bbdaa08c47f386f4e3951c965cd2acc"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_split": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
+    "note": "Combined Fisher information of the two outcomes in a pair.\nThe diagonal change a and the coherence change b do not mix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AdaptiveDim20"
+      }
+    ],
+    "statement": "theorem pair_split : ∀ (a b s : ℝ), 0 < s → ((a + b) / 2) ^ 2 / (s / 2) + ((a - b) / 2) ^ 2 / (s / 2) = a ^ 2 / s + b ^ 2 / s",
+    "statement_sha256": "a1ea616ec6b374bdb49a0207611d3ac7074b9f649a94c135fa3afa9e68c0bb2a"
   },
   "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptAxis_normSq": {
     "file": "QatlibQuantumMeasurement/Papers/AdaptiveQubit13/AdaptiveInfidelity.lean",
@@ -19193,6 +19319,70 @@
     ],
     "statement": "theorem mixtureFidelity_one_eq_fidelityFromShrinking : ∀ (d eta : ℝ),\n  d ≠ 0 →\n    QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta 1 =\n      QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking d eta",
     "statement_sha256": "84353df9cd22a06fb71e13a4918eb80f238c5078f9607004a65076be090cc487"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.optimum": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/Concatenation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.Concatenation",
+    "note": "Equations (11)–(16) from the operational comparison with the\noptimal cloner and consistency of the second-stage estimator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem optimum : ∀ (N d F : ℝ),\n  N + d ≠ 0 →\n    ∀ (η : ℕ → ℝ),\n      Filter.Tendsto η Filter.atTop (nhds 1) →\n        (∀ᶠ (L : ℕ) in Filter.atTop, F ≤ QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N (↑L) d) →\n          (∀ᶠ (L : ℕ) in Filter.atTop,\n              QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d (η L)\n                  (QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N (↑L) d) ≤\n                F) →\n            F = (N + 1) / (N + d)",
+    "statement_sha256": "9003d6bc16e52d611228b355471b5570bd518e0d622a40901f099b8a2fe419e3"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.prepare": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/Concatenation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.Concatenation",
+    "note": "A finite universal measurement and preparation produces a normalized\npositive symmetric output with exactly the estimated one-site marginal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem prepare : ∀ {d L : ℕ} {J : Type u_1} [inst : Fintype J] (w : J → ℝ) (v : J → Fin d → ℂ),\n  (∀ (j : J), 0 ≤ w j) →\n    ∑ j, w j = 1 →\n      (∀ (j : J), ∑ i, Complex.normSq (v j i) = 1) →\n        have Y := ∑ j, ↑(w j) • QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector (L + 1) (v j);\n        Y.PosSemidef ∧\n          Y.trace = 1 ∧\n            QatlibQuantumMeasurement.Papers.FinitePureEst05.symmetricProjector (Fin d) (L + 1) * Y = Y ∧\n              QatlibQuantumMeasurement.Papers.BrussOpt98.marginal Y =\n                ∑ j, ↑(w j) • QatlibQuantumMeasurement.Papers.FinitePureEst05.ketOperator (v j)",
+    "statement_sha256": "c329c630dc7f0c66e8f94620583d5f2b6d49b363b538572c5a72ec29446e26d9"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.reduce_expansion": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/Concatenation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.Concatenation",
+    "note": "The single-copy marginal in (12), for arbitrary real coefficients.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem reduce_expansion : ∀ {d L : ℕ} {J : Type u_1} [inst : Fintype J] (w : J → ℝ) (v : J → Fin d → ℂ),\n  (∀ (j : J), ∑ i, Complex.normSq (v j i) = 1) →\n    QatlibQuantumMeasurement.Papers.BrussOpt98.marginal\n        (∑ j, ↑(w j) • QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector (L + 1) (v j)) =\n      ∑ j, ↑(w j) • QatlibQuantumMeasurement.Papers.FinitePureEst05.ketOperator (v j)",
+    "statement_sha256": "6128879ad7a2d60f976cb9cfc72329a99122f0bedc0337a27fea5b1298d8047f"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.shrink_product": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/Concatenation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.Concatenation",
+    "note": "The reduced output of a linear second stage on (12) depends only\non the first marginal. Universal shrinking factors multiply.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem shrink_product : ∀ {d L : ℕ} {J : Type u_1} [inst : Fintype J]\n  (A :\n    Matrix (QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis (Fin d) (L + 1))\n        (QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis (Fin d) (L + 1)) ℂ →ₗ[ℂ]\n      Matrix (Fin d) (Fin d) ℂ)\n  (r t : ℝ) (w : J → ℝ) (v : J → Fin d → ℂ),\n  ∑ j, w j = 1 →\n    (∀ (j : J), ∑ i, Complex.normSq (v j i) = 1) →\n      ∀ (X : Matrix (Fin d) (Fin d) ℂ),\n        (∀ (j : J),\n            A (QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector (L + 1) (v j)) =\n              QatlibQuantumMeasurement.Papers.BrussOpt98.shrink t\n                (QatlibQuantumMeasurement.Papers.FinitePureEst05.ketOperator (v j))) →\n          ∀\n            (Y :\n              Matrix (QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis (Fin d) (L + 1))\n                (QatlibQuantumMeasurement.Papers.FinitePureEst05.TensorBasis (Fin d) (L + 1)) ℂ),\n            Y = ∑ j, ↑(w j) • QatlibQuantumMeasurement.Papers.FinitePureEst05.copyProjector (L + 1) (v j) →\n              QatlibQuantumMeasurement.Papers.BrussOpt98.marginal Y =\n                  QatlibQuantumMeasurement.Papers.BrussOpt98.shrink r X →\n                A Y =\n                    QatlibQuantumMeasurement.Papers.BrussOpt98.shrink t\n                      (QatlibQuantumMeasurement.Papers.BrussOpt98.marginal Y) ∧\n                  A Y = QatlibQuantumMeasurement.Papers.BrussOpt98.shrink (r * t) X",
+    "statement_sha256": "62b8d112b047bd622448d253c0c945f530b6bbd23f6e6cfd01e57350c9603120"
   },
   "QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.bures_distance_squared_zero": {
     "file": "QatlibQuantumMeasurement/Papers/BuresRank16/MainResults/RankChange.lean",
@@ -39564,6 +39754,22 @@
     "statement": "theorem amplitudeSq_ge_one_sub_sixteen : ∀ {a eps : ℝ}, 0 ≤ eps → 0 ≤ a → 1 - 8 * eps ≤ a → 1 - 16 * eps ≤ a ^ 2",
     "statement_sha256": "720a4e62750849485b57c84a66dd328099383965763f57276853a552f08068cd"
   },
+  "QatlibQuantumMeasurement.Papers.FidLower22.enough_copies": {
+    "file": "QatlibQuantumMeasurement/Papers/FidLower22/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FidLower22.Projection",
+    "note": "Twice the required number of fresh trials leaves enough projected\ncopies except on an event of weight at most 2ε. Only the first moment\nof the number of rejected trials is needed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FidLower22"
+      }
+    ],
+    "statement": "theorem enough_copies : ∀ {Ω : Type u_1} [inst : Fintype Ω] (w : Ω → ℝ),\n  (∀ (x : Ω), 0 ≤ w x) →\n    ∀ (lost : Ω → ℕ) (m : ℕ),\n      0 < m → ∀ (ε : ℝ), ∑ x, w x * ↑(lost x) ≤ 2 * ↑m * ε → (∑ x, if m < lost x then w x else 0) ≤ 2 * ε",
+    "statement_sha256": "266836bafa6b6c85cf0db7955d91ac0d736aac87e3bc14f1212648839e4af806"
+  },
   "QatlibQuantumMeasurement.Papers.FidLower22.fanoPackingChain": {
     "file": "QatlibQuantumMeasurement/Papers/FidLower22/FidelityLowerBound.lean",
     "module": "QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound",
@@ -39571,10 +39777,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s007"
       }
     ],
     "statement": "theorem fanoPackingChain : ∀ {L n I : ℝ} {M : ℕ}, L ≤ Real.log ↑M - 1 → QatlibQuantumMeasurement.Papers.FidLower22.fanoBound M n I → L ≤ n * I",
@@ -39587,10 +39792,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s001"
       }
     ],
     "statement": "theorem fuchsVanDeGraaff_sq_le_infidelity : ∀ {F delta eps : ℝ}, 1 - eps ≤ F → delta ^ 2 ≤ 1 - F → delta ^ 2 ≤ eps",
@@ -39603,10 +39807,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s004"
       }
     ],
     "statement": "theorem gentleMeasurement_traceLowerBound : ∀ {c n r d delta : ℝ}, 0 ≤ delta → c * r * d ≤ n * √delta ^ 2 → c * r * d ≤ n * delta",
@@ -39651,10 +39854,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s008"
       }
     ],
     "statement": "theorem infidelity_le_buresDistanceSq : ∀ {F : ℝ}, 0 ≤ F → 1 - F ≤ QatlibQuantumMeasurement.Papers.FidLower22.buresDistanceSq F",
@@ -39667,10 +39869,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s006"
       }
     ],
     "statement": "theorem packing_card_le_net_card : ∀ {Point : Type u_1} {Index : Type u_2} [inst : Fintype Point] [inst_1 : Fintype Index] (assign : Point → Index),\n  Function.Injective assign → Fintype.card Point ≤ Fintype.card Index",
@@ -39691,6 +39892,22 @@
     ],
     "statement": "theorem postMeasurementOverlap : ∀ {q : ℝ}, 0 < q → q ^ 2 / q = q",
     "statement_sha256": "9192fe913197a9c291fdccb98ca8699a030ab7fb438a9e04466b2b3ea05a040a"
+  },
+  "QatlibQuantumMeasurement.Papers.FidLower22.projected_tomography": {
+    "file": "QatlibQuantumMeasurement/Papers/FidLower22/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FidLower22.Projection",
+    "note": "From a high-overlap purification to the high-survival event and\nthe final fidelity guarantee on the success branch.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FidLower22"
+      }
+    ],
+    "statement": "theorem projected_tomography : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] (P : E →ₗ[ℂ] E),\n  (∀ (x y : E), inner ℂ (P x) y = inner ℂ x (P y)) →\n    ∀ (x y : E),\n      ‖y‖ = 1 →\n        P y = y →\n          ∀ {ε : ℝ},\n            0 ≤ ε →\n              ε < 1 →\n                1 - ε ≤ ‖inner ℂ x y‖ ^ 2 →\n                  have u := ‖P x‖⁻¹ • P x;\n                  1 - ε ≤ ‖P x‖ ^ 2 ∧\n                    ‖u‖ = 1 ∧ ∀ (z : E), P z = z → 1 - ε ≤ ‖inner ℂ u z‖ ^ 2 → 1 - 16 * ε ≤ ‖inner ℂ x z‖ ^ 2",
+    "statement_sha256": "faa223964dac7b2c1b0d937919df36e862d7b1a6f6c112ee46aff191ccb67799"
   },
   "QatlibQuantumMeasurement.Papers.FidLower22.projectionSurvival_ge_fidelity": {
     "file": "QatlibQuantumMeasurement/Papers/FidLower22/FidelityLowerBound.lean",
@@ -39715,10 +39932,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s003"
       }
     ],
     "statement": "theorem pureStateSpecialization : ∀ {c n d eps : ℝ},\n  QatlibQuantumMeasurement.Papers.FidLower22.CopyLowerBound c n 1 d eps →\n    QatlibQuantumMeasurement.Papers.FidLower22.PureCopyLowerBound c n d eps",
@@ -39732,13 +39948,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "FidLower22"
       }
     ],
     "statement": "theorem reductionSampleArithmetic : ∀ {c C n r d eps : ℝ},\n  0 < c → 0 ≤ C → 0 ≤ r → 0 ≤ d → 2 * C * r ≤ c * d → c * r * d ≤ n * eps + C * r ^ 2 → c / 2 * r * d ≤ n * eps",
     "statement_sha256": "3b5d188cd14933ab76b9070a69164d2157ce735bc87802e5a9f8a79f6e884522"
+  },
+  "QatlibQuantumMeasurement.Papers.FidLower22.reduction_cost": {
+    "file": "QatlibQuantumMeasurement/Papers/FidLower22/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FidLower22.Projection",
+    "note": "The absorption step in §2 for uniform constants on a low-rank range.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FidLower22"
+      }
+    ],
+    "statement": "theorem reduction_cost : ∀ (c C n r d ε extra : ℝ),\n  0 < c →\n    0 ≤ C →\n      0 ≤ r →\n        0 ≤ d →\n          32 * C * r ≤ c * d →\n            c * (r * d) ≤ (n + extra) * (16 * ε) →\n              extra * ε ≤ C * r ^ 2 → QatlibQuantumMeasurement.Papers.FidLower22.CopyLowerBound (c / 32) n r d ε",
+    "statement_sha256": "80ff84ded86e8d7ad2b8e671602a4826770a35252624675a8ba1d34d126c0c11"
   },
   "QatlibQuantumMeasurement.Papers.FidLower22.sqrt_ge_self_of_le_one": {
     "file": "QatlibQuantumMeasurement/Papers/FidLower22/FidelityLowerBound.lean",
@@ -39747,14 +39979,28 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s005"
       }
     ],
     "statement": "theorem sqrt_ge_self_of_le_one : ∀ {delta : ℝ}, 0 ≤ delta → delta ≤ 1 → delta ≤ √delta",
     "statement_sha256": "c0548743e4f32d9703cd70bf1fdbc164cc6bc464e196a8b0d1792dbeac5a98a0"
+  },
+  "QatlibQuantumMeasurement.Papers.FidLower22.subtraction_gap": {
+    "file": "QatlibQuantumMeasurement/Papers/FidLower22/Projection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FidLower22.Projection",
+    "note": "In the range r=d, a quadratic overhead can alone exhaust the\nentire pure-state lower bound. This tests the inference, not the bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem subtraction_gap : ∀ (d : ℝ),\n  0 < d →\n    1 * d * d ≤ 0 * (1 / 32) + 1 * d ^ 2 ∧\n      ∀ (c : ℝ), 0 < c → ¬QatlibQuantumMeasurement.Papers.FidLower22.CopyLowerBound c 0 d d (1 / 32)",
+    "statement_sha256": "2475dbcee8fbd7aeb341583dc2d5965c540753498e41d6a5e60be48a699b8092"
   },
   "QatlibQuantumMeasurement.Papers.FidLower22.traceDistanceLowerBound_implies_fidelityLowerBound": {
     "file": "QatlibQuantumMeasurement/Papers/FidLower22/FidelityLowerBound.lean",
@@ -39763,10 +40009,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c001"
-        ],
-        "paper_id": "FidLower22"
+        "claims": [],
+        "paper_id": "FidLower22",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem traceDistanceLowerBound_implies_fidelityLowerBound : ∀ {c n r d delta eps : ℝ},\n  0 ≤ c →\n    0 ≤ r →\n      0 ≤ d →\n        0 ≤ n →\n          delta ^ 2 ≤ eps →\n            QatlibQuantumMeasurement.Papers.FidLower22.TraceDistanceLowerBound c n r d delta →\n              QatlibQuantumMeasurement.Papers.FidLower22.CopyLowerBound c n r d eps",
@@ -83735,6 +83980,21 @@
     "statement": "theorem bloch_norm_sq_bound_lemma1 : ∀ {n : ℕ},\n  0 < n →\n    ∀ {A : Matrix (Fin n) (Fin n) ℂ},\n      A.IsHermitian →\n        A.trace = 0 →\n          (1 + A).PosSemidef →\n            (A * A).trace.re ≤ ↑n ^ 2 - ↑n ∧\n              ((A * A).trace.re = ↑n ^ 2 - ↑n ↔ ∃ P, P.IsHermitian ∧ P * P = P ∧ P.trace = 1 ∧ 1 + A = ↑n • P)",
     "statement_sha256": "3f430f7f08d87220bd305e23327f6118c0299de1dcfd3e9b16c26a21e9a4f034"
   },
+  "QatlibQuantumMeasurement.Papers.PetzRuppert12.boundary_odd": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzRuppert12/Repeated.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.Repeated",
+    "note": "At the positive X eigenstate with x=1 and y=0 known, the Z\nestimator makes the determinant strictly negative for every odd\nsample size, for every possible number of positive readings.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PetzRuppert12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem boundary_odd : ∀ (n k : ℕ),\n  have z := 2 * (↑k / (2 * ↑n + 1)) - 1;\n  !![(1 + z) / 2, 1 / 2; 1 / 2, (1 - z) / 2].det < 0",
+    "statement_sha256": "b54a22766b06c54fcc3e33b98bd9d4f2e372bb86122879755e4cd6268483c8b6"
+  },
   "QatlibQuantumMeasurement.Papers.PetzRuppert12.complementary_iff_traceless_orthogonal": {
     "file": "QatlibQuantumMeasurement/Papers/PetzRuppert12/ComplementarySICOptimality.lean",
     "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
@@ -83909,6 +84169,22 @@
     ],
     "statement": "theorem qutrit_conditional_sic_example2 : (∀ (k : Fin 7),\n    (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k).PosSemidef ∧\n      QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k *\n            QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k =\n          QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k ∧\n        (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k).trace = 1) ∧\n  (∀ (k : Fin 7), (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicPOVM k).PosSemidef) ∧\n    ∑ k, QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicPOVM k = 1 ∧\n      ∑ k, QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k = (7 / 3) • 1 ∧\n        (∀ (j k : Fin 7),\n            j ≠ k →\n              (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj j *\n                    QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k).trace =\n                2 / 9) ∧\n          ∀ (d : Fin 3 → ℂ) (k : Fin 7),\n            (Matrix.diagonal d *\n                  QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart\n                    (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k)).trace =\n              0",
     "statement_sha256": "fd82330ba11e14ef7e653d3e974a2821b7eef42c25bac339484f405334b7c9b4"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzRuppert12.repeated_variance": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzRuppert12/Repeated.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.Repeated",
+    "note": "The m-repeat estimate (7) with a known transverse contribution b.\nIts variance in (8) decreases by the exact factor 1/m.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PetzRuppert12"
+      }
+    ],
+    "statement": "theorem repeated_variance : ∀ {Ω : Type u_1} [inst : Fintype Ω] (w : Ω → ℝ),\n  ∑ x, w x = 1 →\n    ∀ {m : ℕ},\n      0 < m →\n        ∀ (X : Fin m → Ω → Bool) (p : Bool → ℝ),\n          (∀ (i : Fin m) (a : Bool),\n              QatlibQuantumMeasurement.Papers.Medlock20.avg w (QatlibQuantumMeasurement.Papers.Medlock20.hit X i a) =\n                p a) →\n            (∀ (i j : Fin m),\n                i ≠ j →\n                  ∀ (a b : Bool),\n                    (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x =>\n                        QatlibQuantumMeasurement.Papers.Medlock20.hit X i a x *\n                          QatlibQuantumMeasurement.Papers.Medlock20.hit X j b x) =\n                      p a * p b) →\n              ∀ {z b l : ℝ},\n                l ≠ 0 →\n                  2 * p true = 1 + b + z * l →\n                    have estimate := fun x =>\n                      (2 * (QatlibQuantumMeasurement.Papers.Medlock20.count X true x / ↑m) - 1 - b) / l;\n                    (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x => estimate x - z) = 0 ∧\n                      (QatlibQuantumMeasurement.Papers.Medlock20.avg w fun x => (estimate x - z) ^ 2) =\n                        4 * p true * (1 - p true) / l ^ 2 / ↑m",
+    "statement_sha256": "12f3c1319aabcda71fcb22137d431f5039fffad5cb73156d84b487c7cc35c6ea"
   },
   "QatlibQuantumMeasurement.Papers.PetzRuppert12.sic_povm_optimal_theorem2": {
     "file": "QatlibQuantumMeasurement/Papers/PetzRuppert12/ComplementarySICOptimality.lean",
@@ -86270,6 +86546,22 @@
     "statement": "theorem globalFidelity_le_pptBound : ∀ {S : Type u_1} (fid : S → ℝ) {Sep Sext : Set S},\n  Sep ⊆ Sext →\n    ∀ {F Fn : ℝ},\n      QatlibQuantumMeasurement.Papers.PureEntEst07.IsOptimalFidelity fid Sep F →\n        QatlibQuantumMeasurement.Papers.PureEntEst07.IsOptimalFidelity fid Sext Fn → F ≤ Fn",
     "statement_sha256": "f483ca899fcc821301d336a957a3e90d3b1f6fafdf79d9f0952f43a7423954d8"
   },
+  "QatlibQuantumMeasurement.Papers.PureEntEst07.hierarchy_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/PureEntEst07/HierarchyLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureEntEst07.HierarchyLimit",
+    "note": "Propositions 1 and 2. Compactness is needed to exchange the\ndecreasing intersection with the optimization in (7) and (11).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PureEntEst07"
+      }
+    ],
+    "statement": "theorem hierarchy_limit : ∀ {S : Type u_1} [inst : TopologicalSpace S] [T2Space S] {E : ℕ → Type u_2} [inst_2 : (n : ℕ) → TopologicalSpace (E n)]\n  (K : (n : ℕ) → Set (E n)) (reduce : (n : ℕ) → E n → S),\n  (∀ (n : ℕ), IsCompact (K n)) →\n    (∀ (n : ℕ), Continuous (reduce n)) →\n      (∀ (n : ℕ), reduce (n + 1) '' K (n + 1) ⊆ reduce n '' K n) →\n        ∀ (sep : Set S),\n          sep = ⋂ n, reduce n '' K n →\n            ∀ (fid : S → ℝ),\n              Continuous fid →\n                ∀ (F : ℝ) (Fn : ℕ → ℝ),\n                  QatlibQuantumMeasurement.Papers.PureEntEst07.IsOptimalFidelity fid sep F →\n                    (∀ (n : ℕ),\n                        QatlibQuantumMeasurement.Papers.PureEntEst07.IsOptimalFidelity fid (reduce n '' K n) (Fn n)) →\n                      Antitone Fn ∧ (∀ (n : ℕ), F ≤ Fn n) ∧ Filter.Tendsto Fn Filter.atTop (nhds F)",
+    "statement_sha256": "cd4342808409f8d8911dc4f56cbd71b841a39d8c8a89f66dcccd2446b5361393"
+  },
   "QatlibQuantumMeasurement.Papers.PureEntEst07.isotropicState_trace_normalization": {
     "file": "QatlibQuantumMeasurement/Papers/PureEntEst07/PureEntanglementEst.lean",
     "module": "QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst",
@@ -86437,10 +86729,9 @@
     "note_source": "docstring",
     "paper_links": [
       {
-        "claims": [
-          "c002"
-        ],
-        "paper_id": "PureEntEst07"
+        "claims": [],
+        "paper_id": "PureEntEst07",
+        "supplemental": "s002"
       }
     ],
     "statement": "theorem partialTransposeA_bellProj : ∀ (k : Fin 4),\n  QatlibQuantumMeasurement.Papers.PureEntEst07.partialTransposeA\n      (QatlibQuantumMeasurement.Papers.PureEntEst07.bellProj k) =\n    (1 / 2) • 1 - QatlibQuantumMeasurement.Papers.PureEntEst07.bellProj k.rev",
@@ -86588,6 +86879,22 @@
     ],
     "statement": "theorem pptExtension_subset_of_le : ∀ {α : Type u_1} (Sext : ℕ → Set α), (∀ (n : ℕ), Sext (n + 1) ⊆ Sext n) → ∀ (n m : ℕ), n ≤ m → Sext m ⊆ Sext n",
     "statement_sha256": "92b6e7fc8578a8a58c9e3bb91c255401882e4cbc9217ee04e47c4ebb133cf27f"
+  },
+  "QatlibQuantumMeasurement.Papers.PureEntEst07.register_order": {
+    "file": "QatlibQuantumMeasurement/Papers/PureEntEst07/HierarchyLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureEntEst07.HierarchyLimit",
+    "note": "Sizes of the extension registers for the bipartite and the two-site\nlocal problems at level n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PureEntEst07"
+      }
+    ],
+    "statement": "theorem register_order : ∀ (n a b c : ℕ),\n  Fintype.card ((Fin n → Fin a) × Fin b) = a ^ n * b ∧\n    Fintype.card ((Fin n → Fin a) × (Fin n → Fin b) × Fin c) = a ^ n * b ^ n * c ∧\n      (a ^ n * b) ^ 2 ≤ (a + b) ^ (2 * (n + 1))",
+    "statement_sha256": "579fd9195c8c4d1ef0a80ff4e143a47b31e650c8974d1ebdf3519a3db4e36ff2"
   },
   "QatlibQuantumMeasurement.Papers.PureEntEst07.sdp_weak_duality": {
     "file": "QatlibQuantumMeasurement/Papers/PureEntEst07/BellSDPLocc.lean",

@@ -177,13 +177,14 @@
       "A. Delgado"
     ],
     "cited_by": [],
-    "claims": 3,
+    "claims": 4,
     "file": "metadata/papers/AdaptiveDim20.json",
     "modules": [
+      "QatlibQuantumMeasurement.Papers.AdaptiveDim20.Grouped",
       "QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher"
     ],
-    "supplemental_results": 0,
-    "theorems": 4,
+    "supplemental_results": 2,
+    "theorems": 12,
     "title": "High-accuracy adaptive quantum tomography for high-dimensional quantum systems",
     "year": "2020"
   },
@@ -650,10 +651,11 @@
     "claims": 3,
     "file": "metadata/papers/BrussOpt98.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit"
+      "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+      "QatlibQuantumMeasurement.Papers.BrussOpt98.Concatenation"
     ],
     "supplemental_results": 0,
-    "theorems": 7,
+    "theorems": 11,
     "title": "Optimal state estimation for d-dimensional quantum systems",
     "year": "1998"
   },
@@ -1786,10 +1788,11 @@
     "claims": 2,
     "file": "metadata/papers/FidLower22.json",
     "modules": [
-      "QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound"
+      "QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound",
+      "QatlibQuantumMeasurement.Papers.FidLower22.Projection"
     ],
-    "supplemental_results": 0,
-    "theorems": 15,
+    "supplemental_results": 9,
+    "theorems": 19,
     "title": "An Improved Sample Complexity Lower Bound for (Fidelity) Quantum State Tomography",
     "year": "2022"
   },
@@ -4595,15 +4598,16 @@
       "László Ruppert"
     ],
     "cited_by": [],
-    "claims": 4,
+    "claims": 5,
     "doi": "10.1016/S0034-4877(12)60023-8",
     "file": "metadata/papers/PetzRuppert12.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
-      "QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet"
+      "QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet",
+      "QatlibQuantumMeasurement.Papers.PetzRuppert12.Repeated"
     ],
-    "supplemental_results": 1,
-    "theorems": 15,
+    "supplemental_results": 2,
+    "theorems": 17,
     "title": "Efficient quantum tomography needs complementary and symmetric measurements",
     "year": "2012"
   },
@@ -4822,10 +4826,11 @@
     "file": "metadata/papers/PureEntEst07.json",
     "modules": [
       "QatlibQuantumMeasurement.Papers.PureEntEst07.BellSDPLocc",
+      "QatlibQuantumMeasurement.Papers.PureEntEst07.HierarchyLimit",
       "QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst"
     ],
-    "supplemental_results": 1,
-    "theorems": 50,
+    "supplemental_results": 2,
+    "theorems": 52,
     "title": "Pure state estimation and the characterization of entanglement",
     "year": "2007"
   },

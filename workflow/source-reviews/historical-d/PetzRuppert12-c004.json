@@ -1,0 +1,58 @@
+{
+  "paper_id": "PetzRuppert12",
+  "source_sha256": "8640c1bf136d85df83e226fe8713555dacdacd0ff224e01ba4e571839720e840",
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d",
+  "scope": "c004",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "asymptotic": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [
+    "c005"
+  ],
+  "verified_scope": [
+    "c004"
+  ],
+  "passed": true
+}

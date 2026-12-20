@@ -1,0 +1,264 @@
+{
+  "paper_id": "PetzRuppert12",
+  "source_sha256": "8640c1bf136d85df83e226fe8713555dacdacd0ff224e01ba4e571839720e840",
+  "dimensions": {
+    "math": {
+      "target": "Complementarity and determinant minimization, the conditional constructions and the m-repeat variance.",
+      "boundary": "The equal-spectrum determinant reduction and the single-parameter and conditional calculations are verified. The general SIC comparison currently uses the symmetric Gram reduction. The conditional ratio is optimized directly, independently of the false numerator step in e001.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.complementary_iff_traceless_orthogonal": {
+              "coverage": "full",
+              "note": "**Section 2, Eq. (5) (p. 4 of arXiv:1011.5210v2)**: Two operators `E, F ∈ M_n(ℂ)` (`n > 0`, `E` Hermitian) are complementary (`Tr(E F) = Tr(E) Tr(F) / n`) if and only if their traceless parts are Hilbert–Schmidt orthogonal (`Tr(E₀ᴴ F₀) = 0`)."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_averageError": {
+              "coverage": "full",
+              "note": "The averaged quadratic-error determinant is the common variance power divided by the square of the design determinant."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_averageError_antitone": {
+              "coverage": "full",
+              "note": "At fixed nonnegative common variance, a larger absolute design determinant gives a no larger averaged quadratic-error determinant."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.mub_projections_complementary": {
+              "coverage": "full",
+              "note": "**Section 2, Eq. (4) ⇒ Eq. (5) (p. 4 of arXiv:1011.5210v2)**: Two rank-1 projections `P = |e⟩⟨e|` and `Q = |f⟩⟨f|` (`‖e‖ = ‖f‖ = 1`) are complementary in the sense of Eq. (5) if and only if `|⟨e, f⟩|² = 1 / n` (mutually unbiased)."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.qubit_single_param_average_optimal": {
+              "coverage": "full",
+              "note": "**Section 3, Eqs. (7)–(9) (pp. 5–6 of arXiv:1011.5210v2)**: For a qubit Bloch vector `θ = (θ₁, θ₂, θ₃)` with `θ₁, θ₂` known and a projective measurement along unit vector `λ = (λ₁, λ₂, λ₃)` (`λ₃ ≠ 0`): 1. The natural Bernoulli estimator `θ̂₃` (Eq. 7) has variance `(1 - ⟨λ, θ⟩²) / λ₃²` (Eq. 8). 2. Pointwise inequality Eq. (9) fails on pure states (`λ = θ`, variance `0 < 1 - θ₃²`). 3. Averaging over the unitarily invariant pair `(θ₁, θ₂, ±θ₃)` y..."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.bloch_norm_sq_bound_lemma1": {
+              "coverage": "partial_support",
+              "note": "**Lemma 1 (Section 5, p. 10 of arXiv:1011.5210v2)**: For any `n ≥ 1` and any traceless Hermitian matrix `A ∈ M_n(ℂ)` such that `I + A ≥ 0`: 1. `Tr(A²).re ≤ n² - n`; 2. Equality `Tr(A²).re = n² - n` holds if and only if `I + A = n • P` for a rank-1 Hermitian projection `P` (`Pᴴ = P`, `P² = P`, `Tr P = 1`)."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_equicorrelated": {
+              "coverage": "partial_support",
+              "note": "Exact determinant of the `d × d` equicorrelated matrix `a I + b J` (`J` = all-ones matrix): `det(a I + b J) = a^{d - 1} (a + d b)` for `d ≥ 1`."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.hadamard_det_sq_le_prod_row_norm_sq": {
+              "coverage": "partial_support",
+              "note": "Real Hadamard inequality for any square real matrix `T`: `(det T)² ≤ ∏_i ∑_j T_{ij}²`, with equality (when every row is nonzero) if and only if the rows of `T` are pairwise orthogonal."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.sic_povm_optimal_theorem2": {
+              "coverage": "partial_support",
+              "note": "**Theorem 2 (Section 5, Eqs. 13–15, p. 12 of arXiv:1011.5210v2)**: For every dimension `n ≥ 2` and every Haar second-moment constant `α ∈ [0, 1 / (n (n + 1))]`: 1. The symmetric covariance determinant ratio `det(F⁻¹ M (F⁻¹)ᵀ)` equals `symmetricPovmDetObj n α x y` (Eq. 13); 2. Over all feasible `(x, y)` satisfying `x - y > 0`, `x + (n² - 2) y > 0`, `(n² - 1)(x + (n² - 2) y) ≤ n² - n` (Eq. 14), and `x ≤ n² - n` (Eq. 15), `symmetricPovmDetObj n α..."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.two_qubit_nine_pauli_example1": {
+              "coverage": "partial_support",
+              "note": "**Example 1 (Section 4, p. 10 of arXiv:1011.5210v2)**: The 9 nonlocal two-qubit Pauli observables `{σ_i ⊗ σ_j : i, j ∈ {1, 2, 3}}` are Hermitian, traceless, mutually Hilbert–Schmidt orthogonal (`Tr(σ_{ij} σ_{i'j'}) = 4 δ_{ii'} δ_{jj'}`), and complementary to both reduced-state subalgebras `{σ_k ⊗ I}` and `{I ⊗ σ_k}`."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.vonNeumann_complementary_optimal_theorem1": {
+              "coverage": "partial_support",
+              "note": "**Theorem 1 (Section 4, pp. 7–10 of arXiv:1011.5210v2)**: Given an orthogonal decomposition `M_n(ℂ) = ℂ I ⊕ A ⊕ B` where `{F_1, …, F_k}` is an orthonormal Hermitian basis of `B` (`Tr(F_j) = 0`, `Tr(F_j F_l) = δ_{jl}`), and Hermitian contractions `E_1, …, E_k` with common traceless Hilbert–Schmidt norm squared `‖E_i - (Tr E_i / n) I‖₂² = R²` (`R > 0`) and common averaged Bernoulli variance `c > 0`: Let `T_{ij} = Re Tr(E_i F_j)` be the design ma..."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.conditional_sic_optimal_theorem3": {
+              "coverage": "partial_support",
+              "note": "**Theorem 3 (Section 6, pp. 13–15 of arXiv:1011.5210v2 — with repaired global proof)**: For every known Bloch coordinate `θ₃ ∈ [-1, 1]`, every variance parameter `c ∈ [0, 1 - θ₃²]`, and every valid equal-weight 3-outcome qubit POVM `E_1 = (1/3)(I + a·σ), E_2 = (1/3)(I + b·σ), E_3 = (1/3)(I - (a+b)·σ)` (`‖a‖, ‖b‖, ‖a + b‖ ≤ 1`, non-degenerate `B = (a₁ b₂ - a₂ b₁)² > 0`): 1. The average quadratic error determinant satisfies the exact sharp globa..."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.offdiag_cov_nonpos_lemma2": {
+              "coverage": "partial_support",
+              "note": "**Lemma 2 (Section 6, p. 14 of arXiv:1011.5210v2)**: For all `θ₃, a₃, b₃ ∈ [-1, 1]`, `0 ≤ c ≤ 1 - θ₃²`, and Bloch components with `a₁² + a₂² + a₃² ≤ 1` and `b₁² + b₂² + b₃² ≤ 1`, `d₁₂ - c c₁₂ = -(1 + θ₃ a₃)(1 + θ₃ b₃) - c (a₁ b₁ + a₂ b₂) ≤ 0`."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.qutrit_conditional_sic_example2": {
+              "coverage": "partial_support",
+              "note": "Compiled theorem `qutrit_conditional_sic_example2` supporting c003."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.repeated_variance": {
+              "coverage": "full",
+              "note": "Computes both centered moments for (7) at every positive integer m and nonzero axial sensitivity."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The probability of an unphysical estimate at large sample size, pp. 6–7.",
+      "boundary": "Even arbitrarily many observations need not suppress this event on the boundary of the Bloch ball. The separate variance statement is exact and finite.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Pauli or SIC effects here are given as operators without a gate synthesis theorem."
+    },
+    "resource": {
+      "target": "Finite designs of Theorems 1–3, the worked examples and the exact m-repeat variance.",
+      "boundary": "The numbers of settings and outcomes refer to these constructions. The conditional ratio and all repeated Bernoulli estimators are handled independently of any positivity projection.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.bloch_norm_sq_bound_lemma1": {
+              "coverage": "partial_support",
+              "note": "**Lemma 1 (Section 5, p. 10 of arXiv:1011.5210v2)**: For any `n ≥ 1` and any traceless Hermitian matrix `A ∈ M_n(ℂ)` such that `I + A ≥ 0`: 1. `Tr(A²).re ≤ n² - n`; 2. Equality `Tr(A²).re = n² - n` holds if and only if `I + A = n • P` for a rank-1 Hermitian projection `P` (`Pᴴ = P`, `P² = P`, `Tr P = 1`)."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_equicorrelated": {
+              "coverage": "partial_support",
+              "note": "Exact determinant of the `d × d` equicorrelated matrix `a I + b J` (`J` = all-ones matrix): `det(a I + b J) = a^{d - 1} (a + d b)` for `d ≥ 1`."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.hadamard_det_sq_le_prod_row_norm_sq": {
+              "coverage": "partial_support",
+              "note": "Real Hadamard inequality for any square real matrix `T`: `(det T)² ≤ ∏_i ∑_j T_{ij}²`, with equality (when every row is nonzero) if and only if the rows of `T` are pairwise orthogonal."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.sic_povm_optimal_theorem2": {
+              "coverage": "partial_support",
+              "note": "**Theorem 2 (Section 5, Eqs. 13–15, p. 12 of arXiv:1011.5210v2)**: For every dimension `n ≥ 2` and every Haar second-moment constant `α ∈ [0, 1 / (n (n + 1))]`: 1. The symmetric covariance determinant ratio `det(F⁻¹ M (F⁻¹)ᵀ)` equals `symmetricPovmDetObj n α x y` (Eq. 13); 2. Over all feasible `(x, y)` satisfying `x - y > 0`, `x + (n² - 2) y > 0`, `(n² - 1)(x + (n² - 2) y) ≤ n² - n` (Eq. 14), and `x ≤ n² - n` (Eq. 15), `symmetricPovmDetObj n α..."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.two_qubit_nine_pauli_example1": {
+              "coverage": "partial_support",
+              "note": "**Example 1 (Section 4, p. 10 of arXiv:1011.5210v2)**: The 9 nonlocal two-qubit Pauli observables `{σ_i ⊗ σ_j : i, j ∈ {1, 2, 3}}` are Hermitian, traceless, mutually Hilbert–Schmidt orthogonal (`Tr(σ_{ij} σ_{i'j'}) = 4 δ_{ii'} δ_{jj'}`), and complementary to both reduced-state subalgebras `{σ_k ⊗ I}` and `{I ⊗ σ_k}`."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.vonNeumann_complementary_optimal_theorem1": {
+              "coverage": "partial_support",
+              "note": "**Theorem 1 (Section 4, pp. 7–10 of arXiv:1011.5210v2)**: Given an orthogonal decomposition `M_n(ℂ) = ℂ I ⊕ A ⊕ B` where `{F_1, …, F_k}` is an orthonormal Hermitian basis of `B` (`Tr(F_j) = 0`, `Tr(F_j F_l) = δ_{jl}`), and Hermitian contractions `E_1, …, E_k` with common traceless Hilbert–Schmidt norm squared `‖E_i - (Tr E_i / n) I‖₂² = R²` (`R > 0`) and common averaged Bernoulli variance `c > 0`: Let `T_{ij} = Re Tr(E_i F_j)` be the design ma..."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.conditional_sic_optimal_theorem3": {
+              "coverage": "partial_support",
+              "note": "**Theorem 3 (Section 6, pp. 13–15 of arXiv:1011.5210v2 — with repaired global proof)**: For every known Bloch coordinate `θ₃ ∈ [-1, 1]`, every variance parameter `c ∈ [0, 1 - θ₃²]`, and every valid equal-weight 3-outcome qubit POVM `E_1 = (1/3)(I + a·σ), E_2 = (1/3)(I + b·σ), E_3 = (1/3)(I - (a+b)·σ)` (`‖a‖, ‖b‖, ‖a + b‖ ≤ 1`, non-degenerate `B = (a₁ b₂ - a₂ b₁)² > 0`): 1. The average quadratic error determinant satisfies the exact sharp globa..."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.offdiag_cov_nonpos_lemma2": {
+              "coverage": "partial_support",
+              "note": "**Lemma 2 (Section 6, p. 14 of arXiv:1011.5210v2)**: For all `θ₃, a₃, b₃ ∈ [-1, 1]`, `0 ≤ c ≤ 1 - θ₃²`, and Bloch components with `a₁² + a₂² + a₃² ≤ 1` and `b₁² + b₂² + b₃² ≤ 1`, `d₁₂ - c c₁₂ = -(1 + θ₃ a₃)(1 + θ₃ b₃) - c (a₁ b₁ + a₂ b₂) ≤ 0`."
+            },
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.qutrit_conditional_sic_example2": {
+              "coverage": "partial_support",
+              "note": "Compiled theorem `qutrit_conditional_sic_example2` supporting c003."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.PetzRuppert12.repeated_variance": {
+              "coverage": "full",
+              "note": "Computes both centered moments for (7) at every positive integer m and nonzero axial sensitivity."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Check the reflected pair of Bloch vectors separately from the pointwise bound. The overlap and determinant identities use the centered traceless directions and a nonsingular design.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Apply Hadamard to the equal-norm rows, compute the explicit Pauli pairings and optimize the two-parameter equicorrelated Gram expression. The passage from arbitrary feasible POVMs to that symmetric reduction is not established here.",
+        "errata": []
+      },
+      "c003": {
+        "test": "The joint quotient comparison and exact equality conditions verify the conditional optimum. Cross-check the separate numerator minimization against the retained counterexample e001. Check all seven qutrit matrices, including normalization, overlaps and diagonal restrictions.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Express the centered third-coordinate estimate as a scaled Bernoulli frequency error. Its first moment is zero. Only equal-trial terms survive the variance expansion. The positive common factor 1/m is independent of the measurement direction.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Use θ=(1,0,0) and the allowed axial measurement. For any odd sample count, no integral outcome count gives a zero estimate of θ₃. The determinant is strictly negative on every such record.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "§§2–4, pp. 4–10, (7)–(11), average-error determinant": [
+        "c001"
+      ],
+      "§§4–5 pp. 8–12 Theorems 1–2 and Example 1": [
+        "c002"
+      ],
+      "§6 pp. 13–15, Lemma 2, Theorem 3 and Example 2": [
+        "c003"
+      ],
+      "§3 pp. 6–7, (7)–(8) and paragraph on repeated measurements": [
+        "c004"
+      ],
+      "§3, pp. 6–7, sentence across the page break": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§2–4, pp. 4–10, (7)–(11), average-error determinant — The determinant comparison and the variance under reflection of the unknown coordinate are derived in §§3–4."
+      },
+      "c002": {
+        "math": "§§4–5 pp. 8–12 Theorems 1–2 and Example 1 — Theorem 1 gives the complementary optimum and Theorem 2 the full SIC optimum.",
+        "resource": "§§4–5 pp. 8–12 Theorems 1–2 and Example 1 — The paper exhibits k binary measurements, nine correlations in Example 1 and n² SIC effects."
+      },
+      "c003": {
+        "math": "§6 pp. 13–15, Lemma 2, Theorem 3 and Example 2 — The conditional determinant and independent-extrema argument accompany the three-effect and qutrit results.",
+        "resource": "§6 pp. 13–15, Lemma 2, Theorem 3 and Example 2 — Theorem 3 gives three weighted projections. Example 2 gives seven for the conditional qutrit."
+      },
+      "c004": {
+        "math": "§3 pp. 6–7, (7)–(8) and paragraph on repeated measurements — The authors obtain the variance of the empirical mean and explain why the design comparison does not change.",
+        "resource": "§3 pp. 6–7, (7)–(8) and paragraph on repeated measurements — Section 3 explicitly divides the variance by the number m of independent repetitions."
+      },
+      "c005": {
+        "asymptotic": "§3, pp. 6–7, sentence across the page break — The authors claim exponential decay of the probability of an unphysical estimate."
+      }
+    }
+  },
+  "verify_findings": [
+    "e002"
+  ],
+  "scope_revision": {
+    "previous_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004"
+    ],
+    "previous_dimensions": [
+      "asymptotic"
+    ],
+    "new_proof": true,
+    "locator": "pp. 5–7, especially (7)–(8) and discussion of repetitions, §§4–6 pp. 8–15",
+    "disposition": "Replace the inferred CLT and Cramér–Rao target by the exact m-repeat calculation. Test the probability of unphysical estimates separately.",
+    "reason": "The paper states the finite Bernoulli averaging rule in §3. It does not state the previously requested central limit or convergence of a Cramér–Rao determinant. The sentence across pp. 6–7 explicitly claims exponential suppression of negative eigenvalues. The single-parameter optimum is along the unknown third axis. The equator occurs in the distinct two-parameter problem of §6.",
+    "added_from_source": {
+      "c005": "The explicit exponential physicality assertion at the end of the single-parameter calculation."
+    }
+  },
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d"
+}

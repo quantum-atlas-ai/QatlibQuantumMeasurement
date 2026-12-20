@@ -1,0 +1,194 @@
+{
+  "paper_id": "AdaptiveDim20",
+  "source_sha256": "310aa034ee10d971400b44288b18afa31c8e15adf0e7b4e0f6ada1796e2a021e",
+  "dimensions": {
+    "math": {
+      "target": "Pair selection, basis grouping and classical information at an infinitesimally close diagonal pilot.",
+      "boundary": "The pair terms and dimension factor are exact. The printed even endpoint produces a zero row. The stated diagonal equality omits positive information from pairs. The bound survives at the level of the local quadratic forms under the stated efficiency model.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_born_quadratures": {
+              "coverage": "full",
+              "note": "The two outcomes from each of the real and imaginary pair bases.\nThe coordinates x and y multiply the corresponding Eq. (9) operators by 1/2."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_fisher_at_pilot": {
+              "coverage": "full",
+              "note": "The diagonal-state classical Fisher contribution at the pilot eigenbasis."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.equal_setting_fisher": {
+              "coverage": "full",
+              "note": "Uniform exposure over the source's basis count yields the Eq. (16) pair term."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_split": {
+              "coverage": "partial_support",
+              "note": "Proves the sum-of-squares identity including separate diagonal and off-diagonal contributions."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.information_bound": {
+              "coverage": "partial_support",
+              "note": "Proves the inequality after retaining all nonnegative pair contributions."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.efficient_risk": {
+              "coverage": "partial_support",
+              "note": "Derives the local quadratic risk comparison from the information inequality and efficient covariance."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_factor_lt_two": {
+              "coverage": "partial_support",
+              "note": "The factor in Eqs. (18)–(19) is below two at every finite dimension."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.odd_matchings": {
+              "coverage": "restricted",
+              "note": "Verifies the matching rule modulo 2D+1, also the odd subcycle in the even construction."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The factor αd in the large-d limit after (19).",
+      "boundary": "The limit is proved for the exact scalar factor. Transferring the bound to a risk uses local quadratic loss and inverse-information covariance.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.factor_limit": {
+              "coverage": "full",
+              "note": "Checks the qubit endpoint and proves the large-d limit."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_factor_lt_two": {
+              "coverage": "full",
+              "note": "The factor in Eqs. (18)–(19) is below two at every finite dimension."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The spatial light modulators and photon counter are an implementation report. No independent gate synthesis or gate complexity result is asserted."
+    },
+    "resource": {
+      "target": "The numbers of full settings for the Gell–Mann eigenrays in (10)–(12).",
+      "boundary": "The odd-cycle matching and the two capacity counts support the stated numbers. The even printed formula includes a defective endpoint. The lower bounds are conditional on the row capacities for these particular eigenrays.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.odd_matchings": {
+              "coverage": "partial_support",
+              "note": "Verifies the matching rule modulo 2D+1, also the odd subcycle in the even construction."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_budget": {
+              "coverage": "partial_support",
+              "note": "Proves the lower count from the stated singleton and pair capacities."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "checks": {
+      "c001": {
+        "test": "Apply both phase conventions and signs to each two-level vector. Differentiate the probabilities at zero coordinate, keeping the positive eigenvalue mass and uniform setting weight.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c002": {
+        "test": "The sum and difference derivatives of a pair give a nonnegative diagonal term and the required coherence term. Bound the local information from below in each direction. Pair the matrix inequality with positive covariance and take the trace. The scalar gap from two lies between zero and 3/(d+1). The adaptive estimator efficiency is not established.",
+        "errata": []
+      },
+      "c003": {
+        "test": "On the odd cycle solve i+j=2k for a unique center. Reflection about a center pairs every other vertex. Count all singleton and pair rows. For odd d at most d−1 rows can be paired. Finally check the inclusive even endpoint at d=4, k=0.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "At I/3 consider the trace-zero diagonal change (1/2,−1/2,0). The singleton probabilities change in four of the six settings. Those same four settings also have two pair derivatives of magnitude 1/4 each.",
+        "errata": [
+          "e002"
+        ]
+      }
+    },
+    "contributions": {
+      "pp. 2–3, Eqs. (7), (9), (16)": [
+        "c001"
+      ],
+      "p. 3, (17)–(19)": [
+        "c002"
+      ],
+      "pp. 2–3, (10)–(13)": [
+        "c003"
+      ],
+      "p. 3, (14)–(16)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "pp. 2–3, Eqs. (7), (9), (16) — Equations (9) and (16) give the pair contribution at the pilot state."
+      },
+      "c002": {
+        "math": "p. 3, (17)–(19) — Equations (17)–(19) give the upper factor under inverse-information covariance.",
+        "asymptotic": "p. 3, (17)–(19) — The final paragraph on (19) explicitly gives the limit two."
+      },
+      "c003": {
+        "math": "pp. 2–3, (10)–(13) — The authors state that the displayed families are bases covering the eigenrays.",
+        "resource": "pp. 2–3, (10)–(13) — The displayed family sizes are claimed minimal for grouping those rays."
+      },
+      "c004": {
+        "math": "p. 3, (14)–(16) — Equation (15) equates the diagonal blocks up to the factor Md/(1+[d])."
+      }
+    }
+  },
+  "verify_findings": [
+    "e001",
+    "e002",
+    "e003"
+  ],
+  "scope_revision": {
+    "previous_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22",
+    "previous_ids": [
+      "c001",
+      "c002",
+      "c003"
+    ],
+    "previous_dimensions": [
+      "asymptotic",
+      "circuit",
+      "resource"
+    ],
+    "new_proof": true,
+    "locator": "pp. 2–4, (7)–(19), comparison with the experimental realization in Fig. 1",
+    "disposition": "Keep the matching construction, the local Fisher formulas and the explicit large-d factor. Remove the inferred gate requirement. Preserve the stated local accuracy target under its efficiency premise.",
+    "reason": "The claims concern simultaneous diagonalization and the local limit of an infinitesimally close pilot. The optics paragraph reports an apparatus, without a circuit theorem. The pilot fraction and Poisson error bars are not a uniform finite-sample guarantee. Equation (19) invokes inverse information as the covariance. The comparison factor alone cannot establish efficiency of the data processing.",
+    "added_from_source": {
+      "c004": "The separate assertion about the Fisher blocks, especially (15)."
+    }
+  },
+  "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d"
+}

@@ -17,29 +17,29 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 1–3, Eqs. (1)–(2), (8), and (16)",
-      "statement": "The universal N-to-M cloning fidelity F(N, M, d) = (M(N+1) + N(d-1))/(M(N+d)) upper-bounds the optimal N-copy d-dimensional pure-state estimation fidelity F_est(N, d) = (N+1)/(N+d), agrees with the shrinking-factor formula (1 + (d-1)η)/d at η = N/(N+d), and converges to F_est(N, d) as M → ∞.",
       "aspects": [
         "math",
-        "asymptotic"
-      ]
+        "asymptotic",
+        "resource"
+      ],
+      "locator": "pp. 1–3, Eqs. (1)–(3), (11) and (13)–(16)",
+      "statement": "The optimal universal pure-state estimation fidelity from N copies equals the limit of the optimal N→L cloning fidelity, namely (N+1)/(N+d)."
     },
     {
       "id": "c002",
-      "locator": "PDF p. 2, Eqs. (8), (12)–(14)",
-      "statement": "The component fidelity η c + (1 - η)/d of a depolarized covariant output is affine over convex combinations of squared overlaps c_i, reduces to Eq. (8) at c = 1, and recovers c in the η → 1 limit.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "p. 2, Eqs. (12)–(14)",
+      "statement": "Under the symmetric-state decomposition with real coefficients summing to one, the second-stage estimation fidelity is affine in the mean overlap, even with negative coefficients."
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 1–3, Eqs. (4)–(7), (11), and (15)",
-      "statement": "In d-dimensional Hilbert space, covariant cloning channels on the symmetric subspace have multiplicative shrinking factors, yielding the operational upper bound F_est ≤ (N+1)/(N+d) over all N-copy state-estimation POVMs.",
       "aspects": [
-        "math",
-        "resource"
-      ]
+        "math"
+      ],
+      "locator": "p. 3, paragraph below (16)",
+      "statement": "Universal stages have multiplicative shrinking factors when the intermediate register is supported on the symmetric subspace. The achievable optimal shrinking factor extends to universal estimation on symmetric inputs."
     }
   ],
   "theorem_bindings": [
@@ -91,6 +91,34 @@
         "c002"
       ],
       "note": "Eqs. (8) and (13): unit-overlap specialization recovers the shrinking-factor fidelity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.prepare",
+      "claims": [
+        "c001"
+      ],
+      "note": "Verifies the physical measure-and-prepare output for every finite outcome distribution and positive number of replicas."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.optimum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Deduces (16) from the two operational comparisons and convergence of the estimation factor to one."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.reduce_expansion",
+      "claims": [
+        "c002"
+      ],
+      "note": "Computes the marginal of the actual signed tensor expansion (12)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.shrink_product",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the operator-valued composition rule under (12) for any linear reduced second stage."
     }
   ],
   "supplemental_results": [],
@@ -98,14 +126,19 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Scalar cloning-to-estimation fidelity, shrinking-factor, and affine mixture relations of Eqs. (1)–(2), (8), (12)–(14), and (16).",
-      "boundary": "Proves the printed cloning fidelity identity, finite-M lower bound, shrinking-factor evaluation, M → ∞ convergence to (N+1)/(N+d), and convex-combination affinity. Hilbert-space Bloch vectors, CPTP covariant cloners, symmetric-subspace optimality, and optimal POVM constructions remain open.",
+      "rank": "B",
+      "target": "The two concatenations and the universal symmetric-input shrinking law.",
+      "boundary": "The proofs realize the finite preparation on a symmetric tensor register and the reverse reduced-channel calculation. The optimal fidelity uses the two operational comparison premises and consistency of the second estimator. The optimization over all covariant instruments has not been developed.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity_eq_paper",
           "coverage": "partial_support",
           "note": "Eq. (2): algebraic equivalence between reduced and printed universal N-to-M cloning fidelity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_eq_limit_cloningFidelity",
+          "coverage": "partial_support",
+          "note": "Eqs. (1) and (16): M → ∞ limit of the universal cloning fidelity equals the optimal estimation fidelity (N+1)/(N+d)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_le_cloningFidelity",
@@ -118,52 +151,119 @@
           "note": "Eqs. (8) and (16): evaluating F = (1 + (d-1)η)/d at shrinking factor η = N/(N+d) yields (N+1)/(N+d)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_eq_limit_cloningFidelity",
-          "coverage": "partial_support",
-          "note": "Eqs. (1) and (16): M → ∞ limit of the universal cloning fidelity equals the optimal estimation fidelity (N+1)/(N+d)."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_convexCombination",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Eq. (13): affinity of component fidelity η c + (1-η)/d over convex weight combinations."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_one",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Eq. (14): at η = 1 the affine component fidelity reduces to the squared overlap c."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_one_eq_fidelityFromShrinking",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "Eqs. (8) and (13): unit-overlap specialization recovers the shrinking-factor fidelity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.optimum",
+          "coverage": "partial_support",
+          "note": "Deduces (16) from the two operational comparisons and convergence of the estimation factor to one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.prepare",
+          "coverage": "partial_support",
+          "note": "Verifies the physical measure-and-prepare output for every finite outcome distribution and positive number of replicas."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.reduce_expansion",
+          "coverage": "full",
+          "note": "Computes the marginal of the actual signed tensor expansion (12)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.shrink_product",
+          "coverage": "partial_support",
+          "note": "Proves the operator-valued composition rule under (12) for any linear reduced second stage."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Asymptotic M → ∞ convergence of universal cloning fidelity to optimal state-estimation fidelity (N+1)/(N+d).",
-      "boundary": "Proves the exact M → ∞ real limit for cloningFidelity N M d. Hilbert-space L → ∞ operational optimality and large-N asymptotics remain open.",
+      "rank": "B",
+      "target": "The infinite-output comparison in (1), (11) and (14)–(16).",
+      "boundary": "The limit argument allows an arbitrary convergent sequence of shrinking factors approaching one. That consistency and the operational comparison with the two optima remain premises.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity_eq_paper",
+          "coverage": "partial_support",
+          "note": "Eq. (2): algebraic equivalence between reduced and printed universal N-to-M cloning fidelity."
+        },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_eq_limit_cloningFidelity",
           "coverage": "partial_support",
           "note": "Eqs. (1) and (16): M → ∞ limit of the universal cloning fidelity equals the optimal estimation fidelity (N+1)/(N+d)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_le_cloningFidelity",
+          "coverage": "partial_support",
+          "note": "Eqs. (2) and (16): finite-copy cloning fidelity upper-bounds optimal estimation fidelity for N ≥ 0, M > 0, d ≥ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking_shrinkingFactor",
+          "coverage": "partial_support",
+          "note": "Eqs. (8) and (16): evaluating F = (1 + (d-1)η)/d at shrinking factor η = N/(N+d) yields (N+1)/(N+d)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.optimum",
+          "coverage": "partial_support",
+          "note": "Deduces (16) from the two operational comparisons and convergence of the estimation factor to one."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result establishes fidelity and shrinking-factor bounds without gate-level circuit synthesis."
+      "reason": "The source attributes the finite POVM algorithm to [2]. No gate construction for the cloner is supplied."
     },
     "resource": {
-      "rank": "D",
-      "target": "Copy-number optimal POVM and cloning resource constructions for d-dimensional pure states.",
-      "boundary": "Operational POVM and cloner resource constructions remain open."
+      "rank": "B",
+      "target": "The N-input and arbitrary L-output comparison of universal fidelities.",
+      "boundary": "Finite preparation uses all L output factors and returns the reported marginal on one. The comparison with an optimal cloner is conditional on its cited operational bound.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity_eq_paper",
+          "coverage": "partial_support",
+          "note": "Eq. (2): algebraic equivalence between reduced and printed universal N-to-M cloning fidelity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_eq_limit_cloningFidelity",
+          "coverage": "partial_support",
+          "note": "Eqs. (1) and (16): M → ∞ limit of the universal cloning fidelity equals the optimal estimation fidelity (N+1)/(N+d)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_le_cloningFidelity",
+          "coverage": "partial_support",
+          "note": "Eqs. (2) and (16): finite-copy cloning fidelity upper-bounds optimal estimation fidelity for N ≥ 0, M > 0, d ≥ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking_shrinkingFactor",
+          "coverage": "partial_support",
+          "note": "Eqs. (8) and (16): evaluating F = (1 + (d-1)η)/d at shrinking factor η = N/(N+d) yields (N+1)/(N+d)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.optimum",
+          "coverage": "partial_support",
+          "note": "Deduces (16) from the two operational comparisons and convergence of the estimation factor to one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.prepare",
+          "coverage": "partial_support",
+          "note": "Verifies the physical measure-and-prepare output for every finite outcome distribution and positive number of replicas."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "8011abe1ff08ece39d1189ab5bc6b3933a4946b0",
-    "note": "Proves the printed cloning fidelity identity, finite-M lower bound, shrinking-factor evaluation, M → ∞ convergence to (N+1)/(N+d), and convex-combination affinity. Hilbert-space Bloch vectors, CPTP covariant cloners, symmetric-subspace optimality, and optimal POVM constructions remain open."
-  }
+    "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d"
+  },
+  "summary": "A finite preparation realizes symmetric copies with the required marginal. Signed expansions give the product law for shrinking factors. The asymptotic comparisons imply (N+1)/(N+d), conditionally on the operational bounds and consistency of the universal estimator."
 }

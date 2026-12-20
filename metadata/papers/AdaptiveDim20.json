@@ -19,38 +19,145 @@
     "kind": "paper",
     "version": "v1"
   },
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The even index range allows an equal-index pair.",
+      "source": {
+        "locator": "p. 2, (11), range following (12)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.04791v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At d=4 the paper gives D=1 and for k=0 permits μ=1. The last pair is (0,3) modulo 3, hence (0,0). Its real minus vector vanishes. This invalidates the printed basis as written. The cyclic pairing on the remaining odd subcycle uses the strict upper bound on μ."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.even_endpoint",
+          "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "The diagonal Fisher block omits the pair sums.",
+      "source": {
+        "locator": "p. 3, (15), with (4) and (10)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.04791v1#page=3",
+          "https://arxiv.org/pdf/2009.04791v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At I/3 and direction (1/2,−1/2,0), J=3/2 and (15) predicts 1/2. Four of the six bases have one derivative of magnitude 1/2 and two of magnitude 1/4 at probabilities 1/3. Their average is 3/4. The omitted term is nonnegative so it need not invalidate (17)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.diagonal_counterexample",
+          "file": "QatlibQuantumMeasurement/Papers/AdaptiveDim20/Grouped.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "The diagonal generator index should start at 1 and the imaginary pair sign depends on the convention.",
+      "source": {
+        "locator": "p. 2, (8)–(9)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.04791v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At k=0 the normalization in (8) divides by zero. In (9) the upper entry at α=1 is +i. The eigenvector with coefficient +i has eigenvalue −1, so a plus-labeled probability for that ket has the negative slope in this convention. The verified coordinate uses the opposite orientation, with the same Fisher information."
+      },
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. Adaptive standard quantum tomography, Eqs. (7), (9), and (16), individual pair term",
-      "statement": "The four actual normalized pair-vector Born forms extract the two off-diagonal Gell–Mann coordinates with the source signs. At the diagonal pilot state the two affine Born probabilities have slopes ±1/2, yielding Fisher information equal to the reciprocal of the pair eigenvalue mass. Uniform exposure divides this value by the number of settings.",
       "aspects": [
         "math"
-      ]
+      ],
+      "locator": "pp. 2–3, Eqs. (7), (9), (16)",
+      "statement": "The two signed pair bases measure the real and imaginary off-diagonal coordinates. At the pilot, opposite slopes of magnitude 1/2 give the pair information 1/(λⱼ+λₖ), divided by the number of uniformly exposed settings."
     },
     {
       "id": "c002",
-      "locator": "Eqs. (18)–(19), scalar benchmark factor",
-      "statement": "The source ratio of basis-count factors is less than two at every finite natural dimension.",
       "aspects": [
-        "math"
-      ]
+        "math",
+        "asymptotic"
+      ],
+      "locator": "p. 3, (17)–(19)",
+      "statement": "The local information comparison gives an upper factor αd=(2d−1+[d])/(d+1) on the Gill–Massar infidelity benchmark under efficient estimation. The factor is one for qubits, strictly below two for finite d and tends to two."
     },
     {
       "id": "c003",
-      "locator": "Eqs. (10)–(19) and experiment, complete adaptive protocol",
-      "statement": "Prove the combinatorial packing and minimality of the full bases, construct and compare complete classical and quantum Fisher matrices, and control pilot and adaptive estimation under sampling and rank conditions.",
       "aspects": [
         "math",
-        "resource",
-        "asymptotic",
-        "circuit"
-      ]
+        "resource"
+      ],
+      "locator": "pp. 2–3, (10)–(13)",
+      "statement": "The authors claim the printed groups of single-coordinate and two-coordinate rays are bases and a minimal full set has 2d settings for odd d and 2d−1 for even d."
+    },
+    {
+      "id": "c004",
+      "aspects": [
+        "math"
+      ],
+      "locator": "p. 3, (14)–(16)",
+      "statement": "At the diagonal pilot the classical and quantum cross blocks vanish and the diagonal quantum block is claimed to equal the classical block times Md/(1+[d])."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The even index range allows an equal-index pair.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 2, (11), range following (12)",
+        "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "The diagonal Fisher block omits the pair sums.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, (15), with (4) and (10)",
+        "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
+      }
+    }
+  ],
   "theorem_bindings": [
     {
       "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_born_quadratures",
@@ -79,18 +186,71 @@
         "c002"
       ],
       "note": "The factor in Eqs. (18)–(19) is below two at every finite dimension."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_split",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the sum-of-squares identity including separate diagonal and off-diagonal contributions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.information_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proves the inequality after retaining all nonnegative pair contributions."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.efficient_risk",
+      "claims": [
+        "c002"
+      ],
+      "note": "Derives the local quadratic risk comparison from the information inequality and efficient covariance."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.factor_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Checks the qubit endpoint and proves the large-d limit."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.odd_matchings",
+      "claims": [
+        "c003"
+      ],
+      "note": "Verifies the matching rule modulo 2D+1, also the odd subcycle in the even construction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_budget",
+      "claims": [
+        "c003"
+      ],
+      "note": "Proves the lower count from the stated singleton and pair capacities."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.even_endpoint",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Counterexample e001 to the printed assertion. It supplies no positive proof coverage."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.diagonal_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample e002 to the printed assertion. It supplies no positive proof coverage."
     }
   ],
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "e4b741a16742a7ffe5f02e84c9ef2d47e4222b22",
-    "note": "The verified pair calculation gives an individual term for positive pair mass and uniform exposure. Global packing, cross-block conditioning, inverse inequalities for the full Fisher matrix, convergence, optical calibration and statistical performance remain open."
+    "library_commit": "18d3da93b6e0617ece4744e6d6d194186d8f611d",
+    "status": "reviewed"
   },
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Sec. Adaptive standard quantum tomography, Eqs. (7), (9), and (16), individual pair term and Eqs. (18)–(19), scalar benchmark factor",
-      "boundary": "The verified pair calculation gives an individual term for positive pair mass and uniform exposure. Global packing, cross-block conditioning, inverse inequalities for the full Fisher matrix, convergence, optical calibration and statistical performance remain open.",
+      "target": "Pair selection, basis grouping and classical information at an infinitesimally close diagonal pilot.",
+      "boundary": "The pair terms and dimension factor are exact. The printed even endpoint produces a zero row. The stated diagonal equality omits positive information from pairs. The bound survives at the level of the local quadratic forms under the stated efficiency model.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_factor_lt_two",
@@ -98,36 +258,80 @@
           "note": "The factor in Eqs. (18)–(19) is below two at every finite dimension."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.equal_setting_fisher",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.efficient_risk",
           "coverage": "partial_support",
+          "note": "Derives the local quadratic risk comparison from the information inequality and efficient covariance."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.equal_setting_fisher",
+          "coverage": "full",
           "note": "Uniform exposure over the source's basis count yields the Eq. (16) pair term."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_born_quadratures",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.information_bound",
           "coverage": "partial_support",
+          "note": "Proves the inequality after retaining all nonnegative pair contributions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.odd_matchings",
+          "coverage": "restricted",
+          "note": "Verifies the matching rule modulo 2D+1, also the odd subcycle in the even construction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_born_quadratures",
+          "coverage": "full",
           "note": "The two outcomes from each of the real and imaginary pair bases.\nThe coordinates x and y multiply the corresponding Eq. (9) operators by 1/2."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_fisher_at_pilot",
-          "coverage": "partial_support",
+          "coverage": "full",
           "note": "The diagonal-state classical Fisher contribution at the pilot eigenbasis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_split",
+          "coverage": "partial_support",
+          "note": "Proves the sum-of-squares identity including separate diagonal and off-diagonal contributions."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Adaptive estimation and scaled infidelity as sample size grows",
-      "boundary": "The verified pair calculation gives an individual term for positive pair mass and uniform exposure. Global packing, cross-block conditioning, inverse inequalities for the full Fisher matrix, convergence, optical calibration and statistical performance remain open."
+      "rank": "A",
+      "target": "The factor αd in the large-d limit after (19).",
+      "boundary": "The limit is proved for the exact scalar factor. Transferring the bound to a risk uses local quadratic loss and inverse-information covariance.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_factor_lt_two",
+          "coverage": "full",
+          "note": "The factor in Eqs. (18)–(19) is below two at every finite dimension."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.factor_limit",
+          "coverage": "full",
+          "note": "Checks the qubit endpoint and proves the large-d limit."
+        }
+      ]
     },
     "circuit": {
-      "rank": "D",
-      "target": "Path-qudit preparation and projective measurement apparatus in the fixed PDF",
-      "boundary": "The verified pair calculation gives an individual term for positive pair mass and uniform exposure. Global packing, cross-block conditioning, inverse inequalities for the full Fisher matrix, convergence, optical calibration and statistical performance remain open."
+      "rank": "not_applicable",
+      "reason": "The spatial light modulators and photon counter are an implementation report. No independent gate synthesis or gate complexity result is asserted."
     },
     "resource": {
-      "rank": "D",
-      "target": "Number of settings and finite sample sizes for the complete adaptive protocol",
-      "boundary": "The verified pair calculation gives an individual term for positive pair mass and uniform exposure. Global packing, cross-block conditioning, inverse inequalities for the full Fisher matrix, convergence, optical calibration and statistical performance remain open."
+      "rank": "B",
+      "target": "The numbers of full settings for the Gell–Mann eigenrays in (10)–(12).",
+      "boundary": "The odd-cycle matching and the two capacity counts support the stated numbers. The even printed formula includes a defective endpoint. The lower bounds are conditional on the row capacities for these particular eigenrays.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.basis_budget",
+          "coverage": "partial_support",
+          "note": "Proves the lower count from the stated singleton and pair capacities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveDim20.odd_matchings",
+          "coverage": "partial_support",
+          "note": "Verifies the matching rule modulo 2D+1, also the odd subcycle in the even construction."
+        }
+      ]
     }
-  }
+  },
+  "summary": "The local pair split, information comparison and limit αd→2 are verified. There are two defects in the printed design and Fisher equality. A zero row occurs at an even endpoint, and the diagonal block must include the pair contributions."
 }
